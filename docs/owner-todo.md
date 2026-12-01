@@ -16,7 +16,7 @@ Status as of **2026-11-29**. Nothing here has been guessed. Values live in `src/
 | Confirmed **PIN code** | `siteConfig.entity.postalCode` | ☐ TODO_OWNER |
 | Office **coordinates** (optional) | `siteConfig.entity.geo` | ☐ TODO_OWNER |
 
-Current output: `Organization.sameAs` now lists the 3 confirmed profiles; `streetAddress`, `postalCode` and `geo` stay absent from the HTML until filled. `siteConfig.social` still holds `"#"` placeholders; the schema ignores them. The database `organizationsettings.general` holds an apex `websiteUrl`, a `support@` email and social links that were never verified (see `SEO_CANONICAL_DATABASE_CLEANUP_PLAN.md`, D7).
+Current output: `Organization.sameAs` now lists the 3 confirmed profiles; `streetAddress`, `postalCode` and `geo` stay absent from the HTML until filled. `siteConfig.social` still holds `"#"` placeholders; the schema ignores them. The database `organizationsettings.general` holds an apex `websiteUrl`, a `support@` email and social links that were never verified (see `SEO_COMBINED_REPORT.md`, section SEO_CANONICAL_DATABASE_CLEANUP_PLAN, D7).
 
 ## 2. RERA
 
@@ -41,7 +41,7 @@ Current output: `Organization.sameAs` now lists the 3 confirmed profiles; `stree
 
 ## 6. Search Console (not connected)
 
-Steps are in `SEO_GSC_INTEGRATION_READINESS.md`. Status: `NOT_CONFIGURED`.
+Steps are in `SEO_COMBINED_REPORT.md` (section SEO_GSC_INTEGRATION_READINESS). Status: `NOT_CONFIGURED`.
 
 - ☐ Google Cloud project, **Search Console API** enabled
 - ☐ Service account created (no IAM roles) and its JSON key stored safely
@@ -62,6 +62,6 @@ Steps are in `SEO_GSC_INTEGRATION_READINESS.md`. Status: `NOT_CONFIGURED`.
 
 ## 8. Database approvals (nothing has been written)
 
-- ☐ **D5**: update the 9 `seo.canonicalUrl` placeholders and fix the two seed scripts (`SEO_CANONICAL_DATABASE_CLEANUP_PLAN.md`).
+- ☐ **D5**: update the 9 `seo.canonicalUrl` placeholders and fix the two seed scripts (`SEO_COMBINED_REPORT.md`, section SEO_CANONICAL_DATABASE_CLEANUP_PLAN).
 - ☐ **D6**: placeholder uploader email `admin@dreamestate.in` on 44 media assets (needs the real email).
 - ☐ **D7**: unverified `organizationsettings.general` values.

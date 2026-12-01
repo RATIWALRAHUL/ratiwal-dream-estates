@@ -127,7 +127,7 @@ export default async function SeoOverviewPage({
           </ul>
           <p className="mt-3">
             The service account’s email must be added as a user on the Search Console property. Full steps are in
-            SEO_PHASE_4A_GSC_INTEGRATION.md.
+            SEO_COMBINED_REPORT.md (GSC integration section).
           </p>
         </SeoEmptyState>
       )}

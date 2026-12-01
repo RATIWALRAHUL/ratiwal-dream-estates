@@ -2,7 +2,7 @@
  * DRY-RUN ONLY — stale canonical database field audit.
  *
  * Read-only: uses find()/countDocuments() exclusively. This script has no write
- * path and cannot modify the database. See SEO_CANONICAL_DATABASE_CLEANUP_PLAN.md
+ * path and cannot modify the database. See SEO_COMBINED_REPORT.md (SEO_CANONICAL_DATABASE_CLEANUP_PLAN)
  * for the (separate, owner-approved) apply procedure.
  *
  * Usage:
