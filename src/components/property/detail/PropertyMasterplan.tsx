@@ -30,7 +30,7 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
               id="masterplan-heading"
               className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight"
             >
-              Masterplan and property layout.
+              {propertyName} masterplan and layout.
             </h2>
           </div>
 

@@ -1,4 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
+import { REDIRECT_PREFIXES, findRedirect, type RedirectRuleLite } from "@/lib/redirects";
+
+// ─── Slug-change redirects ───────────────────────────────────────────────────
+// Active RedirectRule records (old URL -> new URL) are fetched from an internal route and
+// cached per instance for 60s. Fail-open: if the lookup fails, the request proceeds as normal.
+const REDIRECT_CACHE_MS = 60_000;
+let redirectCache: { at: number; rules: RedirectRuleLite[] } | null = null;
+
+async function getRedirectRules(origin: string): Promise<RedirectRuleLite[]> {
+  if (redirectCache && Date.now() - redirectCache.at < REDIRECT_CACHE_MS) return redirectCache.rules;
+  try {
+    const res = await fetch(`${origin}/api/internal/redirects`, { signal: AbortSignal.timeout(1500) });
+    if (!res.ok) throw new Error(String(res.status));
+    redirectCache = { at: Date.now(), rules: (await res.json()) as RedirectRuleLite[] };
+  } catch {
+    // Keep serving the last known rules (even if stale); retry after the TTL.
+    redirectCache = { at: Date.now(), rules: redirectCache?.rules ?? [] };
+  }
+  return redirectCache.rules;
+}
 
 // Public auth paths under /dashboard that do not require an active session
 const PUBLIC_DASHBOARD_PATHS = [
@@ -284,6 +304,12 @@ export async function middleware(req: NextRequest) {
     }
 
     return NextResponse.next();
+  }
+
+  // 3b. Slug-change redirects for content routes
+  if (REDIRECT_PREFIXES.some((p) => pathname.startsWith(p))) {
+    const hit = findRedirect(await getRedirectRules(req.nextUrl.origin), pathname);
+    if (hit) return NextResponse.redirect(new URL(hit.destination, req.url), hit.status);
   }
 
   // 4. Markdown Content Negotiation for AI Agents and LLMs

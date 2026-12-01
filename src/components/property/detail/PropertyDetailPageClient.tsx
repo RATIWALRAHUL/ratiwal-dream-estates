@@ -19,6 +19,8 @@ import { EmbeddedSiteVisit } from "./EmbeddedSiteVisit";
 import { StickyPropertyInquiry } from "./StickyPropertyInquiry";
 import { MobilePropertyActionBar } from "./MobilePropertyActionBar";
 import { PropertyFAQ } from "./PropertyFAQ";
+import { RelatedGuides } from "@/components/shared/RelatedGuides";
+import type { GuideLink } from "@/lib/related-guides";
 import { RelatedPropertiesGrid } from "./RelatedPropertiesGrid";
 import { PropertyFinalCTA } from "./PropertyFinalCTA";
 
@@ -39,11 +41,13 @@ const SiteVisitForm = dynamic(
 interface PropertyDetailPageClientProps {
   property: Property;
   relatedProperties: Property[];
+  guides?: GuideLink[];
 }
 
 export function PropertyDetailPageClient({
   property,
   relatedProperties,
+  guides = [],
 }: PropertyDetailPageClientProps) {
   const [selectedOption, setSelectedOption] = useState<PlotOption | null>(
     property.plotOptions && property.plotOptions.length > 0 ? property.plotOptions[0] : null
@@ -88,6 +92,7 @@ export function PropertyDetailPageClient({
 
             {/* Plot Options & Pricing Table */}
             <PlotOptionsTable
+              propertyName={property.name}
               plotOptions={property.plotOptions}
               selectedOptionId={selectedOption?.id}
               onSelectOption={handleSelectOption}
@@ -134,6 +139,13 @@ export function PropertyDetailPageClient({
 
             {/* Property FAQ Accordion */}
             <PropertyFAQ property={property} />
+
+            {/* Internal links: buying guides relevant to this property's market */}
+            <RelatedGuides
+              id="property-guides-heading"
+              heading={`Buying guides for ${property.name} plot buyers.`}
+              guides={guides}
+            />
           </div>
 
           {/* Sticky Inquiry Side Panel (4 cols on desktop) */}

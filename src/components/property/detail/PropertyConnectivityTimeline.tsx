@@ -18,7 +18,7 @@ export function PropertyConnectivityTimeline({ property }: PropertyConnectivityT
             id="connectivity-heading"
             className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight mb-1.5 sm:mb-2"
           >
-            Connectivity and surrounding infrastructure.
+            Location and connectivity of {property.name}.
           </h2>
           <p className="text-xs sm:text-sm text-[#4a6171]">
             Highway corridors, airport links, and employment clusters accessible from {property.name}.

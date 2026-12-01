@@ -21,7 +21,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
             id="considerations-heading"
             className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-tight tracking-tight mb-3"
           >
-            What to review before buying in {locationName}.
+            What should you review before buying in {locationName}?
           </h2>
           <p className="text-sm sm:text-base text-[#4a6171] leading-relaxed">
             Essential legal, revenue, and masterplan checkpoints specific to {locationName} to ensure your investment is protected from title encumbrances and boundary disputes.

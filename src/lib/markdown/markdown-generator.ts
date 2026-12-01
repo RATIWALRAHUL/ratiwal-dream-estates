@@ -5,12 +5,14 @@
  */
 
 import { siteConfig } from "@/config/site";
-import { properties as fallbackProperties } from "@/data/properties";
-import { locations as fallbackLocations } from "@/data/locations";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
+
+// Mongoose .lean() documents are consumed loosely here (field names differ per model).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Doc = Record<string, any>;
 
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 
@@ -52,12 +54,10 @@ ${siteConfig.name} is a premier real-estate consultancy and land advisory firm b
    * Properties Catalog Markdown
    */
   public static async getPropertiesCatalogMarkdown(): Promise<string> {
-    let propList = fallbackProperties;
-    try {
-      await connectToDatabase();
-      const live = await Property.find({ publicationStatus: "PUBLISHED", archivedAt: null }).lean();
-      if (live && live.length > 0) propList = live as any;
-    } catch {}
+    // No static fallback: a database failure must surface as an error, never as a smaller catalog.
+    await connectToDatabase();
+    const propList = (await Property.find({ publicationStatus: "PUBLISHED", archivedAt: null }).lean()) as Doc[];
+    if (propList.length === 0) throw new Error("markdown: 0 published properties");
 
     let md = `# ${siteConfig.name} — Verified Properties Catalog
 > Clear-title plotted developments and land parcels across Jaipur's fastest growing micro-markets.
@@ -66,7 +66,7 @@ ${siteConfig.name} is a premier real-estate consultancy and land advisory firm b
 
 `;
 
-    (propList as any[]).forEach((p, idx) => {
+    propList.forEach((p, idx) => {
       const title = p.title || p.name || "Plotted Land Development";
       const price = p.priceStartingPaise ? formatPaiseToRupeeString(p.priceStartingPaise) : p.priceLabel || p.priceFormatted || "Contact for Pricing";
       const area = p.areaMinSqYd ? `${p.areaMinSqYd} – ${p.areaMaxSqYd || p.areaMinSqYd} Sq. Yds` : p.plotSizes ? p.plotSizes.join(", ") : p.plotSizeRange || "Multiple Sizes Available";
@@ -94,15 +94,8 @@ ${siteConfig.name} is a premier real-estate consultancy and land advisory firm b
    * Property Detail Markdown
    */
   public static async getPropertyDetailMarkdown(slug: string): Promise<string | null> {
-    let prop: any = null;
-    try {
-      await connectToDatabase();
-      prop = await Property.findOne({ slug, publicationStatus: "PUBLISHED", archivedAt: null }).lean();
-    } catch {}
-
-    if (!prop) {
-      prop = fallbackProperties.find((p) => p.slug === slug);
-    }
+    await connectToDatabase();
+    const prop: Doc | null = await Property.findOne({ slug, publicationStatus: "PUBLISHED", archivedAt: null }).lean();
 
     if (!prop) return null;
 
@@ -142,12 +135,9 @@ ${amenitiesList.map((a: string) => `- ${a}`).join("\n")}
    * Locations Catalog Markdown
    */
   public static async getLocationsCatalogMarkdown(): Promise<string> {
-    let locList = fallbackLocations;
-    try {
-      await connectToDatabase();
-      const live = await Location.find({ publicationStatus: "PUBLISHED", archivedAt: null }).lean();
-      if (live && live.length > 0) locList = live as any;
-    } catch {}
+    await connectToDatabase();
+    const locList = (await Location.find({ publicationStatus: "PUBLISHED", archivedAt: null }).lean()) as Doc[];
+    if (locList.length === 0) throw new Error("markdown: 0 published locations");
 
     let md = `# ${siteConfig.name} — Prime Location Guides
 > Comprehensive investment intelligence for Jaipur's highest capital-growth corridors.
@@ -159,7 +149,7 @@ ${amenitiesList.map((a: string) => `- ${a}`).join("\n")}
     locList.forEach((l, idx) => {
       md += `### ${idx + 1}. ${l.name}
 - **Canonical URL:** ${baseUrl}/locations/${l.slug}
-- **Overview:** ${(l as any).headline || (l as any).description || "Fast developing corridor with high residential demand and rapid infrastructure expansion."}
+- **Overview:** ${l.headline || l.description || "Fast developing corridor with high residential demand and rapid infrastructure expansion."}
 
 `;
     });
@@ -177,15 +167,8 @@ Connect with our micro-market analysts for localized rate appreciation charts:
    * Location Detail Markdown
    */
   public static async getLocationDetailMarkdown(slug: string): Promise<string | null> {
-    let loc: any = null;
-    try {
-      await connectToDatabase();
-      loc = await Location.findOne({ slug, publicationStatus: "PUBLISHED", archivedAt: null }).lean();
-    } catch {}
-
-    if (!loc) {
-      loc = fallbackLocations.find((l) => l.slug === slug);
-    }
+    await connectToDatabase();
+    const loc: Doc | null = await Location.findOne({ slug, publicationStatus: "PUBLISHED", archivedAt: null }).lean();
 
     if (!loc) return null;
 

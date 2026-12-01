@@ -3,11 +3,13 @@ import { PlotOption } from "@/types/property";
 
 interface PlotOptionsTableProps {
   plotOptions?: PlotOption[];
+  propertyName?: string;
   selectedOptionId?: string;
   onSelectOption: (option: PlotOption) => void;
 }
 
 export function PlotOptionsTable({
+  propertyName,
   plotOptions,
   selectedOptionId,
   onSelectOption,
@@ -29,7 +31,7 @@ export function PlotOptionsTable({
               id="plot-pricing-heading"
               className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight"
             >
-              Plot dimensions and pricing.
+              {propertyName ? `${propertyName} plot sizes & pricing.` : "Plot dimensions and pricing."}
             </h2>
           </div>
           <span className="text-[11px] sm:text-xs text-[#667d8f] font-mono">

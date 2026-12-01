@@ -45,8 +45,9 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "understanding-land-classifications",
-        heading: "1. Understanding Land Classifications & Legal Status",
+        heading: "1. What Do Land Classifications Mean When Buying a Plot?",
         paragraphs: [
+          "Land in India is broadly classed as Agricultural (Khatedari), Non-Agricultural (NA), Commercial or Institutional. Buying agricultural land for residential use without statutory conversion is illegal and risks eviction. In Rajasthan, the land must first be converted under Section 90A and approved by the planning authority, such as the Jaipur Development Authority.",
           "In Indian real estate, land is broadly categorized into Agricultural (Khatedari), Non-Agricultural (NA), Commercial, and Institutional parcels. Acquiring agricultural land for residential self-construction without statutory conversion is illegal and creates high eviction risk.",
           "Under state revenue laws (such as Section 90A of the Rajasthan Land Revenue Act), agricultural land must be formally surrendered to the planning authority (e.g., Jaipur Development Authority) and regularized with a formal land use conversion order before [residential plots in Jaipur](/locations/jaipur) can be demarcated and registered.",
         ],
@@ -58,8 +59,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "statutory-sanctions-and-layout-approvals",
-        heading: "2. Verifying Statutory Sanctions & Layout Maps",
+        heading: "2. How Do You Verify Statutory Sanctions & Layout Maps?",
         paragraphs: [
+          "Ask for the Scheme Approval Order and the Approved Layout Plan from the competent municipal or regional development authority. Then check on the authority's official portal that the scheme name, Khasra numbers and total developer land acreage match the sanctioned masterplan map exactly, before paying any token amount.",
           "A legitimate plotted development requires a Scheme Approval Order and an Approved Layout Plan from the competent municipal or regional development authority.",
           "Check the official authority portal to confirm that the scheme name, Khasra numbers, and total developer land acreage precisely match the sanctioned masterplan map.",
         ],
@@ -72,16 +74,18 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "revenue-chain-and-search-report",
-        heading: "3. 30-Year Revenue Chain & Non-Encumbrance Audit",
+        heading: "3. What Does a 30-Year Title & Encumbrance Audit Cover?",
         paragraphs: [
+          "It means establishing an unbroken chain of ownership for at least 30 years, confirming that prior transfers, inheritances and partitions were lawful and undisputed. An independent property advocate then examines Sub-Registrar records to issue a Non-Encumbrance Certificate (NEC), showing the property is not pledged to a bank or under a court injunction.",
           "Title due diligence requires establishing an unbroken chain of ownership spanning at least 30 years. This confirms that all prior transfers, inheritances, and partitions were lawfully executed without pending dispute.",
           "An independent property advocate should examine the Sub-Registrar records to issue a formal Non-Encumbrance Certificate (NEC), ensuring the property is not pledged against bank mortgages or court injunctions.",
         ],
       },
       {
         id: "physical-inspection-and-demarcation",
-        heading: "4. Physical Demarcation & Infrastructure Readiness",
+        heading: "4. How Should You Check Demarcation & Infrastructure on Site?",
         paragraphs: [
+          "Validate the paper approvals on the ground. Confirm that the plot boundaries match the Total Station coordinate survey, and check that paved sector roads, underground electrical cabling conduits, water drainage pipelines and boundary walls are either under active construction or already operational.",
           "Paper approvals must be validated on the ground. During your physical site inspection, verify that the plot boundaries match the exact Total Station coordinate survey, as practiced across verified townships like [Neelkanth Nagar](/properties/neelkanth-nagar).",
           "Ensure that basic infrastructure—such as paved sector roads, underground electrical cabling conduits, water drainage pipelines, and boundary walls—is actively under construction or operational.",
         ],
@@ -146,8 +150,9 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "core-revenue-records",
-        heading: "1. Core Revenue Records: North vs. West India",
+        heading: "1. Which Revenue Records Matter in Rajasthan and Maharashtra?",
         paragraphs: [
+          "In Rajasthan, land rights are recorded under the Rajasthan Tenancy Act, while in Maharashtra the Maharashtra Land Revenue Code (MLRC) governs ownership. The regional revenue terminology and record systems differ, so learn which terms apply to your state before you evaluate a land transaction; the table below compares them.",
           "Understanding regional revenue terminology is vital when evaluating land transactions. In Rajasthan, land rights are recorded under the Rajasthan Tenancy Act, while in Maharashtra, the Maharashtra Land Revenue Code (MLRC) governs ownership.",
         ],
         table: {
@@ -164,8 +169,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "mutation-dakhil-kharij",
-        heading: "2. The Critical Difference: Registration vs. Mutation",
+        heading: "2. What Is the Difference Between Registration and Mutation?",
         paragraphs: [
+          "Registering a Sale Deed at the Sub-Registrar office transfers title between buyer and seller. Mutation, called Dakhil Kharij in Rajasthan and Ferfar or Namantar in Maharashtra, is the later administrative step of recording the new owner's name in the government revenue land ledger. Registration alone does not complete the purchase process.",
           "Many buyers assume that registering a Sale Deed at the Sub-Registrar office completes the purchase process. This is a common and costly misconception.",
           "Registration transfers title between the buyer and seller. Mutation (known as Dakhil Kharij in Rajasthan and Ferfar/Namantar in Maharashtra) is the subsequent administrative process of recording the new owner's name in the government revenue land ledger.",
         ],
@@ -177,8 +183,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "encumbrance-and-title-search",
-        heading: "3. Conducting a 30-Year Title Search",
+        heading: "3. How Is a 30-Year Title Search Conducted?",
         paragraphs: [
+          "A title search audits conveyance, partition, gift and release deeds registered against the property's Khasra or Survey Number for at least 30 continuous years. It confirms that no co-owners, legal heirs or financial institutions hold undisclosed claims or mortgages over the land, and it is standard due diligence before any purchase.",
           "A title search involves auditing past conveyance deeds, partition deeds, gift deeds, and release deeds registered against the property's Khasra or Survey Number for at least 30 continuous years, standard due diligence applied across our [Jaipur corridor properties](/locations/jaipur) including [Riyasat Paradise II](/properties/riyasat-paradise-ii).",
           "This search confirms that no co-owners, legal heirs, or financial institutions hold undisclosed claims or mortgages over the land.",
         ],
@@ -240,22 +247,25 @@ export const insights: InsightArticle[] = [
         id: "when-rera-applies-to-plots",
         heading: "1. When Does RERA Apply to Plotted Developments?",
         paragraphs: [
+          "Under Section 3 of the Real Estate (Regulation and Development) Act, 2016, a plotted development must be registered with the State RERA Authority if the land exceeds 500 square meters or the number of plots exceeds eight. Promoters cannot advertise, book or sell plots without a valid RERA Registration Certificate.",
           "Under Section 3 of the Real Estate (Regulation and Development) Act, 2016, all commercial and residential plotted developments where the area of land proposed to be developed exceeds 500 square meters or where the number of plots exceeds eight must be registered with the State RERA Authority.",
           "Promoters are legally prohibited from advertising, marketing, booking, selling, or offering plots for sale without securing a valid RERA Registration Certificate.",
         ],
       },
       {
         id: "70-percent-escrow-rule",
-        heading: "2. The 70% Escrow Account Safeguard",
+        heading: "2. What Is the 70% RERA Escrow Account Safeguard?",
         paragraphs: [
+          "Section 4(2)(l)(D) of the RERA Act requires 70% of the amounts realized from allottees to be deposited in a separate bank account. Withdrawals must be certified by an engineer, an architect and a chartered accountant in practice, and must be in proportion to the percentage of project completion.",
           "One of RERA's most powerful protections is Section 4(2)(l)(D), which mandates that 70% of the amounts realized for the real estate project from allottees must be deposited in a separate bank account.",
           "Withdrawals from this account are strictly regulated: they must be certified by an engineer, an architect, and a chartered accountant in practice, confirming that the withdrawal is in direct proportion to the percentage of project completion.",
         ],
       },
       {
         id: "quarterly-compliance-audit",
-        heading: "3. How to Check a Project on the RERA Portal",
+        heading: "3. How Do You Check a Project on the RERA Portal?",
         paragraphs: [
+          "Before issuing any cheque, open the official state RERA portal, such as [rera.rajasthan.gov.in](https://rera.rajasthan.gov.in) or [maharera.mahaonline.gov.in](https://maharera.mahaonline.gov.in), and enter the project registration number. Then compare the sanctioned layout plan, the encumbrance certificate and the quarterly progress reports uploaded there with the sales brochure.",
           "Before issuing any cheque, visit the official state RERA portal (e.g., rera.rajasthan.gov.in or maharera.mahaonline.gov.in) and enter the project registration number, a transparency standard maintained across verified projects like [Vrindavan Viihaar](/properties/vrindavan-viihaar) in the [Ajmer corridor](/locations/ajmer).",
         ],
         checklist: [
@@ -283,6 +293,7 @@ export const insights: InsightArticle[] = [
   },
   {
     slug: "site-visit-inspection-framework",
+    howTo: true,
     title: "The On-Ground Plot & Land Inspection Protocol",
     metaTitle: "Plot Site Visit Inspection Protocol",
     metaDescription: "A practical protocol for inspecting a plot on site: access roads, natural drainage, boundary pegs and power line setbacks, before you commit.",
@@ -314,24 +325,27 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "road-width-and-right-of-way",
-        heading: "1. Measuring Approach Roads & Public Right-of-Way",
+        heading: "1. How Do You Measure Approach Roads & the Public Right-of-Way?",
         paragraphs: [
+          "An approved plan may show 60ft or 80ft sector roads, but early on the motorable asphalt may be only 20ft, with the remaining right-of-way unacquired or encroached. Measure the full approach corridor from the main highway to the entrance gateway, and confirm that heavy construction vehicles and municipal fire tenders can reach the plot.",
           "An approved township plan often shows wide 60ft or 80ft sector roads. However, during initial phases, the actual motorable asphalt width may only be 20ft, with the remaining right-of-way unacquired or encroached.",
           "During your site visit, measure the full dedicated approach corridor from the main highway to the entrance gateway. Ensure that heavy construction vehicles and municipal fire tenders can safely access the plot.",
         ],
       },
       {
         id: "topography-and-drainage",
-        heading: "2. Evaluating Elevation, Soil & Storm Water Runoff",
+        heading: "2. How Do You Evaluate Elevation, Soil & Storm Water Runoff?",
         paragraphs: [
+          "Compare the plot's ground level with the central road: a plot well below it needs substantial soil filling to avoid monsoon water logging. Also look for seasonal streams (nallahs), because building bye-laws mandate strict non-construction buffer distances, typically 15 to 30 meters, from notified water bodies.",
           "Inspect the natural ground elevation relative to the central asphalt road. A plot situated significantly lower than the road level requires substantial soil filling costs to prevent monsoon water logging.",
           "Look for natural seasonal streams (nallahs) or water channels. Statutory building bye-laws mandate strict non-construction buffer distances (typically 15 to 30 meters) from notified water bodies.",
         ],
       },
       {
         id: "utility-cabling-and-infrastructure",
-        heading: "3. Checking Underground Utilities & Transformers",
+        heading: "3. What Underground Utilities & Transformers Should You Check?",
         paragraphs: [
+          "Premium townships install underground electricity cables, water supply pipelines and optical fiber conduits. During your visit, inspect the utility junction boxes, transformer locations and the underground sewage treatment plant (STP). These are key infrastructure benchmarks that show whether a township is genuinely developed or only marketed that way.",
           "Modern premium townships install underground electricity cables, water supply pipelines, and optical fiber conduits. Inspect utility junction boxes, transformer locations, and dedicated underground sewage treatment plants (STP), key infrastructure benchmarks featured in [Aero Crystal](/properties/aero-crystal) within the [Kishangarh growth corridor](/locations/kishangarh).",
         ],
       },
@@ -377,8 +391,9 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "infrastructure-maturity-stages",
-        heading: "1. The 4 Stages of Infrastructure Development",
+        heading: "1. What Are the 4 Stages of Infrastructure Development?",
         paragraphs: [
+          "Real estate marketing frequently conflates conceptual proposals with operational infrastructure. To make an informed investment decision, sort every cited project into one of four distinct maturity phases before relying on it. The table below sets out each stage, so you can see how far a claimed expressway or corridor has actually progressed.",
           "Real estate marketing frequently conflates conceptual proposals with operational infrastructure. To make informed investment decisions, categorize all cited infrastructure into four distinct maturity phases across active belts like the [Jaipur Ring Road corridors](/locations/jaipur) and [Panvel growth node](/locations/panvel).",
         ],
         table: {
@@ -394,8 +409,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "verifying-official-gazettes",
-        heading: "2. How to Verify Government Gazettes & Tenders",
+        heading: "2. How Do You Verify Government Gazettes & Tenders?",
         paragraphs: [
+          "When an expressway, metro line or industrial corridor is cited as a selling point, look for the Section 3A and 3D Land Acquisition Notifications in the Gazette of India or the State Gazette. Then check the [National Highways Authority of India (NHAI)](https://nhai.gov.in) project tracker to confirm contract award dates and construction milestones.",
           "When an expressway, metro line, or industrial corridor is cited as a selling point, look for the Section 3A / 3D Land Acquisition Notifications published in the Gazette of India or the State Gazette, essential when evaluating commercial land along transport arteries like [Happy Business Park](/properties/happy-business-park).",
           "Check the National Highways Authority of India (NHAI) project tracker to confirm contract award dates and construction milestones.",
         ],
@@ -449,8 +465,9 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "anatomy-of-land-pricing",
-        heading: "1. The Anatomy of Total Acquisition Cost",
+        heading: "1. What Is Included in the Total Acquisition Cost of a Plot?",
         paragraphs: [
+          "Your Total Acquisition Cost (TAC) combines the base land cost, developer infrastructure charges and statutory state levies. Budget for the full TAC before comparing plots, because the base rate alone understates what you pay. The checklist below lists each component, including Preferential Location Charges and External Development Charges.",
           "When budgeting for a residential or commercial plot, calculate your Total Acquisition Cost (TAC) by aggregating base land costs, developer infrastructure charges, and statutory state levies across [verified property listings](/properties).",
         ],
         checklist: [
@@ -465,8 +482,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "understanding-plc",
-        heading: "2. Understanding Preferential Location Charges (PLC)",
+        heading: "2. What Are Preferential Location Charges (PLC)?",
         paragraphs: [
+          "PLC is a premium that developers levy on plots with specific advantages. Common categories are corner plots with dual road frontage (5% to 10% premium), park-facing plots (5% to 8%) and boulevard-frontage plots on the 60ft or 80ft main spine road (5% to 10%). Each category is explained below.",
           "Developers levy PLC premiums for plots with specific architectural advantages. Common categories include:",
           "• Corner Plots: Dual road frontage delivering superior ventilation, sunlight, and access (5% to 10% premium).",
           "• Park Facing Plots: Direct unobstructed green views with no front development (5% to 8% premium).",
@@ -475,8 +493,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "stamp-duty-and-taxes",
-        heading: "3. Statutory State Stamp Duty & Registration",
+        heading: "3. How Much Are Stamp Duty & Registration Charges on a Plot?",
         paragraphs: [
+          "Stamp duty is a non-negotiable state government tax on property conveyances. Rates vary by state, buyer gender and municipal classification, typically 5% to 6% in Rajasthan and 5% to 7% in Maharashtra, plus the registration fee and local transport surcharges. Check current rates with the [Rajasthan registration department (IGRS)](https://igrs.rajasthan.gov.in).",
           "Stamp duty is a non-negotiable state government tax levied on property conveyances. Stamp duty rates vary by state, gender of the buyer, and municipal classification (typically 5% to 6% in Rajasthan and 5% to 7% in Maharashtra, plus registration fee and local transport surcharges).",
         ],
       },
@@ -535,8 +554,9 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "statutory-foundation-of-section-90a",
-        heading: "1. The Statutory Framework of Section 90-A in Rajasthan",
+        heading: "1. What Is Section 90-A of the Rajasthan Land Revenue Act?",
         paragraphs: [
+          "Section 90-A is the provision under which a Khatedar formally surrenders agricultural tenancy rights to the State Government or local development body, so that agricultural land can lawfully become residential or commercial parcels. This conversion is an absolute prerequisite before purchasing residential plots in Jaipur or any other urban jurisdiction in Rajasthan.",
           "In Rajasthan, all land initially categorized as agricultural (Khatedari land) is governed by the Rajasthan Tenancy Act, 1955 and the Rajasthan Land Revenue Act, 1956. Private individuals and developers cannot simply subdivide agricultural land into residential plots and sell them directly to home builders.",
           "To convert agricultural acreage into lawful residential or commercial parcels, the landholder must invoke Section 90-A of the Rajasthan Land Revenue Act. Under this statutory mechanism, the Khatedar formally surrenders agricultural tenancy rights to the State Government or local development body. This legal conversion is an absolute prerequisite before purchasing [residential plots in Jaipur](/locations/jaipur) or any other urban jurisdiction in the state.",
         ],
@@ -548,8 +568,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "the-conversion-workflow-and-revenue-inquiry",
-        heading: "2. The Revenue Inquiry & Tehsildar Verification Process",
+        heading: "2. How Does the 90-A Revenue Inquiry & Tehsildar Verification Work?",
         paragraphs: [
+          "The application triggers a multi-tier review. The competent authority, typically the Sub-Divisional Officer or an authorized JDA officer, directs the local Tehsildar and Patwari to audit the field and title. They confirm the land is not Siway Chak, Charagah, a water-body catchment or subject to ceiling litigation.",
           "The Section 90-A application triggers a mandatory multi-tier administrative review. The competent authority—typically the Sub-Divisional Officer (SDO) or Authorized Officer of the Jaipur Development Authority (JDA)—directs the local Tehsildar and Patwari to conduct an exhaustive field and title audit.",
           "The revenue inquiry verifies that the land is not government Siway Chak (unoccupied state land), Charagah (pasture land), catchment area of water bodies, or subject to land ceiling litigation under the Rajasthan Imposition of Ceiling on Agricultural Holdings Act.",
         ],
@@ -570,8 +591,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "buyer-verification-checklist",
-        heading: "4. Buyer's Verification Protocol: How to Check 90-A Authenticity",
+        heading: "4. How Do You Check That a 90-A Conversion Is Authentic?",
         paragraphs: [
+          "Never accept verbal assurances of \"pending\" or \"applied-for\" status. Ask for the certified copy of the Section 90-A Conversion Order bearing the official seal, dispatch number and scheduled Khasra numbers. Then cross-reference those Khasra numbers with the physical plot demarcation and the registered title deeds before paying any token advance.",
           "Prospective plot buyers must never accept verbal assurances of 'pending' or 'applied-for' 90-A status. Always request the certified copy of the Section 90-A Conversion Order bearing the official seal, dispatch number, and scheduled Khasra numbers.",
           "Cross-reference the Khasra numbers listed in the 90-A order with the physical plot demarcation and the registered title deeds. Buyers can safeguard their investment by following [Ratiwal Dream Estates due diligence](/why-choose-us), ensuring complete legal title clarity before disbursing token advances.",
         ],
@@ -637,8 +659,9 @@ export const insights: InsightArticle[] = [
     sections: [
       {
         id: "what-is-a-jda-patta",
-        heading: "1. What is a JDA Patta & Why is it Critical in Jaipur?",
+        heading: "1. What Is a JDA Patta & Why Does It Matter in Jaipur?",
         paragraphs: [
+          "A JDA Patta is a statutory lease deed or conveyance document issued by the [Jaipur Development Authority](https://urban.rajasthan.gov.in/content/raj/udh/jda-jaipur/en/home.html) under the JDA Act, 1982, transferring title of a demarcated urban plot. Banks require a verified JDA Patta before sanctioning construction loans, and authorities require it for water, electricity and building permission.",
           "A JDA Patta is a statutory lease deed or conveyance document issued by the Jaipur Development Authority under the Jaipur Development Authority Act, 1982. It transfers leasehold or freehold title of a demarcated urban plot from the municipal planning body to an individual allottee or developer.",
           "In the [Jaipur property investment corridor](/locations/jaipur), owning a property backed by a genuine JDA Patta is the gold standard of real estate security. Nationalized and private commercial banks mandate a verified JDA Patta before sanctioning home construction loans, and municipal authorities require it for granting water, electricity, and building permission sanctions.",
         ],
@@ -677,8 +700,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "the-society-patta-hazard",
-        heading: "3. The Housing Society Patta Hazard: The 1999 Cutoff",
+        heading: "3. Why Are Housing Society Pattas Risky After the 1999 Cutoff?",
         paragraphs: [
+          "Housing cooperative society pattas are risky because societies distributed private allotment letters on farmland without municipal approval. Following Rajasthan High Court rulings and state notifications, any society allotment dated after June 17, 1999 on unapproved land is legally void, and the holder must go through JDA regularization to obtain lawful municipal title.",
           "A pervasive risk in the Jaipur land market involves Housing Cooperative Society Pattas (Grah Nirman Sahakari Samiti). Decades ago, cooperative societies purchased farmland and distributed private allotment letters without municipal approval.",
           "By virtue of landmark rulings by the Rajasthan High Court and state government notifications, any society allotment dated post-June 17, 1999 on unapproved land is legally void. Buyers holding raw society paper must undergo formal JDA regularization camps to acquire lawful municipal title. Thorough [due diligence and legal verification](/insights/understanding-property-documentation) should always precede any transaction involving society origins.",
         ],
@@ -690,8 +714,9 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "online-and-offline-verification-protocol",
-        heading: "4. Step-by-Step JDA Patta Verification Framework",
+        heading: "4. How Do You Verify a JDA Patta Step by Step?",
         paragraphs: [
+          "Before executing an agreement to sell, run a dual check across digital and physical revenue channels. Search the JDA Citizen Portal by scheme name, zone and plot number to confirm allotment status and that no stay order exists, then audit the Sub-Registrar Index-II records, as the checklist below sets out.",
           "Before executing an agreement to sell, every plot buyer should conduct a systematic dual verification across both digital and physical revenue channels.",
         ],
         checklist: [

@@ -97,6 +97,22 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
         mainEntityOfPage: `${siteConfig.url}/insights/${article.slug}`,
         articleSection: article.category,
       },
+      ...(article.howTo
+        ? [
+            {
+              "@type": "HowTo",
+              "@id": `${siteConfig.url}/insights/${article.slug}#howto`,
+              name: article.title,
+              // Steps mirror the visible numbered sections exactly (heading + direct answer).
+              step: article.sections.map((sec, i) => ({
+                "@type": "HowToStep",
+                position: i + 1,
+                name: sec.heading.replace(/^\d+\.\s*/, ""),
+                text: sec.paragraphs[0],
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

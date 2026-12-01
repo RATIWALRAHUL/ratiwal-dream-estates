@@ -48,6 +48,20 @@ export const siteConfig = {
     salesDetails: `${firmStats.sqYardsTransacted} Sq. Yards Sell Experience`,
     image: "/images/brand/suresh-kumawat.jpg",
   },
+  // TODO_OWNER: fill these with VERIFIED values only. Empty values are omitted from
+  // the rendered JSON-LD (never output as "" or []). Do not guess.
+  entity: {
+    // Owner-confirmed profiles (2026-11-29). Add the Google Business Profile, LinkedIn, X and the
+    // RERA registration page here once they exist and are verified.
+    sameAs: [
+      "https://facebook.com/ratiwaldreamestates",
+      "https://instagram.com/ratiwaldreamestates",
+      "https://youtube.com/@ratiwaldreamestates",
+    ] as string[],
+    streetAddress: "", // confirmed office street address
+    postalCode: "", // confirmed PIN code
+    geo: null as { latitude: number; longitude: number } | null, // optional office coordinates
+  },
   social: {
     facebook: "#",
     instagram: "#",

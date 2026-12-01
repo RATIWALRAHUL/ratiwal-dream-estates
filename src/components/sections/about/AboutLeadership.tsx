@@ -65,8 +65,8 @@ export function AboutLeadership() {
                       src="/images/brand/ratiwal-logo-white.svg"
                       alt="Ratiwal Dream Estates"
                       fill
+                      sizes="180px"
                       className="object-contain object-left"
-                      priority
                     />
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#D9A62E]/60 bg-[#D9A62E]/10 backdrop-blur-md">

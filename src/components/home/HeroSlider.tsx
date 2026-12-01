@@ -196,13 +196,18 @@ export function HeroSlider() {
 
             {/* Main Headline */}
             <h1 id="home-hero-title" className="hero-main-title">
-              Where Vision Meets Value,
+              Trusted Real Estate Consultant
               <br className="hidden md:inline" />{" "}
-              and Every Plot Builds a{" "}
+              &amp; Verified Plots in{" "}
               <span className="hero-gradient-text">
-                Better Tomorrow.
+                Jaipur.
               </span>
             </h1>
+
+            {/* Brand tagline (kept visible; the H1 now states the service and place) */}
+            <p className="hero-main-desc" style={{ fontStyle: "italic", marginBottom: "0.5rem" }}>
+              Where Vision Meets Value, and Every Plot Builds a Better Tomorrow.
+            </p>
 
             {/* Subtitle */}
             <p className="hero-main-desc">

@@ -250,7 +250,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "scenic-retreat-villa-plot-ajmer-pushkar",
     title: "Scenic Foothill Verification & ADA Layout Scrutiny",
     metaTitle: "Ajmer Pushkar Bypass Plot Case Study",
-    metaDescription: "How a family acquired a holiday-home plot on the Pushkar Bypass in Ajmer after ADA scheme, forest boundary and Jamabandi verification.",
+    metaDescription: "How a family acquired a holiday-home plot on the Pushkar Bypass in Ajmer after ADA scheme, forest boundary and Jamabandi verification. Read the case study.",
     tagline: "Holiday villa land acquisition along Pushkar Bypass with eco-sensitive clearance",
     summary:
       "Guiding a family through Ajmer Development Authority (ADA) scheme scrutiny to acquire a scenic holiday home plot overlooking the Aravalli mountains.",

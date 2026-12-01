@@ -21,7 +21,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               id="overview-heading"
               className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-tight tracking-tight mb-6"
             >
-              Understanding {location.name}.
+              Why buy plots in {location.name}?
             </h2>
 
             <div className="prose text-base text-[#4a6171] leading-relaxed space-y-4">

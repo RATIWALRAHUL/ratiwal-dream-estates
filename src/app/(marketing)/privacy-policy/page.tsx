@@ -4,7 +4,7 @@ import { privacyPolicyData } from "@/data/legal/privacyPolicyData";
 import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
 
 export const metadata = getMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy & Data Protection",
   description:
     "How Ratiwal Dream Estates protects your personal information, handles property inquiries and WhatsApp communications, and keeps your data confidential.",
   slug: "/privacy-policy",

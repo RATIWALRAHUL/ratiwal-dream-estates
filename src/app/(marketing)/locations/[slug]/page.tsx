@@ -14,6 +14,9 @@ import { BuyerConsiderations } from "@/components/locations/detail/BuyerConsider
 import { LocationFAQ } from "@/components/locations/detail/LocationFAQ";
 import { LocationFinalCTA } from "@/components/locations/detail/LocationFinalCTA";
 import { siteConfig } from "@/config/site";
+import { isLocationIndexable } from "@/lib/location-indexability";
+import { getRelatedGuides } from "@/lib/related-guides";
+import { RelatedGuides } from "@/components/shared/RelatedGuides";
 
 interface LocationPageProps {
   params: Promise<{ slug: string }>;
@@ -33,32 +36,36 @@ export async function generateMetadata({ params }: LocationPageProps) {
   const state = location.state?.split("/")[0].trim();
 
   return getMetadata({
-    title: `Property & Plots in ${location.name}`,
+    title: `Plots & Property in ${location.name}`,
     description: pickFittingText([
+      `Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for ${location.name}${state ? `, ${state}` : ""}. Book a site visit.`,
       `Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for ${location.name}${state ? `, ${state}` : ""} with ${siteConfig.name}.`,
       `Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for ${location.name}${state ? `, ${state}` : ""}.`,
       `Explore residential and commercial plots, micro-markets, infrastructure and buyer guidance for ${location.name}.`,
     ]),
     slug: `/locations/${location.slug}`,
+    // Thin records (no FAQ / micro-markets / infrastructure) are noindex until content exists.
+    noIndex: !isLocationIndexable(location),
     image,
     imageAlt: image ? `${location.name}${state ? `, ${state}` : ""}` : undefined,
   });
 }
 
 // Generate static routes at build time for all known locations
+// Fails the build (instead of returning []) if the database is unreachable or empty.
 export async function generateStaticParams() {
-  try {
-    const locations = await getAllLocations();
-    return locations.map((loc) => ({
-      slug: loc.slug,
-    }));
-  } catch {
-    return [];
+  const locations = await getAllLocations();
+  if (locations.length === 0) {
+    throw new Error("generateStaticParams(locations): 0 published locations; refusing to build a site where every location 404s.");
   }
+  return locations.map((loc) => ({ slug: loc.slug }));
 }
 
 export const revalidate = 120;
-export const dynamicParams = false;
+// dynamicParams = true so a location published after the build is reachable without a redeploy.
+// Unknown slugs still get a real 404 via notFound(); do NOT add a loading.tsx to this segment
+// (it turns unknown slugs into a streamed 200 soft-404).
+export const dynamicParams = true;
 
 export default async function LocationDetailPage({ params }: LocationPageProps) {
   const { slug } = await params;
@@ -120,6 +127,20 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
           },
         ],
       },
+      ...(location.faq && location.faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${siteConfig.url}/locations/${location.slug}#faq`,
+              // Same Q&A as the visible <LocationFAQ /> (location.faq).
+              mainEntity: location.faq.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "ItemList",
         "@id": `${siteConfig.url}/locations/${location.slug}#properties`,
@@ -168,6 +189,15 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
 
       {/* 9. Location-Specific FAQs */}
       <LocationFAQ faq={location.faq} locationName={location.name} />
+
+      {/* 9b. Internal links: buying guides for this market */}
+      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1100px] mx-auto pt-12 sm:pt-16">
+        <RelatedGuides
+          id="location-guides-heading"
+          heading={`Buying guides before you buy in ${location.name}.`}
+          guides={getRelatedGuides(location.slug)}
+        />
+      </div>
 
       {/* 10. Location Final Advisory CTA */}
       <LocationFinalCTA locationName={location.name} />

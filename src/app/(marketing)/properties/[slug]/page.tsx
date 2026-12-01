@@ -7,9 +7,15 @@ import {
 } from "@/lib/data/properties";
 import { PropertyDetailPageClient } from "@/components/property/detail/PropertyDetailPageClient";
 import { siteConfig } from "@/config/site";
+import { buildPropertyFaqs } from "@/lib/property-faqs";
+import { getRelatedGuides } from "@/lib/related-guides";
 
 export const revalidate = 120;
-export const dynamicParams = false;
+// dynamicParams = true so a property published AFTER the build is reachable without a redeploy.
+// Verified with a throwaway app on this Next version: dynamicParams=false returned 404 forever
+// for post-build slugs. Unknown slugs still get a real 404 via notFound(), as long as there is
+// NO loading.tsx in this route segment (a loading.tsx makes unknown slugs a streamed 200 soft-404).
+export const dynamicParams = true;
 
 interface PropertyDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -31,32 +37,49 @@ export async function generateMetadata({ params }: PropertyDetailPageProps) {
     ? `${siteConfig.url}${rawImage}`
     : undefined;
 
-  // Avoid "One Kishangarh in Kishangarh": only add the city when the name lacks it.
-  const nameHasCity = property.city
-    ? property.name.toLowerCase().includes(property.city.toLowerCase())
-    : true;
-  const title = nameHasCity
-    ? `${property.name} — ${property.propertyType}`
-    : `${property.name} in ${property.city}`;
-
+  const isPlot = /plot/i.test(property.propertyType);
   const place = [property.location, property.city]
     .filter((part, i, all) => part && all.findIndex((x) => x?.toLowerCase() === part.toLowerCase()) === i)
     .join(", ");
+
+  // Title: "[Name] Plots in [Locality], [City]" trimmed to fit 60 chars with the brand suffix.
+  // Non-plot types keep "[Name] in [City]". Avoid "One Kishangarh in Kishangarh".
+  const nameHasCity = property.city
+    ? property.name.toLowerCase().includes(property.city.toLowerCase())
+    : true;
+  const maxTitle = 60 - ` | ${siteConfig.name}`.length;
+  const titleCandidates = isPlot
+    ? [
+        `${property.name} Plots in ${place}`,
+        `${property.name} Plots in ${property.location}`,
+        `${property.name} Plots, ${property.location}`,
+        `${property.name} Plots in ${property.city}`,
+        `${property.name} Plots`,
+      ]
+    : [nameHasCity ? `${property.name} — ${property.propertyType}` : `${property.name} in ${property.city}`];
+  const title =
+    titleCandidates.find((t) => t && t.length <= maxTitle) ?? titleCandidates[titleCandidates.length - 1];
+
   const sizes = describePlotSizeRange(property.plotSizes);
   const kind = pluralizePropertyType(property.propertyType);
+  const forSale = isPlot ? `${kind} for sale` : kind;
+  const tails = [
+    "View documents, connectivity and book a free site visit.",
+    "View documents, connectivity and book a site visit.",
+    "View documents and book a site visit.",
+    "Book a site visit.",
+  ];
+  const descCandidates = tails.map(
+    (tail) =>
+      `${property.name} in ${place}: ${forSale}${sizes ? ` from ${sizes}` : ""}. ${property.priceLabel}. ${tail}`
+  );
+  // Prefer 140-160 chars; otherwise the first that fits 160.
+  const description =
+    descCandidates.find((d) => d.length >= 140 && d.length <= 160) ?? pickFittingText(descCandidates);
 
   return getMetadata({
     title,
-    description: pickFittingText(
-      [
-        "View documents, connectivity and book a site visit.",
-        "View documents and book a site visit.",
-        "Book a site visit.",
-      ].map(
-        (tail) =>
-          `${property.name} in ${place}: ${kind}${sizes ? ` from ${sizes}` : ""}. ${property.priceLabel}. ${tail}`
-      )
-    ),
+    description,
     slug: `/properties/${property.slug}`,
     image: primaryImage,
     imageAlt: primaryImage ? `${property.name}, ${property.city}` : undefined,
@@ -85,15 +108,14 @@ function pluralizePropertyType(type: string): string {
   return lower === "farm land" || lower === "other" ? lower : `${lower}s`;
 }
 
+// Fails the build (instead of returning []) if the database is unreachable or empty.
+// An empty list would mean no property is prebuilt, so fail the build rather than ship that.
 export async function generateStaticParams() {
-  try {
-    const properties = await getAllProperties();
-    return properties.map((property) => ({
-      slug: property.slug,
-    }));
-  } catch {
-    return [];
+  const properties = await getAllProperties();
+  if (properties.length === 0) {
+    throw new Error("generateStaticParams(properties): 0 published properties; refusing to build a site where every property 404s.");
   }
+  return properties.map((property) => ({ slug: property.slug }));
 }
 
 export default async function PropertyDetailPage({ params }: PropertyDetailPageProps) {
@@ -138,6 +160,27 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
         datePosted: property.createdAt,
         dateModified: property.updatedAt,
         category: property.propertyType,
+        // Offer only when a price is publicly shown (all current properties are "Price on Request").
+        ...(property.publicPriceInr
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: property.publicPriceInr,
+                priceCurrency: "INR",
+                url: `${siteConfig.url}/properties/${property.slug}`,
+              },
+            }
+          : {}),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteConfig.url}/properties/${property.slug}#faq`,
+        // Same Q&A as the visible <PropertyFAQ /> (single source: buildPropertyFaqs).
+        mainEntity: buildPropertyFaqs(property).map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -177,6 +220,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
       <PropertyDetailPageClient
         property={property}
         relatedProperties={relatedProperties}
+        guides={getRelatedGuides(property.city)}
       />
     </>
   );

@@ -38,7 +38,7 @@ export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
               id="map-heading"
               className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight"
             >
-              Location, road network &amp; key landmarks.
+              {property.name} location, road network &amp; landmarks.
             </h2>
           </div>
 

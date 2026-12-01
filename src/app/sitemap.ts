@@ -1,17 +1,35 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { properties as fallbackProperties } from "@/data/properties";
-import { locations as fallbackLocations } from "@/data/locations";
 import { getAllPublishedCaseStudies } from "@/data/testimonials";
 import { getAllApprovedArticles } from "@/data/insights";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
+import { staticPageDate } from "@/lib/page-dates";
+import { isLocationIndexable } from "@/lib/location-indexability";
 
+type Entry = MetadataRoute.Sitemap[number];
+
+const MAX_IMAGES_PER_URL = 10;
+
+/**
+ * Sitemap. Only indexable, canonical (www) URLs; every lastmod comes from data.
+ *
+ * FAILS LOUDLY: if the database is unreachable, or returns no published properties
+ * or locations, this throws. A build must fail rather than ship a sitemap that has
+ * silently lost every property URL (the old behaviour fell back to stale static data).
+ * There is deliberately no fallback.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
+  // Never fall back to "now": a record without a real date is a data error.
+  const dateOf = (d: Date | undefined, what: string) => {
+    if (!d) throw new Error(`sitemap: ${what} has no updatedAt`);
+    return new Date(d);
+  };
+  const abs = (u: string) => (u.startsWith("http") ? u : `${baseUrl}${u.startsWith("/") ? "" : "/"}${u}`);
 
-  // 1. Static Core Public Pages
+  // 1. Static pages (dates from src/lib/page-dates.ts, never `new Date()`)
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "daily" as const },
     { path: "/properties", priority: 0.9, changeFrequency: "daily" as const },
@@ -26,114 +44,74 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" as const },
   ];
-
-  const staticUrls: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
+  const staticUrls: Entry[] = staticRoutes.map((r) => ({
     url: `${baseUrl}${r.path}`,
-    lastModified: new Date(),
+    lastModified: staticPageDate(r.path),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
 
-  // 2. Dynamic Published Properties
-  let propertyUrls: MetadataRoute.Sitemap = [];
-  try {
-    await connectToDatabase();
-    const liveProps = await Property.find(
-      { publicationStatus: "PUBLISHED", archivedAt: null },
-      { slug: 1, updatedAt: 1 }
-    ).lean();
-
-    if (liveProps && liveProps.length > 0) {
-      propertyUrls = liveProps.map((p) => ({
-        url: `${baseUrl}/properties/${p.slug}`,
-        lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      }));
-    } else {
-      propertyUrls = fallbackProperties.map((p) => ({
-        url: `${baseUrl}/properties/${p.slug}`,
-        lastModified: new Date(p.updatedAt || Date.now()),
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      }));
-    }
-  } catch {
-    propertyUrls = fallbackProperties.map((p) => ({
+  // 2. Published properties (database only)
+  await connectToDatabase();
+  const props = await Property.find(
+    { publicationStatus: "PUBLISHED", archivedAt: null, "seo.noIndex": { $ne: true } },
+    { slug: 1, updatedAt: 1, media: 1 }
+  ).lean();
+  if (props.length === 0) {
+    throw new Error("sitemap: database returned 0 published properties; refusing to emit a degraded sitemap.");
+  }
+  const propertyUrls: Entry[] = props.map((p) => {
+    const images = [...(p.media ?? [])]
+      .filter((m) => m.publicationStatus === "ACTIVE" && m.url)
+      .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+      .slice(0, MAX_IMAGES_PER_URL)
+      .map((m) => abs(m.url));
+    return {
       url: `${baseUrl}/properties/${p.slug}`,
-      lastModified: new Date(p.updatedAt || Date.now()),
+      lastModified: dateOf(p.updatedAt, `property ${p.slug}`),
       changeFrequency: "weekly" as const,
       priority: 0.8,
-    }));
+      ...(images.length > 0 ? { images } : {}),
+    };
+  });
+
+  // 3. Published, indexable locations (thin records are noindex and excluded)
+  const locs = await Location.find(
+    { publicationStatus: "PUBLISHED", archivedAt: null },
+    { slug: 1, updatedAt: 1, heroImage: 1, faq: 1, microMarkets: 1, infrastructureHighlights: 1 }
+  ).lean();
+  if (locs.length === 0) {
+    throw new Error("sitemap: database returned 0 published locations; refusing to emit a degraded sitemap.");
   }
-
-  // 3. Dynamic Published Locations
-  let locationUrls: MetadataRoute.Sitemap = [];
-  try {
-    const liveLocs = await Location.find(
-      { publicationStatus: "PUBLISHED", archivedAt: null },
-      { slug: 1, updatedAt: 1 }
-    ).lean();
-
-    if (liveLocs && liveLocs.length > 0) {
-      locationUrls = liveLocs.map((l) => ({
-        url: `${baseUrl}/locations/${l.slug}`,
-        lastModified: l.updatedAt ? new Date(l.updatedAt) : new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      }));
-    } else {
-      locationUrls = fallbackLocations.map((l) => ({
-        url: `${baseUrl}/locations/${l.slug}`,
-        lastModified: new Date(l.lastVerifiedAt || Date.now()),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      }));
-    }
-  } catch {
-    locationUrls = fallbackLocations.map((l) => ({
+  const locationUrls: Entry[] = locs
+    .filter((l) => isLocationIndexable(l))
+    .map((l) => ({
       url: `${baseUrl}/locations/${l.slug}`,
-      lastModified: new Date(l.lastVerifiedAt || Date.now()),
+      lastModified: dateOf(l.updatedAt, `location ${l.slug}`),
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.8,
+      ...(l.heroImage?.url ? { images: [abs(l.heroImage.url)] } : {}),
     }));
-  }
 
-  // 4. Testimonials & Case Studies
-  const caseStudyUrls: MetadataRoute.Sitemap = getAllPublishedCaseStudies().map((cs) => ({
+  // 4. Case studies and insights (dates from their own data)
+  const caseStudyUrls: Entry[] = getAllPublishedCaseStudies().map((cs) => ({
     url: `${baseUrl}/testimonials/${cs.slug}`,
-    lastModified: new Date(cs.lastReviewedAt || "2026-08-15"),
+    lastModified: new Date(cs.lastReviewedAt),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
-
-  // 5. Approved Insights & Market Guides
-  const insightUrls: MetadataRoute.Sitemap = getAllApprovedArticles().map((art) => ({
+  const insightUrls: Entry[] = getAllApprovedArticles().map((art) => ({
     url: `${baseUrl}/insights/${art.slug}`,
-    lastModified: new Date(art.updatedAt || art.publishedAt || Date.now()),
-    changeFrequency: "weekly" as const,
+    lastModified: new Date(art.updatedAt || art.publishedAt),
+    changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  // 6. Deduplicate URLs
-  const allEntries = [
-    ...staticUrls,
-    ...propertyUrls,
-    ...locationUrls,
-    ...caseStudyUrls,
-    ...insightUrls,
-  ];
-
-  const seenUrls = new Set<string>();
-  const deduplicated: MetadataRoute.Sitemap = [];
-
-  for (const entry of allEntries) {
-    if (!seenUrls.has(entry.url)) {
-      seenUrls.add(entry.url);
-      deduplicated.push(entry);
-    }
-  }
-
-  return deduplicated;
+  // 5. De-duplicate (first occurrence wins)
+  const seen = new Set<string>();
+  return [...staticUrls, ...propertyUrls, ...locationUrls, ...caseStudyUrls, ...insightUrls].filter((e) => {
+    if (seen.has(e.url)) return false;
+    seen.add(e.url);
+    return true;
+  });
 }
-

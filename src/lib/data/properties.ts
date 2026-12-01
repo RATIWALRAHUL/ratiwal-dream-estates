@@ -86,6 +86,7 @@ const RERA_STATUS_LABELS: Record<string, string> = {
 };
 
 /** High-speed plain object serializer avoiding JSON.parse(JSON.stringify) memory overhead */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() documents are loosely typed
 function serializeDoc<T>(doc: Record<string, any>): T {
   return {
     ...doc,
@@ -166,6 +167,9 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     propertyType: PROPERTY_TYPE_LABELS[doc.propertyType] as StaticProperty["propertyType"],
     plotSizes,
     priceLabel,
+    ...(doc.pricing.priceVisibility === "PUBLIC" && doc.pricing.startingPricePaise
+      ? { publicPriceInr: doc.pricing.startingPricePaise / 100 }
+      : {}),
     images: sortedMedia.map((m) => m.url),
     highlights: doc.highlights || [],
     connectivity: (doc.connectivityMilestones || []).map(

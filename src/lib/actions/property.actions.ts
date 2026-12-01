@@ -14,6 +14,8 @@ function safeRevalidatePath(path: string) {
 }
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
+import { RedirectRule } from "@/models/RedirectRule";
+import { planSlugChange } from "@/lib/redirects";
 import { Location } from "@/models/Location";
 import { requireAdminSession } from "@/lib/auth/guard";
 import { logAuditEvent } from "@/lib/services/audit.service";
@@ -810,6 +812,49 @@ export async function changePublishedSlugAction(
       changes: [{ field: "slug", from: oldSlug, to: parsed.data.newSlug }],
     });
 
+    // Permanent redirect old URL -> new URL, so the indexed URL keeps its value instead of 404ing.
+    // Rules are served by middleware.ts. Chains are collapsed (see planSlugChange).
+    let redirectNote = "";
+    try {
+      const oldPath = `/properties/${oldSlug}`;
+      const newPath = `/properties/${parsed.data.newSlug}`;
+      const related = await RedirectRule.find({
+        $or: [{ destinationPath: oldPath }, { sourcePath: newPath }],
+      }).lean();
+      const plan = planSlugChange(
+        related.map((r) => ({
+          id: String(r._id),
+          sourcePath: r.sourcePath,
+          destinationPath: r.destinationPath,
+          redirectType: r.redirectType,
+          status: r.status,
+        })),
+        oldPath,
+        newPath
+      );
+      await RedirectRule.updateOne(
+        { sourcePath: plan.upsert.sourcePath },
+        {
+          $set: {
+            destinationPath: plan.upsert.destinationPath,
+            redirectType: plan.upsert.redirectType,
+            status: "ACTIVE",
+            reason: `Published slug changed: ${parsed.data.reason}`,
+          },
+          $setOnInsert: { createdBy: session.user.id, createdByName: session.user.name, hitCount: 0 },
+        },
+        { upsert: true }
+      );
+      if (plan.repoint.length > 0) {
+        await RedirectRule.updateMany({ _id: { $in: plan.repoint } }, { $set: { destinationPath: plan.upsert.destinationPath } });
+      }
+      if (plan.deactivate.length > 0) {
+        await RedirectRule.updateMany({ _id: { $in: plan.deactivate } }, { $set: { status: "INACTIVE" } });
+      }
+    } catch (redirectError) {
+      redirectNote = ` WARNING: the redirect from /properties/${oldSlug} could not be created (${(redirectError as Error).message}). Add it manually under Content > Redirects.`;
+    }
+
     safeRevalidatePath("/dashboard/properties");
     safeRevalidatePath(`/dashboard/properties/${propertyId}/edit`);
     safeRevalidatePath(`/properties/${oldSlug}`);
@@ -821,7 +866,7 @@ export async function changePublishedSlugAction(
 
     return {
       success: true,
-      message: `Published slug changed from "/${oldSlug}" to "/${parsed.data.newSlug}".`,
+      message: `Published slug changed from "/${oldSlug}" to "/${parsed.data.newSlug}".${redirectNote || " A permanent redirect from the old URL was created."}`,
     };
   } catch (error: unknown) {
     const err = error as Error;

@@ -79,6 +79,8 @@ export interface Property {
   propertyType: PropertyType;
   plotSizes: string[]; // e.g. ["100 Sq. Yds", "200 Sq. Yds"]
   priceLabel: string; // e.g. "₹28.5 Lakhs Onwards"
+  /** Starting price in INR; set ONLY when the price is publicly shown (never for "Price on Request"). Drives Offer schema. */
+  publicPriceInr?: number;
   images: string[];
   highlights: string[];
   connectivity: string[];

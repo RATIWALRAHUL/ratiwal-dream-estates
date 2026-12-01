@@ -69,10 +69,6 @@ export default function RootLayout({
       className={`${fraunces.variable} ${playfair.variable} ${alexBrush.variable} ${instrument.variable} ${jakarta.variable} ${mono.variable} h-full scroll-smooth`}
     >
       <head>
-        <link rel="icon" type="image/png" href="/images/brand/logo.png" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/logo.png" />
         <JsonLd data={[orgSchema, websiteSchema]} />
       </head>
       <body className="min-h-full bg-white text-text-main flex flex-col font-body antialiased selection:bg-[#087fc3] selection:text-white">

@@ -29,7 +29,7 @@ export function LocationPropertyGrid({ properties, locationName }: LocationPrope
               id="available-properties-heading"
               className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-tight tracking-tight mb-2"
             >
-              Properties available in {locationName}.
+              Plots for sale in {locationName}.
             </h2>
             <p className="text-sm sm:text-base text-[#4a6171]">
               Every parcel in {locationName} carries complete revenue documentation, title verification, and statutory approvals.

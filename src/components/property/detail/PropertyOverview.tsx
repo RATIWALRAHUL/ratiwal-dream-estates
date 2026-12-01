@@ -18,7 +18,7 @@ export function PropertyOverview({ property }: PropertyOverviewProps) {
           id="property-overview-heading"
           className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight mb-3 sm:mb-4"
         >
-          About this property.
+          About {property.name} in {property.location}.
         </h2>
 
         <div className="prose max-w-none text-xs sm:text-sm md:text-base text-[#4a6171] leading-relaxed mb-6 sm:mb-8 space-y-3 sm:space-y-4">

@@ -22,6 +22,22 @@ function renderTextWithLinks(text: string): React.ReactNode {
       parts.push(text.substring(lastIndex, match.index));
     }
     const [, label, href] = match;
+    if (href.startsWith("http://") || href.startsWith("https://")) {
+      // External official source: open in a new tab, no referrer/opener leak.
+      parts.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#087fc3] underline decoration-[#087fc3]/40 underline-offset-4 hover:decoration-[#087fc3] transition-colors"
+        >
+          {label}
+        </a>
+      );
+      lastIndex = match.index + match[0].length;
+      continue;
+    }
     parts.push(
       <Link
         key={`${href}-${match.index}`}

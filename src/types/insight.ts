@@ -69,6 +69,8 @@ export interface InsightArticle {
   lastReviewedAt?: string;
   reviewStatus: "draft" | "review-required" | "approved" | "archived";
   featured?: boolean;
+  /** Emit HowTo JSON-LD from the article's sections (step name = heading, text = first paragraph). */
+  howTo?: boolean;
   readingTimeMinutes: number;
   relatedLocationSlugs?: string[];
   relatedPropertySlugs?: string[];

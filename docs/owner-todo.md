@@ -1,0 +1,67 @@
+# Owner TODO: items only the owner can provide
+
+Status as of **2026-11-29**. Nothing here has been guessed. Values live in `src/config/site.ts` (`siteConfig.entity`) and are **omitted from the page and from JSON-LD while empty**.
+
+## 1. Business entity (schema, `sameAs`, local SEO): all empty
+
+| Item | Where it goes | Status |
+|---|---|---|
+| Verified **Google Business Profile** URL | `siteConfig.entity.sameAs` | ☐ TODO_OWNER |
+| Verified **Facebook** URL | `siteConfig.entity.sameAs` | ✅ added: facebook.com/ratiwaldreamestates |
+| Verified **Instagram** URL | `siteConfig.entity.sameAs` | ✅ added: instagram.com/ratiwaldreamestates |
+| Verified **LinkedIn** URL | `siteConfig.entity.sameAs` | ☐ TODO_OWNER |
+| Verified **YouTube** URL | `siteConfig.entity.sameAs` | ✅ added: youtube.com/@ratiwaldreamestates |
+| **RERA registration page** URL for the agent registration | `siteConfig.entity.sameAs` | ☐ TODO_OWNER |
+| Confirmed **office street address** | `siteConfig.entity.streetAddress` | ☐ TODO_OWNER |
+| Confirmed **PIN code** | `siteConfig.entity.postalCode` | ☐ TODO_OWNER |
+| Office **coordinates** (optional) | `siteConfig.entity.geo` | ☐ TODO_OWNER |
+
+Current output: `Organization.sameAs` now lists the 3 confirmed profiles; `streetAddress`, `postalCode` and `geo` stay absent from the HTML until filled. `siteConfig.social` still holds `"#"` placeholders; the schema ignores them. The database `organizationsettings.general` holds an apex `websiteUrl`, a `support@` email and social links that were never verified (see `SEO_CANONICAL_DATABASE_CLEANUP_PLAN.md`, D7).
+
+## 2. RERA
+
+- ☐ Confirm every number in `docs/rera-to-verify.md` on the Rajasthan RERA portal (agent + 9 projects).
+- ☐ Provide the registration-page URL per project so a visible "RERA Reg. No." link can be added. None is shown until you supply one.
+
+## 3. Prices
+
+- All 9 properties are `ON_REQUEST`, so **no `Offer` schema is emitted** (and no price is shown).
+- ☐ Tell me which properties will show a public starting price; the code is ready (`Offer` is emitted automatically once a property is set to a public price with a numeric starting price).
+
+## 4. Content facts
+
+- ☐ **Kishangarh** (`/locations/kishangarh`): the record has about 34 words. The page is **now `noindex` and out of the sitemap**, automatically, until it has FAQs, micro-markets or infrastructure items. Facts needed are in `docs/content-needed.md`.
+- ☐ Shorter insight articles (all under 1,000 words): suggested sections in `docs/content-needed.md`.
+- ☐ Approve or edit the proposed location answers in `docs/location-answers-proposed.md` (Jaipur, Navi Mumbai, Ajmer, Panvel, Bhiwadi). Not published.
+
+## 5. Claims to confirm
+
+- ☐ **"JDA approved".** The homepage **title** no longer claims it (it is now "Verified Plots in Jaipur"), because Neelkanth Nagar's page says "Nagar Palika and RERA approved". **The hero text on the homepage still reads "Discover JDA & RERA-approved plotted developments…"** and a visible-copy change needs your say-so. Confirm JDA approval for every featured project, or tell me to soften that line.
+- ☐ **Three different logos exist** (see section 7). Pick the official one.
+
+## 6. Search Console (not connected)
+
+Steps are in `SEO_GSC_INTEGRATION_READINESS.md`. Status: `NOT_CONFIGURED`.
+
+- ☐ Google Cloud project, **Search Console API** enabled
+- ☐ Service account created (no IAM roles) and its JSON key stored safely
+- ☐ Service account added as a user on the Search Console property
+- ☐ Vercel env vars: `GOOGLE_SERVICE_ACCOUNT_JSON` (base64, sensitive) and `GSC_PROPERTY` (`sc-domain:ratiwaldreamestates.com` recommended)
+- ☐ Redeploy, then `POST /api/dashboard/seo/sync` `{ "mode": "verify" }` as SUPER_ADMIN
+- ☐ Export the **Page Indexing** CSV from the Search Console UI (the only way to see the indexed URL list)
+- ☐ After deploy: submit `https://www.ratiwaldreamestates.com/sitemap.xml`, request indexing for the homepage and top property pages
+
+## 7. Brand / favicon
+
+- The site icons are now generated from the **header logo mark** (the blue roof-and-pillars symbol in `public/images/brand/ratiwal-logo.svg`). The repo contains **three different logo designs**:
+  1. `ratiwal-logo.svg`: blue roof-and-pillars (shown in the header and footer)
+  2. `logo.png`: a navy "R" house monogram (previously used as the favicon and as the publisher logo in schema)
+  3. `logo.jpg`/`favicon.svg`: older variants (`logo.jpg` is still the publisher logo in insight and case-study schema)
+- ☐ Confirm design 1 is the official logo. If you prefer the "R" monogram, change one constant in `scripts/generate-icons.ts` and re-run it.
+- ☐ Decide whether the schema publisher logos (`logo.jpg` / `logo.png`) should match.
+
+## 8. Database approvals (nothing has been written)
+
+- ☐ **D5**: update the 9 `seo.canonicalUrl` placeholders and fix the two seed scripts (`SEO_CANONICAL_DATABASE_CLEANUP_PLAN.md`).
+- ☐ **D6**: placeholder uploader email `admin@dreamestate.in` on 44 media assets (needs the real email).
+- ☐ **D7**: unverified `organizationsettings.general` values.

@@ -59,7 +59,12 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
         <div>
           <h1 className="font-instrument text-2xl xs:text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-[1.08] tracking-tight mb-2">
-            {property.name}
+            {/* Plot types: "[Name] Plots in [City]" (skip the city if the name already has it) */}
+            {/plot/i.test(property.propertyType)
+              ? property.name.toLowerCase().includes(property.city.toLowerCase())
+                ? `${property.name} Plots`
+                : `${property.name} Plots in ${property.city}`
+              : property.name}
           </h1>
 
           <p className="flex items-center gap-1.5 text-xs sm:text-sm text-[#536574] font-medium">

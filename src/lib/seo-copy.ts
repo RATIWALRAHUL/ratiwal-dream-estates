@@ -40,12 +40,14 @@ export function homeCopy(summary: ListingSummary): PageCopy {
         "Ratiwal Dream Estates is your real estate consultant for verified land, clear documentation and accompanied site visits.",
     };
   }
-  const prefix = "Real Estate Consultant in ";
+  // Primary keyword + main market.
+  const main = summary.cities[0];
   return {
-    title: `${prefix}${titleLocationLabel(prefix, summary.cities)}`,
+    // Only claims that are true for every listed project (JDA approval is NOT, see docs/owner-todo.md).
+    title: `Verified Plots in ${main}`,
     description: describe(
       (c) =>
-        `Real estate consultant for plots in ${c}. Verified land, clear documentation and accompanied site visits with Ratiwal Dream Estates.`,
+        `Real estate consultant for plots for sale in ${c}. Verified land, clear documents and escorted site visits. Book your free site visit today.`,
       summary.cities
     ),
   };

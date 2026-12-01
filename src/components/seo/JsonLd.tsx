@@ -7,8 +7,11 @@
 import React from "react";
 import { siteConfig } from "@/config/site";
 
+/** Any JSON-serialisable JSON-LD object (or list of them). */
+type JsonLdObject = Record<string, unknown>;
+
 interface JsonLdProps {
-  data: Record<string, any> | Record<string, any>[];
+  data: JsonLdObject | JsonLdObject[];
 }
 
 /**
@@ -31,6 +34,11 @@ const baseUrl = siteConfig.url.replace(/\/$/, "");
  * 1. Sitewide RealEstateAgent / Organization Schema
  */
 export function getRealEstateAgentSchema() {
+  // Only verified URLs: entity.sameAs plus any social link that is not the "#" placeholder.
+  const sameAs = [
+    ...siteConfig.entity.sameAs,
+    ...[siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.linkedin].filter((u) => u && u !== "#"),
+  ];
   return {
     "@context": "https://schema.org",
     "@type": ["RealEstateAgent", "Organization"],
@@ -55,10 +63,15 @@ export function getRealEstateAgentSchema() {
     },
     address: {
       "@type": "PostalAddress",
+      ...(siteConfig.entity.streetAddress ? { streetAddress: siteConfig.entity.streetAddress } : {}),
       addressLocality: "Jaipur",
       addressRegion: "Rajasthan",
+      ...(siteConfig.entity.postalCode ? { postalCode: siteConfig.entity.postalCode } : {}),
       addressCountry: "IN",
     },
+    ...(siteConfig.entity.geo
+      ? { geo: { "@type": "GeoCoordinates", latitude: siteConfig.entity.geo.latitude, longitude: siteConfig.entity.geo.longitude } }
+      : {}),
     areaServed: [
       {
         "@type": "AdministrativeArea",
@@ -90,11 +103,7 @@ export function getRealEstateAgentSchema() {
         closes: "19:00",
       },
     ],
-    sameAs: [
-      siteConfig.social.facebook !== "#" ? siteConfig.social.facebook : undefined,
-      siteConfig.social.instagram !== "#" ? siteConfig.social.instagram : undefined,
-      siteConfig.social.linkedin !== "#" ? siteConfig.social.linkedin : undefined,
-    ].filter(Boolean),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 
@@ -112,59 +121,6 @@ export function getWebSiteSchema() {
     inLanguage: "en-IN",
     publisher: {
       "@id": `${baseUrl}/#organization`,
-    },
-  };
-}
-
-/**
- * 3. Property Detail (RealEstateListing & Place) Schema
- */
-export function getPropertyDetailSchema(property: {
-  title: string;
-  slug: string;
-  description?: string;
-  locationName?: string;
-  priceStartingPaise?: number;
-  areaMinSqYd?: number;
-  areaMaxSqYd?: number;
-  jdaApproved?: boolean;
-  reraNumber?: string;
-  images?: string[];
-  updatedAt?: string | Date;
-}) {
-  const price = property.priceStartingPaise
-    ? property.priceStartingPaise / 100
-    : 2500000;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "RealEstateListing",
-    "@id": `${baseUrl}/properties/${property.slug}#listing`,
-    name: property.title,
-    description: property.description || `${property.title} by ${siteConfig.name}`,
-    url: `${baseUrl}/properties/${property.slug}`,
-    datePosted: property.updatedAt ? new Date(property.updatedAt).toISOString() : new Date().toISOString(),
-    image: property.images && property.images.length > 0 ? property.images : [`${baseUrl}/images/brand/og-image.jpg`],
-    offers: {
-      "@type": "Offer",
-      price: price,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      validFrom: "2026-01-01",
-      offeredBy: {
-        "@id": `${baseUrl}/#organization`,
-      },
-    },
-    itemOffered: {
-      "@type": "Place",
-      name: property.title,
-      description: property.description,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: property.locationName || "Jaipur",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
-      },
     },
   };
 }

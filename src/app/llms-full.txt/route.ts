@@ -1,42 +1,32 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
-import { properties as fallbackProperties } from "@/data/properties";
-import { locations as fallbackLocations } from "@/data/locations";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
+
+// Mongoose .lean() documents are consumed loosely here (field names differ per model).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Doc = Record<string, any>;
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
 
-  let propertyList = fallbackProperties;
-  let locationList = fallbackLocations;
-
-  try {
-    await connectToDatabase();
-    const liveProps = await Property.find(
+  // No static fallback: a database failure must be an error (500), never a smaller catalog.
+  await connectToDatabase();
+  const propertyList = (await Property.find(
       { publicationStatus: "PUBLISHED", archivedAt: null },
       { title: 1, slug: 1, headline: 1, locationName: 1, priceStartingPaise: 1, areaMinSqYd: 1, areaMaxSqYd: 1, reraNumber: 1, jdaApproved: 1, description: 1 }
-    ).lean();
+  ).lean()) as Doc[];
+  if (propertyList.length === 0) throw new Error("llms-full: 0 published properties");
 
-    if (liveProps && liveProps.length > 0) {
-      propertyList = liveProps as any;
-    }
-
-    const liveLocs = await Location.find(
+  const locationList = (await Location.find(
       { publicationStatus: "PUBLISHED", archivedAt: null },
       { name: 1, slug: 1, headline: 1, description: 1, heroHighlights: 1 }
-    ).lean();
-
-    if (liveLocs && liveLocs.length > 0) {
-      locationList = liveLocs as any;
-    }
-  } catch {
-    // Graceful fallback to static data
-  }
+  ).lean()) as Doc[];
+  if (locationList.length === 0) throw new Error("llms-full: 0 published locations");
 
   let content = `# ${siteConfig.name} — Full Machine-Readable Knowledge Catalog
 
@@ -49,7 +39,7 @@ export async function GET() {
 
 `;
 
-  (propertyList as any[]).forEach((p, idx) => {
+  propertyList.forEach((p, idx) => {
     const title = p.title || p.name || "Plotted Land Development";
     const price = p.priceStartingPaise ? formatPaiseToRupeeString(p.priceStartingPaise) : p.priceLabel || p.priceFormatted || "Contact for Pricing";
     const area = p.areaMinSqYd ? `${p.areaMinSqYd} – ${p.areaMaxSqYd || p.areaMinSqYd} Sq. Yds` : p.plotSizes ? p.plotSizes.join(", ") : p.plotSizeRange || "Available in Multiple Sizes";
@@ -74,7 +64,7 @@ export async function GET() {
   locationList.forEach((l, idx) => {
     content += `### ${idx + 1}. ${l.name}
 - **URL:** ${baseUrl}/locations/${l.slug}
-- **Overview:** ${(l as any).headline || (l as any).description || "Prime investment corridor in Jaipur with major infrastructure connectivity."}
+- **Overview:** ${l.headline || l.description || "Prime investment corridor in Jaipur with major infrastructure connectivity."}
 
 `;
   });
