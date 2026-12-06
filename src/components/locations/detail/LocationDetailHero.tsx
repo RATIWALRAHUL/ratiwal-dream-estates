@@ -13,8 +13,8 @@ interface LocationDetailHeroProps {
 }
 
 export function LocationDetailHero({ location, propertyCount }: LocationDetailHeroProps) {
+  // The shared <Breadcrumbs> component already renders the leading "Home" link.
   const breadcrumbItems = [
-    { label: "Home", href: "/" },
     { label: "Locations", href: "/locations" },
     { label: location.name, href: `/locations/${location.slug}` },
   ];
