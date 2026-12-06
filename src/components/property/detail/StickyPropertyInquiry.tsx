@@ -32,10 +32,12 @@ export function StickyPropertyInquiry({
           <span className="text-[11px] font-bold text-[#0784C8] uppercase tracking-wider">
             Advisory Desk
           </span>
-          <span className="text-[11px] text-[#10854d] font-semibold flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#24D17F]" />
-            Verified Listing
-          </span>
+          {property.verified && (
+            <span className="text-[11px] text-[#10854d] font-semibold flex items-center gap-1">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#24D17F]" />
+              Verified Listing
+            </span>
+          )}
         </div>
 
         {/* Price & Selected Plot */}
@@ -50,11 +52,11 @@ export function StickyPropertyInquiry({
             <span className="text-xs text-[#0784C8] font-mono block mt-1 font-medium">
               {selectedOption.areaSqYd} Sq. Yds ({selectedOption.widthFt} × {selectedOption.lengthFt} ft)
             </span>
-          ) : (
+          ) : property.verified ? (
             <span className="text-[11px] text-[#667d8f] font-mono block mt-1">
               Clear Freehold Title • Registry Ready
             </span>
-          )}
+          ) : null}
         </div>
 
         {/* Primary Actions */}

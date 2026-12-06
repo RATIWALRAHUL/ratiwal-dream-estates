@@ -478,7 +478,9 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               Schedule a site visit or virtual consultation.
             </h2>
             <p className="text-xs sm:text-sm text-[#c5d8e4] max-w-lg mx-auto">
-              Inspect on-ground boundary demarcation, sector roads, and JDA/RERA revenue dossiers with our land advisors.
+              {property.state === "Rajasthan"
+                ? "Inspect on-ground boundary demarcation, sector roads, and JDA/RERA revenue dossiers with our land advisors."
+                : "Inspect on-ground boundary demarcation, sector roads, and project documents with our land advisors."}
             </p>
           </div>
 

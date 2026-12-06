@@ -78,7 +78,7 @@ export function PropertyLeafletMap({ property }: PropertyLeafletMapProps) {
       propMarker.bindPopup(`
         <div style="font-family: var(--font-sans, sans-serif); min-width: 220px; padding: 4px;">
           <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #24D17F; letter-spacing: 0.05em; margin-bottom: 2px;">
-            Verified Property • ${property.city}
+            ${property.verified ? "Verified Property • " : ""}${property.city}
           </div>
           <div style="font-size: 13.5px; font-weight: 700; color: #071a28; margin-bottom: 4px;">
             ${property.name}

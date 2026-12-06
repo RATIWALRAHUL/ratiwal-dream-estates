@@ -9,7 +9,9 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
   return [
     {
       q: `What plot dimensions and configurations are available at ${property.name}?`,
-      a: `This development features plot dimensions ranging across ${summarizePlotSizes(property.plotSizes)}. Both regular rectilinear plots and dual-frontage corner plots are planned with wide sector road access.`,
+      a: `This development features plot dimensions ranging across ${summarizePlotSizes(property.plotSizes)}.${
+        property.verified ? " Both regular rectilinear plots and dual-frontage corner plots are planned with wide sector road access." : ""
+      }`,
     },
     {
       q: `Is ${property.name} RERA registered?`,
@@ -29,7 +31,9 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
         },
     {
       q: `Can I schedule a physical site visit or coordinate virtual due diligence?`,
-      a: `Yes. Our local land advisory team provides escorted site inspections with boundary demarcation confirmation, physical revenue map cross-referencing, and developer meetings. You can schedule a visit directly using the booking form or on WhatsApp.`,
+      a: property.verified
+        ? `Yes. Our local land advisory team provides escorted site inspections with boundary demarcation confirmation, physical revenue map cross-referencing, and developer meetings. You can schedule a visit directly using the booking form or on WhatsApp.`
+        : `Yes. Our team can arrange a site visit. You can schedule a visit directly using the booking form or on WhatsApp.`,
     },
   ];
 }

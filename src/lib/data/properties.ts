@@ -29,6 +29,7 @@ interface PopulatedPropertyDoc {
   locality?: string;
   address?: string;
   featured: boolean;
+  verificationStatus?: string;
   pricing: {
     priceVisibility: "PUBLIC" | "ON_REQUEST";
     startingPricePaise?: number;
@@ -171,6 +172,7 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     location: doc.locality || location?.name || "",
     city: location?.city || "",
     state: location?.state || "",
+    verified: doc.verificationStatus === "VERIFIED",
     propertyType: PROPERTY_TYPE_LABELS[doc.propertyType] as StaticProperty["propertyType"],
     plotSizes,
     priceLabel,
@@ -255,6 +257,7 @@ export const PROPERTY_CARD_PROJECTION = {
   locality: 1,
   address: 1,
   featured: 1,
+  verificationStatus: 1,
   pricing: 1,
   area: 1,
   highlights: 1,

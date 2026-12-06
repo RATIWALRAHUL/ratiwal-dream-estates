@@ -77,6 +77,8 @@ export interface Property {
   location: string; // Specific area, e.g. "Ajmer Road"
   city: string; // e.g. "Jaipur"
   state: string; // e.g. "Rajasthan"
+  /** verificationStatus === "VERIFIED". Generic trust copy ("Clear Freehold Title", "Verified Listing") is shown only when true. */
+  verified: boolean;
   propertyType: PropertyType;
   plotSizes: string[]; // e.g. ["100 Sq. Yds", "200 Sq. Yds"]
   priceLabel: string; // e.g. "₹28.5 Lakhs Onwards"

@@ -12,13 +12,13 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
       icon: Building,
       label: "Property Classification",
       value: property.propertyType,
-      subtext: "Freehold Ownership",
+      subtext: property.verified ? "Freehold Ownership" : undefined,
     },
     {
       icon: Ruler,
       label: "Available Plot Dimensions",
       value: summarizePlotSizes(property.plotSizes),
-      subtext: "Standard & Corner Plots",
+      subtext: property.verified ? "Standard & Corner Plots" : undefined,
     },
     // Shown only when a RERA number is on record; one row, no stored "Registered & Verified" status text.
     ...(property.reraInfo?.reraNumber
@@ -29,21 +29,26 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
           subtext: "Check it on the RERA portal",
         }]
       : []),
-    {
-      icon: Clock,
-      label: "Possession & Registry",
-      value: property.possessionTimeline || "Immediate Registry",
-      subtext: "Dakhil-Kharij Support",
-    },
-    {
-      icon: Calendar,
-      label: "Last Audit Review",
-      value: new Date(property.updatedAt).toLocaleDateString("en-IN", {
-        month: "short",
-        year: "numeric",
-      }),
-      subtext: "Ratiwal Advisory Verified",
-    },
+    // Stored possession text always; the generic "Immediate Registry" fallback and the audit row only for verified listings.
+    ...(property.verified || property.possessionTimeline
+      ? [{
+          icon: Clock,
+          label: "Possession & Registry",
+          value: property.possessionTimeline || "Immediate Registry",
+          subtext: property.verified ? "Dakhil-Kharij Support" : undefined,
+        }]
+      : []),
+    ...(property.verified
+      ? [{
+          icon: Calendar,
+          label: "Last Audit Review",
+          value: new Date(property.updatedAt).toLocaleDateString("en-IN", {
+            month: "short",
+            year: "numeric",
+          }),
+          subtext: "Ratiwal Advisory Verified",
+        }]
+      : []),
   ];
 
   return (
@@ -69,9 +74,11 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
                 <span className="text-xs sm:text-sm font-semibold text-[#071A28] leading-snug block mb-1">
                   {fact.value}
                 </span>
-                <span className="text-[10.5px] sm:text-[11px] text-[#667d8f] font-normal block leading-tight">
-                  {fact.subtext}
-                </span>
+                {fact.subtext && (
+                  <span className="text-[10.5px] sm:text-[11px] text-[#667d8f] font-normal block leading-tight">
+                    {fact.subtext}
+                  </span>
+                )}
               </div>
             </div>
           );
