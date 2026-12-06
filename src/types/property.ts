@@ -8,6 +8,15 @@ export type PropertyType =
   | "Other";
 export type PropertyStatus = "Available" | "Sold Out" | "Upcoming" | "Limited" | "Reserved" | "Unavailable";
 
+export interface PropertyVideo {
+  url: string;
+  posterUrl?: string;
+  altText: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
 export interface PlotOption {
   id: string;
   label: string;
@@ -87,6 +96,8 @@ export interface Property {
   images: string[];
   /** Descriptive alt text per image (same order as `images`), from the media record; "" when none. */
   imageAlts?: string[];
+  /** Videos from the media records (type VIDEO), shown in the gallery after the photos. */
+  videos?: PropertyVideo[];
   highlights: string[];
   connectivity: string[];
   nearbyLandmarks: string[];

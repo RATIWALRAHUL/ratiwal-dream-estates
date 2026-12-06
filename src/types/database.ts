@@ -215,6 +215,8 @@ export interface IMediaItem {
   url: string;
   storagePublicId?: string;
   provider?: string;
+  /** VIDEO only. */
+  posterUrl?: string;
   altText: string;
   caption?: string;
   width?: number;

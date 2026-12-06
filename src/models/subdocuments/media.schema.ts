@@ -28,6 +28,15 @@ export const MediaItemSchema = new Schema<IMediaItem>(
       type: String,
       trim: true,
     },
+    /** VIDEO only: still image shown before playback (and as the gallery thumbnail). */
+    posterUrl: {
+      type: String,
+      trim: true,
+      validate: {
+        validator: (v: string) => !v || isValidHttpUrl(v),
+        message: "Poster URL must be a valid HTTP or HTTPS URL",
+      },
+    },
     altText: {
       type: String,
       required: [true, "Alt text is required for accessibility"],

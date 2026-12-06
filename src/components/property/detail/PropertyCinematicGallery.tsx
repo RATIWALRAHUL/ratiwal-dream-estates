@@ -2,17 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Images, Maximize2 } from "lucide-react";
+import { Images, Maximize2, Play } from "lucide-react";
+import type { PropertyVideo } from "@/types/property";
 import { PropertyLightboxModal } from "./PropertyLightboxModal";
 
 interface PropertyCinematicGalleryProps {
   images: string[];
   /** Descriptive alt text per image from the media records; falls back to a generic label. */
   imageAlts?: string[];
+  /** Videos from the media records; shown as tiles under the photos and played in the lightbox. */
+  videos?: PropertyVideo[];
   propertyName: string;
 }
 
-export function PropertyCinematicGallery({ images, imageAlts, propertyName }: PropertyCinematicGalleryProps) {
+export function PropertyCinematicGallery({ images, imageAlts, videos, propertyName }: PropertyCinematicGalleryProps) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
@@ -27,6 +30,7 @@ export function PropertyCinematicGallery({ images, imageAlts, propertyName }: Pr
     setIsLightboxOpen(true);
   };
 
+  const videoList = videos ?? [];
   const leadImage = validImages[0];
   const sideImages = validImages.slice(1, 3);
 
@@ -98,11 +102,46 @@ export function PropertyCinematicGallery({ images, imageAlts, propertyName }: Pr
         )}
       </div>
 
+      {/* Video tiles: same gallery, under the photos. Nothing is downloaded until the visitor presses play. */}
+      {videoList.length > 0 && (
+        <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+          {videoList.map((v, i) => (
+            <button
+              key={v.url}
+              type="button"
+              onClick={() => openLightbox(validImages.length + i)}
+              className="relative aspect-[16/9] rounded-2xl overflow-hidden group bg-[#031C2B] text-left shadow-[0_8px_24px_rgba(7,26,40,0.08)] focus-visible:outline"
+              aria-label={`Play video: ${v.altText}`}
+            >
+              {v.posterUrl && (
+                <Image
+                  src={v.posterUrl}
+                  alt={v.altText}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+              <span className="absolute inset-0 bg-gradient-to-t from-[#031C2B]/80 via-transparent to-transparent" />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="w-12 h-12 rounded-full bg-[rgba(3,28,43,0.85)] group-hover:bg-[#0784C8] flex items-center justify-center border border-[rgba(255,255,255,0.25)] transition-colors">
+                  <Play className="w-5 h-5 text-white" fill="currentColor" />
+                </span>
+              </span>
+              <span className="absolute bottom-3 left-3 right-3 text-[11px] sm:text-xs font-semibold text-white leading-snug">
+                Video · {v.altText}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Lightbox Modal */}
       <PropertyLightboxModal
         isOpen={isLightboxOpen}
         images={validImages}
         imageAlts={imageAlts}
+        videos={videoList}
         currentIndex={activePhotoIndex}
         onClose={() => setIsLightboxOpen(false)}
         onSelectIndex={(idx) => setActivePhotoIndex(idx)}

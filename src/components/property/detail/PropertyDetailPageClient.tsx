@@ -78,6 +78,7 @@ export function PropertyDetailPageClient({
         <PropertyCinematicGallery
           images={property.images}
           imageAlts={property.imageAlts}
+          videos={property.videos}
           propertyName={property.name}
         />
 

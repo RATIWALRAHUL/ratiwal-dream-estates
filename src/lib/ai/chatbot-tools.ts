@@ -498,7 +498,7 @@ export async function executeSearchProjects(args: {
     const sizeRange = minSqYd === maxSqYd ? `${minSqYd} Sq. Yds` : `${minSqYd} – ${maxSqYd} Sq. Yds`;
 
     const sortedMedia = (doc.media || [])
-      .filter((m: any) => m.publicationStatus === "ACTIVE")
+      .filter((m: any) => m.publicationStatus === "ACTIVE" && m.type !== "VIDEO")
       .sort((a: any, b: any) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || a.sortOrder - b.sortOrder);
     const primaryImage = sortedMedia[0]?.url || null;
 
@@ -567,7 +567,7 @@ export async function executeGetProjectDetails(args: { identifier: string }) {
   }));
 
   const activeMedia = (doc.media || [])
-    .filter((m: any) => m.publicationStatus === "ACTIVE")
+    .filter((m: any) => m.publicationStatus === "ACTIVE" && m.type !== "VIDEO")
     .sort((a: any, b: any) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || a.sortOrder - b.sortOrder);
 
   return {
@@ -701,7 +701,7 @@ export async function executeGetProjectMedia(args: { identifier: string }) {
   }
 
   const activeMedia = (doc.media || [])
-    .filter((m: any) => m.publicationStatus === "ACTIVE")
+    .filter((m: any) => m.publicationStatus === "ACTIVE" && m.type !== "VIDEO")
     .sort((a: any, b: any) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || a.sortOrder - b.sortOrder);
 
   return {

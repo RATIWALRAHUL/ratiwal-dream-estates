@@ -62,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const propertyUrls: Entry[] = props.map((p) => {
     const images = [...(p.media ?? [])]
-      .filter((m) => m.publicationStatus === "ACTIVE" && m.url)
+      .filter((m) => m.publicationStatus === "ACTIVE" && m.url && m.type !== "VIDEO")
       .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
       .slice(0, MAX_IMAGES_PER_URL)
       .map((m) => abs(m.url));

@@ -51,7 +51,7 @@ interface PopulatedPropertyDoc {
     authorityName?: string;
     status: string;
   };
-  media: { url: string; altText?: string; sortOrder: number; isPrimary: boolean; publicationStatus: "ACTIVE" | "ARCHIVED" }[];
+  media: { type?: "IMAGE" | "VIDEO"; url: string; posterUrl?: string; altText?: string; caption?: string; width?: number; height?: number; sortOrder: number; isPrimary: boolean; publicationStatus: "ACTIVE" | "ARCHIVED" }[];
   documents?: { type: keyof typeof DOCUMENT_TYPE_LABELS; title: string; fileUrl?: string; verificationStatus: keyof typeof DOCUMENT_VERIFICATION_STATUS_LABELS }[];
   createdAt: string;
   updatedAt: string;
@@ -136,6 +136,10 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     .filter((m) => m.publicationStatus === "ACTIVE")
     .sort((a, b) => (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0) || a.sortOrder - b.sortOrder);
 
+  // VIDEO media never goes into the image list (cards, gallery photos, lightbox photos).
+  const imageMedia = sortedMedia.filter((m) => m.type !== "VIDEO");
+  const videoMedia = sortedMedia.filter((m) => m.type === "VIDEO");
+
   const isCommercial = doc.inventoryMode === "COMMERCIAL_INVENTORY" || doc.propertyType === "COMMERCIAL_PLOT";
   const plotSizes =
     plotOptions.length > 0
@@ -179,8 +183,16 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     ...(doc.pricing.priceVisibility === "PUBLIC" && doc.pricing.startingPricePaise
       ? { publicPriceInr: doc.pricing.startingPricePaise / 100 }
       : {}),
-    images: sortedMedia.map((m) => m.url),
-    imageAlts: sortedMedia.map((m) => m.altText?.trim() || ""),
+    images: imageMedia.map((m) => m.url),
+    imageAlts: imageMedia.map((m) => m.altText?.trim() || ""),
+    videos: videoMedia.map((m) => ({
+      url: m.url,
+      posterUrl: m.posterUrl || undefined,
+      altText: m.altText?.trim() || "Project video",
+      caption: m.caption?.trim() || undefined,
+      width: m.width,
+      height: m.height,
+    })),
     highlights: doc.highlights || [],
     connectivity: (doc.connectivityMilestones || []).map(
       (m) => `${m.destination} — ${m.approxTravelTime} via ${m.route}`
