@@ -102,9 +102,15 @@ function serializeDoc<T>(doc: Record<string, any>): T {
   } as T;
 }
 
-function mapPlotOption(doc: PopulatedPlotOptionDoc): StaticPlotOption {
+/**
+ * Plot-level prices are only exposed when the PROPERTY's price is public. For a "Price on Request"
+ * property, a stored plot price (e.g. 1,000 sq ft plots saved at Rs 2-3 lakh, i.e. Rs 1,800-2,850 per
+ * sq yd against Rs 9,000-45,000 elsewhere) must not be published until the owner confirms it.
+ */
+function mapPlotOption(doc: PopulatedPlotOptionDoc, pricePublic: boolean): StaticPlotOption {
   const areaSqYd = sqFtToSqYards(doc.areaSqFt);
-  const ratePerSqYd = doc.basePricePaise ? Math.round(doc.basePricePaise / 100 / areaSqYd) : 0;
+  const showPrice = pricePublic && Boolean(doc.basePricePaise);
+  const ratePerSqYd = showPrice && doc.basePricePaise ? Math.round(doc.basePricePaise / 100 / areaSqYd) : 0;
 
   return {
     id: doc._id,
@@ -115,7 +121,7 @@ function mapPlotOption(doc: PopulatedPlotOptionDoc): StaticPlotOption {
     areaSqYd,
     areaSqFt: doc.areaSqFt,
     ratePerSqYd,
-    basePriceLabel: doc.basePricePaise ? formatPaiseToRupeeString(doc.basePricePaise) : "Price on Request",
+    basePriceLabel: showPrice && doc.basePricePaise ? formatPaiseToRupeeString(doc.basePricePaise) : "Price on Request",
     facing: doc.facing ? PLOT_FACING_LABELS[doc.facing] : "North",
     isCorner: doc.cornerPlot,
     status: PLOT_STATUS_LABELS[doc.status],
@@ -189,7 +195,7 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     updatedAt: doc.updatedAt,
 
     coordinates: location?.coordinates,
-    plotOptions: plotOptions.length > 0 ? plotOptions.map(mapPlotOption) : undefined,
+    plotOptions: plotOptions.length > 0 ? plotOptions.map((p) => mapPlotOption(p, doc.pricing.priceVisibility === "PUBLIC")) : undefined,
     amenitiesList: (doc.amenities || []).map((a) => ({
       name: a.name,
       category: a.category,
