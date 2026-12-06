@@ -13,6 +13,50 @@ function formatDimensions(opt: PlotOption): string {
   return opt.widthFt > 0 && opt.lengthFt > 0 ? `${opt.widthFt} ft × ${opt.lengthFt} ft` : "Dimensions on request";
 }
 
+/** Layouts with more plots than this are shown grouped by size instead of one row per plot. */
+const GROUP_ABOVE = 24;
+
+interface PlotRow {
+  opt: PlotOption;
+  ids: string[];
+  plotNumbers: string[];
+  count: number;
+}
+
+const plotNo = (s: string) => parseInt(s.replace(/D/g, ""), 10) || 0;
+
+export function toRows(plotOptions: PlotOption[]): PlotRow[] {
+  if (plotOptions.length <= GROUP_ABOVE) {
+    return plotOptions.map((opt) => ({ opt, ids: [opt.id], plotNumbers: opt.plotNumber ? [opt.plotNumber] : [], count: 1 }));
+  }
+  const groups = new Map<string, PlotRow>();
+  for (const opt of plotOptions) {
+    const key = [opt.areaSqYd, opt.areaSqFt, opt.widthFt, opt.lengthFt, opt.status, opt.facing ?? "", opt.isCorner, opt.basePriceLabel].join("|");
+    const row = groups.get(key);
+    if (row) {
+      row.ids.push(opt.id);
+      if (opt.plotNumber) row.plotNumbers.push(opt.plotNumber);
+      row.count += 1;
+    } else {
+      groups.set(key, { opt, ids: [opt.id], plotNumbers: opt.plotNumber ? [opt.plotNumber] : [], count: 1 });
+    }
+  }
+  const rows = [...groups.values()];
+  rows.forEach((r) => r.plotNumbers.sort((a, b) => plotNo(a) - plotNo(b)));
+  return rows.sort((a, b) => a.opt.areaSqYd - b.opt.areaSqYd);
+}
+
+/** "77 plots" with the plot numbers behind a native <details> (still in the page HTML). */
+function PlotGroupNote({ row }: { row: PlotRow }) {
+  if (row.count < 2) return null;
+  return (
+    <details className="mt-1 text-[11px] text-[#667d8f]">
+      <summary className="cursor-pointer">{row.count} plots · plot numbers</summary>
+      <p className="mt-1 leading-relaxed break-words max-w-[260px]">{row.plotNumbers.join(", ")}</p>
+    </details>
+  );
+}
+
 export function PlotOptionsTable({
   propertyName,
   plotOptions,
@@ -22,6 +66,7 @@ export function PlotOptionsTable({
   if (!plotOptions || plotOptions.length === 0) {
     return null;
   }
+  const rows = toRows(plotOptions);
 
   return (
     <section aria-labelledby="plot-pricing-heading" className="mb-8 sm:mb-12">
@@ -73,8 +118,9 @@ export function PlotOptionsTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-[rgba(7,26,40,0.06)] bg-white">
-              {plotOptions.map((opt) => {
-                const isSelected = selectedOptionId === opt.id;
+              {rows.map((row) => {
+                const opt = row.opt;
+                const isSelected = !!selectedOptionId && row.ids.includes(selectedOptionId);
                 return (
                   <tr
                     key={opt.id}
@@ -86,11 +132,12 @@ export function PlotOptionsTable({
                       <span className="font-semibold text-xs sm:text-[13px] text-[#071A28] block leading-snug">
                         {opt.label}
                       </span>
-                      {opt.plotNumber && (
+                      {opt.plotNumber && row.count === 1 && (
                         <span className="text-[11px] font-normal text-[#667d8f] block mt-0.5">
                           {opt.plotNumber}
                         </span>
                       )}
+                      <PlotGroupNote row={row} />
                     </td>
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs text-[#4a6171] font-mono">
                       {formatDimensions(opt)}
@@ -155,8 +202,9 @@ export function PlotOptionsTable({
 
         {/* Mobile Stacked Cards */}
         <div className="md:hidden space-y-3">
-          {plotOptions.map((opt) => {
-            const isSelected = selectedOptionId === opt.id;
+          {rows.map((row) => {
+            const opt = row.opt;
+            const isSelected = !!selectedOptionId && row.ids.includes(selectedOptionId);
             return (
               <div
                 key={opt.id}
@@ -171,9 +219,10 @@ export function PlotOptionsTable({
                     <h3 className="text-xs sm:text-sm font-semibold text-[#071A28]">
                       {opt.label}
                     </h3>
-                    {opt.plotNumber && (
+                    {opt.plotNumber && row.count === 1 && (
                       <span className="text-[11px] text-[#667d8f]">{opt.plotNumber}</span>
                     )}
+                    <PlotGroupNote row={row} />
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold ${
