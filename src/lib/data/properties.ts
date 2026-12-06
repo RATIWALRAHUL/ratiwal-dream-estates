@@ -177,7 +177,9 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     ),
     nearbyLandmarks: [],
     futureDevelopment: (doc.infrastructureMilestones || []).map((m) => m.description),
-    approvalAuthority: doc.rera?.authorityName,
+    // approvalAuthority is intentionally NOT set from rera.authorityName: RERA is the registering
+    // regulator, not a planning/approving authority. Show an approving authority only once the owner
+    // confirms it per property (see docs/owner-todo.md).
     approvalDetails: doc.rera?.registrationNumber ? `RERA Reg: ${doc.rera.registrationNumber}` : undefined,
     documentation: (doc.documents || []).map((d) => d.title),
     investmentPerspective: undefined,

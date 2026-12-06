@@ -36,7 +36,8 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
 
           <div className="flex items-center gap-2">
             <span className="text-[11px] sm:text-xs text-[#667d8f] font-mono">
-              {masterplan.approvalAuthority} • {masterplan.version}
+              {/* No approving-authority label until the owner confirms it per property. */}
+              {masterplan.version ? `Version ${masterplan.version}` : null}
             </span>
           </div>
         </div>

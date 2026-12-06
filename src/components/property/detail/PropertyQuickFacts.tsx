@@ -21,9 +21,9 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
     },
     {
       icon: ShieldCheck,
-      label: "Planning Authority",
-      value: property.approvalAuthority || "Municipal / Revenue Sanction",
-      subtext: property.approvalDetails ? "Sanctioned Scheme" : "Title Verified",
+      label: "RERA registered",
+      value: property.reraInfo?.reraNumber || "Details on request",
+      subtext: "Check it on the RERA portal",
     },
     {
       icon: CheckCircle2,

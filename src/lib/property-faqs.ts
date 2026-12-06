@@ -13,12 +13,10 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
       )}. Both regular rectilinear plots and dual-frontage corner plots are planned with wide sector road access.`,
     },
     {
-      q: `Which government authority has sanctioned the layout plan?`,
-      a: `${property.name} is approved under ${
-        property.approvalAuthority || "Statutory Planning Authority"
-      }${
-        property.approvalDetails ? ` (Reference: ${property.approvalDetails})` : ""
-      }. Title documents, Section 90A/NA orders, and revenue search reports are reviewed by our advisory desk.`,
+      q: `Is ${property.name} RERA registered?`,
+      a: property.reraInfo?.reraNumber
+        ? `The RERA registration number shown for ${property.name} is ${property.reraInfo.reraNumber}. You can check it on the RERA portal. Ask our team for the layout plan and approval documents available for this project.`
+        : `RERA registration details for ${property.name} are available on request. Ask our team for the documents available for this project.`,
     },
     {
       q: `Are the calculated prices and square yard rates final quotations?`,

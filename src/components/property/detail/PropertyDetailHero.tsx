@@ -39,10 +39,10 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
             <span>{property.status}</span>
           </span>
 
-          {property.approvalAuthority && (
+          {property.reraInfo?.reraNumber && (
             <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#edf5f9] text-[#0784C8] border border-[rgba(7,132,200,0.25)] text-[10.5px] sm:text-xs font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{property.approvalAuthority} Approved</span>
+              <span>RERA registered: {property.reraInfo.reraNumber}</span>
             </span>
           )}
         </div>
