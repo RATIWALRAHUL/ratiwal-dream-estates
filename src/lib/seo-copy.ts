@@ -29,25 +29,38 @@ function describe(template: (cities: string) => string, cities: string[]): strin
 
 export interface PageCopy {
   title: string;
+  /** Title already includes the brand; do not append the site name. */
+  absoluteTitle?: boolean;
   description: string;
 }
 
 export function homeCopy(summary: ListingSummary): PageCopy {
   if (summary.cities.length === 0) {
     return {
-      title: "Real Estate Consultant & Verified Plots",
+      title: `${siteConfig.name} | Verified Plots Consultant`,
+      absoluteTitle: true,
       description:
         "Ratiwal Dream Estates is your real estate consultant for verified land, clear documentation and accompanied site visits.",
     };
   }
-  // Primary keyword + main market.
-  const main = summary.cities[0];
+  // Brand first, then the markets that have listed projects (callers pass only those).
+  // Only claims that are true for every listed project (JDA approval is NOT, see docs/owner-todo.md).
+  const prefix = `${siteConfig.name} | Plots in `;
+  let label = summary.cities[0];
+  for (let n = Math.min(3, summary.cities.length); n >= 1; n--) {
+    const candidate = titleCities(summary.cities, n);
+    if (prefix.length + candidate.length <= TITLE_MAX) {
+      label = candidate;
+      break;
+    }
+  }
+  const state = summary.stateLabel ? `, ${summary.stateLabel}` : "";
   return {
-    // Only claims that are true for every listed project (JDA approval is NOT, see docs/owner-todo.md).
-    title: `Verified Plots in ${main}`,
+    title: `${prefix}${label}`,
+    absoluteTitle: true,
     description: describe(
       (c) =>
-        `Real estate consultant for plots for sale in ${c}. Verified land, clear documents and escorted site visits. Book your free site visit today.`,
+        `Ratiwal Dream Estates: verified plots in ${c}${state}. Clear documents, escorted site visits. Book a free site visit.`,
       summary.cities
     ),
   };

@@ -23,11 +23,14 @@ import { MagneticButton } from "@/components/home/MagneticButton";
 // is triggered from property.actions.ts when a property changes.
 export const revalidate = 60;
 
-// Title/description are built from the saved Location records (MongoDB), main market
-// first, so every location saved in the dashboard is reflected automatically.
+// Title/description are built from the saved Location records (MongoDB) that have at least one
+// listed property, main market first. A location with no listings (e.g. Navi Mumbai, Panvel) is not
+// advertised in the homepage title until it has inventory.
 export async function generateMetadata() {
   const [locations, properties] = await Promise.all([getAllLocations(), getAllProperties()]);
-  return getMetadata({ ...homeCopy(summarizeLocations(locations, properties)), slug: "" });
+  const listed = new Set(properties.map((p) => p.city?.trim().toLowerCase()));
+  const withListings = locations.filter((l) => listed.has(l.name.trim().toLowerCase()));
+  return getMetadata({ ...homeCopy(summarizeLocations(withListings, properties)), slug: "" });
 }
 
 const marqueeItems = [

@@ -7,6 +7,8 @@ const DEFAULT_OG_IMAGE_SIZE = { width: 1200, height: 630 };
 
 interface MetadataInput {
   title?: string;
+  /** Use `title` exactly as given (it already carries the brand), instead of appending " | Ratiwal Dream Estates". */
+  absoluteTitle?: boolean;
   description?: string;
   slug?: string;
   image?: string;
@@ -49,6 +51,7 @@ export function pickFittingText(candidates: string[], max = 160): string {
 
 export function getMetadata({
   title,
+  absoluteTitle = false,
   description,
   slug,
   image,
@@ -61,7 +64,9 @@ export function getMetadata({
   modifiedTime,
 }: MetadataInput = {}): Metadata {
   const pageTitle = title
-    ? `${title} | ${siteConfig.name}`
+    ? absoluteTitle
+      ? title
+      : `${title} | ${siteConfig.name}`
     : `${siteConfig.name} | ${siteConfig.tagline}`;
 
   const pageDescription = description || siteConfig.tagline;
