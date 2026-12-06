@@ -8,6 +8,11 @@ interface PlotOptionsTableProps {
   onSelectOption: (option: PlotOption) => void;
 }
 
+/** Plots stored without width/length (0 or missing) must not render as "0 ft × 0 ft". */
+function formatDimensions(opt: PlotOption): string {
+  return opt.widthFt > 0 && opt.lengthFt > 0 ? `${opt.widthFt} ft × ${opt.lengthFt} ft` : "Dimensions on request";
+}
+
 export function PlotOptionsTable({
   propertyName,
   plotOptions,
@@ -88,7 +93,7 @@ export function PlotOptionsTable({
                       )}
                     </td>
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs text-[#4a6171] font-mono">
-                      {opt.widthFt} ft × {opt.lengthFt} ft
+                      {formatDimensions(opt)}
                     </td>
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs">
                       <span className="font-semibold text-[#071A28]">{opt.areaSqYd} Sq. Yds</span>
@@ -183,7 +188,7 @@ export function PlotOptionsTable({
                   <div>
                     <span className="text-[#667d8f] block">Dimensions:</span>
                     <strong className="text-[#071A28] font-mono font-medium">
-                      {opt.widthFt} ft × {opt.lengthFt} ft
+                      {formatDimensions(opt)}
                     </strong>
                   </div>
                   <div>

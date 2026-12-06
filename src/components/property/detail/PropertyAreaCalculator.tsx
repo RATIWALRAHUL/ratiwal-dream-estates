@@ -20,8 +20,8 @@ export function PropertyAreaCalculator({
   const rateId = useId();
 
   // Initial State from selected plot or defaults
-  const [width, setWidth] = useState<number>(selectedOption ? selectedOption.widthFt : 30);
-  const [length, setLength] = useState<number>(selectedOption ? selectedOption.lengthFt : 50);
+  const [width, setWidth] = useState<number>(selectedOption && selectedOption.widthFt > 0 ? selectedOption.widthFt : 30);
+  const [length, setLength] = useState<number>(selectedOption && selectedOption.lengthFt > 0 ? selectedOption.lengthFt : 50);
   const [ratePerSqYd, setRatePerSqYd] = useState<number>(
     selectedOption ? selectedOption.ratePerSqYd : defaultRatePerSqYd
   );
@@ -45,8 +45,11 @@ export function PropertyAreaCalculator({
   if (selectedOption !== prevSelectedOption) {
     setPrevSelectedOption(selectedOption);
     if (selectedOption) {
-      setWidth(selectedOption.widthFt);
-      setLength(selectedOption.lengthFt);
+      // Plots stored without dimensions keep the current inputs instead of resetting them to 0.
+      if (selectedOption.widthFt > 0 && selectedOption.lengthFt > 0) {
+        setWidth(selectedOption.widthFt);
+        setLength(selectedOption.lengthFt);
+      }
       setRatePerSqYd(selectedOption.ratePerSqYd);
     }
   }
