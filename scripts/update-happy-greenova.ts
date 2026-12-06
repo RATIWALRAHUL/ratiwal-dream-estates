@@ -2,6 +2,8 @@
  * Second pass on the Happy Greenova City data (after scripts/seed-happy-greenova.ts):
  *   - property.media: adds the site-map crop (IMAGE) and the Happy Group company-profile video (VIDEO with poster)
  *   - property.fullDescription: adds the land-parcel sentence from the developer's layout plan sheet
+ *   - location.lastVerifiedAt: removed (the Dholera data comes from the supplied deck and was not independently verified, so the
+ *     location page must not print "data verified" dates); property.seo.metaTitleExact: true (page title = the stored metaTitle)
  *   - location.infrastructureHighlights: adds the Ahmedabad-Dholera Expressway (TESTING) and the announced / planned
  *     projects (ANNOUNCED, PROPOSED); location.faq: adds the expressway question
  *
@@ -106,16 +108,18 @@ async function main() {
     const before = JSON.parse(readFileSync(file, "utf-8"));
     console.log(`${APPLY ? "APPLY" : "DRY RUN"} restore from ${dir}`);
     if (!APPLY) { console.log("Dry run only."); return; }
-    await Property.updateOne({ _id: prop._id }, { $set: { media: before.property.media, fullDescription: before.property.fullDescription } });
-    await Location.updateOne({ _id: loc._id }, { $set: { infrastructureHighlights: before.location.infrastructureHighlights, faq: before.location.faq } });
-    console.log("Restored media, fullDescription, infrastructureHighlights and faq.");
+    await Property.updateOne({ _id: prop._id }, { $set: { media: before.property.media, fullDescription: before.property.fullDescription, "seo.metaTitleExact": Boolean(before.property.metaTitleExact) } });
+    await Location.updateOne({ _id: loc._id }, before.location.lastVerifiedAt
+      ? { $set: { infrastructureHighlights: before.location.infrastructureHighlights, faq: before.location.faq, lastVerifiedAt: new Date(before.location.lastVerifiedAt) } }
+      : { $set: { infrastructureHighlights: before.location.infrastructureHighlights, faq: before.location.faq }, $unset: { lastVerifiedAt: "" } });
+    console.log("Restored media, fullDescription, metaTitleExact, infrastructureHighlights, faq and lastVerifiedAt.");
     return;
   }
 
   console.log(`${APPLY ? "APPLY" : "DRY RUN"} (publication status is not touched)\n`);
   const before = {
-    property: { media: prop.toObject().media, fullDescription: prop.fullDescription },
-    location: { infrastructureHighlights: loc.toObject().infrastructureHighlights, faq: loc.toObject().faq },
+    property: { media: prop.toObject().media, fullDescription: prop.fullDescription, metaTitleExact: prop.seo?.metaTitleExact },
+    location: { infrastructureHighlights: loc.toObject().infrastructureHighlights, faq: loc.toObject().faq, lastVerifiedAt: loc.lastVerifiedAt },
   };
 
   // ---- property
@@ -140,13 +144,19 @@ async function main() {
   const addFaq = !loc.faq.some((f) => f.question === EXTRA_FAQ.question);
   if (addFaq) loc.faq.push(EXTRA_FAQ as never);
 
+  const dropVerified = Boolean(loc.lastVerifiedAt);
+  if (dropVerified) loc.lastVerifiedAt = undefined;
+  const setExact = !prop.seo.metaTitleExact;
+  if (setExact) prop.seo.metaTitleExact = true;
+
   await prop.validate();
   await loc.validate();
   console.log(`Property: +${addMedia.length} media (${addMedia.map((m) => m.type).join(", ") || "none"}), survey sentence ${addParcels ? "ADDED" : "already there"}; media now ${prop.media.length}`);
   console.log(`Location: +${newInfra.length} infrastructure items (${newInfra.map((i) => i.status).join(", ") || "none"}), expressway FAQ ${addFaq ? "ADDED" : "already there"}; infrastructure now ${loc.infrastructureHighlights.length}, FAQs ${loc.faq.length}`);
+  console.log(`Location lastVerifiedAt: ${dropVerified ? "REMOVED" : "already empty"}; property seo.metaTitleExact: ${setExact ? "SET true" : "already true"}`);
   console.log("Both documents pass validation.");
   if (!APPLY) { console.log("Dry run only: nothing written."); return; }
-  if (!addMedia.length && !addParcels && !newInfra.length && !addFaq) { console.log("Nothing to change."); return; }
+  if (!addMedia.length && !addParcels && !newInfra.length && !addFaq && !dropVerified && !setExact) { console.log("Nothing to change."); return; }
 
   const dir = resolve(process.cwd(), `backups/happy-greenova-update-${new Date().toISOString().replace(/[:.]/g, "-")}`);
   mkdirSync(dir, { recursive: true });

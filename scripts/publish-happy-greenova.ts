@@ -9,8 +9,9 @@
  * listing are deployed (the live site reads this same database, so publishing earlier would show the
  * old hard-coded claims such as a default "North" facing and "Dakhil-Kharij Support").
  *
- * What "publish" records: publicationStatus PUBLISHED, publishedAt now, lastVerifiedAt now. The model
- * requires lastVerifiedAt for a published property; --confirm-data-checked means "the listing data was
+ * What "publish" records: publicationStatus PUBLISHED and publishedAt now on both documents, plus lastVerifiedAt now on the
+ * PROPERTY only (a location with a stored lastVerifiedAt prints "data verified" dates on its page, which is not true for
+ * Dholera). The model requires lastVerifiedAt for a published property; --confirm-data-checked means "the listing data was
  * checked against the supplied documents". verificationStatus stays UNVERIFIED (no RERA or title
  * verification has happened), which keeps the generic "verified listing" trust copy hidden on the page.
  * Pages are served within the 60-120 s revalidate window; no redeploy is needed (dynamicParams = true).
@@ -50,7 +51,7 @@ async function main() {
     doc.publicationStatus = REVERT ? "DRAFT" : "PUBLISHED";
     if (!REVERT) {
       doc.publishedAt = doc.publishedAt ?? now;
-      doc.lastVerifiedAt = now;
+      if (doc === prop) doc.lastVerifiedAt = now;
     }
     await doc.validate();
   }
