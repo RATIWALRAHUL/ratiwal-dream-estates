@@ -9,8 +9,9 @@
  * again never creates duplicates. Writes manifest.json (urls, ids, alt text, captions, sizes) next to the
  * staged files for the later (separately approved) database step. This script touches ImageKit only, never MongoDB.
  *
- * Not uploaded on purpose: the original marketing PDF (QR codes), the approved-map PDFs (owner names and
- * signatures) and the connectivity map (third-party map screenshot + unconfirmed distance claims).
+ * Not uploaded on purpose: the original marketing PDF (QR codes) and the approved-map PDFs (owner names and
+ * signatures). The connectivity map is uploaded only as a crop that removes the developer's "Location
+ * Benefits" claims box and a third-party project label (the Google My Maps watermark stays as attribution).
  */
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
@@ -77,6 +78,14 @@ const ASSETS: Asset[] = [
     safeDisplayName: "Happy Greenova City marketing layout plan (1000 px)",
     altText: "Marketing layout plan of Happy Greenova City, Dholera, showing plots P-1 to P-215, internal roads and the river along the left edge",
     caption: "Marketing layout plan of Happy Greenova City as supplied by the developer. Plot numbers P-1 to P-215 and the plot-size table are as printed on the plan.",
+  },
+  {
+    fileName: "happy-greenova-city-site-map-crop.webp",
+    role: "site-map",
+    originalFilename: "HAPPY GREENOVA CITY MAP CONNECTIVITY.pdf (cropped: site marker, roads and surroundings)",
+    safeDisplayName: "Happy Greenova City site marker and surroundings (Google My Maps extract)",
+    altText: "Satellite map extract with a green marker for the Happy Greenova City site beside Pipali village, yellow road lines including the Ahmedabad–Dholera Expressway, and the Dholera zone in purple at the bottom",
+    caption: "Map extract supplied by the developer (Google My Maps imagery). It marks the project site only; the distance and travel-time claims on the original map are not reproduced.",
   },
   {
     fileName: "happy-group-company-profile-poster.webp",
