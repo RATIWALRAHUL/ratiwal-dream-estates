@@ -178,6 +178,7 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     city: location?.city || "",
     state: location?.state || "",
     verified: doc.verificationStatus === "VERIFIED",
+    locationSlug: location?.slug,
     propertyType: PROPERTY_TYPE_LABELS[doc.propertyType] as StaticProperty["propertyType"],
     plotSizes,
     priceLabel,

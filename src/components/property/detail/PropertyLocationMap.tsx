@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { ExternalLink, Navigation, Compass, MapPin } from "lucide-react";
 import { Property } from "@/types/property";
 
@@ -37,6 +38,13 @@ export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
           <p className="text-xs sm:text-sm text-[#4a6171] leading-relaxed">
             {place}. The exact site location and the access route are available from our advisory desk.
           </p>
+          {property.locationSlug && (
+            <p className="mt-3 text-xs sm:text-sm">
+              <Link href={`/locations/${property.locationSlug}`} className="font-semibold text-[#0784C8] hover:underline">
+                Read the {property.city} location guide: infrastructure, connectivity and FAQs
+              </Link>
+            </p>
+          )}
         </div>
       </section>
     );
@@ -85,6 +93,11 @@ export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
               ? `Accessible via primary sectoral corridor off ${property.location}. Direct connectivity to ${property.city} arterial expressway network, international airport, and major healthcare hubs. For verified on-site field visits and GPS coordinates, consult our advisory desk.`
               : "For the exact site location and the access route, consult our advisory desk."}
           </span>
+          {property.locationSlug && (
+            <Link href={`/locations/${property.locationSlug}`} className="block mt-2 font-semibold text-[#0784C8] hover:underline">
+              Read the {property.city} location guide: infrastructure, connectivity and FAQs
+            </Link>
+          )}
         </div>
       </div>
     </section>
