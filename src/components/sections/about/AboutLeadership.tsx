@@ -116,7 +116,7 @@ export function AboutLeadership() {
                         {/* Legal Trust Status Pill */}
                         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#20c978]/10 border border-[#20c978]/30 text-[10.5px] font-bold text-[#34d399] mb-2 shadow-xs">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#20c978] animate-pulse" />
-                          100% Legal Title Clarity
+                          Title & Document Review
                         </div>
                         <h3 className="text-xl sm:text-2xl font-bold font-instrument text-white leading-tight">
                           {advisorData.name}
@@ -258,7 +258,7 @@ export function AboutLeadership() {
 
                 {/* Bottom Legal Disclosure */}
                 <p className="text-[11px] sm:text-[12px] text-white/50 mt-3 font-mono">
-                  RERA Registered: {advisorData.rera} &bull; 100% Free &amp; Confidential Advisory
+                  RERA Registered: {advisorData.rera} &bull; No-Obligation &amp; Confidential Advisory
                 </p>
               </div>
             </Reveal>

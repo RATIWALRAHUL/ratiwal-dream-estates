@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Search, RotateCcw, X } from "lucide-react";
 
 interface InsightFiltersProps {
@@ -9,6 +9,7 @@ interface InsightFiltersProps {
   activeSearch: string;
   categories: string[];
   totalCount: number;
+  onFilterChange: (category: string, search: string) => void;
 }
 
 export function InsightFilters({
@@ -16,58 +17,46 @@ export function InsightFilters({
   activeSearch,
   categories,
   totalCount,
+  onFilterChange,
 }: InsightFiltersProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [searchTerm, setSearchTerm] = useState(activeSearch);
   const [prevActiveSearch, setPrevActiveSearch] = useState(activeSearch);
 
-  // Sync state if URL changes externally during render
   if (activeSearch !== prevActiveSearch) {
     setPrevActiveSearch(activeSearch);
     setSearchTerm(activeSearch);
   }
 
   const updateFilters = (newCategory: string, newQuery: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const cleanQuery = newQuery.trim();
+    onFilterChange(newCategory || "all", cleanQuery);
 
-    if (newCategory === "all" || !newCategory) {
-      params.delete("category");
-    } else {
-      params.set("category", newCategory);
-    }
-
-    if (!newQuery.trim()) {
-      params.delete("q");
-    } else {
-      params.set("q", newQuery.trim());
-    }
+    const params = new URLSearchParams();
+    if (newCategory && newCategory !== "all") params.set("category", newCategory);
+    if (cleanQuery) params.set("q", cleanQuery);
+    const qs = params.toString();
 
     startTransition(() => {
-      router.replace(`/insights?${params.toString()}#insights-directory`, { scroll: false });
+      router.replace(qs ? `/insights?${qs}#insights-directory` : "/insights#insights-directory", {
+        scroll: false,
+      });
     });
   };
 
-  const handleCategorySelect = (cat: string) => {
-    updateFilters(cat, searchTerm);
-  };
-
+  const handleCategorySelect = (cat: string) => updateFilters(cat, searchTerm);
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     updateFilters(activeCategory, searchTerm);
   };
-
   const handleClearSearch = () => {
     setSearchTerm("");
     updateFilters(activeCategory, "");
   };
-
   const handleReset = () => {
     setSearchTerm("");
-    startTransition(() => {
-      router.replace("/insights#insights-directory", { scroll: false });
-    });
+    updateFilters("all", "");
   };
 
   const hasActiveFilters = (activeCategory !== "all" && activeCategory !== "") || !!activeSearch;
@@ -78,7 +67,6 @@ export function InsightFilters({
       aria-label="Insights Directory Search and Filters"
     >
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6">
-        {/* Search Input */}
         <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
           <label htmlFor="insights-search" className="sr-only">
             Search property guides, checklists, or regulations
@@ -106,7 +94,6 @@ export function InsightFilters({
           </div>
         </form>
 
-        {/* Status and Reset */}
         <div className="flex items-center justify-between lg:justify-end gap-4">
           <span className="text-xs text-[#667d8f] font-mono">
             {totalCount} {totalCount === 1 ? "Guide" : "Guides"} Available
@@ -130,7 +117,6 @@ export function InsightFilters({
         </div>
       </div>
 
-      {/* Category Pills */}
       <div className="mt-5 pt-5 border-t border-[rgba(7,26,40,0.06)]">
         <span className="text-[11px] font-bold text-[#667d8f] uppercase tracking-wider block mb-2.5">
           Filter by Knowledge Track:

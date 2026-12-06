@@ -36,7 +36,7 @@ export function InvestmentThesis() {
     {
       metric: "Appreciation Velocity",
       tag: "Growth Multiple",
-      land: "Directly captures 100% of sovereign infrastructure expansions, ring roads, and expressway corridors.",
+      land: "Positioned directly along public infrastructure expansions, ring roads, and expressway corridors.",
       built: "Capital gains diluted by aging construction quality and competition from newer high-rise projects nearby.",
     },
   ];
@@ -217,7 +217,7 @@ export function InvestmentThesis() {
                   <Check size={16} strokeWidth={2.5} />
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--midnight)] font-medium">
-                  <strong className="text-[var(--ratiwal-blue)]">Key Insight:</strong> 100% of sovereign infrastructure capital appreciation is captured by the ground plot.
+                  <strong className="text-[var(--ratiwal-blue)]">Key Insight:</strong> Long-term corridor value stems directly from the underlying land parcel itself.
                 </p>
               </div>
               <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">

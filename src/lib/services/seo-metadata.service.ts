@@ -91,7 +91,7 @@ export class SeoMetadataService {
         name: siteConfig.name,
         logo: {
           "@type": "ImageObject",
-          url: `${siteConfig.url}/images/logo.png`,
+          url: `${siteConfig.url}/images/brand/ratiwal-logo-square.png`,
         },
       },
       image: params.imageUrl || `${siteConfig.url}/images/og-image.jpg`,

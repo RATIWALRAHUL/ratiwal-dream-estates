@@ -191,7 +191,7 @@ export function HeroSlider() {
               <span className="hero-eyebrow-indicator" aria-hidden="true" />
               <span className="hero-eyebrow-title">Curated Plotted Developments</span>
               <span className="hero-eyebrow-divider" aria-hidden="true">/</span>
-              <span className="hero-eyebrow-region">Jaipur &amp; Navi Mumbai</span>
+              <span className="hero-eyebrow-region">Rajasthan &amp; Gujarat Corridors</span>
             </div>
 
             {/* Main Headline */}
@@ -211,8 +211,7 @@ export function HeroSlider() {
 
             {/* Subtitle */}
             <p className="hero-main-desc">
-              Discover JDA &amp; RERA-approved plotted developments, luxury villa communities,
-              and high-growth investment land with complete legal title clarity.
+              Explore residential and commercial plotted developments with structured document checks, planning sanction review, and escorted site visits.
             </p>
 
             {/* Action Buttons */}

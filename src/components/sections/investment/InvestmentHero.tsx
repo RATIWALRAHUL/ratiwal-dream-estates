@@ -15,7 +15,7 @@ export function InvestmentHero() {
     { icon: TrendingUp, label: "18% – 24% Historical CAGR", desc: "Across prime growth vectors" },
     { icon: ShieldCheck, label: "Zero Structural Depreciation", desc: "Pure land asset appreciation" },
     { icon: Compass, label: "Infrastructure-Linked", desc: "Expressway & airport corridors" },
-    { icon: Award, label: "100% Clear Title Assurance", desc: "30-year revenue diligence" },
+    { icon: Award, label: "Clear Title Documentation Review", desc: "Revenue & sanction checks" },
   ];
 
   return (

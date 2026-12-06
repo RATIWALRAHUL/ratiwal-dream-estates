@@ -3,36 +3,40 @@
 import React from "react";
 import { CountUp } from "@/components/home/CountUp";
 import { Reveal } from "@/components/home/Reveal";
-import { ShieldCheck, Award, Users, Building } from "lucide-react";
+import { ShieldCheck, Award, Users, FileCheck2 } from "lucide-react";
+import { firmStats } from "@/config/site";
 
 export function AboutMilestones() {
+  const yearsNum = parseInt(firmStats.yearsExperience, 10) || 8;
+  const familiesNum = parseInt(firmStats.familiesGuided, 10) || 250;
+  const sqYdsNum = parseInt(firmStats.sqYardsTransacted.replace(/,/g, ""), 10) || 50000;
   const stats = [
     {
-      end: 10,
+      end: yearsNum,
       suffix: "+",
-      label: "Years of Advisory Legacy",
-      subtext: "Guiding clients through market cycles with consistent discipline.",
+      label: "Years in Land Advisory",
+      subtext: "Guiding plot buyers through documentation and corridor evaluations.",
       icon: Award,
     },
     {
-      end: 1000,
+      end: familiesNum,
       suffix: "+",
-      label: "Families & Investors Advised",
-      subtext: "Helping private clients secure verified land without anxiety.",
+      label: "Families & Buyers Guided",
+      subtext: "Consultative support for residential plots and commercial parcels.",
       icon: Users,
     },
     {
-      end: 500,
+      end: sqYdsNum,
       suffix: "+",
-      label: "Vetted Land Parcels",
-      subtext: "Strictly filtered and physically demarcated plots.",
-      icon: Building,
+      label: "Sq. Yards Transacted",
+      subtext: "Plotted land area facilitated across documented buyer transactions.",
+      icon: FileCheck2,
     },
     {
-      end: 100,
-      suffix: "%",
-      label: "Clear Title Assurance",
-      subtext: "Unblemished track record in 30-year revenue compliance.",
+      end: 30,
+      suffix: "-Yr",
+      label: "Title Chain Review Standard",
+      subtext: "Sub-Registrar and revenue extract checks requested prior to payment.",
       icon: ShieldCheck,
     },
   ];

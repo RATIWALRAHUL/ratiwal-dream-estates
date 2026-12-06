@@ -49,6 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: staticPageDate(r.path),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
+    // Homepage carries the current logo as its sitemap image (same file as the JSON-LD logo).
+    ...(r.path === "" ? { images: [`${baseUrl}/images/brand/ratiwal-logo-square.png`] } : {}),
   }));
 
   // 2. Published properties (database only)

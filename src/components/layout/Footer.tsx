@@ -20,7 +20,7 @@ import {
 import { siteConfig, firmStats } from "@/config/site";
 import { navigationConfig } from "@/config/navigation";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
-import { useLocations } from "@/lib/hooks/useLocations";
+import { useLocations, type PublicLocation } from "@/lib/hooks/useLocations";
 
 // Clean custom social SVGs
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -43,10 +43,10 @@ function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ initialLocations }: { initialLocations?: PublicLocation[] } = {}) {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "success">("idle");
-  const { locations: dbLocations } = useLocations();
+  const { locations: dbLocations } = useLocations(initialLocations);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,8 +69,8 @@ export default function Footer() {
   const trustHighlights = [
     {
       icon: ShieldCheck,
-      title: "100% Legal Due Diligence",
-      desc: "Thorough title, ownership & regulatory verification",
+      title: "Structured Document Review",
+      desc: "Title chain, sanctions & revenue extract checks before booking",
     },
     {
       icon: Building2,
@@ -80,7 +80,7 @@ export default function Footer() {
     {
       icon: MapPin,
       title: "Prime Growth Corridors",
-      desc: "High-appreciation sectors in Jaipur & Mumbai Metro",
+      desc: "Covered corridors across Rajasthan & Gujarat",
     },
     {
       icon: CheckCircle2,
@@ -254,7 +254,7 @@ export default function Footer() {
                 </Link>
               </li>
               {dbLocations && dbLocations.length > 0 ? (
-                dbLocations.slice(0, 5).map((loc) => (
+                dbLocations.map((loc) => (
                   <li key={loc.id || loc.slug}>
                     <Link
                       href={`/locations/${loc.slug}`}
@@ -380,7 +380,7 @@ export default function Footer() {
               Get notified on new verified plots & market analyses
             </h4>
             <p className="text-xs text-slate-500 mt-1">
-              Join 2,500+ investors receiving curated land listings and infrastructure updates before public launch.
+              Receive curated plotted land listings and corridor infrastructure updates.
             </p>
           </div>
 

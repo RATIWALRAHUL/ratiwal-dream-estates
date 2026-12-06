@@ -37,8 +37,8 @@ const marqueeItems = [
   { icon: FileCheck2, label: "Clear Documentation" },
   { icon: MapPin, label: "Local Expertise" },
   { icon: Clock3, label: `${firmStats.yearsExperience} Years Experience` },
-  { icon: Building2, label: "500+ Verified Projects" },
-  { icon: ShieldCheck, label: "100% Transparency Always" },
+  { icon: Building2, label: "Documented Plotted Inventory" },
+  { icon: ShieldCheck, label: "Direct Document Review" },
 ];
 
 /**

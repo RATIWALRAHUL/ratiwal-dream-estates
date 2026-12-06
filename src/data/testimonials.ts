@@ -54,7 +54,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "test-jaipur-commercial",
     quote:
-      "We needed a high-visibility commercial plot along the Jaipur Ring Road for our logistics venture. Ratiwal evaluated 7 prospective highway parcels, verified 200ft access rights with JDA, and ensured zero title litigation. Exceptional institutional advisory.",
+      "We needed a high-visibility commercial plot along the Jaipur Ring Road for our logistics venture. Ratiwal evaluated 7 prospective highway parcels, verified 200ft access rights with JDA, and reviewed the 30-year title chain with no pending dispute shown on the records examined. Exceptional institutional advisory.",
     clientDisplayName: "Commercial Logistics Buyer",
     clientType: "Enterprise Land Banking",
     city: "Jaipur",

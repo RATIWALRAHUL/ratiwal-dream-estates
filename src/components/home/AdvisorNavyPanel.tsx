@@ -153,7 +153,7 @@ export function AdvisorNavyPanel() {
         <div className="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-between text-[9px] sm:text-[10px] font-semibold text-[#8FA6B8] tracking-normal">
           <span className="whitespace-nowrap">Direct Advisory</span>
           <span className="text-[#D9A62E]">•</span>
-          <span className="whitespace-nowrap">100% Legal Checks</span>
+          <span className="whitespace-nowrap">Document Checks</span>
           <span className="text-[#D9A62E]">•</span>
           <span className="whitespace-nowrap">Zero Pressure</span>
         </div>

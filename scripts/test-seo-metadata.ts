@@ -48,7 +48,7 @@ const locs = [
 const props = [...Array(4).fill({ city: "Jaipur" }), ...Array(3).fill({ city: "Ajmer" }), ...Array(2).fill({ city: "Kishangarh" })];
 const summary = summarizeLocations(locs, props);
 for (const [name, copy] of [["home", homeCopy(summary)], ["catalog", catalogCopy(summary)], ["locations", locationsCopy(summary)]] as const) {
-  const full = `${copy.title} | Ratiwal Dream Estates`;
+  const full = copy.absoluteTitle ? copy.title : `${copy.title} | Ratiwal Dream Estates`;
   check(`${name}: title <= 60`, full.length <= 60, `(${full.length})`);
   check(`${name}: description <= 160`, copy.description.length <= 160, `(${copy.description.length})`);
   check(`${name}: no double spaces / stray single letters`, !/ {2}/.test(copy.description) && !/\b[a-z] [a-z]{2,}\b/.test(copy.title + " " + copy.description.replace(/\ba\b/g, "A")));

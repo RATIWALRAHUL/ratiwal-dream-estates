@@ -11,15 +11,9 @@ export const insights: InsightArticle[] = [
     category: "Property Buying Guides",
     tags: ["Plot Buying", "Due Diligence", "JDA", "RERA", "Land Title"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Land Advisory & Due Diligence Desk",
       bio: "Senior research analysts and statutory planning specialists focusing on plotted land corridors across Rajasthan and Maharashtra.",
-    },
-    reviewer: {
-      name: "Advocate R. Sharma",
-      role: "High Court Revenue & Property Title Counsel",
-      reviewType: "legal",
-      reviewedAt: "2026-08-10",
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-08-01",
@@ -37,7 +31,7 @@ export const insights: InsightArticle[] = [
     ],
     downloadableResourceSlugs: ["plot-buying-due-diligence-checklist", "site-visit-inspection-framework"],
     keyTakeaways: [
-      "Never purchase unapproved agricultural land relying solely on private notarized agreements or unauthorized society receipts.",
+      "Avoid buying unapproved agricultural plots on informal notarized agreements without checking conversion status.",
       "Always demand the statutory Section 90A / Non-Agricultural conversion order issued by the competent planning authority (JDA, ADA, CIDCO, or Collector).",
       "Verify the 30-year title chain through a certified Sub-Registrar Search Report and Non-Encumbrance Certificate (NEC).",
       "Conduct an on-ground physical total station survey to verify sector road widths (60ft / 40ft) and boundary coordinates against the sanctioned layout map.",
@@ -69,7 +63,7 @@ export const insights: InsightArticle[] = [
           "Statutory Authority Layout Sanction Order (e.g., JDA / ADA / CIDCO)",
           "Approved Layout Map showing 60ft/40ft road widths, park reservations, and utility zones",
           "MahaRERA / RajRERA project registration number and quarterly progress filing",
-          "Public Notice & 30-day objection clearance certificate from the Revenue Department",
+          "Official revenue extract matching Khasra/Survey numbers across the conversion order and layout map",
         ],
       },
       {
@@ -116,15 +110,9 @@ export const insights: InsightArticle[] = [
     category: "Legal & Documentation",
     tags: ["Land Titles", "Jamabandi", "7/12 Extract", "Revenue Records", "Mutation"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Legal & Revenue Analysis Desk",
       bio: "Statutory land research team documenting property revenue frameworks and documentation standards.",
-    },
-    reviewer: {
-      name: "Advocate S. N. Kulkarni",
-      role: "Senior Revenue Advocate, Bombay High Court",
-      reviewType: "legal",
-      reviewedAt: "2026-08-12",
     },
     heroImage: "/images/about/office-consultation.jpg",
     publishedAt: "2026-08-05",
@@ -216,15 +204,9 @@ export const insights: InsightArticle[] = [
     category: "RERA Education",
     tags: ["RERA", "Buyer Protection", "Escrow", "Plotted Townships", "MahaRERA"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Compliance & Regulatory Desk",
       bio: "Specialists in real-estate statutory frameworks and developer compliance audits.",
-    },
-    reviewer: {
-      name: "Advocate R. Sharma",
-      role: "High Court Revenue & Property Title Counsel",
-      reviewType: "editorial",
-      reviewedAt: "2026-08-14",
     },
     heroImage: "/images/about/township-development.jpg",
     publishedAt: "2026-08-08",
@@ -302,7 +284,7 @@ export const insights: InsightArticle[] = [
     category: "Site Visit & Evaluation",
     tags: ["Site Visit", "Inspection", "Survey", "Boundary Demarcation", "Infrastructure"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Technical Survey & Field Inspection Desk",
       bio: "Civil engineers and site inspectors documenting physical verification frameworks.",
     },
@@ -369,7 +351,7 @@ export const insights: InsightArticle[] = [
     category: "Market Intelligence",
     tags: ["Infrastructure", "Masterplans", "Corridors", "Expressways", "NMIA"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Geospatial & Corridor Analysis Desk",
       bio: "Urban planning analysts auditing state infrastructure masterplans and transportation corridors.",
     },
@@ -399,9 +381,9 @@ export const insights: InsightArticle[] = [
         table: {
           headers: ["Development Stage", "Legal / Financial Evidence", "Investment Risk Level", "Price Impact"],
           rows: [
-            ["1. Conceptual / Proposed", "Masterplan line only; zero budget allocation", "Very High (May take 10+ years or be realigned)", "Speculative only; do not pay premium"],
-            ["2. Statutorily Approved", "State Cabinet sanction, DPR finalized, Gazette published", "Moderate (Land acquisition underway)", "Early appreciation begins"],
-            ["3. Under Construction", "Tenders awarded, civil contractors active on ground", "Low-Moderate (Clear execution timeline)", "Core capital appreciation phase"],
+            ["1. Conceptual / Proposed", "Masterplan line only; zero budget allocation", "High (Long-horizon uncertainty; route or scope may change)", "Speculative only; do not pay premium"],
+            ["2. Statutorily Approved", "State Cabinet sanction, DPR finalized, Gazette published", "Moderate (Land acquisition underway)", "Acquisition risk declines once notifications are gazetted"],
+            ["3. Under Construction", "Tenders awarded, civil contractors active on ground", "Low-Moderate (Clear execution timeline)", "Visible physical execution improves market liquidity"],
             ["4. Operational", "Commercial traffic active, tolling / operations started", "Very Low (Immediate utility delivered)", "Matured pricing; high rental demand"],
           ],
           caption: "Infrastructure maturity framework for evaluating real estate claims",
@@ -442,7 +424,7 @@ export const insights: InsightArticle[] = [
     category: "Property Buying Guides",
     tags: ["Land Pricing", "PLC", "Stamp Duty", "Registration", "Additional Charges"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Financial & Valuation Desk",
       bio: "Real estate financial analysts breaking down land valuation models and statutory tax liabilities.",
     },
@@ -458,9 +440,9 @@ export const insights: InsightArticle[] = [
     downloadableResourceSlugs: ["land-pricing-and-charges-worksheet"],
     keyTakeaways: [
       "The advertised 'Base Rate per Sq. Yard' rarely represents the final out-of-pocket acquisition cost.",
-      "Preferential Location Charges (PLC) for corner plots, park-facing units, or wide boulevard frontages typically add 5% to 15% to base land costs.",
+      "Preferential Location Charges (PLC) for corner plots, park-facing units, or main-road frontage vary by project and developer schedule.",
       "Account for External Development Charges (EDC), clubhouse security deposits, and prepaid maintenance fees.",
-      "Budget 6% to 9% of the total registered transaction value for state stamp duty, municipal cess, and sub-registrar registration charges.",
+      "Budget for state stamp duty, local surcharges, and registration fees as notified by the state registration department at the time of execution.",
     ],
     sections: [
       {
@@ -476,7 +458,7 @@ export const insights: InsightArticle[] = [
           "External Development Charges (EDC) & Infrastructure Development Charges (IDC)",
           "Clubhouse Membership & Common Amenity Maintenance Deposit",
           "State Government Stamp Duty & Local Surcharge",
-          "Sub-Registrar Official Registration Fee (typically 1% of registry value)",
+          "Sub-Registrar Registration Fee (per prevailing state notification)",
           "Legal Title Search & Advocate Documentation Fees",
         ],
       },
@@ -484,19 +466,19 @@ export const insights: InsightArticle[] = [
         id: "understanding-plc",
         heading: "2. What Are Preferential Location Charges (PLC)?",
         paragraphs: [
-          "PLC is a premium that developers levy on plots with specific advantages. Common categories are corner plots with dual road frontage (5% to 10% premium), park-facing plots (5% to 8%) and boulevard-frontage plots on the 60ft or 80ft main spine road (5% to 10%). Each category is explained below.",
+          "PLC is a premium that developers may charge for plots with specific advantages, such as corner plots with dual road frontage, park-facing plots, or main-road frontage plots. Rates vary by project, so confirm the written PLC schedule before booking.",
           "Developers levy PLC premiums for plots with specific architectural advantages. Common categories include:",
-          "• Corner Plots: Dual road frontage delivering superior ventilation, sunlight, and access (5% to 10% premium).",
-          "• Park Facing Plots: Direct unobstructed green views with no front development (5% to 8% premium).",
-          "• Boulevard Frontage: Positioned along the 60ft or 80ft main spine road (5% to 10% premium), typical in organized township layouts such as [Bhumija Green Block A](/properties/bhumija-green-block-a).",
+          "• Corner Plots: Dual road frontage delivering wider access and ventilation (premium set in the developer PLC schedule).",
+          "• Park Facing Plots: Plots facing designated green parks (premium set in the developer PLC schedule).",
+          "• Boulevard Frontage: Positioned along wide spine roads in organized layouts such as [Bhumija Green Block A](/properties/bhumija-green-block-a).",
         ],
       },
       {
         id: "stamp-duty-and-taxes",
         heading: "3. How Much Are Stamp Duty & Registration Charges on a Plot?",
         paragraphs: [
-          "Stamp duty is a non-negotiable state government tax on property conveyances. Rates vary by state, buyer gender and municipal classification, typically 5% to 6% in Rajasthan and 5% to 7% in Maharashtra, plus the registration fee and local transport surcharges. Check current rates with the [Rajasthan registration department (IGRS)](https://igrs.rajasthan.gov.in).",
-          "Stamp duty is a non-negotiable state government tax levied on property conveyances. Stamp duty rates vary by state, gender of the buyer, and municipal classification (typically 5% to 6% in Rajasthan and 5% to 7% in Maharashtra, plus registration fee and local transport surcharges).",
+          "Stamp duty is a statutory state levy on property conveyances. Rates depend on state rules, buyer category, and local surcharges, so verify exact current rates directly with the [Rajasthan registration department (IGRS)](https://igrs.rajasthan.gov.in) or Maharashtra IGR before registration.",
+          "Always check the latest official stamp duty and registration schedule for your buyer category directly on the state registration portal prior to executing the sale deed.",
         ],
       },
     ],
@@ -524,15 +506,9 @@ export const insights: InsightArticle[] = [
     category: "Legal & Documentation",
     tags: ["Section 90-A", "Land Conversion", "Rajasthan Land Revenue Act", "JDA Approval", "Plot Registry", "Due Diligence"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Land Advisory & Due Diligence Desk",
       bio: "Senior research analysts and statutory planning specialists focusing on plotted land corridors across Rajasthan and Maharashtra.",
-    },
-    reviewer: {
-      name: "Advocate R. Sharma",
-      role: "High Court Revenue & Property Title Counsel",
-      reviewType: "legal",
-      reviewedAt: "2026-09-02",
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-01",
@@ -546,7 +522,7 @@ export const insights: InsightArticle[] = [
     relatedArticleSlugs: ["understanding-property-documentation", "types-of-jda-patta-jaipur-verification", "essential-guide-plot-buying"],
     downloadableResourceSlugs: ["plot-buying-due-diligence-checklist", "property-document-request-sheet"],
     keyTakeaways: [
-      "Section 90-A of the Rajasthan Land Revenue Act, 1956 is the sole statutory mechanism permitting agricultural Khatedari land surrender for non-agricultural development.",
+      "Section 90-A of the Rajasthan Land Revenue Act, 1956 provides the statutory framework for converting agricultural tenancy land to non-agricultural plotted use in urbanizable zones.",
       "The conversion process requires physical revenue verification, Jamabandi extract audits, public objection notices, and Tehsildar clearance before land vests in the local planning authority.",
       "Purchasing unapproved plots on agricultural land without a formal 90-A sanction leaves buyers vulnerable to demolition notices, municipal refusal of utilities, and absence of legal registry.",
       "Town Planning layout sanction and building bylaws only take legal effect once the 90-A conversion order is formally notified and development levies are paid.",
@@ -576,9 +552,9 @@ export const insights: InsightArticle[] = [
         ],
         checklist: [
           "Title check against current Jamabandi (Record of Rights) and Girdawari (crop inspection register)",
-          "Mandatory 30-day public objection notice published in state newspapers and local revenue boards",
+          "Public notice and objection review conducted as prescribed under applicable conversion rules",
           "Verification of non-encumbrance and absence of pending revenue court disputes",
-          "Payment of state conversion premiums and regularisation charges into the government treasury",
+          "Deposit of applicable conversion fees and charges as assessed in the official order",
         ],
       },
       {
@@ -586,7 +562,7 @@ export const insights: InsightArticle[] = [
         heading: "3. Layout Sanction, Open Spaces & Infrastructure Standards",
         paragraphs: [
           "Upon formal acceptance of the surrender under Section 90-A, the planning authority examines the layout scheme submitted by the developer. The layout must comply strictly with state town planning standards, allocating minimum sector road widths (typically 40ft, 60ft, or 80ft) and mandatory reservations for parks, commercial conveniences, and public utilities.",
-          "In verified developments such as [Neelkanth Nagar](/properties/neelkanth-nagar), internal sector roads and service alignments are demarcated in full conformity with the sanctioned 90-A scheme map, ensuring hassle-free municipal approvals and independent utility connections.",
+          "Before paying an advance, verify internal road widths and utility alignments against the approved layout map held by the developer and relevant authority; you can also review active Rajasthan listings such as [Neelkanth Nagar](/properties/neelkanth-nagar).",
         ],
       },
       {
@@ -629,15 +605,9 @@ export const insights: InsightArticle[] = [
     category: "Legal & Documentation",
     tags: ["JDA Patta", "Jaipur Real Estate", "Patta Verification", "Property Due Diligence", "Jaipur Development Authority", "Land Registry"],
     author: {
-      name: "Ratiwal Editorial Research Team",
+      name: "Ratiwal Dream Estates Editorial Team",
       role: "Land Advisory & Due Diligence Desk",
       bio: "Senior research analysts and statutory planning specialists focusing on plotted land corridors across Rajasthan and Maharashtra.",
-    },
-    reviewer: {
-      name: "Advocate R. Sharma",
-      role: "High Court Revenue & Property Title Counsel",
-      reviewType: "legal",
-      reviewedAt: "2026-09-12",
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-10",

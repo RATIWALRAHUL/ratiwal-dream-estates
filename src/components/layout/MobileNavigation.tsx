@@ -9,16 +9,17 @@ import { siteConfig } from "@/config/site";
 import { navigationConfig } from "@/config/navigation";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
-import { useLocations } from "@/lib/hooks/useLocations";
+import { useLocations, type PublicLocation } from "@/lib/hooks/useLocations";
 
 interface MobileNavigationProps {
   isOpen: boolean;
   onClose: () => void;
+  initialLocations?: PublicLocation[];
 }
 
-export default function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
+export default function MobileNavigation({ isOpen, onClose, initialLocations }: MobileNavigationProps) {
   const pathname = usePathname();
-  const { locations: dbLocations } = useLocations();
+  const { locations: dbLocations } = useLocations(initialLocations);
   const [isLocationsExpanded, setIsLocationsExpanded] = useState(false);
 
   // Auto-close on route transition

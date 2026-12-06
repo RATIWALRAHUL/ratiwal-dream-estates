@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { RotateCcw } from "lucide-react";
 
 interface LocationFiltersProps {
@@ -10,6 +10,7 @@ interface LocationFiltersProps {
   stateOptions: Array<{ label: string; value: string; count: number }>;
   typeOptions: Array<{ label: string; value: string }>;
   totalCount: number;
+  onFilterChange: (state: string, type: string) => void;
 }
 
 export function LocationFilters({
@@ -18,38 +19,21 @@ export function LocationFilters({
   stateOptions,
   typeOptions,
   totalCount,
+  onFilterChange,
 }: LocationFiltersProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
-  const handleStateChange = (state: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (state === "all") {
-      params.delete("state");
-    } else {
-      params.set("state", state);
-    }
+  const updateUrlAndState = (nextState: string, nextType: string) => {
+    onFilterChange(nextState, nextType);
+    const params = new URLSearchParams();
+    if (nextState !== "all") params.set("state", nextState);
+    if (nextType !== "all") params.set("type", nextType);
+    const qs = params.toString();
     startTransition(() => {
-      router.replace(`/locations?${params.toString()}#location-directory`, { scroll: false });
-    });
-  };
-
-  const handleTypeChange = (type: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (type === "all") {
-      params.delete("type");
-    } else {
-      params.set("type", type);
-    }
-    startTransition(() => {
-      router.replace(`/locations?${params.toString()}#location-directory`, { scroll: false });
-    });
-  };
-
-  const handleReset = () => {
-    startTransition(() => {
-      router.replace("/locations#location-directory", { scroll: false });
+      router.replace(qs ? `/locations?${qs}#location-directory` : "/locations#location-directory", {
+        scroll: false,
+      });
     });
   };
 
@@ -61,9 +45,7 @@ export function LocationFilters({
       aria-label="Location Directory Filters"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        {/* Left Side: Filter Groups */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-6 flex-wrap">
-          {/* State / Region Filter */}
           <div>
             <span className="text-[11px] font-bold text-[#667d8f] uppercase tracking-wider block mb-2">
               Region / State:
@@ -71,7 +53,7 @@ export function LocationFilters({
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by state">
               <button
                 type="button"
-                onClick={() => handleStateChange("all")}
+                onClick={() => updateUrlAndState("all", activeType)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                   activeState === "all"
                     ? "bg-[#031C2B] text-white shadow-sm"
@@ -86,7 +68,7 @@ export function LocationFilters({
                 <button
                   key={opt.value}
                   type="button"
-                  onClick={() => handleStateChange(opt.value)}
+                  onClick={() => updateUrlAndState(opt.value, activeType)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                     activeState.toLowerCase() === opt.value.toLowerCase()
                       ? "bg-[#031C2B] text-white shadow-sm"
@@ -100,7 +82,6 @@ export function LocationFilters({
             </div>
           </div>
 
-          {/* Property Category Filter */}
           <div>
             <span className="text-[11px] font-bold text-[#667d8f] uppercase tracking-wider block mb-2">
               Property Focus:
@@ -108,7 +89,7 @@ export function LocationFilters({
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by property category">
               <button
                 type="button"
-                onClick={() => handleTypeChange("all")}
+                onClick={() => updateUrlAndState(activeState, "all")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                   activeType === "all"
                     ? "bg-[#0784C8] text-white shadow-sm"
@@ -123,7 +104,7 @@ export function LocationFilters({
                 <button
                   key={opt.value}
                   type="button"
-                  onClick={() => handleTypeChange(opt.value)}
+                  onClick={() => updateUrlAndState(activeState, opt.value)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                     activeType.toLowerCase() === opt.value.toLowerCase()
                       ? "bg-[#0784C8] text-white shadow-sm"
@@ -138,12 +119,11 @@ export function LocationFilters({
           </div>
         </div>
 
-        {/* Right Side: Reset Action & Status */}
         <div className="flex items-center justify-between sm:justify-end gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-[rgba(7,26,40,0.06)]">
           {hasActiveFilters && (
             <button
               type="button"
-              onClick={handleReset}
+              onClick={() => updateUrlAndState("all", "all")}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e04865] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e04865] rounded-sm"
               aria-label="Reset all filters"
             >

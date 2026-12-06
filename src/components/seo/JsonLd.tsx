@@ -45,7 +45,8 @@ export function getRealEstateAgentSchema() {
     "@id": `${baseUrl}/#organization`,
     name: siteConfig.name,
     url: baseUrl,
-    logo: `${baseUrl}/images/brand/logo.png`,
+    // Current header logo (square PNG made by scripts/generate-icons.ts). Google reads the site logo from here.
+    logo: `${baseUrl}/images/brand/ratiwal-logo-square.png`,
     image: `${baseUrl}/images/brand/og-image.jpg`,
     description: siteConfig.tagline,
     telephone: siteConfig.contact.phone,

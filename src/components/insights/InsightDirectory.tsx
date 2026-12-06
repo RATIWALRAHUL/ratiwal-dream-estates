@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BookOpen, RotateCcw } from "lucide-react";
@@ -12,19 +12,32 @@ interface InsightDirectoryProps {
   articles: InsightArticle[];
 }
 
-export function InsightDirectory({ articles }: InsightDirectoryProps) {
+function InsightQuerySync({
+  onSync,
+}: {
+  onSync: (category: string, search: string) => void;
+}) {
   const searchParams = useSearchParams();
-  const activeCategory = searchParams.get("category") || "all";
-  const activeSearch = searchParams.get("q") || "";
+  const cat = searchParams.get("category") || "all";
+  const q = searchParams.get("q") || "";
 
-  // Derive unique categories from real data
+  useEffect(() => {
+    onSync(cat, q);
+  }, [cat, q, onSync]);
+
+  return null;
+}
+
+export function InsightDirectory({ articles }: InsightDirectoryProps) {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeSearch, setActiveSearch] = useState("");
+
   const categories = useMemo(() => {
     const set = new Set<string>();
     articles.forEach((a) => set.add(a.category));
     return Array.from(set);
   }, [articles]);
 
-  // Filter articles based on category and search query
   const filteredArticles = useMemo(() => {
     return articles.filter((article) => {
       const matchCategory =
@@ -42,10 +55,21 @@ export function InsightDirectory({ articles }: InsightDirectoryProps) {
     });
   }, [articles, activeCategory, activeSearch]);
 
+  const handleSync = useMemo(
+    () => (category: string, search: string) => {
+      setActiveCategory(category);
+      setActiveSearch(search);
+    },
+    []
+  );
+
   return (
     <section id="insights-directory" className="py-16 md:py-24 bg-[#F5F1E9] border-b border-[rgba(7,26,40,0.08)]" aria-labelledby="directory-heading">
+      <Suspense fallback={null}>
+        <InsightQuerySync onSync={handleSync} />
+      </Suspense>
+
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
-        {/* Section Header */}
         <div className="max-w-[720px] mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
@@ -62,15 +86,14 @@ export function InsightDirectory({ articles }: InsightDirectoryProps) {
           </p>
         </div>
 
-        {/* Filters and Search */}
         <InsightFilters
           activeCategory={activeCategory}
           activeSearch={activeSearch}
           categories={categories}
           totalCount={filteredArticles.length}
+          onFilterChange={handleSync}
         />
 
-        {/* Directory Grid */}
         {filteredArticles.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredArticles.map((article, idx) => (
@@ -82,7 +105,6 @@ export function InsightDirectory({ articles }: InsightDirectoryProps) {
             ))}
           </div>
         ) : (
-          /* Empty State */
           <div className="text-center py-16 px-6 rounded-2xl bg-white border border-[rgba(7,26,40,0.08)] max-w-[620px] mx-auto">
             <BookOpen className="w-10 h-10 text-[#0784C8] mx-auto mb-4" aria-hidden="true" />
             <h3 className="font-heading text-2xl text-[#031C2B] font-normal mb-2">
@@ -93,6 +115,7 @@ export function InsightDirectory({ articles }: InsightDirectoryProps) {
             </p>
             <Link
               href="/insights#insights-directory"
+              onClick={() => handleSync("all", "")}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#031C2B] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#082B3B] transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />

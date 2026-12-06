@@ -7,69 +7,55 @@ export const revalidate = 86400;
 export async function GET() {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
 
-  const mcpCard = {
+  const discoveryCard = {
     $schema: "https://modelcontextprotocol.io/schema/server.json",
-    name: "ratiwal-dream-estates-mcp",
-    title: `${siteConfig.name} Knowledge Server`,
-    description: "Official Model Context Protocol (MCP) server card for Ratiwal Dream Estates property search and micro-market intelligence.",
+    name: "ratiwal-dream-estates-knowledge",
+    title: `${siteConfig.name} Knowledge Discovery Card`,
+    description:
+      "Read-only knowledge discovery metadata for Ratiwal Dream Estates public Markdown resources. This site does not expose an interactive MCP RPC or SSE endpoint.",
     version: "1.0.0",
-    status: "available",
+    status: "metadata-only",
+    interactiveMcpServer: false,
     provider: {
       name: siteConfig.name,
       url: baseUrl,
       contact: siteConfig.contact.email,
     },
-    protocols: {
-      mcp: "2024-11-05",
-    },
-    transports: [
-      {
-        type: "http-sse",
-        status: "read-only-content-negotiation",
-        endpoint: `${baseUrl}/llms-full.txt`,
-      },
-    ],
     resources: [
       {
         uri: "properties://catalog",
-        name: "Verified Plotted Land Catalog",
-        description: "List of all active, published clear-title residential and commercial plotted developments.",
+        name: "Published Properties Catalog",
+        description: "Markdown catalog of active published plotted listings.",
         mimeType: "text/markdown",
         url: `${baseUrl}/properties`,
       },
       {
         uri: "locations://guides",
-        name: "Micro-Market Corridor Reports",
-        description: "High-growth corridors and investment reports across Jaipur.",
+        name: "Location Market Guides",
+        description: "Covered locations, infrastructure context, and buyer due-diligence guides.",
         mimeType: "text/markdown",
         url: `${baseUrl}/locations`,
       },
       {
-        uri: "llms://knowledge-base",
-        name: "Machine-Readable Knowledge Base",
-        description: "Curated LLM summary and full knowledge catalog.",
+        uri: "insights://articles",
+        name: "Property Due-Diligence & Legal Insights",
+        description: "Guides on Section 90-A conversion, JDA patta verification, RERA, and revenue records.",
         mimeType: "text/markdown",
-        url: `${baseUrl}/llms.txt`,
+        url: `${baseUrl}/insights`,
       },
-    ],
-    tools: [
       {
-        name: "search_properties",
-        description: "Discover verified plots based on location, budget, and area specifications.",
-        inputSchema: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "Target corridor (e.g., Ajmer Road, Jagatpura, Sirsi Road)" },
-            budgetMaxPaise: { type: "number", description: "Maximum budget in Indian Paise (e.g. 500000000 for 50 Lakhs)" },
-          },
-        },
+        uri: "llms://knowledge-base",
+        name: "Complete Markdown Knowledge Base",
+        description: "Machine-readable knowledge summary and full catalog.",
+        mimeType: "text/markdown",
+        url: `${baseUrl}/llms-full.txt`,
       },
     ],
     termsOfService: `${baseUrl}/terms-of-service`,
     privacyPolicy: `${baseUrl}/privacy-policy`,
   };
 
-  return NextResponse.json(mcpCard, {
+  return NextResponse.json(discoveryCard, {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",

@@ -12,6 +12,9 @@
  *   src/app/icon.png       512x512
  *   src/app/apple-icon.png 180x180 (opaque white, required by iOS)
  *   public/icon-192.png, public/icon-512.png (web app manifest)
+ *   public/images/brand/ratiwal-logo-square.png 1024x1024: the FULL current logo (symbol + wordmark) on
+ *   white, used for Organization/publisher `logo` in JSON-LD and as the homepage sitemap image.
+ *   (Google reads the site logo from structured data; Search Console has no logo upload.)
  */
 import sharp from "sharp";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -61,6 +64,15 @@ function ico(images: { size: number; png: Buffer }[]): Buffer {
   return Buffer.concat([header, ...entries, ...images.map((i) => i.png)]);
 }
 
+/** Full current header logo (symbol + wordmark), rasterised, centred on a white square. */
+async function squareLogo(): Promise<Buffer> {
+  const logo = await sharp(readFileSync(LOGO_SVG), { density: 600 }).resize({ width: 900 }).png().toBuffer();
+  return sharp({ create: { width: 1024, height: 1024, channels: 4, background: WHITE } })
+    .composite([{ input: logo, gravity: "center" }])
+    .png()
+    .toBuffer();
+}
+
 (async () => {
   const large = await symbol(6); // slightly heavier than the 4.5 in the logo, reads better as an app icon
   const small = await symbol(11); // thick strokes so the thin lines survive at 16-48 px
@@ -71,6 +83,7 @@ function ico(images: { size: number; png: Buffer }[]): Buffer {
   out("src/app/apple-icon.png", await square(large, 180, 0.82, true));
   out("public/icon-192.png", await square(large, 192, 0.82));
   out("public/icon-512.png", await square(large, 512, 0.82));
+  out("public/images/brand/ratiwal-logo-square.png", await squareLogo());
   out("src/app/favicon.ico", ico([
     { size: 16, png: await square(small, 16, 0.94) },
     { size: 32, png: await square(small, 32, 0.92) },

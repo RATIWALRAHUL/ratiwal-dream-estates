@@ -3,24 +3,39 @@ import { MarkdownGenerator } from "@/lib/markdown/markdown-generator";
 
 export async function GET(req: NextRequest) {
   const targetPath = req.nextUrl.searchParams.get("path") || "/";
+  const cleanPath = targetPath === "/" ? "/" : targetPath.replace(/\/+$/, "");
 
   let mdContent: string | null = null;
 
-  if (targetPath === "/" || targetPath === "") {
+  if (cleanPath === "/") {
     mdContent = await MarkdownGenerator.getHomepageMarkdown();
-  } else if (targetPath === "/properties" || targetPath === "/properties/") {
+  } else if (cleanPath === "/properties") {
     mdContent = await MarkdownGenerator.getPropertiesCatalogMarkdown();
-  } else if (targetPath.startsWith("/properties/")) {
-    const slug = targetPath.replace("/properties/", "").replace(/\/$/, "");
+  } else if (cleanPath.startsWith("/properties/")) {
+    const slug = cleanPath.replace("/properties/", "");
     mdContent = await MarkdownGenerator.getPropertyDetailMarkdown(slug);
-  } else if (targetPath === "/locations" || targetPath === "/locations/") {
+  } else if (cleanPath === "/locations") {
     mdContent = await MarkdownGenerator.getLocationsCatalogMarkdown();
-  } else if (targetPath.startsWith("/locations/")) {
-    const slug = targetPath.replace("/locations/", "").replace(/\/$/, "");
+  } else if (cleanPath.startsWith("/locations/")) {
+    const slug = cleanPath.replace("/locations/", "");
     mdContent = await MarkdownGenerator.getLocationDetailMarkdown(slug);
-  } else if (targetPath === "/about" || targetPath === "/why-choose-us" || targetPath === "/investment") {
+  } else if (cleanPath === "/insights") {
+    mdContent = await MarkdownGenerator.getInsightsCatalogMarkdown();
+  } else if (cleanPath.startsWith("/insights/")) {
+    const slug = cleanPath.replace("/insights/", "");
+    mdContent = await MarkdownGenerator.getInsightDetailMarkdown(slug);
+  } else if (cleanPath === "/testimonials") {
+    mdContent = await MarkdownGenerator.getTestimonialsCatalogMarkdown();
+  } else if (cleanPath.startsWith("/testimonials/")) {
+    const slug = cleanPath.replace("/testimonials/", "");
+    mdContent = await MarkdownGenerator.getCaseStudyMarkdown(slug);
+  } else if (cleanPath === "/about") {
     mdContent = await MarkdownGenerator.getAboutMarkdown();
-  } else if (targetPath === "/contact") {
+  } else if (cleanPath === "/why-choose-us") {
+    mdContent = await MarkdownGenerator.getWhyChooseUsMarkdown();
+  } else if (cleanPath === "/investment") {
+    mdContent = await MarkdownGenerator.getInvestmentMarkdown();
+  } else if (cleanPath === "/contact") {
     mdContent = await MarkdownGenerator.getContactMarkdown();
   }
 

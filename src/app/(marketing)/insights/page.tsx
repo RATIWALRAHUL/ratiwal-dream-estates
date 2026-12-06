@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { getMetadata } from "@/lib/seo";
 import { getAllApprovedArticles, getFeaturedArticle } from "@/data/insights";
 import { getAllApprovedResources } from "@/data/resources";
@@ -93,9 +92,7 @@ export default async function InsightsPage() {
       <FeaturedInsight article={featuredArticle} />
 
       {/* 3. Article Directory & Filters (Wrapped in Suspense for useSearchParams) */}
-      <Suspense fallback={<div className="py-24 text-center">Loading property research journal...</div>}>
-        <InsightDirectory articles={approvedArticles} />
-      </Suspense>
+      <InsightDirectory articles={approvedArticles} />
 
       {/* 4. Guided Content Paths */}
       <GuidedContentPaths />

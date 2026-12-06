@@ -25,9 +25,9 @@ export function buildRealEstateAgentSchema() {
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
-      url: `${siteConfig.url}/images/brand/logo.jpg`,
-      width: 512,
-      height: 512,
+      url: `${siteConfig.url}/images/brand/ratiwal-logo-square.png`,
+      width: 1024,
+      height: 1024,
     },
     image: `${siteConfig.url}/images/about/office-consultation.jpg`,
     description:

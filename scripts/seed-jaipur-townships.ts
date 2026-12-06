@@ -594,7 +594,7 @@ async function main() {
             sortOrder: imgIdx,
             isPrimary: !!imgSpec.isPrimary,
             uploadedBy: "SYSTEM_SEED",
-            uploadedByEmail: "admin@dreamestate.in",
+            uploadedByEmail: "sureshkumawat6917@gmail.com",
             uploadedAt: new Date(),
             verifiedAt: new Date(),
           },
@@ -623,7 +623,7 @@ async function main() {
 
     // Step C: Set Full Property Attributes
     const heroMedia = mediaItems.find((m) => m.isPrimary) || mediaItems[0];
-    const canonicalUrl = `https://dreamestate.in/properties/${township.slug}`;
+    const canonicalUrl = `https://www.ratiwaldreamestates.com/properties/${township.slug}`;
     const seoTitle = `${township.title} ${township.locality} Jaipur | Approved Plots | DreamEstate`;
     const seoDesc = `Explore ${township.title} in ${township.locality}, Jaipur. Approved by ${township.approvalAuthority} (RERA: ${township.reraNumber}). Plots from 100 to 200 Sq. Yds with modern amenities, wide roads, and verified registry.`;
 

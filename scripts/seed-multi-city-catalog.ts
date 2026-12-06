@@ -103,7 +103,7 @@ const MULTI_CITY_PROJECTS: ProjectDefinition[] = [
     shortDescription: "Nagar Palika and RERA-approved premium plotted township in Chaksu, Jaipur on Phagi State Highway, offering immediate registry, 40-foot wide roads, and ready infrastructure.",
     fullDescription: `Neelkanth Nagar is a prestigious residential plotted development by Riyasat Infra Developers, located strategically in the high-growth corridor of Chaksu, Jaipur. Approved by the Nagar Palika and registered under Rajasthan RERA (RAJ/P/2026/5056), this gated community delivers an ideal blend of peaceful community living and rapid capital appreciation.
 
-The township features meticulously planned residential plot sizes ranging from 100 Sq. Yds to 250 Sq. Yds (source advertised range 111–1,000 Sq. Yards), accessed via 30-foot and 40-foot wide interlocking paver roads. Complete with underground water connection lines, dedicated electricity transformers, designer street lighting, a modern temple, and landscaped family parks with children's play areas, Neelkanth Nagar offers immediate registry and hassle-free possession for home builders and discerning investors alike.`,
+The township features meticulously planned residential plot sizes ranging from 100 Sq. Yds to 250 Sq. Yds, accessed via 30-foot and 40-foot wide interlocking paver roads. Complete with underground water connection lines, dedicated electricity transformers, designer street lighting, a modern temple, and landscaped family parks with children's play areas, Neelkanth Nagar offers immediate registry and hassle-free possession for home builders and discerning investors alike.`,
     minimumAreaSqFt: 900, // 100 Sq Yd
     maximumAreaSqFt: 2250, // 250 Sq Yd
     highlights: [
@@ -183,7 +183,7 @@ The township features meticulously planned residential plot sizes ranging from 1
     shortDescription: "JDA and RERA-approved gated luxury township in Vatika, Jaipur with wide avenues, underground electrification, and landscaped recreational zones.",
     fullDescription: `Riyasat Paradise II represents the benchmark of plotted residential developments in South Jaipur's high-demand Vatika region. Approved by the Jaipur Development Authority (JDA) and registered under Rajasthan RERA (RAJ/P/2026/5205), this gated township is engineered for modern lifestyle living.
 
-Featuring verified plot sizes from 100 Sq. Yds up to 250 Sq. Yds (source advertised starting size 111 Sq. Yards onwards), the enclave is surrounded by blooming green avenues, underground electricity lines, and 24x7 security surveillance. Located minutes from the Jaipur Ring Road and Tonk Road, it ensures seamless commuting to industrial employment zones and top educational universities.`,
+Featuring verified plot sizes from 100 Sq. Yds up to 250 Sq. Yds, the enclave is surrounded by blooming green avenues, underground electricity lines, and 24x7 security surveillance. Located minutes from the Jaipur Ring Road and Tonk Road, it ensures seamless commuting to industrial employment zones and top educational universities.`,
     minimumAreaSqFt: 900,
     maximumAreaSqFt: 2250,
     highlights: [
@@ -326,7 +326,7 @@ The development accommodates verified plot sizes from 100 Sq. Yds (900 Sq. Ft) u
     shortDescription: "JDA approved upscale heritage plotted development in South Jaipur featuring expansive estate plots, boulevard avenues, and landscaped gardens.",
     fullDescription: `Riyasat Heritage Extension is an exclusive plotted estate in Salagrampura–Dahar, Chaksu, engineered for homebuyers who desire larger living dimensions and grander surroundings. Approved by the Jaipur Development Authority and registered under Rajasthan RERA (RAJ/P/2026/5264), the development represents the pinnacle of luxury country living.
 
-The development offers verified plot sizes from 100 Sq. Yds up to estate parcels of 450 Sq. Yds and 500 Sq. Yds (source advertised starting requirement of 450 Sq. Yards and above for signature estates). Wide 40-ft and 60-ft internal boulevards, ornate entrance structures, manicured perimeter green belts, and robust utilities make this township an outstanding residential and investment asset.`,
+The development offers verified plot sizes from 100 Sq. Yds up to estate parcels of 450 Sq. Yds and 500 Sq. Yds. Wide 40-ft and 60-ft internal boulevards, ornate entrance structures, manicured perimeter green belts, and robust utilities make this township an outstanding residential and investment asset.`,
     minimumAreaSqFt: 900,
     maximumAreaSqFt: 4500,
     highlights: [
@@ -1013,7 +1013,7 @@ async function main() {
               sortOrder: imgIdx,
               isPrimary: !!imgSpec.isPrimary,
               uploadedBy: "SYSTEM_SEED",
-              uploadedByEmail: "admin@dreamestate.in",
+              uploadedByEmail: "sureshkumawat6917@gmail.com",
               uploadedAt: new Date(),
               verifiedAt: new Date(),
             },
@@ -1168,7 +1168,7 @@ async function main() {
     property.seo = {
       metaTitle: `${proj.title} | ${proj.propertyType === "COMMERCIAL_PLOT" ? "Commercial Development" : "Residential Plots"} in ${proj.locality}, ${cityCapitalized}`,
       metaDescription: proj.shortDescription,
-      canonicalUrl: `https://dreamestate.in/properties/${proj.slug}`,
+      canonicalUrl: `https://www.ratiwaldreamestates.com/properties/${proj.slug}`,
       ogImageUrl: heroMedia?.url || "",
       noIndex: false,
       noFollow: false,

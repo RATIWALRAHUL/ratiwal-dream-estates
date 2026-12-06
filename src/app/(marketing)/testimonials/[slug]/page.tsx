@@ -107,7 +107,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
           name: siteConfig.name,
           logo: {
             "@type": "ImageObject",
-            url: `${siteConfig.url}/images/brand/logo.jpg`,
+            url: `${siteConfig.url}/images/brand/ratiwal-logo-square.png`,
           },
         },
         datePublished: "2026-08-01",

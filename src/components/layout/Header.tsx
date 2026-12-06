@@ -9,16 +9,16 @@ import { siteConfig } from "@/config/site";
 import { navigationConfig } from "@/config/navigation";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
-import { useLocations } from "@/lib/hooks/useLocations";
+import { useLocations, type PublicLocation } from "@/lib/hooks/useLocations";
 import MobileNavigation from "./MobileNavigation";
 
-export default function Header() {
+export default function Header({ initialLocations }: { initialLocations?: PublicLocation[] } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const locationDropdownTimeout = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
-  const { locations: dbLocations } = useLocations();
+  const { locations: dbLocations } = useLocations(initialLocations);
   const closeMobileNav = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
@@ -271,7 +271,7 @@ export default function Header() {
       </header>
 
       {/* Mobile drawer panel */}
-      <MobileNavigation isOpen={isOpen} onClose={closeMobileNav} />
+      <MobileNavigation isOpen={isOpen} onClose={closeMobileNav} initialLocations={initialLocations} />
     </>
   );
 }

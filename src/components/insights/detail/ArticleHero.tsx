@@ -25,10 +25,17 @@ export function ArticleHero({ article }: ArticleHeroProps) {
           <span className="px-3 py-1 rounded-full bg-[rgba(82,189,233,0.14)] border border-[rgba(82,189,233,0.3)] text-[#52BDE9] text-xs font-bold uppercase tracking-wider">
             {article.category}
           </span>
-          <span className="px-3 py-1 rounded-full bg-[rgba(36,209,127,0.14)] border border-[rgba(36,209,127,0.3)] text-[#24D17F] text-xs font-bold flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Statutorily Reviewed
-          </span>
+          {article.reviewer ? (
+            <span className="px-3 py-1 rounded-full bg-[rgba(36,209,127,0.14)] border border-[rgba(36,209,127,0.3)] text-[#24D17F] text-xs font-bold flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Statutorily Reviewed
+            </span>
+          ) : (
+            <span className="px-3 py-1 rounded-full bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.18)] text-[#d2ecf8] text-xs font-semibold flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#52BDE9]" />
+              Due Diligence Guide
+            </span>
+          )}
         </div>
 
         {/* H1 Title */}
@@ -63,7 +70,7 @@ export function ArticleHero({ article }: ArticleHeroProps) {
             <div>
               <span className="text-[#7a93a5] block mb-1">Editorial Desk</span>
               <strong className="text-white block font-medium">Ratiwal Research</strong>
-              <span className="text-[11px] text-[#a0b6c6]">Compliance Verified</span>
+              <span className="text-[11px] text-[#a0b6c6]">Source-Cited Guide</span>
             </div>
           )}
 
@@ -77,9 +84,9 @@ export function ArticleHero({ article }: ArticleHeroProps) {
 
           {/* Last Updated */}
           <div>
-            <span className="text-[#7a93a5] block mb-1">Last Reviewed</span>
-            <strong className="text-white block font-medium font-mono">
-              {article.updatedAt || article.publishedAt}
+            <span className="text-[#7a93a5] block mb-1">Published &amp; Updated</span>
+            <strong className="text-white block font-medium font-mono text-[11px]">
+              Pub: <time dateTime={article.publishedAt}>{article.publishedAt}</time> &bull; Upd: <time dateTime={article.updatedAt || article.publishedAt}>{article.updatedAt || article.publishedAt}</time>
             </strong>
           </div>
         </div>

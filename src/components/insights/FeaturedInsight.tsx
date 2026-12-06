@@ -88,7 +88,7 @@ export function FeaturedInsight({ article }: FeaturedInsightProps) {
                 <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[rgba(3,28,43,0.9)] backdrop-blur-md border border-[rgba(255,255,255,0.14)] flex items-center justify-between text-xs text-white">
                   <span className="flex items-center gap-1.5 text-[#52BDE9]">
                     <ShieldCheck className="w-4 h-4 text-[#24D17F]" />
-                    <span>Statutorily Reviewed</span>
+                    <span>{article.reviewer ? "Statutorily Reviewed" : "Due Diligence Guide"}</span>
                   </span>
                   <span className="text-[#a0b6c6] text-[11px]">
                     Updated: {article.updatedAt || article.publishedAt}

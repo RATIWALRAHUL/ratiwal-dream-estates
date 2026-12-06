@@ -3,9 +3,12 @@ import { siteConfig } from "@/config/site";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
+import { getAllApprovedArticles } from "@/data/insights";
+import { isLocationIndexable } from "@/lib/location-indexability";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
+import { sqFtToSqYards } from "@/lib/utils/area";
+import { PROPERTY_TYPE_LABELS } from "@/lib/utils/catalog-labels";
 
-// Mongoose .lean() documents are consumed loosely here (field names differ per model).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Doc = Record<string, any>;
 
@@ -14,80 +17,104 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
 
-  // No static fallback: a database failure must be an error (500), never a smaller catalog.
   await connectToDatabase();
   const propertyList = (await Property.find(
-      { publicationStatus: "PUBLISHED", archivedAt: null },
-      { title: 1, slug: 1, headline: 1, locationName: 1, priceStartingPaise: 1, areaMinSqYd: 1, areaMaxSqYd: 1, reraNumber: 1, jdaApproved: 1, description: 1 }
-  ).lean()) as Doc[];
+    { publicationStatus: "PUBLISHED", archivedAt: null, "seo.noIndex": { $ne: true } },
+    { title: 1, slug: 1, shortDescription: 1, locality: 1, propertyType: 1, inventoryMode: 1, pricing: 1, area: 1, rera: 1, locationId: 1 }
+  )
+    .populate("locationId", "name city state")
+    .lean()) as Doc[];
   if (propertyList.length === 0) throw new Error("llms-full: 0 published properties");
 
   const locationList = (await Location.find(
-      { publicationStatus: "PUBLISHED", archivedAt: null },
-      { name: 1, slug: 1, headline: 1, description: 1, heroHighlights: 1 }
+    { publicationStatus: "PUBLISHED", archivedAt: null },
+    { name: 1, slug: 1, city: 1, state: 1, shortDescription: 1, faq: 1, microMarkets: 1, infrastructureHighlights: 1 }
   ).lean()) as Doc[];
   if (locationList.length === 0) throw new Error("llms-full: 0 published locations");
+
+  const articles = getAllApprovedArticles();
 
   let content = `# ${siteConfig.name} — Full Machine-Readable Knowledge Catalog
 
 > ${siteConfig.tagline}
-> Complete public catalog of verified plotted developments, investment locations, and buyer protection guidelines across Jaipur and growth corridors.
+> Complete public catalog of active plotted listings, covered corridors, and property due-diligence guides.
 
 ---
 
-## 1. Verified Properties & Plotted Developments
+## 1. Published Properties (${propertyList.length} Listings)
 
 `;
 
   propertyList.forEach((p, idx) => {
-    const title = p.title || p.name || "Plotted Land Development";
-    const price = p.priceStartingPaise ? formatPaiseToRupeeString(p.priceStartingPaise) : p.priceLabel || p.priceFormatted || "Contact for Pricing";
-    const area = p.areaMinSqYd ? `${p.areaMinSqYd} – ${p.areaMaxSqYd || p.areaMinSqYd} Sq. Yds` : p.plotSizes ? p.plotSizes.join(", ") : p.plotSizeRange || "Available in Multiple Sizes";
-    
+    const title = p.title || "Plotted Land Development";
+    const price =
+      p.pricing?.priceVisibility === "PUBLIC" && p.pricing?.startingPricePaise
+        ? `Starting from ${formatPaiseToRupeeString(p.pricing.startingPricePaise)}`
+        : "Price on Request";
+    const areaText =
+      p.area?.minimumAreaSqFt && p.area?.maximumAreaSqFt
+        ? p.inventoryMode === "COMMERCIAL_INVENTORY" || p.propertyType === "COMMERCIAL_PLOT"
+          ? `${p.area.minimumAreaSqFt}–${p.area.maximumAreaSqFt} Sq. Ft`
+          : `${sqFtToSqYards(p.area.minimumAreaSqFt)}–${sqFtToSqYards(p.area.maximumAreaSqFt)} Sq. Yds`
+        : "Details on property page";
+    const loc = [p.locality, p.locationId?.city, p.locationId?.state].filter(Boolean).join(", ");
+    const pType = PROPERTY_TYPE_LABELS[p.propertyType as keyof typeof PROPERTY_TYPE_LABELS] || p.propertyType || "Plot";
+    const reraLine = p.rera?.applicable && p.rera?.registrationNumber
+      ? `RERA Registered: ${p.rera.registrationNumber}`
+      : "RERA details not yet listed";
+
     content += `### ${idx + 1}. ${title}
 - **URL:** ${baseUrl}/properties/${p.slug}
-- **Location / Corridor:** ${p.locationName || p.location || "Jaipur Corridor"}
-- **Pricing:** Starting at ${price}
-- **Plot Dimensions:** ${area}
-- **Compliance Status:** ${p.jdaApproved || p.highlights?.some((h: string) => h.includes("JDA")) ? "JDA Approved & Clear Title" : "RERA Verified Diligence"} ${p.reraNumber ? `(RERA: ${p.reraNumber})` : ""}
-- **Summary:** ${p.headline || p.shortDescription || p.description || "Verified plotted land development with high capital appreciation potential."}
+- **Type:** ${pType}
+- **Location:** ${loc || "India"}
+- **Pricing:** ${price}
+- **Area Range:** ${areaText}
+- **Registration:** ${reraLine}
+- **Summary:** ${p.shortDescription || "Residential or commercial plotted listing."}
 
 `;
   });
 
   content += `---
 
-## 2. Micro-Market Locations & Corridor Intelligence
+## 2. Location Guides
 
 `;
 
-  locationList.forEach((l, idx) => {
-    content += `### ${idx + 1}. ${l.name}
+  locationList
+    .filter((l) => isLocationIndexable(l))
+    .forEach((l, idx) => {
+      content += `### ${idx + 1}. ${l.name}${l.state ? ` (${l.state})` : ""}
 - **URL:** ${baseUrl}/locations/${l.slug}
-- **Overview:** ${l.headline || l.description || "Prime investment corridor in Jaipur with major infrastructure connectivity."}
+- **Overview:** ${l.shortDescription || `Property market and due-diligence guide for ${l.name}.`}
+
+`;
+    });
+
+  content += `---
+
+## 3. Property Due-Diligence & Legal Insights (${articles.length} Guides)
+
+`;
+
+  articles.forEach((a, idx) => {
+    content += `### ${idx + 1}. ${a.title}
+- **URL:** ${baseUrl}/insights/${a.slug}
+- **Category:** ${a.category}
+- **Updated:** ${a.updatedAt || a.publishedAt}
+- **Summary:** ${a.excerpt}
 
 `;
   });
 
   content += `---
 
-## 3. Core Buyer Protection Framework (7 Pillars)
-1. **Title Diligence:** 30-year revenue search & non-encumbrance certificate verification.
-2. **JDA & RERA Approval Certification:** Strict verification of approved layout plans and government sanctions.
-3. **Physical Boundary Demarcation:** GPS-tagged boundary pillars and clear access road measurements.
-4. **Transparent Registry Process:** Transparent government registry assistance with complete stamp duty clarity.
-5. **Zero Hidden Charges:** Transparent pricing with clear demarcation of PLC, development fees, and registry costs.
-6. **Infrastructure Audit:** Underground electrification, sewage trunk lines, and borewell water availability checks.
-7. **Post-Acquisition Advisory:** Boundary fencing coordination, registry mutation, and periodic site inspection support.
-
----
-
-## 4. Contact & Consultation
-- **Customer Care & Inquiries:** ${siteConfig.contact.phone} / ${siteConfig.contact.email}
+## 4. Contact & Bot Policy
+- **Advisor:** ${siteConfig.agent.legalName} (RERA Reg: ${siteConfig.agent.reraNo})
+- **Phone / WhatsApp:** ${siteConfig.contact.phone} | **Email:** ${siteConfig.contact.email}
 - **Consultation Form:** ${baseUrl}/contact
 - **Sitemap:** ${baseUrl}/sitemap.xml
-- **API Catalog:** ${baseUrl}/.well-known/api-catalog
-- **AI Policy:** Search Indexing = YES | User Answers = YES | Training Without Agreement = NO
+- **AI Policy:** Search & User-Triggered Retrieval = YES | AI Model Pre-Training Crawlers = NO
 `;
 
   return new NextResponse(content, {

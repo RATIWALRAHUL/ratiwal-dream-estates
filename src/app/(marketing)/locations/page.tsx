@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { getMetadata } from "@/lib/seo";
 import { getAllLocations } from "@/lib/data/locations";
 import { getAllProperties } from "@/lib/data/properties";
@@ -87,9 +86,7 @@ export default async function LocationsPage() {
       {/* 3. Location Directory with Verified Filter State */}
       {/* useSearchParams() inside needs its own Suspense boundary; without it the whole
           page falls back to client rendering and crawlers see only the loading state. */}
-      <Suspense fallback={null}>
-        <LocationDirectory locations={locations} properties={properties} />
-      </Suspense>
+      <LocationDirectory locations={locations} properties={properties} />
 
       {/* 4. Strategic Micro-Market Context Preview */}
       <MicroMarketPreview locations={locations} />

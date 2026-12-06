@@ -29,6 +29,7 @@ interface MetadataInput {
   omitRobots?: boolean;
   /** Open Graph type. Defaults to "website". */
   ogType?: "website" | "article";
+  author?: string;
   /** ISO dates, only used when ogType is "article". */
   publishedTime?: string;
   modifiedTime?: string;
@@ -60,6 +61,7 @@ export function getMetadata({
   omitCanonical = false,
   omitRobots = false,
   ogType = "website",
+  author,
   publishedTime,
   modifiedTime,
 }: MetadataInput = {}): Metadata {
@@ -85,7 +87,7 @@ export function getMetadata({
     title: pageTitle,
     description: pageDescription,
     applicationName: siteConfig.name,
-    authors: [{ name: "Ratiwal Dream Estates Editorial Desk", url: siteConfig.url }],
+    authors: [{ name: author || "Ratiwal Dream Estates Editorial Team", url: siteConfig.url }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
     formatDetection: {

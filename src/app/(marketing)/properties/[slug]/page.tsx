@@ -9,6 +9,7 @@ import { PropertyDetailPageClient } from "@/components/property/detail/PropertyD
 import { siteConfig } from "@/config/site";
 import { buildPropertyFaqs } from "@/lib/property-faqs";
 import { getRelatedGuides } from "@/lib/related-guides";
+import { buildPropertyPageHeading } from "@/lib/property-title";
 
 export const revalidate = 120;
 // dynamicParams = true so a property published AFTER the build is reachable without a redeploy.
@@ -42,23 +43,7 @@ export async function generateMetadata({ params }: PropertyDetailPageProps) {
     .filter((part, i, all) => part && all.findIndex((x) => x?.toLowerCase() === part.toLowerCase()) === i)
     .join(", ");
 
-  // Title: "[Name] Plots in [Locality], [City]" trimmed to fit 60 chars with the brand suffix.
-  // Non-plot types keep "[Name] in [City]". Avoid "One Kishangarh in Kishangarh".
-  const nameHasCity = property.city
-    ? property.name.toLowerCase().includes(property.city.toLowerCase())
-    : true;
-  const maxTitle = 60 - ` | ${siteConfig.name}`.length;
-  const titleCandidates = isPlot
-    ? [
-        `${property.name} Plots in ${place}`,
-        `${property.name} Plots in ${property.location}`,
-        `${property.name} Plots, ${property.location}`,
-        `${property.name} Plots in ${property.city}`,
-        `${property.name} Plots`,
-      ]
-    : [nameHasCity ? `${property.name} — ${property.propertyType}` : `${property.name} in ${property.city}`];
-  const title =
-    titleCandidates.find((t) => t && t.length <= maxTitle) ?? titleCandidates[titleCandidates.length - 1];
+  const { title, absoluteTitle } = buildPropertyPageHeading(property);
 
   const sizes = describePlotSizeRange(property.plotSizes);
   const kind = pluralizePropertyType(property.propertyType);
@@ -78,8 +63,8 @@ export async function generateMetadata({ params }: PropertyDetailPageProps) {
     descCandidates.find((d) => d.length >= 140 && d.length <= 160) ?? pickFittingText(descCandidates);
 
   return getMetadata({
-    title: property.seoTitleExact || title,
-    absoluteTitle: Boolean(property.seoTitleExact),
+    title,
+    absoluteTitle,
     description,
     slug: `/properties/${property.slug}`,
     image: primaryImage,
