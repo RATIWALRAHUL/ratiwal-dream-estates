@@ -68,11 +68,10 @@ export function PropertyFAQ({ property }: PropertyFAQProps) {
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-[#4a6171] leading-relaxed border-t border-[rgba(7,26,40,0.04)] animate-fadeIn">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
+                {/* Always rendered (hidden when closed) so the answer is in the page HTML for crawlers and AI bots. */}
+                <div hidden={!isOpen} className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-[#4a6171] leading-relaxed border-t border-[rgba(7,26,40,0.04)] animate-fadeIn">
+                  <p>{faq.a}</p>
+                </div>
               </div>
             );
           })}

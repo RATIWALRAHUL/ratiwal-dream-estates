@@ -76,25 +76,24 @@ export function WhyChooseFAQ() {
                     />
                   </button>
 
-                  {isOpen && (
-                    <div
-                      id={`faq-answer-${faq.id}`}
-                      className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[rgba(7,26,40,0.06)]"
-                    >
-                      <p className="mb-2">{faq.answer}</p>
-                      {faq.relatedLink && (
-                        <div className="pt-2">
-                          <Link
-                            href={faq.relatedLink.href}
-                            className="inline-flex items-center gap-1.5 font-bold text-xs text-[var(--ratiwal-blue)] hover:text-[var(--ratiwal-blue-deep)] underline transition-colors"
-                          >
-                            <span>{faq.relatedLink.label}</span>
-                            <span>→</span>
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  {/* Always rendered (hidden when closed) so the answer is in the page HTML for crawlers and AI bots. */}
+                  <div hidden={!isOpen}
+                    id={`faq-answer-${faq.id}`}
+                    className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[rgba(7,26,40,0.06)]"
+                  >
+                    <p className="mb-2">{faq.answer}</p>
+                    {faq.relatedLink && (
+                      <div className="pt-2">
+                        <Link
+                          href={faq.relatedLink.href}
+                          className="inline-flex items-center gap-1.5 font-bold text-xs text-[var(--ratiwal-blue)] hover:text-[var(--ratiwal-blue-deep)] underline transition-colors"
+                        >
+                          <span>{faq.relatedLink.label}</span>
+                          <span>→</span>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </Reveal>
             );

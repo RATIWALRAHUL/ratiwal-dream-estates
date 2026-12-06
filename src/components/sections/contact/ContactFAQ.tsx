@@ -79,11 +79,10 @@ export function ContactFAQ() {
                     />
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[rgba(7,26,40,0.04)] pt-3 animate-fadeIn">
-                      <p>{faq.a}</p>
-                    </div>
-                  )}
+                  {/* Always rendered (hidden when closed) so the answer is in the page HTML for crawlers and AI bots. */}
+                  <div hidden={!isOpen} className="px-5 sm:px-6 pb-5 sm:pb-6 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[rgba(7,26,40,0.04)] pt-3 animate-fadeIn">
+                    <p>{faq.a}</p>
+                  </div>
                 </div>
               </Reveal>
             );

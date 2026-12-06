@@ -97,16 +97,15 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={regionId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-xs sm:text-sm text-[#52657A] leading-relaxed border-t border-[rgba(7,26,40,0.04)] animate-in fade-in duration-200"
-                  >
-                    <p>{item.answer}</p>
-                  </div>
-                )}
+                {/* Always rendered (hidden when closed) so the answer is in the page HTML for crawlers and AI bots. */}
+                <div hidden={!isOpen}
+                  id={regionId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-xs sm:text-sm text-[#52657A] leading-relaxed border-t border-[rgba(7,26,40,0.04)] animate-in fade-in duration-200"
+                >
+                  <p>{item.answer}</p>
+                </div>
               </div>
             );
           })}

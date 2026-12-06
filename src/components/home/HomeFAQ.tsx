@@ -168,16 +168,15 @@ export function HomeFAQ() {
                         </span>
                       </button>
 
-                      {isOpen && (
-                        <div
-                          id={regionId}
-                          role="region"
-                          aria-labelledby={buttonId}
-                          className="px-5 pb-5 text-[.9rem] leading-[1.7] text-[#425466] animate-in fade-in duration-200"
-                        >
-                          <p>{faq.answer}</p>
-                        </div>
-                      )}
+                      {/* Always rendered (hidden when closed) so the answer is in the page HTML for crawlers and AI bots. */}
+                      <div hidden={!isOpen}
+                        id={regionId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className="px-5 pb-5 text-[.9rem] leading-[1.7] text-[#425466] animate-in fade-in duration-200"
+                      >
+                        <p>{faq.answer}</p>
+                      </div>
                     </div>
                   );
                 })}
