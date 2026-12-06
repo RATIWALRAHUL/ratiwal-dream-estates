@@ -60,8 +60,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const orgSchema = getRealEstateAgentSchema();
-  const websiteSchema = getWebSiteSchema();
+  // One sitewide JSON-LD block: a single @graph (the nodes already reference each other by @id)
+  // instead of two standalone objects that each repeat @context.
+  const sitewideSchema = {
+    "@context": "https://schema.org",
+    "@graph": [getRealEstateAgentSchema(), getWebSiteSchema()].map((node) => {
+      const { "@context": ctx, ...rest } = node;
+      void ctx;
+      return rest;
+    }),
+  };
 
   return (
     <html
@@ -69,7 +77,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${playfair.variable} ${alexBrush.variable} ${instrument.variable} ${jakarta.variable} ${mono.variable} h-full scroll-smooth`}
     >
       <head>
-        <JsonLd data={[orgSchema, websiteSchema]} />
+        <JsonLd data={sitewideSchema} />
       </head>
       <body className="min-h-full bg-white text-text-main flex flex-col font-body antialiased selection:bg-[#087fc3] selection:text-white">
         {children}
