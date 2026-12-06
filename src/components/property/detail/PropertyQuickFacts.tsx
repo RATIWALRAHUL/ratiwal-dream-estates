@@ -1,4 +1,4 @@
-import { Building, ShieldCheck, Ruler, Calendar, CheckCircle2, Clock } from "lucide-react";
+import { Building, ShieldCheck, Ruler, Calendar, Clock } from "lucide-react";
 import { Property } from "@/types/property";
 
 interface PropertyQuickFactsProps {
@@ -19,18 +19,15 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
       value: property.plotSizes.join(", "),
       subtext: "Standard & Corner Plots",
     },
-    {
-      icon: ShieldCheck,
-      label: "RERA registered",
-      value: property.reraInfo?.reraNumber || "Details on request",
-      subtext: "Check it on the RERA portal",
-    },
-    {
-      icon: CheckCircle2,
-      label: "Regulatory Status",
-      value: property.reraInfo?.registrationStatus || (property.status === "Available" ? "Ready for Registry" : property.status),
-      subtext: property.reraInfo ? `RERA: ${property.reraInfo.reraNumber}` : "Clear Revenue Title",
-    },
+    // Shown only when a RERA number is on record; one row, no stored "Registered & Verified" status text.
+    ...(property.reraInfo?.reraNumber
+      ? [{
+          icon: ShieldCheck,
+          label: "RERA registered",
+          value: property.reraInfo.reraNumber,
+          subtext: "Check it on the RERA portal",
+        }]
+      : []),
     {
       icon: Clock,
       label: "Possession & Registry",
