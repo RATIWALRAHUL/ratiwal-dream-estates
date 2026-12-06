@@ -78,7 +78,8 @@ export async function generateMetadata({ params }: PropertyDetailPageProps) {
     descCandidates.find((d) => d.length >= 140 && d.length <= 160) ?? pickFittingText(descCandidates);
 
   return getMetadata({
-    title,
+    title: property.seoTitleExact || title,
+    absoluteTitle: Boolean(property.seoTitleExact),
     description,
     slug: `/properties/${property.slug}`,
     image: primaryImage,

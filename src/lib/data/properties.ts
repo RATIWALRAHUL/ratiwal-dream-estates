@@ -30,6 +30,7 @@ interface PopulatedPropertyDoc {
   address?: string;
   featured: boolean;
   verificationStatus?: string;
+  seo?: { metaTitle?: string; metaTitleExact?: boolean };
   pricing: {
     priceVisibility: "PUBLIC" | "ON_REQUEST";
     startingPricePaise?: number;
@@ -210,7 +211,12 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
 
-    coordinates: location?.coordinates,
+    // An empty {} from the populated location must not count as coordinates (it made the map render at "undefined,undefined").
+    coordinates:
+      Number.isFinite(location?.coordinates?.latitude) && Number.isFinite(location?.coordinates?.longitude)
+        ? location?.coordinates
+        : undefined,
+    seoTitleExact: doc.seo?.metaTitleExact && doc.seo.metaTitle ? doc.seo.metaTitle : undefined,
     plotOptions: plotOptions.length > 0 ? plotOptions.map((p) => mapPlotOption(p, doc.pricing.priceVisibility === "PUBLIC")) : undefined,
     amenitiesList: (doc.amenities || []).map((a) => ({
       name: a.name,

@@ -205,6 +205,8 @@ export interface ISeoMetadata {
   metaDescription: string;
   canonicalUrl?: string;
   ogImageUrl?: string;
+  /** Use metaTitle as the page title exactly as written. */
+  metaTitleExact?: boolean;
   noIndex?: boolean;
   noFollow?: boolean;
 }

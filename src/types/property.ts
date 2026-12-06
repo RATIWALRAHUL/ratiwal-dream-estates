@@ -88,6 +88,8 @@ export interface Property {
   state: string; // e.g. "Rajasthan"
   /** verificationStatus === "VERIFIED". Generic trust copy ("Clear Freehold Title", "Verified Listing") is shown only when true. */
   verified: boolean;
+  /** Stored SEO title to use exactly as written (database seo.metaTitleExact). Otherwise the title is generated. */
+  seoTitleExact?: string;
   propertyType: PropertyType;
   plotSizes: string[]; // e.g. ["100 Sq. Yds", "200 Sq. Yds"]
   priceLabel: string; // e.g. "₹28.5 Lakhs Onwards"

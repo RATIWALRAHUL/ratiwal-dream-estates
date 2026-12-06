@@ -32,6 +32,11 @@ export const SeoSchema = new Schema<ISeoMetadata>(
         message: "OG Image URL must be a valid HTTP or HTTPS URL",
       },
     },
+    /** When true, the page <title> is metaTitle exactly (no generated title, no brand suffix). */
+    metaTitleExact: {
+      type: Boolean,
+      default: false,
+    },
     noIndex: {
       type: Boolean,
       default: false,
