@@ -18,10 +18,16 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
         ? `The RERA registration number shown for ${property.name} is ${property.reraInfo.reraNumber}. You can check it on the RERA portal. Ask our team for the layout plan and approval documents available for this project.`
         : `RERA registration details for ${property.name} are available on request. Ask our team for the documents available for this project.`,
     },
-    {
-      q: `Are the calculated prices and square yard rates final quotations?`,
-      a: `The prices and rates displayed (${property.priceLabel}) represent indicative base rates for available inventory. Final registration charges, stamp duty, Preferential Location Charges (PLC), and municipal fees are finalized at the time of legal agreement execution.`,
-    },
+    // A property without a public price must not answer as if a rate were displayed ("Price on Request").
+    property.publicPriceInr
+      ? {
+          q: `Are the calculated prices and square yard rates final quotations?`,
+          a: `The prices and rates displayed (${property.priceLabel}) represent indicative base rates for available inventory. Final registration charges, stamp duty, Preferential Location Charges (PLC), and municipal fees are finalized at the time of legal agreement execution.`,
+        }
+      : {
+          q: `What is the price of plots in ${property.name}?`,
+          a: `Prices are available on request. Ask our team for current rates for your preferred plot size. Registration charges, stamp duty, Preferential Location Charges (PLC) and municipal fees are finalised at the time of legal agreement execution.`,
+        },
     {
       q: `Can I schedule a physical site visit or coordinate virtual due diligence?`,
       a: `Yes. Our local land advisory team provides escorted site inspections with boundary demarcation confirmation, physical revenue map cross-referencing, and developer meetings. You can schedule a visit directly using the booking form or on WhatsApp.`,
