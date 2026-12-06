@@ -308,10 +308,12 @@ export function PropertyAreaCalculator({
                     Estimated Base Price
                   </span>
                   <div className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-white">
-                    {formatINR(estimatedBasePrice)}
+                    {safeRate > 0 ? formatINR(estimatedBasePrice) : "Price on request"}
                   </div>
                   <span className="text-[10.5px] sm:text-[11px] text-[#7a93a5]">
-                    @ ₹{safeRate.toLocaleString("en-IN")} / Sq. Yd
+                    {safeRate > 0
+                      ? `@ ₹${safeRate.toLocaleString("en-IN")} / Sq. Yd`
+                      : "Enter an indicative rate above to see an estimate"}
                   </span>
                 </div>
               </div>
