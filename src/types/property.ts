@@ -82,6 +82,8 @@ export interface Property {
   /** Starting price in INR; set ONLY when the price is publicly shown (never for "Price on Request"). Drives Offer schema. */
   publicPriceInr?: number;
   images: string[];
+  /** Descriptive alt text per image (same order as `images`), from the media record; "" when none. */
+  imageAlts?: string[];
   highlights: string[];
   connectivity: string[];
   nearbyLandmarks: string[];

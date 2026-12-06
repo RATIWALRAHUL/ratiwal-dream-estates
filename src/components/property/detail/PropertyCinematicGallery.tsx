@@ -7,10 +7,12 @@ import { PropertyLightboxModal } from "./PropertyLightboxModal";
 
 interface PropertyCinematicGalleryProps {
   images: string[];
+  /** Descriptive alt text per image from the media records; falls back to a generic label. */
+  imageAlts?: string[];
   propertyName: string;
 }
 
-export function PropertyCinematicGallery({ images, propertyName }: PropertyCinematicGalleryProps) {
+export function PropertyCinematicGallery({ images, imageAlts, propertyName }: PropertyCinematicGalleryProps) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
@@ -40,7 +42,7 @@ export function PropertyCinematicGallery({ images, propertyName }: PropertyCinem
         >
           <Image
             src={leadImage}
-            alt={`${propertyName} primary photograph`}
+            alt={imageAlts?.[0] || `${propertyName} primary photograph`}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 65vw"
@@ -69,7 +71,7 @@ export function PropertyCinematicGallery({ images, propertyName }: PropertyCinem
               >
                 <Image
                   src={img}
-                  alt={`${propertyName} gallery photograph ${idx + 2}`}
+                  alt={imageAlts?.[idx + 1] || `${propertyName} gallery photograph ${idx + 2}`}
                   fill
                   sizes="(max-width: 1024px) 50vw, 35vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -100,6 +102,7 @@ export function PropertyCinematicGallery({ images, propertyName }: PropertyCinem
       <PropertyLightboxModal
         isOpen={isLightboxOpen}
         images={validImages}
+        imageAlts={imageAlts}
         currentIndex={activePhotoIndex}
         onClose={() => setIsLightboxOpen(false)}
         onSelectIndex={(idx) => setActivePhotoIndex(idx)}

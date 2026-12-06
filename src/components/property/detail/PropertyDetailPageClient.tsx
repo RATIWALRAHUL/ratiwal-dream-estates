@@ -77,6 +77,7 @@ export function PropertyDetailPageClient({
         {/* 2. Cinematic Gallery */}
         <PropertyCinematicGallery
           images={property.images}
+          imageAlts={property.imageAlts}
           propertyName={property.name}
         />
 

@@ -7,6 +7,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 interface PropertyLightboxModalProps {
   isOpen: boolean;
   images: string[];
+  imageAlts?: string[];
   currentIndex: number;
   onClose: () => void;
   onSelectIndex: (index: number) => void;
@@ -16,6 +17,7 @@ interface PropertyLightboxModalProps {
 export function PropertyLightboxModal({
   isOpen,
   images,
+  imageAlts,
   currentIndex,
   onClose,
   onSelectIndex,
@@ -87,7 +89,7 @@ export function PropertyLightboxModal({
         <div className="relative w-full max-w-5xl h-full max-h-[75vh]">
           <Image
             src={images[currentIndex]}
-            alt={`${propertyName} — Photo ${currentIndex + 1}`}
+            alt={imageAlts?.[currentIndex] || `${propertyName} — Photo ${currentIndex + 1}`}
             fill
             sizes="(max-width: 1200px) 100vw, 1200px"
             className="object-contain"

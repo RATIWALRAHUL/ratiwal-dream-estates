@@ -50,7 +50,7 @@ interface PopulatedPropertyDoc {
     authorityName?: string;
     status: string;
   };
-  media: { url: string; sortOrder: number; isPrimary: boolean; publicationStatus: "ACTIVE" | "ARCHIVED" }[];
+  media: { url: string; altText?: string; sortOrder: number; isPrimary: boolean; publicationStatus: "ACTIVE" | "ARCHIVED" }[];
   documents?: { type: keyof typeof DOCUMENT_TYPE_LABELS; title: string; fileUrl?: string; verificationStatus: keyof typeof DOCUMENT_VERIFICATION_STATUS_LABELS }[];
   createdAt: string;
   updatedAt: string;
@@ -177,6 +177,7 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
       ? { publicPriceInr: doc.pricing.startingPricePaise / 100 }
       : {}),
     images: sortedMedia.map((m) => m.url),
+    imageAlts: sortedMedia.map((m) => m.altText?.trim() || ""),
     highlights: doc.highlights || [],
     connectivity: (doc.connectivityMilestones || []).map(
       (m) => `${m.destination} — ${m.approxTravelTime} via ${m.route}`
