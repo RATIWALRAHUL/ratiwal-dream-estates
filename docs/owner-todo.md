@@ -94,4 +94,4 @@ The location and property exist in the database as DRAFT / UNVERIFIED (404 on th
 - ☐ Meaning of CP-1 to CP-6 on the layout.
 - ☐ Written permission from Happy Group to use its branding, layout map and company video.
 - ☐ Connectivity map: not uploaded (third-party map screenshot, unconfirmed distance claims).
-- ☐ Publish: complete the items above, fix the code points listed in docs/reports (facing default, plot-size range, plots table, FAQ wording, quick-facts static text), then set the property and location to PUBLISHED with a verification date in the dashboard.
+- ☐ Publish: the page-template fixes for an unverified, non-Rajasthan listing are committed (no default facing, plot-size range, grouped plots table, trust copy only for verified listings, no Jaipur map fallback). Deploy them first, then run `npx tsx scripts/publish-happy-greenova.ts --apply --confirm-data-checked` (take offline again with `--revert --apply`). The page then shows no RERA, authority, price, availability or verification claim until the items above are confirmed.
