@@ -128,7 +128,6 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
   if (!property) {
     notFound();
   }
-  const coords = property.coordinates || { latitude: 26.8428, longitude: 75.6415 };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -145,11 +144,9 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
           addressRegion: property.state,
           addressCountry: "IN",
         },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: coords.latitude,
-          longitude: coords.longitude,
-        },
+        // No geo: the Property record stores no coordinates of its own (property.coordinates is the
+        // location/city centroid), so publishing it as the plot's position would be wrong. Add geo here
+        // once real site coordinates are stored per property (see docs/owner-todo.md).
       },
       {
         "@type": "RealEstateListing",
