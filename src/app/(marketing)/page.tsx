@@ -16,7 +16,6 @@ import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { HOME_FAQS } from "@/data/home-faqs";
 import { JsonLd, getFaqPageSchema } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/home/Reveal";
-import { CountUp } from "@/components/home/CountUp";
 import { MagneticButton } from "@/components/home/MagneticButton";
 
 // ISR: the page has no per-request data. On-demand revalidation (revalidatePath("/"))
@@ -145,12 +144,6 @@ export default async function HomePage() {
                 <i><ShieldCheck size={18} /></i>
                 <span><strong>Verified &amp; Transparent</strong><small>Every opportunity reviewed</small></span>
               </div>
-            </div>
-            <div className="metrics">
-              <span><strong><CountUp end={parseInt(firmStats.yearsExperience, 10)} suffix="+" /></strong><small>Years of<br />Experience</small></span>
-              <span><strong><CountUp end={parseInt(firmStats.familiesGuided, 10)} suffix="+" /></strong><small>Families<br />Guided</small></span>
-              <span><strong><CountUp end={500} suffix="+" /></strong><small>Verified<br />Projects</small></span>
-              <span><strong><CountUp end={100} suffix="%" /></strong><small>Transparency<br />Always</small></span>
             </div>
           </div>
         </section>

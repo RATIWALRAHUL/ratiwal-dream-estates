@@ -36,7 +36,7 @@ Current output: `Organization.sameAs` now lists the 3 confirmed profiles; `stree
 
 ## 5. Claims to confirm
 
-- ☐ **"JDA approved".** The homepage **title** no longer claims it (it is now "Verified Plots in Jaipur"), because Neelkanth Nagar's page says "Nagar Palika and RERA approved". **The hero text on the homepage still reads "Discover JDA & RERA-approved plotted developments…"** and a visible-copy change needs your say-so. Confirm JDA approval for every featured project, or tell me to soften that line.
+- ☐ **"JDA approved".** The homepage **title** no longer claims it (it is now "Ratiwal Dream Estates | Plots in Jaipur, Ajmer & Kishangarh"), because Neelkanth Nagar's page says "Nagar Palika and RERA approved". **The hero text on the homepage still reads "Discover JDA & RERA-approved plotted developments…"** and a visible-copy change needs your say-so. Confirm JDA approval for every featured project, or tell me to soften that line.
 - ☐ **Three different logos exist** (see section 7). Pick the official one.
 
 ## 6. Search Console (not connected)
@@ -65,3 +65,18 @@ Steps are in `SEO_COMBINED_REPORT.md` (section SEO_GSC_INTEGRATION_READINESS). S
 - ☐ **D5**: update the 9 `seo.canonicalUrl` placeholders and fix the two seed scripts (`SEO_COMBINED_REPORT.md`, section SEO_CANONICAL_DATABASE_CLEANUP_PLAN).
 - ☐ **D6**: placeholder uploader email `admin@dreamestate.in` on 44 media assets (needs the real email).
 - ☐ **D7**: unverified `organizationsettings.general` values.
+
+## 9. Homepage statistics (counters removed until confirmed)
+
+The homepage "metrics" strip (four animated counters) was removed because none of the numbers come from the database and they render as "0+" in the server HTML (the counter starts at 0 and animates in the browser). The values are typed into the code:
+
+| Counter | Value in code | Where |
+|---|---|---|
+| Years of Experience | 8+ | `firmStats.yearsExperience` in `src/config/site.ts` |
+| Families Guided | 250+ | `firmStats.familiesGuided` in `src/config/site.ts` |
+| Verified Projects | 500+ | typed in `src/app/(marketing)/page.tsx` (the database holds 9 properties) |
+| Transparency Always | 100% | typed in `src/app/(marketing)/page.tsx` (a slogan, not a statistic) |
+
+- ☐ Confirm each figure is true and can be defended. "500+ Verified Projects" in particular does not match the 9 listed properties.
+- ☐ The same figures still appear elsewhere and were NOT changed: the homepage marquee ("8+ Years Experience", "500+ Verified Projects", "100% Transparency Always"), the advisor section, the About page (`AboutMilestones`) and the `RealEstateAgent` schema (via `firmStats`). Decide whether they stay, are reworded, or are removed.
+- ☐ Once confirmed, move the numbers to a dashboard-editable setting and restore the strip with server-rendered final values (no 0 -> N animation for crawlers).
