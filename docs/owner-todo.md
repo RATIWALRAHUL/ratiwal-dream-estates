@@ -80,3 +80,18 @@ The homepage "metrics" strip (four animated counters) was removed because none o
 - ☐ Confirm each figure is true and can be defended. "500+ Verified Projects" in particular does not match the 9 listed properties.
 - ☐ The same figures still appear elsewhere and were NOT changed: the homepage marquee ("8+ Years Experience", "500+ Verified Projects", "100% Transparency Always"), the advisor section, the About page (`AboutMilestones`) and the `RealEstateAgent` schema (via `firmStats`). Decide whether they stay, are reworded, or are removed.
 - ☐ Once confirmed, move the numbers to a dashboard-editable setting and restore the strip with server-rendered final values (no 0 -> N animation for crawlers).
+
+## 10. Happy Greenova City, Dholera, Gujarat (created as DRAFT, not public)
+
+The location and property exist in the database as DRAFT / UNVERIFIED (404 on the site, not in listings or the sitemap). Plot sizes come from the developer's marketing layout; no price, plot status, facing or verification date was recorded.
+
+- ☐ Gujarat RERA registration number (the property shows no RERA claim until it is stored).
+- ☐ Approving authority and approval number (none is shown until you confirm).
+- ☐ Whether to publish survey numbers; real coordinates (property schema has no geo until then).
+- ☐ Plot prices; plot availability (all 213 plots are stored as "On Request"); project dates; developer's official legal name (currently "Happy Group").
+- ☐ Two plots left out until confirmed: P-137 (source inconsistent) and P-192 (147.95 Sq. Yds on two sources vs 146.90 in the plot table).
+- ☐ The marketing layout covers P-1 to P-215; the approved plan describes a larger layout with more units. Confirm how many plots the project has and which are being sold.
+- ☐ Meaning of CP-1 to CP-6 on the layout.
+- ☐ Written permission from Happy Group to use its branding, layout map and company video.
+- ☐ Connectivity map: not uploaded (third-party map screenshot, unconfirmed distance claims).
+- ☐ Publish: complete the items above, fix the code points listed in docs/reports (facing default, plot-size range, plots table, FAQ wording, quick-facts static text), then set the property and location to PUBLISHED with a verification date in the dashboard.
