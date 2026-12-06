@@ -22,7 +22,26 @@ interface PropertyLocationMapProps {
 }
 
 export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
-  const coords = property.coordinates || { latitude: 26.8428, longitude: 75.6415 };
+  // No stored coordinates: show the address only. A map must never fall back to another city's position.
+  if (!property.coordinates) {
+    const place = [property.location, property.city, property.state].filter(Boolean).join(", ");
+    return (
+      <section aria-labelledby="map-heading" className="mb-8 sm:mb-12">
+        <div className="p-4 sm:p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
+          <h2
+            id="map-heading"
+            className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight mb-2"
+          >
+            {property.name} location.
+          </h2>
+          <p className="text-xs sm:text-sm text-[#4a6171] leading-relaxed">
+            {place}. The exact site location and the access route are available from our advisory desk.
+          </p>
+        </div>
+      </section>
+    );
+  }
+  const coords = property.coordinates;
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${coords.latitude},${coords.longitude}`;
 
   return (
