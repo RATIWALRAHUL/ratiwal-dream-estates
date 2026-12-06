@@ -1,4 +1,5 @@
 import type { Property } from "@/types/property";
+import { summarizePlotSizes } from "@/lib/utils/plot-sizes";
 
 /**
  * Single source for the property FAQ. Used by the visible <PropertyFAQ /> and by the
@@ -8,9 +9,7 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
   return [
     {
       q: `What plot dimensions and configurations are available at ${property.name}?`,
-      a: `This development features plot dimensions ranging across ${property.plotSizes.join(
-        ", "
-      )}. Both regular rectilinear plots and dual-frontage corner plots are planned with wide sector road access.`,
+      a: `This development features plot dimensions ranging across ${summarizePlotSizes(property.plotSizes)}. Both regular rectilinear plots and dual-frontage corner plots are planned with wide sector road access.`,
     },
     {
       q: `Is ${property.name} RERA registered?`,

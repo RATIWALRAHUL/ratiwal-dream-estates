@@ -18,6 +18,7 @@ interface PropertyCardProps {
 }
 
 import { shouldPrefetch } from "@/lib/utils/network";
+import { MAX_LISTED_PLOT_SIZES, summarizePlotSizes } from "@/lib/utils/plot-sizes";
 
 export function PropertyCard({ property }: PropertyCardProps) {
   const router = useRouter();
@@ -48,7 +49,9 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const displayLocation =
     [stripPlaceholder(property.location), property.city].filter(Boolean).join(", ") ||
     "Location available on request";
-  const displayPlotSizes = displayListOrFallback(property.plotSizes);
+  const displayPlotSizes = displayListOrFallback(
+    property.plotSizes && property.plotSizes.length > MAX_LISTED_PLOT_SIZES ? [summarizePlotSizes(property.plotSizes)] : property.plotSizes
+  );
   const displayDescription = displayOrFallback(
     property.shortDescription,
     "Full details available on request from our advisory team."

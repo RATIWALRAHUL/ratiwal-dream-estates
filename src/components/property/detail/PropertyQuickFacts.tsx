@@ -1,5 +1,6 @@
 import { Building, ShieldCheck, Ruler, Calendar, Clock } from "lucide-react";
 import { Property } from "@/types/property";
+import { summarizePlotSizes } from "@/lib/utils/plot-sizes";
 
 interface PropertyQuickFactsProps {
   property: Property;
@@ -16,7 +17,7 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
     {
       icon: Ruler,
       label: "Available Plot Dimensions",
-      value: property.plotSizes.join(", "),
+      value: summarizePlotSizes(property.plotSizes),
       subtext: "Standard & Corner Plots",
     },
     // Shown only when a RERA number is on record; one row, no stored "Registered & Verified" status text.
