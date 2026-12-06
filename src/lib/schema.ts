@@ -213,11 +213,9 @@ export function buildLocationSchema(location: Location) {
       addressRegion: location.state,
       addressCountry: "IN",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: location.coordinates.latitude,
-      longitude: location.coordinates.longitude,
-    },
+    ...(location.coordinates
+      ? { geo: { "@type": "GeoCoordinates", latitude: location.coordinates.latitude, longitude: location.coordinates.longitude } }
+      : {}),
   };
 }
 

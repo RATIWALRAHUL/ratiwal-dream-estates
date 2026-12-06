@@ -2,6 +2,8 @@ export type InfrastructureStatus =
   | "Operational"
   | "Under construction"
   | "Approved"
+  | "Testing"
+  | "Announced"
   | "Proposed"
   | "Status unverified"
   | string;
@@ -91,7 +93,8 @@ export interface Location {
   shortDescription: string;
   longDescription: string;
   heroImage: string;
-  coordinates: {
+  /** Only when the location stores coordinates; never a placeholder 0,0. */
+  coordinates?: {
     latitude: number;
     longitude: number;
   };
@@ -105,4 +108,6 @@ export interface Location {
   faq: FAQItem[];
   sourceReferences?: SourceReference[];
   lastVerifiedAt: string;
+  /** True only when a verification date is stored on the location; "verified" wording is shown only then. */
+  hasVerifiedDate?: boolean;
 }

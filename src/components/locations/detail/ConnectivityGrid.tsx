@@ -4,9 +4,11 @@ import { ConnectivityItem } from "@/types/location";
 interface ConnectivityGridProps {
   connectivity: ConnectivityItem[];
   locationName: string;
+  /** Mention "verified highway alignments" only when the location has a stored verification date. */
+  showVerified?: boolean;
 }
 
-export function ConnectivityGrid({ connectivity, locationName }: ConnectivityGridProps) {
+export function ConnectivityGrid({ connectivity, locationName, showVerified = true }: ConnectivityGridProps) {
   return (
     <section className="py-16 md:py-24 bg-[#F5F1E9] border-b border-[rgba(7,26,40,0.08)]" aria-labelledby="connectivity-heading">
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
@@ -69,7 +71,7 @@ export function ConnectivityGrid({ connectivity, locationName }: ConnectivityGri
 
         {/* Disclaimer */}
         <p className="text-xs text-[#7a93a5] mt-6 italic text-center sm:text-left">
-          * Note: Travel times and distances are approximate based on standard traffic conditions and verified highway alignments.
+          * Note: Travel times and distances are approximate based on standard traffic conditions{showVerified ? " and verified highway alignments" : ""}.
         </p>
       </div>
     </section>

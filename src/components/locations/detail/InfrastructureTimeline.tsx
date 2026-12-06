@@ -4,11 +4,15 @@ import { InfrastructureItem, InfrastructureStatus } from "@/types/location";
 interface InfrastructureTimelineProps {
   infrastructure: InfrastructureItem[];
   locationName: string;
+  /** Show the per-item "Verified: <date>" line only when the location has a stored verification date. */
+  showVerified?: boolean;
 }
 
 function getStatusBadge(status: InfrastructureStatus) {
-  switch (status) {
-    case "Operational":
+  // The database enum is UPPER_SNAKE_CASE (UNDER_CONSTRUCTION); older records hold "Under construction".
+  const key = String(status).trim().toUpperCase().replace(/[\s-]+/g, "_");
+  switch (key) {
+    case "OPERATIONAL":
       return {
         label: "Operational",
         bg: "bg-[rgba(36,209,127,0.14)]",
@@ -16,7 +20,7 @@ function getStatusBadge(status: InfrastructureStatus) {
         border: "border-[rgba(36,209,127,0.35)]",
         icon: CheckCircle2,
       };
-    case "Under construction":
+    case "UNDER_CONSTRUCTION":
       return {
         label: "Under Construction",
         bg: "bg-[rgba(7,132,200,0.12)]",
@@ -24,7 +28,23 @@ function getStatusBadge(status: InfrastructureStatus) {
         border: "border-[rgba(7,132,200,0.25)]",
         icon: Clock,
       };
-    case "Approved":
+    case "TESTING":
+      return {
+        label: "Open for Testing",
+        bg: "bg-[rgba(7,132,200,0.12)]",
+        text: "text-[#0784C8]",
+        border: "border-[rgba(7,132,200,0.25)]",
+        icon: Clock,
+      };
+    case "ANNOUNCED":
+      return {
+        label: "Announced",
+        bg: "bg-[rgba(108,117,125,0.12)]",
+        text: "text-[#495057]",
+        border: "border-[rgba(108,117,125,0.25)]",
+        icon: FileCheck,
+      };
+    case "APPROVED":
       return {
         label: "Statutorily Approved",
         bg: "bg-[rgba(242,153,74,0.14)]",
@@ -32,7 +52,7 @@ function getStatusBadge(status: InfrastructureStatus) {
         border: "border-[rgba(242,153,74,0.3)]",
         icon: FileCheck,
       };
-    case "Proposed":
+    case "PROPOSED":
     default:
       return {
         label: "DPR / Proposed Stage",
@@ -44,7 +64,7 @@ function getStatusBadge(status: InfrastructureStatus) {
   }
 }
 
-export function InfrastructureTimeline({ infrastructure, locationName }: InfrastructureTimelineProps) {
+export function InfrastructureTimeline({ infrastructure, locationName, showVerified = true }: InfrastructureTimelineProps) {
   return (
     <section className="py-16 md:py-24 bg-white border-b border-[rgba(7,26,40,0.08)]" aria-labelledby="infrastructure-heading">
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
@@ -120,7 +140,7 @@ export function InfrastructureTimeline({ infrastructure, locationName }: Infrast
                     )}
                   </span>
 
-                  <span className="text-[11px] text-[#7a93a5]">Verified: {item.lastVerifiedAt}</span>
+                  {showVerified && <span className="text-[11px] text-[#7a93a5]">Verified: {item.lastVerifiedAt}</span>}
                 </div>
               </article>
             );

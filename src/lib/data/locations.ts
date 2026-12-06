@@ -71,7 +71,7 @@ function mapLocation(doc: LocationDoc): StaticLocation {
     shortDescription: doc.shortDescription,
     longDescription: doc.longDescription || doc.shortDescription,
     heroImage: doc.heroImage?.url || "",
-    coordinates: doc.coordinates || { latitude: 0, longitude: 0 },
+    coordinates: doc.coordinates?.latitude != null && doc.coordinates?.longitude != null ? doc.coordinates : undefined,
     featured: doc.featured,
     propertyTypes: doc.supportedPropertyTypes.map(pluralizePropertyTypeLabel),
     microMarkets: doc.microMarkets.map((m) => ({
@@ -107,6 +107,7 @@ function mapLocation(doc: LocationDoc): StaticLocation {
     marketData: undefined,
     faq: doc.faq,
     lastVerifiedAt: doc.lastVerifiedAt || doc.updatedAt,
+    hasVerifiedDate: Boolean(doc.lastVerifiedAt),
   };
 }
 

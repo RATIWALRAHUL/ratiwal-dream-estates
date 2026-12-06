@@ -111,12 +111,14 @@ export function LocationOverview({ location }: LocationOverviewProps) {
                 </span>
               </div>
 
-              <div className="pt-4 border-t border-[rgba(7,26,40,0.08)]">
-                <span className="text-[#667d8f] uppercase font-semibold block mb-1">Geographic Coordinates</span>
-                <span className="text-xs font-mono text-[#0784C8]">
-                  {location.coordinates.latitude.toFixed(4)}° N, {location.coordinates.longitude.toFixed(4)}° E
-                </span>
-              </div>
+              {location.coordinates && (
+                <div className="pt-4 border-t border-[rgba(7,26,40,0.08)]">
+                  <span className="text-[#667d8f] uppercase font-semibold block mb-1">Geographic Coordinates</span>
+                  <span className="text-xs font-mono text-[#0784C8]">
+                    {location.coordinates.latitude.toFixed(4)}° N, {location.coordinates.longitude.toFixed(4)}° E
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>

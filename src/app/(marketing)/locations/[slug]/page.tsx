@@ -92,11 +92,9 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         "@id": `${siteConfig.url}/locations/${location.slug}#place`,
         name: `${location.name}, ${location.state}`,
         description: location.shortDescription,
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: location.coordinates.latitude,
-          longitude: location.coordinates.longitude,
-        },
+        ...(location.coordinates
+          ? { geo: { "@type": "GeoCoordinates", latitude: location.coordinates.latitude, longitude: location.coordinates.longitude } }
+          : {}),
         address: {
           "@type": "PostalAddress",
           addressLocality: location.name,
@@ -173,10 +171,10 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
       <MicroMarketSection location={location} allLocationProperties={regionalProperties} />
 
       {/* 4. Infrastructure Milestones Timeline */}
-      <InfrastructureTimeline infrastructure={location.infrastructure} locationName={location.name} />
+      <InfrastructureTimeline infrastructure={location.infrastructure} locationName={location.name} showVerified={location.hasVerifiedDate} />
 
       {/* 5. Arterial Connectivity & Distance Index */}
-      <ConnectivityGrid connectivity={location.connectivity} locationName={location.name} />
+      <ConnectivityGrid connectivity={location.connectivity} locationName={location.name} showVerified={location.hasVerifiedDate} />
 
       {/* 6. Verified Market Benchmark Snapshot */}
       <MarketSnapshot marketData={location.marketData} locationName={location.name} />

@@ -148,6 +148,8 @@ export const InfrastructureStatusEnum = [
   "OPERATIONAL",
   "UNDER_CONSTRUCTION",
   "APPROVED",
+  "TESTING",
+  "ANNOUNCED",
   "PROPOSED",
   "DELAYED",
   "UNKNOWN",

@@ -72,10 +72,12 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
 
             {/* Badges Bar: Available listings & Property categories */}
             <div className="flex flex-wrap items-center gap-2.5 mb-8">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[rgba(7,26,40,0.1)] text-xs text-[var(--midnight)] font-semibold shadow-xs">
-                <Building2 className="w-3.5 h-3.5 text-[var(--ratiwal-blue)]" />
-                <span>{propertyCount} Verified Listings</span>
-              </div>
+              {propertyCount > 0 && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[rgba(7,26,40,0.1)] text-xs text-[var(--midnight)] font-semibold shadow-xs">
+                  <Building2 className="w-3.5 h-3.5 text-[var(--ratiwal-blue)]" />
+                  <span>{propertyCount} Verified Listings</span>
+                </div>
+              )}
 
               {location.propertyTypes.map((type, i) => (
                 <span
@@ -110,12 +112,14 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
             </div>
 
             {/* Verification Timestamp */}
-            <p className="text-[11.5px] text-[var(--text-muted)] mt-5 flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#10b981]" />
-              <span>
-                Statutory zoning &amp; infrastructure data verified for {location.name}: {location.lastVerifiedAt}
-              </span>
-            </p>
+            {location.hasVerifiedDate && (
+              <p className="text-[11.5px] text-[var(--text-muted)] mt-5 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#10b981]" />
+                <span>
+                  Statutory zoning &amp; infrastructure data verified for {location.name}: {location.lastVerifiedAt}
+                </span>
+              </p>
+            )}
           </div>
 
           {/* Right Column: Hero Visual */}
@@ -137,9 +141,11 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
                   <MapPin className="w-3.5 h-3.5" />
                   {location.name}, {location.state}
                 </span>
-                <span className="text-[#a0b6c6] font-mono text-[11px]">
-                  {location.coordinates.latitude.toFixed(4)}° N, {location.coordinates.longitude.toFixed(4)}° E
-                </span>
+                {location.coordinates && (
+                  <span className="text-[#a0b6c6] font-mono text-[11px]">
+                    {location.coordinates.latitude.toFixed(4)}° N, {location.coordinates.longitude.toFixed(4)}° E
+                  </span>
+                )}
               </div>
             </div>
           </div>
