@@ -560,7 +560,7 @@ export async function executeGetProjectDetails(args: { identifier: string }) {
   const availablePlots = plotDocs.map((p: any) => ({
     plotNumber: p.plotNumber || p.label,
     areaSqYd: sqFtToSqYards(p.areaSqFt),
-    facing: p.facing || "North",
+    facing: p.facing || "Not specified",
     isCorner: Boolean(p.cornerPlot),
     status: p.status,
     price: p.basePricePaise ? formatPaiseToRupeeString(p.basePricePaise) : "Price on Request",
@@ -735,7 +735,7 @@ export async function executeGetProjectAvailability(args: { identifier: string }
       areaSqYd: sqFtToSqYards(p.areaSqFt),
       widthFt: p.widthFeet || null,
       lengthFt: p.lengthFeet || null,
-      facing: p.facing || "North",
+      facing: p.facing || "Not specified",
       cornerPlot: Boolean(p.cornerPlot),
       status: p.status,
       price: p.basePricePaise ? formatPaiseToRupeeString(p.basePricePaise) : "Price on Request",
@@ -827,7 +827,7 @@ export async function executeGetProjectPlotSizes(args: { identifier: string }) {
           ? "Corporate Office Space"
           : "Commercial Unit"
         : "Residential Plot",
-      facing: p.facing || "North",
+      facing: p.facing || "Not specified",
       cornerPlot: Boolean(p.cornerPlot),
       status: p.status,
       price: p.basePricePaise ? formatPaiseToRupeeString(p.basePricePaise) : "Price on Request",

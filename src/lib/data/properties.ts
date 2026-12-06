@@ -122,7 +122,8 @@ function mapPlotOption(doc: PopulatedPlotOptionDoc, pricePublic: boolean): Stati
     areaSqFt: doc.areaSqFt,
     ratePerSqYd,
     basePriceLabel: showPrice && doc.basePricePaise ? formatPaiseToRupeeString(doc.basePricePaise) : "Price on Request",
-    facing: doc.facing ? PLOT_FACING_LABELS[doc.facing] : "North",
+    // No default: a plot with no stored facing must not be shown as "North".
+    facing: doc.facing ? PLOT_FACING_LABELS[doc.facing] : undefined,
     isCorner: doc.cornerPlot,
     status: PLOT_STATUS_LABELS[doc.status],
   };

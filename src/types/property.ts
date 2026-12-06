@@ -18,7 +18,8 @@ export interface PlotOption {
   areaSqFt: number;
   ratePerSqYd: number;
   basePriceLabel: string;
-  facing: "North" | "East" | "North-East" | "West" | "South" | "Dual Road Frontage" | "Other";
+  /** Only set when the facing is stored for the plot. Never defaulted: unknown facing is not shown. */
+  facing?: "North" | "East" | "North-East" | "West" | "South" | "Dual Road Frontage" | "Other";
   isCorner: boolean;
   status: "Available" | "Limited" | "Reserved" | "Sold" | "On Request" | "Unavailable";
 }

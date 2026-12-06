@@ -102,10 +102,14 @@ export function PlotOptionsTable({
                       </span>
                     </td>
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs text-[#4a6171]">
-                      <div className="flex items-center gap-1.5 font-medium">
-                        <Compass className="w-3.5 h-3.5 text-[#0784C8] flex-shrink-0" />
-                        <span>{opt.facing}</span>
-                      </div>
+                      {opt.facing ? (
+                        <div className="flex items-center gap-1.5 font-medium">
+                          <Compass className="w-3.5 h-3.5 text-[#0784C8] flex-shrink-0" />
+                          <span>{opt.facing}</span>
+                        </div>
+                      ) : (
+                        <span className="text-[#667d8f]">Not specified</span>
+                      )}
                       {opt.isCorner && (
                         <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-[#edf5f9] text-[9.5px] font-semibold text-[#0784C8] uppercase tracking-wider">
                           ★ Corner Plot
@@ -199,7 +203,7 @@ export function PlotOptionsTable({
                   </div>
                   <div>
                     <span className="text-[#667d8f] block">Facing:</span>
-                    <strong className="text-[#071A28] font-medium">{opt.facing}</strong>
+                    <strong className="text-[#071A28] font-medium">{opt.facing ?? "Not specified"}</strong>
                   </div>
                   <div>
                     <span className="text-[#667d8f] block">Base Price:</span>
