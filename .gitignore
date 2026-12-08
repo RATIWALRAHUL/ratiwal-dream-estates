@@ -44,3 +44,6 @@ next-env.d.ts
 public/images/.backup/
 *.backup
 .claude/
+
+# local DB backups taken before data edits
+/backups/
