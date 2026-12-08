@@ -218,11 +218,9 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
 
-    // An empty {} from the populated location must not count as coordinates (it made the map render at "undefined,undefined").
-    coordinates:
-      Number.isFinite(location?.coordinates?.latitude) && Number.isFinite(location?.coordinates?.longitude)
-        ? location?.coordinates
-        : undefined,
+    // No pin: the Property record has no site coordinates of its own, and the city centroid is not the
+    // project. The page shows "Exact location on request" until real coordinates are stored per property.
+    coordinates: undefined,
     seoTitleExact: doc.seo?.metaTitleExact && doc.seo.metaTitle ? doc.seo.metaTitle : undefined,
     plotOptions: plotOptions.length > 0 ? plotOptions.map((p) => mapPlotOption(p, doc.pricing.priceVisibility === "PUBLIC")) : undefined,
     amenitiesList: (doc.amenities || []).map((a) => ({

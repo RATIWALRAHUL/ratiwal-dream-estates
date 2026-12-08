@@ -23,7 +23,7 @@ interface PropertyLocationMapProps {
 }
 
 export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
-  // No stored coordinates: show the address only. A map must never fall back to another city's position.
+  // No stored site coordinates: no map pin and no "Open in Google Maps" link. A map must never fall back to another city's position.
   if (!property.coordinates) {
     const place = [property.location, property.city, property.state].filter(Boolean).join(", ");
     return (
@@ -36,7 +36,7 @@ export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
             {property.name} location.
           </h2>
           <p className="text-xs sm:text-sm text-[#4a6171] leading-relaxed">
-            {place}. The exact site location and the access route are available from our advisory desk.
+            {place}. Exact location on request.
           </p>
           {property.locationSlug && (
             <p className="mt-3 text-xs sm:text-sm">
