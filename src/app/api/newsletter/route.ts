@@ -5,11 +5,16 @@
  * address. Nothing is subscribed, and no consent is recorded as given, until the owner of the address
  * confirms (POST /api/newsletter/confirm). Typing someone else's address therefore subscribes nobody.
  *
- * The response is the same for new, pending, unsubscribed and already-subscribed addresses, so the form
- * cannot be used to find out who is on the list. Real failures (could not save, could not email) are errors.
+ * Every address, whatever its state, gets the same 200 response at the same speed: the email is sent
+ * after the response (so timing and status codes do not reveal who is on the list). If the email cannot
+ * be sent, that is logged and recorded on the subscriber (confirmEmailFailedAt, shown in the dashboard).
+ *
+ * Abuse limits that hold across serverless instances live in the database: at most one confirmation
+ * email per address every 10 minutes, and a global cap per hour. The per-IP limit is in memory (best
+ * effort per instance). Add a CAPTCHA if abuse appears.
  */
 import "server-only";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { NewsletterSubscriber } from "@/models/NewsletterSubscriber";
 import {
@@ -26,7 +31,11 @@ import { logger } from "@/lib/logger";
 
 const MAX_BODY_BYTES = 4 * 1024;
 const SAVE_FAILED = "We could not save your request. Please try again in a moment.";
-const EMAIL_FAILED = "We could not send the confirmation email. Please try again later.";
+const BUSY = "Sign-ups are temporarily busy. Please try again in a little while.";
+/** At most one confirmation email per address in this window. */
+const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
+/** Global ceiling on confirmation emails per hour (database-backed, so it holds across instances). */
+const MAX_CONFIRMATIONS_PER_HOUR = 60;
 const CHECK_INBOX =
   "Thank you. If this address can be subscribed, we have sent a confirmation link to it. Please open the email and confirm to complete your subscription.";
 
@@ -76,13 +85,21 @@ export async function POST(req: NextRequest) {
     }
 
     await connectToDatabase();
-    const existing = await NewsletterSubscriber.findOne({ normalizedEmail: normalized });
-    if (existing?.status === "SUBSCRIBED") {
-      // Already confirmed: nothing to change or send, and the answer matches every other case.
-      return NextResponse.json({ success: true, status: "check_email", message: CHECK_INBOX });
+    const now = new Date();
+    // Checked before looking at the address, so it never depends on whether the address is known.
+    const sentLastHour = await NewsletterSubscriber.countDocuments({ confirmSentAt: { $gte: new Date(now.getTime() - 60 * 60 * 1000) } });
+    if (sentLastHour >= MAX_CONFIRMATIONS_PER_HOUR) {
+      logger.warn("[Newsletter] hourly confirmation-email cap reached", { category: "newsletter", sentLastHour });
+      return NextResponse.json({ success: false, error: BUSY }, { status: 503 });
     }
 
-    const now = new Date();
+    const existing = await NewsletterSubscriber.findOne({ normalizedEmail: normalized });
+    const generic = () => NextResponse.json({ success: true, status: "check_email", message: CHECK_INBOX });
+    if (existing?.status === "SUBSCRIBED") return generic(); // nothing to change or send
+    if (existing?.status === "PENDING" && existing.confirmSentAt && now.getTime() - existing.confirmSentAt.getTime() < RESEND_COOLDOWN_MS) {
+      return generic(); // a link was sent a moment ago; do not send another or replace its token
+    }
+
     const { token, hash, expiresAt } = newConfirmToken();
     const consent = {
       consentText: NEWSLETTER_CONSENT_TEXT,
@@ -92,6 +109,8 @@ export async function POST(req: NextRequest) {
       landingPath: data.landingPath,
       confirmTokenHash: hash,
       confirmExpiresAt: expiresAt,
+      confirmSentAt: now,
+      confirmEmailFailedAt: undefined,
     };
     const event = { type: "SIGNUP_REQUESTED" as const, at: now, source: data.source, consentTextVersion: NEWSLETTER_CONSENT_VERSION };
 
@@ -99,6 +118,7 @@ export async function POST(req: NextRequest) {
     if (existing) {
       // PENDING (token refreshed) or UNSUBSCRIBED (moves to PENDING; history and unsubscribedAt are kept).
       Object.assign(existing, consent, { status: "PENDING" });
+      existing.confirmEmailFailedAt = undefined;
       existing.events.push(event);
       await existing.save();
       id = String(existing._id);
@@ -108,19 +128,23 @@ export async function POST(req: NextRequest) {
         id = String(created._id);
       } catch (err) {
         // Two requests for the same new address at once: the unique index rejects the second.
-        if ((err as { code?: number }).code === 11000) {
-          return NextResponse.json({ success: true, status: "check_email", message: CHECK_INBOX });
-        }
+        if ((err as { code?: number }).code === 11000) return generic();
         throw err;
       }
     }
 
-    const sent = await sendNewsletterConfirmation(data.email.trim(), getConfirmUrl(id, token));
-    if (!sent.success) {
-      logger.error("[Newsletter] confirmation email failed", { category: "newsletter", statusCode: sent.statusCode, reason: sent.failureMessage });
-      return NextResponse.json({ success: false, error: EMAIL_FAILED }, { status: 502 });
-    }
-    return NextResponse.json({ success: true, status: "check_email", message: CHECK_INBOX });
+    // Sent after the response so every case answers alike. A failure is logged and recorded on the record.
+    const to = data.email.trim();
+    after(async () => {
+      try {
+        const sent = await sendNewsletterConfirmation(to, getConfirmUrl(id, token));
+        if (!sent.success) throw new Error(`${sent.statusCode ?? ""} ${sent.failureMessage ?? "send failed"}`.trim());
+      } catch (err) {
+        logger.error("[Newsletter] confirmation email failed", { category: "newsletter", subscriberId: id, reason: err instanceof Error ? err.message : "Unknown" });
+        await NewsletterSubscriber.updateOne({ _id: id }, { $set: { confirmEmailFailedAt: new Date() } }).catch(() => undefined);
+      }
+    });
+    return generic();
   } catch (error) {
     logger.error("[Newsletter] sign-up failed", { category: "newsletter", error: error instanceof Error ? error.message : "Unknown" });
     return NextResponse.json({ success: false, error: SAVE_FAILED }, { status: 500 });

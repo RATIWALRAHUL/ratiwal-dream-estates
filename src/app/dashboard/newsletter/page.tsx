@@ -86,6 +86,9 @@ export default async function NewsletterSubscribersPage({ searchParams }: { sear
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.status === "SUBSCRIBED" ? "bg-emerald-50 text-emerald-700" : r.status === "PENDING" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-600"}`}>
                     {r.status === "SUBSCRIBED" ? "Subscribed" : r.status === "PENDING" ? "Awaiting confirmation" : "Unsubscribed"}
                   </span>
+                  {r.status === "PENDING" && r.confirmEmailFailedAt && (
+                    <span className="mt-1 block text-xs text-red-700">Confirmation email could not be sent ({fmt(r.confirmEmailFailedAt)})</span>
+                  )}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">{fmt(r.confirmedAt)}</td>
                 <td className="px-4 py-3">{r.source}{r.landingPath ? ` (${r.landingPath})` : ""}</td>

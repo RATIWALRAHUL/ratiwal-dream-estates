@@ -28,6 +28,8 @@ export interface INewsletterSubscriber extends Document {
   landingPath?: string;
   confirmTokenHash?: string; // sha256 of the emailed one-time token
   confirmExpiresAt?: Date;
+  confirmSentAt?: Date; // when a confirmation email was last requested (shared throttle across server instances)
+  confirmEmailFailedAt?: Date; // set when the last confirmation email could not be sent
   confirmedAt?: Date;
   unsubscribedAt?: Date;
   events: INewsletterEvent[];
@@ -57,6 +59,8 @@ const NewsletterSubscriberSchema = new Schema<INewsletterSubscriber>(
     landingPath: { type: String, maxlength: 300 },
     confirmTokenHash: { type: String, maxlength: 80 },
     confirmExpiresAt: { type: Date },
+    confirmSentAt: { type: Date },
+    confirmEmailFailedAt: { type: Date },
     confirmedAt: { type: Date },
     unsubscribedAt: { type: Date },
     events: { type: [NewsletterEventSchema], default: [] },
