@@ -122,6 +122,10 @@ export const updatePropertySchema = z
     ratePerSqYdPaise: z.number().int().min(0).optional(),
     priceVisibility: z.enum(["PUBLIC", "ON_REQUEST"]).default("PUBLIC"),
     pricingNote: z.string().max(500).trim().optional(),
+    approxPriceMin: z.number().min(0).optional(),
+    approxPriceMax: z.number().min(0).optional(),
+    priceUnit: z.enum(["PER_SQ_YD", "PER_SQ_FT"]).optional(),
+    priceUpdatedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD").optional(),
 
     // 5. Area (canonical sq ft)
     minimumAreaSqFt: z.number().min(1, "Minimum area must be greater than 0"),

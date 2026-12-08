@@ -87,6 +87,12 @@ export function PropertyEditor({
     ratePerSqYdPaise: initialProperty.pricing?.ratePerSqYdPaise,
     priceVisibility: initialProperty.pricing?.priceVisibility || "PUBLIC",
     pricingNote: initialProperty.pricing?.pricingNote || "",
+    approxPriceMin: initialProperty.pricing?.approxPriceMin as number | undefined,
+    approxPriceMax: initialProperty.pricing?.approxPriceMax as number | undefined,
+    priceUnit: initialProperty.pricing?.priceUnit as "PER_SQ_YD" | "PER_SQ_FT" | undefined,
+    priceUpdatedOn: initialProperty.pricing?.priceUpdatedOn
+      ? new Date(initialProperty.pricing.priceUpdatedOn).toISOString().slice(0, 10)
+      : undefined,
     minimumAreaSqFt: initialProperty.area?.minimumAreaSqFt || initialProperty.area?.minimumSqFt || 900,
     maximumAreaSqFt: initialProperty.area?.maximumAreaSqFt || initialProperty.area?.maximumSqFt || 2700,
     displayPreference: initialProperty.area?.displayPreference || "BOTH",
@@ -449,6 +455,10 @@ export function PropertyEditor({
               ratePerSqYdPaise: formData.ratePerSqYdPaise,
               priceVisibility: formData.priceVisibility,
               pricingNote: formData.pricingNote,
+              approxPriceMin: formData.approxPriceMin,
+              approxPriceMax: formData.approxPriceMax,
+              priceUnit: formData.priceUnit,
+              priceUpdatedOn: formData.priceUpdatedOn,
               minimumAreaSqFt: formData.minimumAreaSqFt,
               maximumAreaSqFt: formData.maximumAreaSqFt,
               displayPreference: formData.displayPreference,

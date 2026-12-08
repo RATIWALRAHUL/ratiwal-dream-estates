@@ -9,6 +9,7 @@ import { Property } from "@/types/property";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { ApproxPrice } from "@/components/property/ApproxPrice";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { displayListOrFallback, displayOrFallback, stripPlaceholder } from "@/lib/propertyFormatters";
@@ -144,7 +145,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         </p>
         <div className="flex items-center justify-between mt-auto pt-2 border-t border-slate-100">
           <span className="text-xs text-slate-400 font-medium">Pricing</span>
-          <span className="property-price text-xs sm:text-sm">{property.priceLabel}</span>
+          <ApproxPrice property={property} priceClassName="property-price text-xs sm:text-sm" />
         </div>
       </CardContent>
 

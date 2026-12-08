@@ -15,6 +15,7 @@ import {
 } from "@/lib/utils/catalog-labels";
 import { sqFtToSqYards } from "@/lib/utils/area";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
+import { formatApproxPrice } from "@/lib/approx-price";
 
 /** Shape of a Property doc after `.populate("locationId", ...)` + `.lean()` */
 interface PopulatedPropertyDoc {
@@ -34,6 +35,10 @@ interface PopulatedPropertyDoc {
   pricing: {
     priceVisibility: "PUBLIC" | "ON_REQUEST";
     startingPricePaise?: number;
+    approxPriceMin?: number;
+    approxPriceMax?: number;
+    priceUnit?: "PER_SQ_YD" | "PER_SQ_FT";
+    priceUpdatedOn?: string;
   };
   area: {
     minimumAreaSqFt: number;
@@ -182,6 +187,7 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     propertyType: PROPERTY_TYPE_LABELS[doc.propertyType] as StaticProperty["propertyType"],
     plotSizes,
     priceLabel,
+    ...(formatApproxPrice(doc.pricing) ? { approxPrice: formatApproxPrice(doc.pricing)! } : {}),
     ...(doc.pricing.priceVisibility === "PUBLIC" && doc.pricing.startingPricePaise
       ? { publicPriceInr: doc.pricing.startingPricePaise / 100 }
       : {}),

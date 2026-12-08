@@ -43,6 +43,10 @@ export const PricingSchema = new Schema<IPricingInfo>(
       type: String,
       trim: true,
     },
+    approxPriceMin: { type: Number, min: 0 },
+    approxPriceMax: { type: Number, min: 0 },
+    priceUnit: { type: String, enum: ["PER_SQ_YD", "PER_SQ_FT"] },
+    priceUpdatedOn: { type: Date },
   },
   { _id: false }
 );
@@ -58,6 +62,21 @@ PricingSchema.pre("validate", function () {
         "startingPricePaise",
         "Public pricing requires a valid positive startingPricePaise or ratePaisePerSqFt"
       );
+    }
+  }
+
+  // An approximate price is shown only complete: range, unit and the date it was supplied.
+  const anyApprox =
+    this.approxPriceMin != null || this.approxPriceMax != null || this.priceUnit != null || this.priceUpdatedOn != null;
+  if (anyApprox) {
+    const complete =
+      typeof this.approxPriceMin === "number" &&
+      typeof this.approxPriceMax === "number" &&
+      this.approxPriceMax >= this.approxPriceMin &&
+      this.priceUnit &&
+      this.priceUpdatedOn;
+    if (!complete) {
+      this.invalidate("approxPriceMin", "Approximate price needs a minimum, a maximum (not below the minimum), a unit and an update date");
     }
   }
 

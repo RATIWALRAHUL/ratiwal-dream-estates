@@ -300,6 +300,11 @@ export interface IPricingInfo {
   maximumPricePaise?: number; // Integer paise
   ratePaisePerSqFt?: number; // Integer paise
   additionalPricingNotes?: string;
+  // Owner-supplied approximate price (rupees per unit). Empty = "Price on request". Never estimated.
+  approxPriceMin?: number;
+  approxPriceMax?: number;
+  priceUnit?: "PER_SQ_YD" | "PER_SQ_FT";
+  priceUpdatedOn?: Date;
 }
 
 export interface IAreaInfo {

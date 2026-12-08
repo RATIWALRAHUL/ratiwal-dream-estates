@@ -95,6 +95,8 @@ export interface Property {
   propertyType: PropertyType;
   plotSizes: string[]; // e.g. ["100 Sq. Yds", "200 Sq. Yds"]
   priceLabel: string; // e.g. "₹28.5 Lakhs Onwards"
+  /** Owner-supplied approximate price. Absent = "Price on request". Never put in structured data. */
+  approxPrice?: { label: string; asOf: string };
   /** Starting price in INR; set ONLY when the price is publicly shown (never for "Price on Request"). Drives Offer schema. */
   publicPriceInr?: number;
   images: string[];

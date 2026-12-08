@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, ShieldCheck } from "lucide-react";
 import { Property } from "@/types/property";
 import { buildPropertyPageHeading } from "@/lib/property-title";
+import { ApproxPrice } from "@/components/property/ApproxPrice";
 
 interface PropertyDetailHeroProps {
   property: Property;
@@ -75,7 +76,7 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
             Pricing Architecture
           </span>
           <div className="text-xl xs:text-2xl sm:text-3xl font-heading font-bold text-[#031C2B] leading-tight">
-            {property.priceLabel}
+            <ApproxPrice property={property} noteClassName="text-[11px] sm:text-xs font-normal leading-snug text-[#667d8f] max-w-md lg:text-right" />
           </div>
           {property.verified && (
             <span className="text-[10.5px] sm:text-[11px] text-[#7a93a5] mt-0.5 font-medium">

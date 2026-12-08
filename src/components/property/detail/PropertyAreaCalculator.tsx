@@ -1,5 +1,6 @@
 "use client";
 
+import { PRICE_DISCLAIMER_EN, PRICE_DISCLAIMER_HI } from "@/lib/approx-price";
 import { useState, useId, useRef, useEffect } from "react";
 import { Calculator, RotateCcw, Scale, Layers, ChevronDown, Check } from "lucide-react";
 import { PlotOption } from "@/types/property";
@@ -330,6 +331,8 @@ export function PropertyAreaCalculator({
           {/* Statutory Calculator Disclaimer */}
           <p className="text-[11px] text-[#7a93a5] leading-relaxed mt-6 pt-4 border-t border-[rgba(255,255,255,0.08)]">
             <strong>Disclaimer:</strong> Calculated values are estimates based on the information currently displayed. Final dimensions, pricing, taxes, registration charges, and other costs must be independently confirmed before payment.
+            {" "}{PRICE_DISCLAIMER_EN}
+            <span lang="hi" className="block mt-1">{PRICE_DISCLAIMER_HI}</span>
           </p>
         </div>
       </div>

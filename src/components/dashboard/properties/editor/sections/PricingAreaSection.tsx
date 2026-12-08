@@ -15,6 +15,10 @@ interface PricingAreaSectionProps {
     ratePerSqYdPaise?: number;
     priceVisibility: PriceVisibility;
     pricingNote?: string;
+    approxPriceMin?: number;
+    approxPriceMax?: number;
+    priceUnit?: "PER_SQ_YD" | "PER_SQ_FT";
+    priceUpdatedOn?: string;
     minimumAreaSqFt: number;
     maximumAreaSqFt: number;
     displayPreference: AreaDisplayPreference;
@@ -166,6 +170,54 @@ export function PricingAreaSection({
             </div>
           </div>
         )}
+
+        {/* Approximate price shown on the website. Leave all four empty to show "Price on request". */}
+        <fieldset className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2 border-t border-[rgba(7,26,40,0.06)]">
+          <legend className="text-xs font-bold text-[#071a28] mb-1 pt-3">
+            Approximate price on the website (owner-supplied values only; leave empty for &quot;Price on request&quot;)
+          </legend>
+          <div>
+            <label className="block text-xs font-bold text-[#071a28] mb-1">Minimum (₹)</label>
+            <input
+              type="number"
+              min={0}
+              value={formData.approxPriceMin ?? ""}
+              onChange={(e) => onChange({ approxPriceMin: e.target.value === "" ? undefined : Number(e.target.value) })}
+              className="w-full p-2.5 rounded-xl border border-[rgba(7,26,40,0.12)] text-xs sm:text-sm text-[#071a28] focus:outline-none focus:border-[#087fc3]"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-[#071a28] mb-1">Maximum (₹)</label>
+            <input
+              type="number"
+              min={0}
+              value={formData.approxPriceMax ?? ""}
+              onChange={(e) => onChange({ approxPriceMax: e.target.value === "" ? undefined : Number(e.target.value) })}
+              className="w-full p-2.5 rounded-xl border border-[rgba(7,26,40,0.12)] text-xs sm:text-sm text-[#071a28] focus:outline-none focus:border-[#087fc3]"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-[#071a28] mb-1">Per</label>
+            <select
+              value={formData.priceUnit ?? ""}
+              onChange={(e) => onChange({ priceUnit: (e.target.value || undefined) as "PER_SQ_YD" | "PER_SQ_FT" | undefined })}
+              className="w-full p-2.5 rounded-xl border border-[rgba(7,26,40,0.12)] text-xs sm:text-sm text-[#071a28] focus:outline-none focus:border-[#087fc3]"
+            >
+              <option value="">Not set</option>
+              <option value="PER_SQ_YD">sq. yd</option>
+              <option value="PER_SQ_FT">sq. ft</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-[#071a28] mb-1">Price as of</label>
+            <input
+              type="date"
+              value={formData.priceUpdatedOn ?? ""}
+              onChange={(e) => onChange({ priceUpdatedOn: e.target.value || undefined })}
+              className="w-full p-2.5 rounded-xl border border-[rgba(7,26,40,0.12)] text-xs sm:text-sm text-[#071a28] focus:outline-none focus:border-[#087fc3]"
+            />
+          </div>
+        </fieldset>
 
         <div>
           <label className="block text-xs font-bold text-[#071a28] mb-1">Pricing Notes & Terms</label>

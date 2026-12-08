@@ -294,6 +294,10 @@ export async function updatePropertyAction(
       maximumPricePaise: d.maximumPricePaise,
       ratePaisePerSqFt: d.ratePerSqYdPaise ? Math.round(d.ratePerSqYdPaise / 9) : undefined,
       additionalPricingNotes: d.pricingNote,
+      approxPriceMin: d.approxPriceMin,
+      approxPriceMax: d.approxPriceMax,
+      priceUnit: d.priceUnit,
+      priceUpdatedOn: d.priceUpdatedOn ? new Date(d.priceUpdatedOn) : undefined,
     } as any;
 
     current.area = {
