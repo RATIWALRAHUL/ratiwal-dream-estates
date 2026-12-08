@@ -1,5 +1,6 @@
 "use client";
 
+import { buildEnquiryPayload } from "@/lib/forms/payloads";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/Input";
@@ -91,34 +92,10 @@ export function EnquiryForm({
 
     try {
       const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
-      const inferredSource = propertyId || propertySlug
-        ? "PROPERTY_DETAIL"
-        : currentPath.includes("contact")
-        ? "CONTACT_PAGE"
-        : currentPath.includes("location")
-        ? "LOCATION_PAGE"
-        : currentPath === "/"
-        ? "HOMEPAGE_CTA"
-        : "DIRECT";
-
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: values.name,
-          name: values.name,
-          phone: values.phone,
-          email: values.email || undefined,
-          preferredLocation: values.preferredLocation,
-          propertyType: values.propertyType,
-          budget: values.budget,
-          message: values.message,
-          propertyId,
-          propertySlug,
-          source: inferredSource,
-          landingPath: currentPath || undefined,
-          _honeypot: values.honeypot,
-        }),
+        body: JSON.stringify(buildEnquiryPayload(values, { path: currentPath, propertyId, propertySlug })),
       });
 
       const data = await response.json();
@@ -126,6 +103,11 @@ export function EnquiryForm({
       if (!response.ok || !data.success) {
         if (data.fields && typeof data.fields === "object") {
           setServerErrors(data.fields);
+          // An error on a field this form does not show would leave the user with nothing highlighted.
+          const shown = ["name","fullName","phone","email","preferredLocation","propertyType","budget","message"];
+          if (!Object.keys(data.fields).some((k) => shown.includes(k))) {
+            throw new Error("We could not send your request. Please try again, or contact us on WhatsApp or by phone.");
+          }
         }
         throw new Error(data.error || "Submission failed. Please check the fields below.");
       }
@@ -136,10 +118,11 @@ export function EnquiryForm({
         setTimeout(onSuccess, 2000);
       }
     } catch (err) {
+      // Server messages are shown as sent; network or JSON-parse failures get a plain message.
       const errorMessage =
-        err instanceof Error
+        err instanceof Error && !(err instanceof TypeError) && !(err instanceof SyntaxError)
           ? err.message
-          : "An unexpected error occurred. Please try again.";
+          : "We could not send your request. Please try again, or contact us on WhatsApp or by phone.";
       setSubmitError(errorMessage);
     } finally {
       setIsSubmitting(false);
@@ -279,6 +262,12 @@ export function EnquiryForm({
           })}
         />
       </div>
+
+      {submitError && (
+        <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-xs text-red-800">
+          {submitError}
+        </p>
+      )}
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
         Send Enquiry

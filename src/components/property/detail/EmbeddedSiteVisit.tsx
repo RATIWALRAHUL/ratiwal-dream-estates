@@ -1,5 +1,6 @@
 "use client";
 
+import { buildEmbeddedSiteVisitPayload } from "@/lib/forms/payloads";
 import { useState, useEffect, useId, useRef, useCallback } from "react";
 import {
   Calendar,
@@ -397,24 +398,19 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
 
       const preferredEndAt = selectedSlot ? selectedSlot.endAt : undefined;
 
-      const payload = {
-        fullName: fullName.trim(),
-        name: fullName.trim(),
-        phone: phone.trim(),
-        email: email.trim(),
+      const payload = buildEmbeddedSiteVisitPayload({
+        fullName,
+        phone,
+        email,
         propertyId: property.id || property.slug,
         preferredStartAt,
         preferredEndAt,
         meetingMode,
-        visitorCount: Number(visitorCount) || 1,
-        message: message.trim()
-          ? `[${meetingMode === "IN_PERSON" ? "On-Ground Inspection" : "Virtual Consultation"}] ${message.trim()}`
-          : undefined,
-        consentGranted: true,
-        source: "PUBLIC_PROPERTY_PAGE",
-        _honeypot: honeypot,
-        _formStartedAt: formStartedAt,
-      };
+        visitorCount,
+        message,
+        honeypot,
+        formStartedAt,
+      });
 
       const response = await fetch("/api/site-visits/requests", {
         method: "POST",

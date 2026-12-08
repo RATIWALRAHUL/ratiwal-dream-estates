@@ -1,4 +1,5 @@
 "use client";
+import { buildSiteVisitPayload } from "@/lib/forms/payloads";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/Input";
@@ -64,34 +65,11 @@ export function SiteVisitForm({
     setServerErrors({});
 
     try {
-      const preferredStartAt = values.preferredDate
-        ? new Date(`${values.preferredDate}T11:00:00+05:30`).toISOString()
-        : "";
-
       const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
-      // The API accepts only SITE_VISIT_SOURCES. "CONTACT_PAGE" is not one of them (it made every
-      // /contact submission fail with a 400), so general requests are sent as "OTHER".
-      const inferredSource = propertyId && propertyId !== "general-consultation"
-        ? "PUBLIC_PROPERTY_PAGE"
-        : "OTHER";
-
       const response = await fetch("/api/site-visits/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: values.name,
-          name: values.name,
-          phone: values.phone,
-          email: values.email || undefined,
-          propertyId,
-          preferredStartAt,
-          visitorCount: Number(values.numberOfVisitors) || 1,
-          message: values.message,
-          consentGranted: true,
-          source: inferredSource,
-          landingPath: currentPath || undefined,
-          _honeypot: values.honeypot,
-        }),
+        body: JSON.stringify(buildSiteVisitPayload(values, { path: currentPath, propertyId })),
       });
 
       const data = await response.json();
@@ -99,6 +77,11 @@ export function SiteVisitForm({
       if (!response.ok || !data.success) {
         if (data.fields && typeof data.fields === "object") {
           setServerErrors(data.fields);
+          // An error on a field this form does not show would leave the user with nothing highlighted.
+          const shown = ["name","fullName","phone","email","preferredDate","preferredStartAt","numberOfVisitors","visitorCount","message"];
+          if (!Object.keys(data.fields).some((k) => shown.includes(k))) {
+            throw new Error("We could not send your request. Please try again, or contact us on WhatsApp or by phone.");
+          }
         }
         throw new Error(data.error || "Booking request failed. Please check the fields below.");
       }
@@ -109,10 +92,11 @@ export function SiteVisitForm({
         setTimeout(onSuccess, 2000);
       }
     } catch (err) {
+      // Server messages are shown as sent; network or JSON-parse failures get a plain message.
       const errorMessage =
-        err instanceof Error
+        err instanceof Error && !(err instanceof TypeError) && !(err instanceof SyntaxError)
           ? err.message
-          : "An unexpected error occurred. Please try again.";
+          : "We could not send your request. Please try again, or contact us on WhatsApp or by phone.";
       setSubmitError(errorMessage);
     } finally {
       setIsSubmitting(false);
@@ -255,6 +239,12 @@ export function SiteVisitForm({
           })}
         />
       </div>
+
+      {submitError && (
+        <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-xs text-red-800">
+          {submitError}
+        </p>
+      )}
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
         Schedule Tour
