@@ -46,7 +46,8 @@ export interface ISiteVisit extends Document {
   // ── Identity ──────────────────────────────
   referenceNumber: string;
   leadId: Types.ObjectId;
-  propertyId: Types.ObjectId;
+  /** Absent for a general (not project-specific) request, e.g. from the /contact page. */
+  propertyId?: Types.ObjectId;
   locationId?: Types.ObjectId;
   assignedAdvisorId?: string;
   assignedAdvisorName?: string;
@@ -158,7 +159,6 @@ const SiteVisitSchema = new Schema<ISiteVisit>(
     propertyId: {
       type: Schema.Types.ObjectId,
       ref: "Property",
-      required: [true, "Property ID is required"],
       index: true,
     },
     locationId: {

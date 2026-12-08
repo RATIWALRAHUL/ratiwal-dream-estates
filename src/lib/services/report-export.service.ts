@@ -222,7 +222,7 @@ export class ReportExportService {
       rows = items.map((v) => ({
         referenceNumber: v.referenceNumber,
         visitorName: leadMap.get(v.leadId.toString()) || "Visitor",
-        propertyTitle: propMap.get(v.propertyId.toString()) || "Property",
+        propertyTitle: (v.propertyId && propMap.get(v.propertyId.toString())) || "General site visit",
         meetingMode: (v.meetingMode || "IN_PERSON").replace(/_/g, " "),
         assignedAdvisorName: v.assignedAdvisorName || "Unassigned",
         status: v.status,

@@ -273,7 +273,7 @@ export async function getSiteVisits(
   ]);
 
   const leadIds = [...new Set(items.map((i) => i.leadId?.toString()).filter(Boolean))];
-  const propertyIds = [...new Set(items.map((i) => i.propertyId?.toString()).filter(Boolean))];
+  const propertyIds = [...new Set(items.map((i) => i.propertyId?.toString()).filter((id): id is string => Boolean(id)))];
   const locationIds = [...new Set(items.map((i) => i.locationId?.toString()).filter(Boolean))] as string[];
 
   const [leads, properties, locations] = await Promise.all([
@@ -288,7 +288,7 @@ export async function getSiteVisits(
 
   const mapped: SiteVisitListItem[] = items.map((item) => {
     const lead = leadMap.get(item.leadId?.toString());
-    const propertyTitle = propertyMap.get(item.propertyId?.toString()) || "Property Visit";
+    const propertyTitle = (item.propertyId && propertyMap.get(item.propertyId.toString())) || "General site visit";
     const locationName = item.locationId ? locationMap.get(item.locationId.toString()) : undefined;
 
     return {
@@ -370,12 +370,12 @@ export async function getSiteVisitsForCalendar(
     .sort({ scheduledStartAt: 1, requestedStartAt: 1 })
     .lean();
 
-  const propertyIds = [...new Set(visits.map((v) => v.propertyId.toString()))];
+  const propertyIds = [...new Set(visits.flatMap((v) => (v.propertyId ? [v.propertyId.toString()] : [])))];
   const properties = await Property.find({ _id: { $in: propertyIds } }, { _id: 1, title: 1 }).lean();
   const propertyMap = new Map(properties.map((p) => [p._id.toString(), p.title]));
 
   return visits.map((v) => {
-    const propTitle = propertyMap.get(v.propertyId.toString()) || "Property Visit";
+    const propTitle = (v.propertyId && propertyMap.get(v.propertyId.toString())) || "General site visit";
     const start = (v.scheduledStartAt || v.requestedStartAt).toISOString();
     const end = (v.scheduledEndAt || v.requestedEndAt).toISOString();
 
