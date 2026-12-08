@@ -69,11 +69,11 @@ export function SiteVisitForm({
         : "";
 
       const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
+      // The API accepts only SITE_VISIT_SOURCES. "CONTACT_PAGE" is not one of them (it made every
+      // /contact submission fail with a 400), so general requests are sent as "OTHER".
       const inferredSource = propertyId && propertyId !== "general-consultation"
         ? "PUBLIC_PROPERTY_PAGE"
-        : currentPath.includes("contact")
-        ? "CONTACT_PAGE"
-        : "PUBLIC_PROPERTY_PAGE";
+        : "OTHER";
 
       const response = await fetch("/api/site-visits/requests", {
         method: "POST",
