@@ -9,10 +9,18 @@ import { getOwnerAlertEmail, ownerAlertReplyTo } from "../src/lib/communications
 import { EmailProvider } from "../src/lib/communications/providers/email.provider";
 import { TemplateRegistry } from "../src/lib/communications/templates/registry";
 import { NewsletterSubscriber } from "../src/models/NewsletterSubscriber";
+import { sendNewsletterConfirmation } from "../src/lib/newsletter-email";
+import { POST as newsletterSignup } from "../src/app/api/newsletter/route";
+import { NextRequest } from "next/server";
 import {
   NEWSLETTER_CONSENT_TEXT,
   NEWSLETTER_CONSENT_VERSION,
+  CONFIRM_TOKEN_TTL_MS,
+  getConfirmUrl,
   getUnsubscribeUrl,
+  hashConfirmToken,
+  newConfirmToken,
+  newsletterConfirmSchema,
   newsletterSubscribeSchema,
   newsletterUnsubscribeSchema,
   signUnsubscribeToken,
@@ -147,6 +155,37 @@ const subErrs = sub.validateSync()?.errors ?? {};
 check("a subscriber without consent text, version and timestamp is rejected", ["consentText", "consentTextVersion", "consentTimestamp"].every((k) => k in subErrs));
 const okSub = new NewsletterSubscriber({ email: "a@b.co", normalizedEmail: "a@b.co", consentText: NEWSLETTER_CONSENT_TEXT, consentTextVersion: NEWSLETTER_CONSENT_VERSION, consentTimestamp: new Date(), source: "FOOTER" });
 check("a subscriber with a full consent record validates", okSub.validateSync() === undefined);
+
+// 9. Double opt-in: sign-up only requests consent; the emailed one-time link confirms it.
+const ct = newConfirmToken();
+check("confirm token is stored only as a hash that matches", ct.hash === hashConfirmToken(ct.token) && ct.hash !== ct.token && ct.token.length >= 40);
+check("each confirm token is different", newConfirmToken().token !== ct.token);
+check("confirm token expires in 3 days", Math.abs(ct.expiresAt.getTime() - (Date.now() + CONFIRM_TOKEN_TTL_MS)) < 5000);
+check("confirm link carries id and token only", (() => { const u = new URL(getConfirmUrl(sid, ct.token)); return u.pathname === "/newsletter/confirm" && u.searchParams.get("id") === sid && u.searchParams.get("t") === ct.token && [...u.searchParams.keys()].length === 2; })());
+check("confirm schema accepts the link params and rejects junk", newsletterConfirmSchema.safeParse({ id: sid, t: ct.token }).success && !newsletterConfirmSchema.safeParse({ id: "x", t: "short" }).success);
+
+// The confirmation email goes only to the address typed, contains the link and the consent text, and is not a newsletter.
+{
+  const real = globalThis.fetch; const sentMail: any[] = [];
+  globalThis.fetch = (async (_u: any, init: any) => { sentMail.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: "x" }), { status: 200 }); }) as typeof fetch;
+  const saved = { ...process.env };
+  process.env.COMMUNICATIONS_MODE = "live"; process.env.RESEND_API_KEY = "k"; process.env.RESEND_FROM_EMAIL = "B <from@example.com>";
+  const link = getConfirmUrl(sid, ct.token);
+  const r = await sendNewsletterConfirmation("owner-of-address@example.com", link);
+  const m = sentMail[0];
+  check("confirmation email is sent once, to that address only", r.success && sentMail.length === 1 && m.to.length === 1 && m.to[0] === "owner-of-address@example.com");
+  check("confirmation email contains the link, the consent text and an ignore-if-not-you line", (m.html.includes(link) || m.html.includes(link.replace(/&/g, "&amp;"))) && m.html.includes(NEWSLETTER_CONSENT_TEXT) && /ignore this email/i.test(m.html) && m.text.includes(link));
+  globalThis.fetch = real; for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k]; Object.assign(process.env, saved);
+}
+
+// Sign-up route, branches that finish before the database: invalid email -> 400, honeypot -> generic answer, nothing saved.
+const post = (b: unknown) => newsletterSignup(new NextRequest("http://localhost/api/newsletter", { method: "POST", headers: { "content-type": "application/json", "x-real-ip": "203.0.113.9" }, body: JSON.stringify(b) }));
+check("sign-up with an invalid email returns 400", (await post({ email: "nope" })).status === 400);
+{
+  const hp = await post({ email: "a@b.co", _honeypot: "bot" }); const j: any = await hp.json();
+  const real = await post({ email: "nope" });
+  check("honeypot gets the same generic answer shape as a real sign-up (no enumeration)", hp.status === 200 && j.status === "check_email" && /confirmation link/i.test(j.message) && real.status === 400);
+}
 
 console.log(failed === 0 ? "\nALL PASSED" : `\n${failed} FAILED`);
 process.exit(failed === 0 ? 0 : 1);

@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { siteConfig } from "@/config/site";
 
@@ -16,6 +16,24 @@ export const newsletterUnsubscribeSchema = z.object({
   id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid link"),
   t: z.string().min(20).max(100),
 });
+
+export const newsletterConfirmSchema = z.object({
+  id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid link"),
+  t: z.string().min(20).max(100),
+});
+
+/** One-time confirmation token: only its hash is stored; the plain value exists only in the email link. */
+export const CONFIRM_TOKEN_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+export function newConfirmToken(): { token: string; hash: string; expiresAt: Date } {
+  const token = randomBytes(32).toString("base64url");
+  return { token, hash: hashConfirmToken(token), expiresAt: new Date(Date.now() + CONFIRM_TOKEN_TTL_MS) };
+}
+export function hashConfirmToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+export function getConfirmUrl(subscriberId: string, token: string): string {
+  return `${siteConfig.url}/newsletter/confirm?id=${subscriberId}&t=${token}`;
+}
 
 function unsubscribeSecret(): string {
   const secret = process.env.NEWSLETTER_UNSUBSCRIBE_SECRET || process.env.AUTH_SECRET;

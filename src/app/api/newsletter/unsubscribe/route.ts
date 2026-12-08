@@ -23,9 +23,14 @@ export async function POST(req: NextRequest) {
     }
 
     await connectToDatabase();
+    const now = new Date();
     const result = await NewsletterSubscriber.updateOne(
-      { _id: parsed.data.id, status: "SUBSCRIBED" },
-      { $set: { status: "UNSUBSCRIBED", unsubscribedAt: new Date() } }
+      { _id: parsed.data.id, status: { $in: ["SUBSCRIBED", "PENDING"] } },
+      {
+        $set: { status: "UNSUBSCRIBED", unsubscribedAt: now },
+        $unset: { confirmTokenHash: "", confirmExpiresAt: "" },
+        $push: { events: { type: "UNSUBSCRIBED", at: now } },
+      }
     );
     const exists = result.matchedCount > 0 || (await NewsletterSubscriber.exists({ _id: parsed.data.id }));
     if (!exists) {
