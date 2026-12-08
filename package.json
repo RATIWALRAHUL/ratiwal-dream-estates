@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:forms": "tsx --conditions=react-server scripts/test-form-payloads.ts",
     "test:foundation": "tsx --conditions=react-server scripts/test-foundation.ts",
     "test:models": "tsx --conditions=react-server scripts/test-database-models.ts",
     "test:dashboard": "tsx --conditions=react-server scripts/test-dashboard.ts",
