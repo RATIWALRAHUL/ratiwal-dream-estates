@@ -34,6 +34,7 @@ import { logger } from "@/lib/logger";
 import { createHash } from "crypto";
 import { Types } from "mongoose";
 import { OutboxService } from "@/lib/communications/services/outbox.service";
+import { getOwnerAlertEmail } from "@/lib/communications/owner-alert";
 import { NotificationProcessorService } from "@/lib/communications/services/processor.service";
 
 /** Allowed LEAD_SOURCES — server-controlled, never from client string alone */
@@ -496,9 +497,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         aggregateId: createdLead._id,
         aggregateVersion: 1,
         recipientType: "ADMIN_POOL",
+        recipientEmail: getOwnerAlertEmail(),
+        recipientName: "Owner",
         variables: {
           leadName: data.fullName.trim(),
           leadPhone: phoneResult.e164,
+          customerEmail: displayEmailVal,
           leadId: createdLead._id.toString(),
           source: resolvedSource,
         },

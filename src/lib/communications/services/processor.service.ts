@@ -12,6 +12,8 @@ import { WhatsAppProvider } from "../providers/whatsapp.provider";
 import { ConsentService } from "./consent.service";
 import { TemplateRegistry } from "../templates/registry";
 import { NotificationChannel } from "@/types/communication";
+import { logger } from "@/lib/logger";
+import { ownerAlertReplyTo } from "../owner-alert";
 
 export interface BatchProcessingResult {
   processed: number;
@@ -198,6 +200,10 @@ export class NotificationProcessorService {
 
     // 1. Check Consent and Suppression
     if (!rawRecipient) {
+      logger.error(`[Notifications] ${outbox.eventType}: no ${channel.toLowerCase()} recipient; delivery marked failed`, {
+        category: "notification-missing-recipient",
+        outboxId: String(outbox._id),
+      });
       await NotificationDelivery.create({
         outboxId: outbox._id,
         eventType: outbox.eventType,
@@ -238,6 +244,7 @@ export class NotificationProcessorService {
         html: rendered.email.html,
         text: rendered.email.text,
         idempotencyKey: outbox.idempotencyKey,
+        replyTo: ownerAlertReplyTo(outbox.eventType, outbox.variables as Record<string, unknown> | undefined),
       });
 
       await NotificationDelivery.create({

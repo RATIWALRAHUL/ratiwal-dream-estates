@@ -5,6 +5,7 @@
  */
 
 import { FailureCategory } from "@/types/communication";
+import { logger } from "@/lib/logger";
 
 export interface EmailSendInput {
   to: string;
@@ -12,6 +13,8 @@ export interface EmailSendInput {
   html: string;
   text?: string;
   idempotencyKey?: string;
+  /** Overrides RESEND_REPLY_TO, e.g. the customer's address on an owner alert. */
+  replyTo?: string;
 }
 
 export interface EmailSendResult {
@@ -41,8 +44,9 @@ export class EmailProvider {
   public static async send(input: EmailSendInput): Promise<EmailSendResult> {
     const mode = (process.env.COMMUNICATIONS_MODE || "test").toLowerCase();
     const apiKey = process.env.RESEND_API_KEY;
-    const fromEmail = process.env.RESEND_FROM_EMAIL || "Ratiwal Dream Estates <advisory@ratiwaldreamestates.com>";
-    const replyTo = process.env.RESEND_REPLY_TO || "support@ratiwaldreamestates.com";
+    // Addresses come from the environment only (RESEND_FROM_EMAIL, RESEND_REPLY_TO), never from code.
+    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
+    const replyTo = input.replyTo || process.env.RESEND_REPLY_TO?.trim() || undefined;
 
     // Non-production test allowlist check
     if (mode === "test" || !apiKey) {
@@ -67,6 +71,15 @@ export class EmailProvider {
     }
 
     // LIVE Resend API Delivery
+    if (!fromEmail) {
+      logger.error("[Email] RESEND_FROM_EMAIL is not set; no email can be sent in live mode.", { category: "email-config" });
+      return {
+        success: false,
+        statusCode: "CONFIG_ERROR",
+        failureCategory: "PERMANENT_CREDENTIALS",
+        failureMessage: "RESEND_FROM_EMAIL is not set",
+      };
+    }
     try {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -78,7 +91,7 @@ export class EmailProvider {
         body: JSON.stringify({
           from: fromEmail,
           to: [input.to],
-          reply_to: replyTo,
+          ...(replyTo ? { reply_to: replyTo } : {}),
           subject: input.subject,
           html: input.html,
           text: input.text,

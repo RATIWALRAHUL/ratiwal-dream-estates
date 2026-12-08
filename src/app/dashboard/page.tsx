@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { getAdminSession } from "@/lib/auth/session";
 import { getDashboardOverview } from "@/lib/services/dashboard.service";
+import { NotificationHealthBanner } from "@/components/dashboard/overview/NotificationHealthBanner";
 import { MarketPulseStrip } from "@/components/dashboard/overview/MarketPulseStrip";
 import { SummaryCards } from "@/components/dashboard/overview/SummaryCards";
 import { InventoryStatusBar } from "@/components/dashboard/overview/InventoryStatusBar";
@@ -29,6 +30,9 @@ export default async function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6 sm:space-y-8 pb-10">
+      {/* 0. Failed email / WhatsApp notifications (leads are saved regardless) */}
+      <NotificationHealthBanner />
+
       {/* 1. Real-Time Market Pulse & Intelligence Strip */}
       <MarketPulseStrip metrics={overview.metrics} />
 

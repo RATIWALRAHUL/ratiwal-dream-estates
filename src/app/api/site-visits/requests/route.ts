@@ -11,6 +11,7 @@ import { generateSiteVisitReferenceNumber, generateReferenceNumber } from "@/lib
 import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { logger } from "@/lib/logger";
 import { OutboxService } from "@/lib/communications/services/outbox.service";
+import { getOwnerAlertEmail } from "@/lib/communications/owner-alert";
 import { NotificationProcessorService } from "@/lib/communications/services/processor.service";
 import { createHash } from "crypto";
 import { Types } from "mongoose";
@@ -339,9 +340,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         aggregateId: visit._id,
         aggregateVersion: 1,
         recipientType: "ADMIN_POOL",
+        recipientEmail: getOwnerAlertEmail(),
+        recipientName: "Owner",
         variables: {
           customerName: data.fullName.trim(),
           customerPhone: phoneResult.e164,
+          customerEmail: displayEmailVal,
           propertyTitle: resolvedPropertyTitle,
           preferredTime: formattedPreferredTime,
           visitId: visit._id.toString(),
