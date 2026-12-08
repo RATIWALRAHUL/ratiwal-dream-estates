@@ -867,7 +867,7 @@ export const insights: InsightArticle[] = [
       {
         title: "Registration Manual & E-Panjiyan Online Verification",
         publisher: "Registration & Stamps Department, Rajasthan",
-        url: "https://epanjiyan.nic.in",
+        url: "https://epanjiyan.rajasthan.gov.in",
         accessedAt: "2026-09-10",
       },
     ],
