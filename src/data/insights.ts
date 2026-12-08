@@ -514,6 +514,8 @@ export const insights: InsightArticle[] = [
     publishedAt: "2026-09-01",
     updatedAt: "2026-10-15",
     lastReviewedAt: "2026-10-15",
+    reviewNotice:
+      "Rajasthan has notified new land-use rules in 2026. This guide is under review. Please confirm the current procedure with the department or an advocate before acting.",
     reviewStatus: "approved",
     featured: false,
     readingTimeMinutes: 8,
