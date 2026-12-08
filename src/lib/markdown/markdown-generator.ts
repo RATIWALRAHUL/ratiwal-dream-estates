@@ -11,7 +11,7 @@ import { Location } from "@/models/Location";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
 import { sqFtToSqYards } from "@/lib/utils/area";
 import { PROPERTY_TYPE_LABELS } from "@/lib/utils/catalog-labels";
-import { isLocationIndexable } from "@/lib/location-indexability";
+import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 import { getAllApprovedArticles, getArticleBySlug } from "@/data/insights";
 import { getAllPublishedCaseStudies, getCaseStudyBySlug, getAllPublishedTestimonials } from "@/data/testimonials";
 
@@ -144,6 +144,7 @@ ${highlights.length > 0 ? `## Project Highlights\n${highlights.map((h) => `- ${h
     await connectToDatabase();
     const locList = (await Location.find({ publicationStatus: "PUBLISHED", archivedAt: null }).lean()) as Doc[];
     if (locList.length === 0) throw new Error("markdown: 0 published locations");
+    const withProperties = await getLocationIdsWithProperties();
 
     let md = `# ${siteConfig.name} — Location & Corridor Guides
 > Covered real estate markets, infrastructure status, and buyer considerations.
@@ -153,7 +154,7 @@ ${highlights.length > 0 ? `## Project Highlights\n${highlights.map((h) => `- ${h
 `;
 
     locList
-      .filter((l) => isLocationIndexable(l))
+      .filter((l) => isLocationIndexable(l, withProperties.has(String(l._id))))
       .forEach((l, idx) => {
         md += `### ${idx + 1}. ${l.name}${l.state ? `, ${l.state}` : ""}
 - **Canonical URL:** ${baseUrl}/locations/${l.slug}

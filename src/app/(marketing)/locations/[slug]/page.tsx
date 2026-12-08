@@ -14,7 +14,7 @@ import { BuyerConsiderations } from "@/components/locations/detail/BuyerConsider
 import { LocationFAQ } from "@/components/locations/detail/LocationFAQ";
 import { LocationFinalCTA } from "@/components/locations/detail/LocationFinalCTA";
 import { siteConfig } from "@/config/site";
-import { isLocationIndexable } from "@/lib/location-indexability";
+import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 import { getRelatedGuides } from "@/lib/related-guides";
 import { RelatedGuides } from "@/components/shared/RelatedGuides";
 
@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: LocationPageProps) {
   const hero = location.heroImage?.trim();
   const image = hero ? (hero.startsWith("http") ? hero : `${siteConfig.url}${hero}`) : undefined;
   const state = location.state?.split("/")[0].trim();
+  const withProperties = await getLocationIdsWithProperties();
 
   return getMetadata({
     title: `Plots & Property in ${location.name}`,
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: LocationPageProps) {
     ]),
     slug: `/locations/${location.slug}`,
     // Thin records (no FAQ / micro-markets / infrastructure) are noindex until content exists.
-    noIndex: !isLocationIndexable(location),
+    noIndex: !isLocationIndexable(location, withProperties.has(location.id)),
     image,
     imageAlt: image ? `${location.name}${state ? `, ${state}` : ""}` : undefined,
   });

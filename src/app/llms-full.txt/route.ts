@@ -4,7 +4,7 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
 import { getAllApprovedArticles } from "@/data/insights";
-import { isLocationIndexable } from "@/lib/location-indexability";
+import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
 import { sqFtToSqYards } from "@/lib/utils/area";
 import { PROPERTY_TYPE_LABELS } from "@/lib/utils/catalog-labels";
@@ -32,6 +32,7 @@ export async function GET() {
   ).lean()) as Doc[];
   if (locationList.length === 0) throw new Error("llms-full: 0 published locations");
 
+  const withProperties = await getLocationIdsWithProperties();
   const articles = getAllApprovedArticles();
 
   let content = `# ${siteConfig.name} — Full Machine-Readable Knowledge Catalog
@@ -82,7 +83,7 @@ export async function GET() {
 `;
 
   locationList
-    .filter((l) => isLocationIndexable(l))
+    .filter((l) => isLocationIndexable(l, withProperties.has(String(l._id))))
     .forEach((l, idx) => {
       content += `### ${idx + 1}. ${l.name}${l.state ? ` (${l.state})` : ""}
 - **URL:** ${baseUrl}/locations/${l.slug}

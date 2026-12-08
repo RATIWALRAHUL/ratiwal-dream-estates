@@ -6,7 +6,7 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
 import { staticPageDate } from "@/lib/page-dates";
-import { isLocationIndexable } from "@/lib/location-indexability";
+import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -85,8 +85,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (locs.length === 0) {
     throw new Error("sitemap: database returned 0 published locations; refusing to emit a degraded sitemap.");
   }
+  const withProperties = await getLocationIdsWithProperties();
   const locationUrls: Entry[] = locs
-    .filter((l) => isLocationIndexable(l))
+    .filter((l) => isLocationIndexable(l, withProperties.has(String(l._id))))
     .map((l) => ({
       url: `${baseUrl}/locations/${l.slug}`,
       lastModified: dateOf(l.updatedAt, `location ${l.slug}`),
