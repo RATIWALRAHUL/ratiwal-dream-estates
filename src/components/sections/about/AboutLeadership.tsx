@@ -15,7 +15,7 @@ export function AboutLeadership() {
     {
       title: `${firmStats.yearsExperience} Years Dedicated Land Advisory`,
       metric: `${firmStats.yearsExperience} Yrs`,
-      desc: "Specializing in Rajasthan high-growth corridors, masterplan alignments, and long-term land wealth creation.",
+      desc: "Specializing in Rajasthan land corridors, masterplan alignments, and long-term land buying.",
     },
     {
       title: `${firmStats.familiesGuided} Satisfied Families & Investors`,

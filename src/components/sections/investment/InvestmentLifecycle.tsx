@@ -77,7 +77,7 @@ export function InvestmentLifecycle() {
             </h2>
 
             <p className="text-xs sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium">
-              Every parcel acquisition follows a strict, repeatable blueprint ensuring complete legal safety and maximum capital compounding.
+              Every parcel acquisition follows a strict, repeatable blueprint so the legal documents are checked at each stage.
             </p>
           </Reveal>
         </div>

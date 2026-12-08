@@ -58,11 +58,11 @@ export function AboutVerificationProtocol() {
       num: "04",
       icon: TrendingUp,
       title: "Growth Vector & Micro-Market Analysis",
-      short: "Long-term appreciation modeling",
+      short: "Infrastructure and utilities check",
       details: [
         "Analyzing proximity to major infrastructure drivers (Ring Road, Delhi-Mumbai Expressway, Panvel Airport).",
         "Assessing immediate utility availability: water supply lines, electrical grid access, and sewerage planning.",
-        "Evaluating historical appreciation trends to ensure fair capital valuation.",
+        "Comparing the quoted rate with nearby recent registered sale rates.",
       ],
       tag: "Investment Viability",
     },

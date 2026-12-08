@@ -12,8 +12,8 @@ export function InvestmentHero() {
   const breadcrumbItems = [{ label: "Investment Strategy", href: "/investment" }];
 
   const highlights = [
-    { icon: TrendingUp, label: "18% – 24% Historical CAGR", desc: "Across prime growth vectors" },
-    { icon: ShieldCheck, label: "Zero Structural Depreciation", desc: "Pure land asset appreciation" },
+    { icon: TrendingUp, label: "Corridor-by-corridor view", desc: "Infrastructure status, not price promises" },
+    { icon: ShieldCheck, label: "Land, not a building", desc: "No structure to wear out; prices can still fall" },
     { icon: Compass, label: "Infrastructure-Linked", desc: "Expressway & airport corridors" },
     { icon: Award, label: "Clear Title Documentation Review", desc: "Revenue & sanction checks" },
   ];
@@ -38,7 +38,7 @@ export function InvestmentHero() {
               <ShieldCheck size={13} className="text-[var(--ratiwal-blue)] flex-shrink-0" />
               <span className="text-[9.5px] xs:text-[10.5px] sm:text-[12px] font-bold tracking-[0.06em] xs:tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[var(--ratiwal-blue)] font-body leading-none text-center">
                 <span className="sm:hidden">STRATEGIC LAND ALLOCATION</span>
-                <span className="hidden sm:inline">STRATEGIC LAND ALLOCATION &amp; WEALTH PRESERVATION</span>
+                <span className="hidden sm:inline">Land allocation with document checks</span>
               </span>
             </div>
           </Reveal>
@@ -48,14 +48,14 @@ export function InvestmentHero() {
               id="investment-hero-title"
               className="font-instrument text-[1.95rem] xs:text-[2.35rem] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem] text-[var(--midnight)] font-normal leading-[1.1] sm:leading-[1.03] tracking-tight mb-3 sm:mb-5"
             >
-              Transforming strategic land into{" "}
-              <span className="italic text-[var(--ratiwal-blue)]">generational wealth.</span>
+              Buying strategic land with{" "}
+              <span className="italic text-[var(--ratiwal-blue)]">clear documents.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={150}>
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium mb-6 sm:mb-8 px-1 sm:px-0">
-              A disciplined, data-backed approach to acquiring verified, high-appreciation land parcels in Rajasthan and Maharashtra’s highest-velocity growth corridors.
+              A document-first approach to buying verified land parcels near expressways and airports in Rajasthan and Maharashtra, with the title and approvals checked before you pay.
             </p>
           </Reveal>
 
@@ -129,7 +129,7 @@ export function InvestmentHero() {
                 The Plotted Asset Advantage
               </span>
               <p className="font-instrument text-[15px] sm:text-lg md:text-xl font-normal leading-snug text-white/95">
-                “Land is the only real estate asset that never depreciates. When paired with sanctioned infrastructure, it creates disproportionate compounding.”
+                “Land is not a building that wears out, but its price can rise or fall. Check the title, the approvals and the infrastructure status before you buy.”
               </p>
             </div>
           </div>

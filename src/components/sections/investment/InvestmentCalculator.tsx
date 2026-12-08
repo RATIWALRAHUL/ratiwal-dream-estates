@@ -23,7 +23,6 @@ interface CorridorOption {
   id: string;
   name: string;
   location: string;
-  cagr: number;
   catalysts: string[];
 }
 
@@ -32,7 +31,6 @@ const corridors: CorridorOption[] = [
     id: "jaipur-ring-road",
     name: "Jaipur Ring Road Expressway Belt",
     location: "Jaipur, Rajasthan",
-    cagr: 22.0,
     catalysts: [
       "Completion of Phase 1 & 2 6-Lane Expressway",
       "High-speed logistics & commercial warehousing nodes",
@@ -43,7 +41,6 @@ const corridors: CorridorOption[] = [
     id: "jaipur-ajmer-road",
     name: "Ajmer Road SEZ & IT Corridor",
     location: "Jaipur, Rajasthan",
-    cagr: 18.5,
     catalysts: [
       "Mahindra World City (3,000+ Acre Mega SEZ) job expansion",
       "Direct NH-48 connectivity to Delhi-Mumbai Expressway",
@@ -54,7 +51,6 @@ const corridors: CorridorOption[] = [
     id: "navi-mumbai-panvel",
     name: "Navi Mumbai Airport & NAINA Hub",
     location: "Navi Mumbai / Panvel",
-    cagr: 20.0,
     catalysts: [
       "Navi Mumbai International Airport (NMIA) operationalization",
       "Atal Setu (MTHL) 20-minute connectivity to South Mumbai",
@@ -65,7 +61,6 @@ const corridors: CorridorOption[] = [
     id: "bhiwadi-ncr",
     name: "Bhiwadi & NCR Logistics Axis",
     location: "Rajasthan / NCR",
-    cagr: 16.5,
     catalysts: [
       "Delhi-Mumbai Industrial Corridor (DMIC) freight hubs",
       "High industrial demand for worker residential plots",
@@ -79,13 +74,14 @@ export function InvestmentCalculator() {
   const [horizon, setHorizon] = useState<number>(5); // 5 Years default
   const [selectedCorridorId, setSelectedCorridorId] = useState<string>("jaipur-ring-road");
 
+  // The user's own assumption, not a forecast. 5 is only a starting example.
+  const [ratePct, setRatePct] = useState<number>(5);
+
   const currentCorridor = corridors.find((c) => c.id === selectedCorridorId) || corridors[0];
 
-  // Compound return formula: A = P * (1 + r)^t
-  const rate = currentCorridor.cagr / 100;
-  const futureValue = Math.round(capital * Math.pow(1 + rate, horizon));
+  // Compound growth formula: A = P * (1 + r)^t
+  const futureValue = Math.round(capital * Math.pow(1 + ratePct / 100, horizon));
   const capitalGain = futureValue - capital;
-  const multiplier = (futureValue / capital).toFixed(2);
 
   const quickAmounts = [
     { label: "₹15 L", value: 1500000 },
@@ -104,8 +100,8 @@ export function InvestmentCalculator() {
           <Reveal>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--advisor-ivory)] border border-[rgba(8,127,195,0.2)] shadow-2xs mb-3">
               <Calculator size={14} className="text-[var(--ratiwal-blue)]" />
-              <span className="text-[10px] sm:text-[11.5px] font-bold tracking-[0.14em] uppercase text-[var(--ratiwal-blue)]">
-                INTERACTIVE ROI MODELING
+              <span className="text-xs font-semibold text-[var(--ratiwal-blue)]">
+                Growth assumption calculator
               </span>
             </div>
 
@@ -113,12 +109,12 @@ export function InvestmentCalculator() {
               id="calc-title"
               className="font-instrument text-[1.85rem] xs:text-[2.15rem] sm:text-[2.9rem] md:text-[3.5rem] lg:text-[3.8rem] text-[var(--midnight)] font-normal leading-[1.12] sm:leading-[1.05] tracking-tight mb-3 sm:mb-4"
             >
-              Model your projected{" "}
-              <span className="italic text-[var(--ratiwal-blue)]">land appreciation.</span>
+              Try a growth rate{" "}
+              <span className="italic text-[var(--ratiwal-blue)]">of your own.</span>
             </h2>
 
             <p className="text-xs sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium">
-              Based on historical corridor velocity, planned infrastructure execution, and municipal land zoning trends.
+              Enter your own yearly growth rate. This is a simple compounding calculator, not a forecast of what any plot will be worth.
             </p>
           </Reveal>
         </div>
@@ -202,11 +198,34 @@ export function InvestmentCalculator() {
               </div>
             </div>
 
-            {/* Input 3: Strategic Growth Vector */}
+            {/* Input 3: the user's own growth assumption */}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                <label htmlFor="rate-slider" className="text-xs font-bold text-[var(--midnight)] flex items-center gap-1.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--midnight)] text-white text-xs font-bold flex items-center justify-center">3</span>
+                  Your assumed yearly growth (an assumption, not a forecast)
+                </label>
+                <span className="font-instrument text-2xl sm:text-3xl text-[var(--ratiwal-blue-deep)] font-normal">
+                  {ratePct}% a year
+                </span>
+              </div>
+              <input
+                id="rate-slider"
+                type="range"
+                min={0}
+                max={20}
+                step={0.5}
+                value={ratePct}
+                onChange={(e) => setRatePct(Number(e.target.value))}
+                className="w-full h-2.5 bg-[var(--mist-blue)] rounded-lg appearance-none cursor-pointer accent-[var(--ratiwal-blue)]"
+              />
+            </div>
+
+            {/* Input 4: Corridor (catalysts only, no growth figure) */}
             <div>
               <label className="text-xs font-bold uppercase tracking-wider text-[var(--midnight)] flex items-center gap-1.5 mb-3">
-                <span className="w-5 h-5 rounded-full bg-[var(--midnight)] text-white text-[10px] font-bold flex items-center justify-center">3</span>
-                Select Target Growth Vector
+                <span className="w-5 h-5 rounded-full bg-[var(--midnight)] text-white text-xs font-bold flex items-center justify-center">4</span>
+                Select a corridor to see its listed catalysts
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
@@ -221,11 +240,6 @@ export function InvestmentCalculator() {
                         : "bg-[var(--surface)] border-[rgba(7,26,40,0.06)] hover:border-[rgba(8,127,195,0.25)] hover:bg-slate-50/70"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] sm:text-[11px] font-bold text-[var(--ratiwal-blue)] uppercase tracking-wider">
-                        {c.cagr}% Historical CAGR
-                      </span>
-                    </div>
                     <div className="text-xs sm:text-[13px] font-bold text-[var(--midnight)] leading-snug">
                       {c.name}
                     </div>
@@ -248,7 +262,7 @@ export function InvestmentCalculator() {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[var(--cyan)] animate-pulse" />
                   <span className="text-[11px] sm:text-[11.5px] uppercase tracking-widest font-bold text-[var(--cyan)]">
-                    Projected Wealth Matrix
+                    Result at your assumed rate
                   </span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10.5px] sm:text-[11px] font-semibold text-white/90 border border-white/15">
@@ -259,14 +273,14 @@ export function InvestmentCalculator() {
               {/* Main Estimated Value */}
               <div className="mb-5 sm:mb-6">
                 <span className="text-[11.5px] sm:text-xs text-white/70 block mb-1">
-                  Estimated Asset Valuation at Year {horizon}
+                  Value at year {horizon} at your assumed rate
                 </span>
                 <div className="font-instrument text-3xl xs:text-4xl sm:text-5xl text-white font-normal leading-tight tracking-tight">
                   {formatCurrency(futureValue)}
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20c978]/20 border border-[#20c978]/30 text-[#34d399] text-[11px] sm:text-xs font-bold mt-2.5">
                   <TrendingUp size={13} />
-                  <span>+{formatCurrency(capitalGain)} Estimated Capital Gain ({multiplier}x)</span>
+                  <span>+{formatCurrency(capitalGain)} at your assumed rate</span>
                 </div>
               </div>
 
@@ -299,16 +313,16 @@ export function InvestmentCalculator() {
                   </span>
                 </div>
 
-                {/* Assumed CAGR Benchmark */}
+                {/* Assumed growth */}
                 <div className="flex items-center justify-between gap-3 p-2 rounded-xl bg-white/[0.04] border border-white/[0.06]">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-6 h-6 rounded-md bg-[var(--cyan)]/20 text-[var(--cyan)] flex items-center justify-center flex-shrink-0">
                       <Percent size={13} />
                     </div>
-                    <span className="text-xs text-white/75 font-medium truncate">Assumed CAGR Benchmark</span>
+                    <span className="text-xs text-white/75 font-medium truncate">Your assumed growth</span>
                   </div>
                   <span className="font-bold text-xs sm:text-sm text-[var(--cyan)] bg-[var(--cyan)]/15 border border-[var(--cyan)]/30 px-2.5 py-0.5 rounded-md flex-shrink-0">
-                    {currentCorridor.cagr}% p.a.
+                    {ratePct}% p.a.
                   </span>
                 </div>
 
@@ -342,7 +356,7 @@ export function InvestmentCalculator() {
                 </Link>
               </MagneticButton>
               <p className="text-[10.5px] text-white/50 text-center mt-2.5">
-                Projections are indicative models based on historical micro-market data.
+                This is a simple compounding calculation using the rate you entered. It is an assumption, not a forecast or a promise of returns. Land values can also fall.
               </p>
             </div>
 

@@ -140,7 +140,7 @@ export function PartnerLeadForm({ properties, preselectedPropertyId }: PartnerLe
           >
             <option value="IMMEDIATE_REGISTRY">Immediate Registry & Possession</option>
             <option value="VILLA_CONSTRUCTION">Custom Luxury Villa Construction</option>
-            <option value="LONG_TERM_APPRECIATION">High-Growth Strategic Landholding</option>
+            <option value="LONG_TERM_APPRECIATION">Long-term landholding</option>
             <option value="COMMERCIAL">Commercial / Mixed Use</option>
           </select>
         </div>

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { 
   Compass, 
-  TrendingUp, 
+
   MapPin, 
   ArrowRight, 
   CheckCircle2, 
@@ -23,9 +23,7 @@ export function InvestmentCorridors() {
     {
       title: "Jaipur Ring Road 6-Lane Corridor",
       hub: "Jaipur, Rajasthan",
-      cagr: "22.0%",
-      cagrLabel: "Historical 5-Yr CAGR",
-      badge: "Highest Capital Velocity",
+      badge: "Ring Road corridor",
       description:
         "The 47km 6-lane Ring Road has revolutionized Jaipur's connectivity, interconnecting Ajmer Road, Tonk Road, and Agra Road into a massive economic loop.",
       catalysts: [
@@ -33,15 +31,12 @@ export function InvestmentCorridors() {
         "Designated transport terminals and commercial warehousing hubs",
         "Rapid statutory approvals under JDA planned sectors",
       ],
-      idealFor: "Long-term wealth compounding & high-yield commercial land",
+      idealFor: "Long-term holding and commercial land",
       horizon: "5 – 10 Years",
-      targetYield: "3x – 4.5x Capital Appreciation",
     },
     {
       title: "Ajmer Road SEZ & IT Triangle",
       hub: "Jaipur, Rajasthan",
-      cagr: "18.5%",
-      cagrLabel: "Historical 5-Yr CAGR",
       badge: "Institutional Growth Hub",
       description:
         "Anchored by Mahindra World City (a 3,000-acre multi-product SEZ), this corridor hosts global tech leaders, universities, and premier gated residential developments.",
@@ -52,13 +47,10 @@ export function InvestmentCorridors() {
       ],
       idealFor: "Family nest-egg plots, gated community villa construction",
       horizon: "3 – 7 Years",
-      targetYield: "2.2x – 3.0x Capital Appreciation",
     },
     {
       title: "Navi Mumbai & Panvel (NAINA Hub)",
       hub: "Navi Mumbai, Maharashtra",
-      cagr: "20.0%",
-      cagrLabel: "Historical 5-Yr CAGR",
       badge: "Mega-Infrastructure Vector",
       description:
         "The convergence of the Navi Mumbai International Airport (NMIA) and Atal Setu (MTHL) has transformed Panvel and NAINA into India's most dynamic urban growth frontier.",
@@ -67,26 +59,22 @@ export function InvestmentCorridors() {
         "20-minute direct expressway transit to South Mumbai via Atal Setu",
         "Virar-Alibaug Multi-Modal Transit Corridor integration",
       ],
-      idealFor: "High-net-worth investors seeking Tier-1 metropolitan land alpha",
+      idealFor: "Buyers looking at the Mumbai Metropolitan Region",
       horizon: "5 – 8 Years",
-      targetYield: "2.5x – 3.8x Capital Appreciation",
     },
     {
       title: "Bhiwadi & NCR Logistics Axis",
       hub: "NCR / Rajasthan",
-      cagr: "16.5%",
-      cagrLabel: "Historical 5-Yr CAGR",
       badge: "Industrial & Freight Vector",
       description:
         "Positioned on the Delhi-Mumbai Industrial Corridor (DMIC), Bhiwadi provides strong commercial land fundamentals driven by manufacturing clusters and freight terminals.",
       catalysts: [
         "Direct proximity to Gurgaon and Southern NCR commercial belt",
         "Inland Container Depots (ICD) and automotive manufacturing hubs",
-        "Lower initial land price per square yard with steady annual gains",
+        "Plots priced per square yard; ask for current rates",
       ],
       idealFor: "Industrial plots, logistics facilities, and affordable land banking",
       horizon: "3 – 5 Years",
-      targetYield: "1.8x – 2.4x Capital Appreciation",
     },
   ];
 
@@ -175,7 +163,7 @@ export function InvestmentCorridors() {
               </div>
             </div>
 
-            {/* Right 5 Cols: Upgraded Corridor Performance Card */}
+            {/* Right 5 Cols: Upgraded Corridor profile Card */}
             <div className="lg:col-span-5 bg-gradient-to-b from-[var(--midnight)] via-[#09223a] to-[var(--midnight)] text-white p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-white/15 shadow-2xl flex flex-col justify-between space-y-4 sm:space-y-5">
               <div>
                 {/* Header Badge */}
@@ -183,28 +171,12 @@ export function InvestmentCorridors() {
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[var(--cyan)]" />
                     <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-[var(--cyan)]">
-                      Corridor Performance
+                      Corridor profile
                     </span>
                   </div>
                   <span className="text-[10px] sm:text-[11px] font-semibold text-sky-200 px-2 py-0.5 rounded-full bg-white/10">
                     Statutory Track
                   </span>
-                </div>
-
-                {/* Main CAGR Display */}
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.06] border border-white/10 mb-4 sm:mb-5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-instrument text-3xl xs:text-4xl sm:text-5xl text-white font-normal tracking-tight">
-                      {corridorData[activeTab].cagr}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#34d399] bg-[#20c978]/20 px-2.5 py-1 rounded-full border border-[#20c978]/30">
-                      <TrendingUp size={13} />
-                      CAGR
-                    </span>
-                  </div>
-                  <p className="text-[11px] sm:text-xs text-white/70 mt-1">
-                    {corridorData[activeTab].cagrLabel} across verified registry records.
-                  </p>
                 </div>
 
                 {/* Structured Metric Tiles */}
@@ -220,19 +192,6 @@ export function InvestmentCorridors() {
                     </div>
                     <span className="font-bold text-xs sm:text-[13px] text-white flex-shrink-0">
                       {corridorData[activeTab].horizon}
-                    </span>
-                  </div>
-
-                  {/* Target Capital Yield */}
-                  <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-6 h-6 rounded-md bg-[#20c978]/20 text-[#34d399] flex items-center justify-center flex-shrink-0">
-                        <TrendingUp size={13} />
-                      </div>
-                      <span className="text-xs text-white/75 font-medium truncate">Target Capital Yield</span>
-                    </div>
-                    <span className="font-bold text-xs sm:text-[13px] text-[#34d399] flex-shrink-0">
-                      {corridorData[activeTab].targetYield}
                     </span>
                   </div>
 

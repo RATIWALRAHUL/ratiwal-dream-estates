@@ -34,10 +34,10 @@ export function InvestmentThesis() {
       built: "Substantial monthly society CAM charges, tenant turnover vacancy, brokerage, and periodic refurbishment.",
     },
     {
-      metric: "Appreciation Velocity",
-      tag: "Growth Multiple",
+      metric: "Location & Infrastructure",
+      tag: "Location",
       land: "Positioned directly along public infrastructure expansions, ring roads, and expressway corridors.",
-      built: "Capital gains diluted by aging construction quality and competition from newer high-rise projects nearby.",
+      built: "Value depends on the age of the construction and on newer projects nearby.",
     },
   ];
 
@@ -74,8 +74,8 @@ export function InvestmentThesis() {
           {[
             {
               icon: TrendingUp,
-              title: "Pure Capital Compounding",
-              desc: "While constructed buildings degrade with time, the underlying land captures pure economic surplus as surrounding density expands.",
+              title: "Land, not a structure",
+              desc: "A building ages with time. Land does not wear out in the same way, but its price can still rise or fall.",
             },
             {
               icon: Layers,
@@ -84,8 +84,8 @@ export function InvestmentThesis() {
             },
             {
               icon: Sparkles,
-              title: "Infrastructure Multiplier",
-              desc: "Proximity to 6-lane expressways, airport zones, and SEZs creates step-function appreciation rather than slow linear growth.",
+              title: "Infrastructure access",
+              desc: "Plots near 6-lane expressways, airport zones and SEZs are easier to reach. Check each project's infrastructure status before you buy.",
             },
             {
               icon: ShieldCheck,

@@ -54,7 +54,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
                   <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">Long-Term Capital Investors</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
-                    Family offices and investors seeking multi-year capital compounding anchored by government infrastructure milestones.
+                    Investors who plan to hold land for several years near government infrastructure projects.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">

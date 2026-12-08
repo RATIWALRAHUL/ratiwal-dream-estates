@@ -48,7 +48,7 @@ export const locations: Location[] = [
         highlights: [
           "Direct 200ft / 6-lane expressway frontage with designated commercial zoning",
           "Dedicated heavy vehicle movement with cloverleaf interchanges",
-          "High capital appreciation driven by freight & logistics decentralization",
+          "Freight and logistics activity in the area",
         ],
         regulatoryAuthority: "Jaipur Development Authority (JDA)",
         relevantPropertySlugs: [],
@@ -563,7 +563,7 @@ export const locations: Location[] = [
       {
         question: "Are plots in Ajmer suitable for long-term investment?",
         answer:
-          "Yes. With operational airport infrastructure at Kishangarh, smart city investments, and direct 6-lane highway links to Jaipur and Delhi, Ajmer provides steady land appreciation with low entry valuations.",
+          "Yes. With operational airport infrastructure at Kishangarh, smart city investments, and direct 6-lane highway links to Jaipur and Delhi, Ajmer has these connections, but land prices can rise or fall, so compare current rates and check documents before buying.",
       },
     ],
     lastVerifiedAt: "2026-08-15",
@@ -614,7 +614,7 @@ export const locations: Location[] = [
         highlights: [
           "Unrivaled intercity vehicular access between Mumbai and Pune",
           "Established schools, universities, and medical facilities",
-          "Strong capital appreciation driven by highway visibility",
+          "Highway visibility",
         ],
         regulatoryAuthority: "PMC (Panvel Municipal Corporation) / CIDCO",
         relevantPropertySlugs: [],

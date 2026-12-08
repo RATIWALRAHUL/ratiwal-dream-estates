@@ -48,7 +48,7 @@ export function AboutHero() {
               id="about-hero-title"
               className="font-instrument text-[1.95rem] xs:text-[2.35rem] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem] text-[var(--midnight)] font-normal leading-[1.1] sm:leading-[1.03] tracking-tight mb-3 sm:mb-5"
             >
-              Guiding generational wealth through{" "}
+              Guiding buyers towards{" "}
               <span className="italic text-[var(--ratiwal-blue)]">verified land assets.</span>
             </h1>
           </Reveal>

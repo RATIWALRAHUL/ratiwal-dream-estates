@@ -10,17 +10,17 @@ export function AboutCorridors() {
     {
       city: "Jaipur, Rajasthan",
       badge: "Flagship Advisory Hub",
-      highlight: "Rajasthan's Highest Capital Growth Corridor",
+      highlight: "Ajmer Road, Ring Road and Tonk Road corridors",
       corridors: [
         { name: "Ajmer Road Expressway", desc: "SEZ zone, Mahindra World City, luxury plotted townships." },
         { name: "Jaipur Ring Road Zone", desc: "High-speed 6-lane ring connectivity & logistics corridor." },
-        { name: "Tonk Road & Diggi Highway", desc: "Rapidly expanding residential suburbs with high appreciation." },
+        { name: "Tonk Road & Diggi Highway", desc: "Residential suburbs along Tonk Road and the Diggi Highway." },
         { name: "Jagatpura & Mahal Road", desc: "Established premium educational & residential enclave." },
       ],
     },
     {
       city: "Maharashtra & NCR Focus",
-      badge: "High-Yield Corridors",
+      badge: "Infrastructure corridors",
       highlight: "Strategic Mega-Infrastructure Vectors",
       corridors: [
         { name: "Navi Mumbai & Panvel", desc: "Adjacent to Navi Mumbai International Airport & MTHL link." },
@@ -54,7 +54,7 @@ export function AboutCorridors() {
             </h2>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-              We specialize in deep micro-markets with verified masterplans, immediate road access, and high structural appreciation.
+              We specialize in deep micro-markets with verified masterplans, and immediate road access.
             </p>
           </Reveal>
         </div>

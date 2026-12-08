@@ -19,7 +19,7 @@ export function InvestmentProfiles() {
       icon: Building,
       title: "HNIs & Family Offices",
       focus: "Strategic land banking & portfolio alpha",
-      desc: "For private capital seeking multi-acre wealth preservation, we identify high-momentum growth parcels along expressways and future ring roads.",
+      desc: "For buyers looking at multi-acre land, we identify parcels along expressways and planned ring roads and check their documents.",
       typicalBudget: "₹1 Crore – ₹25+ Crores",
       recommendation: "Expressway frontage commercial plots & strategic land banks",
     },
@@ -29,7 +29,7 @@ export function InvestmentProfiles() {
       focus: "100% remote fiduciary representation",
       desc: "Complete end-to-end digital due diligence briefs, high-definition drone site surveys, and seamless Power of Attorney (PoA) registry support.",
       typicalBudget: "₹30 Lakhs – ₹3 Crores",
-      recommendation: "High-growth corridors with clear mutation and resale liquidity",
+      recommendation: "Corridors with clear mutation records",
     },
     {
       icon: Users,

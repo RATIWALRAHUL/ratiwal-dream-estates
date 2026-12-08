@@ -24,7 +24,7 @@ export function LocalExpertisePreview({ properties }: LocalExpertisePreviewProps
       slug: "navi-mumbai",
       corridorName: "Aerotropolis & Panvel Growth Axis",
       highlights: "Adjacent to Navi Mumbai International Airport, Atal Setu (MTHL) transit corridor.",
-      categories: ["Strategic Node Plots", "High-Yield Commercial Acreage"],
+      categories: ["Strategic Node Plots", "Commercial Acreage"],
     },
     {
       city: "Ajmer & Pushkar Belt",

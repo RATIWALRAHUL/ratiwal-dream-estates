@@ -56,7 +56,7 @@ const HERO_SLIDES: HeroSlide[] = [
     alt: "Neelkanth Nagar monumental gated entrance with Trishul emblem, palm boulevards and secure community living",
     title: "Divine Gated Living",
     location: "Chaksu Highway Corridor, Jaipur",
-    headlineHighlight: "wealth compounds.",
+    headlineHighlight: "families gather.",
   },
 ];
 

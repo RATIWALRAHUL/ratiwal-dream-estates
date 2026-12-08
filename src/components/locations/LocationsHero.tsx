@@ -59,7 +59,7 @@ export function LocationsHero({ locations, totalActiveProperties }: LocationsHer
 
           <Reveal delay={150}>
             <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-medium">
-              Explore the growth corridors and micro-markets where statutory masterplans, multi-modal connectivity, and clean revenue documentation drive long-term appreciation.
+              Explore the growth corridors and micro-markets with their masterplans, connectivity and revenue documentation.
             </p>
           </Reveal>
 
