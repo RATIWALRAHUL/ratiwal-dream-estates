@@ -21,6 +21,7 @@ import { siteConfig, firmStats } from "@/config/site";
 import { navigationConfig } from "@/config/navigation";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { useLocations, type PublicLocation } from "@/lib/hooks/useLocations";
+import { NEWSLETTER_CONSENT_TEXT } from "@/lib/newsletter-consent";
 
 // Clean custom social SVGs
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -45,17 +46,41 @@ function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function Footer({ initialLocations }: { initialLocations?: PublicLocation[] } = {}) {
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "success">("idle");
+  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [newsletterMessage, setNewsletterMessage] = useState("");
   const { locations: dbLocations } = useLocations(initialLocations);
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  // Success is shown only when the server confirms the address was saved.
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!newsletterEmail) return;
-    setNewsletterStatus("success");
-    setTimeout(() => {
+    if (!newsletterEmail || newsletterStatus === "submitting") return;
+    const honeypot = (new FormData(e.currentTarget).get("website") as string) || "";
+    setNewsletterStatus("submitting");
+    setNewsletterMessage("");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: newsletterEmail,
+          source: "FOOTER",
+          landingPath: typeof window !== "undefined" ? window.location.pathname : undefined,
+          _honeypot: honeypot,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "We could not save your subscription.");
+      setNewsletterMessage(data.message || "Thank you for subscribing.");
+      setNewsletterStatus("success");
       setNewsletterEmail("");
-      setNewsletterStatus("idle");
-    }, 4000);
+    } catch (err) {
+      setNewsletterMessage(
+        err instanceof Error && !(err instanceof TypeError) && !(err instanceof SyntaxError)
+          ? err.message
+          : "We could not save your subscription. Please try again in a moment."
+      );
+      setNewsletterStatus("error");
+    }
   };
 
   const scrollToTop = () => {
@@ -386,27 +411,39 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
 
           <form onSubmit={handleNewsletterSubmit} className="w-full md:w-auto flex-shrink-0">
             {newsletterStatus === "success" ? (
-              <div className="flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+              <div role="status" className="flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium max-w-md">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Thank you! You are subscribed to private updates.</span>
+                <span>{newsletterMessage}</span>
               </div>
             ) : (
-              <div className="flex flex-col sm:flex-row gap-2 max-w-md w-full">
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your email address"
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="px-4 py-2.5 text-xs bg-white border border-[#087fc3] rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#087fc3] shadow-none transition-all min-w-[240px]"
-                />
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 bg-[#087fc3] hover:bg-[#0a6ba3] text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow-md cursor-pointer flex-shrink-0"
-                >
-                  <span>Subscribe</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+              <div className="max-w-md w-full space-y-2">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Enter your email address"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    className="px-4 py-2.5 text-xs bg-white border border-[#087fc3] rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#087fc3] shadow-none transition-all min-w-[240px]"
+                  />
+                  {/* Honeypot: hidden from people, filled in by bots */}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                  <button
+                    type="submit"
+                    disabled={newsletterStatus === "submitting"}
+                    className="px-5 py-2.5 bg-[#087fc3] hover:bg-[#0a6ba3] disabled:opacity-60 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow-md cursor-pointer flex-shrink-0"
+                  >
+                    <span>{newsletterStatus === "submitting" ? "Subscribing…" : "Subscribe"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                {newsletterStatus === "error" && (
+                  <p role="alert" className="text-xs text-red-700">{newsletterMessage}</p>
+                )}
+                <p className="text-[12px] leading-snug text-slate-500">{NEWSLETTER_CONSENT_TEXT}</p>
               </div>
             )}
           </form>

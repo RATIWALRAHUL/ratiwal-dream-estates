@@ -12,6 +12,7 @@ import {
   Users,
   Calendar,
   MessageSquare,
+  Mail,
   BarChart3,
   FileText,
   Settings,
@@ -180,6 +181,12 @@ export function DashboardMobileNav({ user, isOpen, onClose }: DashboardMobileNav
       href: "/dashboard/communications",
       icon: MessageSquare,
       active: pathname.startsWith("/dashboard/communications"),
+    },
+    {
+      label: "Newsletter",
+      href: "/dashboard/newsletter",
+      icon: Mail,
+      active: pathname.startsWith("/dashboard/newsletter"),
     },
     {
       label: "Analytics & Reports",

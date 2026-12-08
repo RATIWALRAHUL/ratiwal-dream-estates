@@ -12,6 +12,7 @@ import {
   Users,
   Calendar,
   MessageSquare,
+  Mail,
   BarChart3,
   FileText,
   Settings,
@@ -227,6 +228,13 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
       href: "/dashboard/communications",
       icon: MessageSquare,
       active: pathname.startsWith("/dashboard/communications"),
+      badgeCount: 0,
+    },
+    {
+      label: "Newsletter",
+      href: "/dashboard/newsletter",
+      icon: Mail,
+      active: pathname.startsWith("/dashboard/newsletter"),
       badgeCount: 0,
     },
     {

@@ -7,6 +7,17 @@ import { publicSiteVisitRequestSchema } from "../src/lib/validations/site-visit-
 import { Types } from "mongoose";
 import { getOwnerAlertEmail, ownerAlertReplyTo } from "../src/lib/communications/owner-alert";
 import { EmailProvider } from "../src/lib/communications/providers/email.provider";
+import { TemplateRegistry } from "../src/lib/communications/templates/registry";
+import { NewsletterSubscriber } from "../src/models/NewsletterSubscriber";
+import {
+  NEWSLETTER_CONSENT_TEXT,
+  NEWSLETTER_CONSENT_VERSION,
+  getUnsubscribeUrl,
+  newsletterSubscribeSchema,
+  newsletterUnsubscribeSchema,
+  signUnsubscribeToken,
+  verifyUnsubscribeToken,
+} from "../src/lib/newsletter";
 import { SiteVisit } from "../src/models/SiteVisit";
 import {
   buildEmbeddedSiteVisitPayload,
@@ -110,6 +121,32 @@ const noFrom = await EmailProvider.send({ to: "customer@example.com", subject: "
 check("missing RESEND_FROM_EMAIL fails clearly and sends nothing", !noFrom.success && /RESEND_FROM_EMAIL/.test(noFrom.failureMessage ?? "") && sent.length === 2);
 globalThis.fetch = realFetch; for (const k of Object.keys(process.env)) if (!(k in savedEnv)) delete process.env[k]; Object.assign(process.env, savedEnv);
 
+
+// 7. Owner alerts have an email body for both enquiries and site-visit requests.
+for (const ev of ["LEAD_CREATED_INTERNAL", "SITE_VISIT_REQUEST_RECEIVED_INTERNAL"] as const) {
+  const r = TemplateRegistry.render(ev, { leadName: "A", customerName: "A", leadPhone: "+911", customerPhone: "+911", customerEmail: "a@b.co", propertyTitle: "P", preferredTime: "T", leadId: "1", visitId: "2", source: "X" });
+  check(`${ev} has an email and an in-app message`, Boolean(r.email?.subject && r.email.html && r.inApp?.title));
+}
+
+// 8. Newsletter: validation, signed unsubscribe link, consent record.
+process.env.AUTH_SECRET = process.env.AUTH_SECRET || "test-secret-for-unit-checks";
+check("newsletter accepts a valid email", newsletterSubscribeSchema.safeParse({ email: "a@b.co" }).success);
+check("newsletter rejects a bad email", !newsletterSubscribeSchema.safeParse({ email: "not-an-email" }).success);
+check("newsletter rejects an empty email", !newsletterSubscribeSchema.safeParse({ email: "" }).success);
+check("newsletter rejects an unknown source", !newsletterSubscribeSchema.safeParse({ email: "a@b.co", source: "SPAM" }).success);
+const sid = "6a8d3466d6579f23ab438bc4";
+const token = signUnsubscribeToken(sid);
+check("unsubscribe token verifies for its own id", verifyUnsubscribeToken(sid, token));
+check("unsubscribe token fails for another id", !verifyUnsubscribeToken("6a8d3466d6579f23ab438bc5", token));
+check("tampered unsubscribe token fails", !verifyUnsubscribeToken(sid, token.slice(0, -2) + "xx"));
+check("empty unsubscribe token fails", !verifyUnsubscribeToken(sid, ""));
+check("unsubscribe link carries the id and token only (no email)", (() => { const u = new URL(getUnsubscribeUrl(sid)); return u.pathname === "/unsubscribe" && u.searchParams.get("id") === sid && u.searchParams.get("t") === token && ![...u.searchParams.keys()].some((k) => !["id", "t"].includes(k)); })());
+check("unsubscribe schema accepts the generated link params", newsletterUnsubscribeSchema.safeParse({ id: sid, t: token }).success);
+const sub = new NewsletterSubscriber({ email: "a@b.co", normalizedEmail: "a@b.co" });
+const subErrs = sub.validateSync()?.errors ?? {};
+check("a subscriber without consent text, version and timestamp is rejected", ["consentText", "consentTextVersion", "consentTimestamp"].every((k) => k in subErrs));
+const okSub = new NewsletterSubscriber({ email: "a@b.co", normalizedEmail: "a@b.co", consentText: NEWSLETTER_CONSENT_TEXT, consentTextVersion: NEWSLETTER_CONSENT_VERSION, consentTimestamp: new Date(), source: "FOOTER" });
+check("a subscriber with a full consent record validates", okSub.validateSync() === undefined);
 
 console.log(failed === 0 ? "\nALL PASSED" : `\n${failed} FAILED`);
 process.exit(failed === 0 ? 0 : 1);

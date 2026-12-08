@@ -102,6 +102,10 @@ export const RATE_LIMITS = {
   INQUIRY_PER_PHONE: { limit: 3, windowMs: 60 * 60 * 1000 },
   /** Public inquiry — per normalized email */
   INQUIRY_PER_EMAIL: { limit: 5, windowMs: 60 * 60 * 1000 },
+  /** Newsletter sign-up: per IP and per email (stops mailing someone else's address repeatedly) */
+  NEWSLETTER_PER_IP: { limit: 5, windowMs: 15 * 60 * 1000 },
+  NEWSLETTER_PER_EMAIL: { limit: 3, windowMs: 60 * 60 * 1000 },
+  NEWSLETTER_UNSUBSCRIBE_PER_IP: { limit: 20, windowMs: 15 * 60 * 1000 },
   /** Dashboard lead mutations */
   LEAD_MUTATION: { limit: 60, windowMs: 60 * 1000 },
   /** Dashboard search */
