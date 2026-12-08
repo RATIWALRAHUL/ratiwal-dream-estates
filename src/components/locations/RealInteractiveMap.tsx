@@ -434,11 +434,9 @@ export function RealInteractiveMap({
                 <h3 className="font-heading text-xl sm:text-2xl text-[#071a28] font-bold leading-tight mb-1">
                   {selectedLandmark.name}
                 </h3>
-                {selectedLandmark.priceLabel && (
-                  <p className="text-sm font-bold text-[#10854d]">
-                    {selectedLandmark.priceLabel}
-                  </p>
-                )}
+                <p className="text-sm font-bold text-[#10854d]">
+                  {selectedLandmark.priceLabel || "Price on request"}
+                </p>
               </div>
 
               {/* Thumbnail Image for Properties */}
