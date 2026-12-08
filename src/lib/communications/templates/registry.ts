@@ -147,6 +147,45 @@ export class TemplateRegistry {
         };
       }
 
+      case "SITE_VISIT_REQUEST_RECEIVED_INTERNAL": {
+        const customerName = String(variables.customerName || "New Visitor");
+        const customerPhone = String(variables.customerPhone || "N/A");
+        const customerEmail = String(variables.customerEmail || "");
+        const propertyTitle = String(variables.propertyTitle || "General Site Visit");
+        const preferredTime = String(variables.preferredTime || "Not specified");
+        const visitId = String(variables.visitId || "");
+        const link = visitId ? `/dashboard/site-visits/${visitId}` : `/dashboard/site-visits`;
+
+        return {
+          inApp: {
+            title: `New Site Visit Request: ${customerName}`,
+            message: `${customerName} (${customerPhone}) asked to visit ${propertyTitle} on ${preferredTime}.`,
+            deepLink: link,
+          },
+          email: {
+            subject: `[Internal Alert] New Site Visit Request: ${customerName}`,
+            html: renderBrandedEmailHtml({
+              subject: `New Site Visit Request: ${customerName}`,
+              bodyContentHtml: `<p>A new site visit request has been recorded.</p>`,
+              detailsBoxHtml: `
+                <table style="width: 100%; font-size: 12px;">
+                  <tr><td style="color: #647581;">Name:</td><td><strong>${escapeHtml(customerName)}</strong></td></tr>
+                  <tr><td style="color: #647581;">Phone:</td><td><strong>${escapeHtml(customerPhone)}</strong></td></tr>
+                  ${customerEmail ? `<tr><td style="color: #647581;">Email:</td><td>${escapeHtml(customerEmail)}</td></tr>` : ""}
+                  <tr><td style="color: #647581;">Property:</td><td>${escapeHtml(propertyTitle)}</td></tr>
+                  <tr><td style="color: #647581;">Requested time:</td><td>${escapeHtml(preferredTime)}</td></tr>
+                </table>
+              `,
+              actionButton: visitId ? { label: "Open Site Visit", url: `${siteUrl}${link}` } : undefined,
+            }),
+            text: `New site visit request: ${customerName} (${customerPhone})
+Property: ${propertyTitle}
+Requested: ${preferredTime}
+CRM: ${siteUrl}${link}`,
+          },
+        };
+      }
+
       case "SITE_VISIT_REQUEST_RECEIVED_CUSTOMER": {
         const customerName = String(variables.customerName || "Valued Client");
         const refNo = String(variables.referenceNumber || "RDE-SV");
