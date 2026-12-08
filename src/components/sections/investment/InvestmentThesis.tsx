@@ -80,12 +80,12 @@ export function InvestmentThesis() {
             {
               icon: Layers,
               title: "Fixed Statutory Supply",
-              desc: "Municipal masterplans strictly enforce green belts and zoning. Sanctioned, title-clean plots remain a finite, scarce commodity.",
+              desc: "Masterplans set aside green belts and other zones, and not all land can be used for plots. Check that a plot is in a zone where plotting is permitted and that its layout is approved.",
             },
             {
               icon: Sparkles,
               title: "Infrastructure access",
-              desc: "Plots near 6-lane expressways, airport zones and SEZs are easier to reach. Check each project's infrastructure status before you buy.",
+              desc: "Plots near expressways, airport zones and SEZs are easier to reach. Check each project's infrastructure status before you buy.",
             },
             {
               icon: ShieldCheck,

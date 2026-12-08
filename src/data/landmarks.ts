@@ -316,7 +316,7 @@ export const primeLandmarks: Landmark[] = [
       latitude: 26.8050,
       longitude: 75.7150,
     },
-    description: "47-km operational 6-lane access-controlled expressway linking Ajmer Road (NH-48), Tonk Road (NH-52) & Agra Road (NH-21).",
+    description: "Jaipur Ring Road expressway linking Ajmer Road (NH-48), Tonk Road (NH-52) & Agra Road (NH-21).",
     highlight: "Primary High-Growth Plotted Development Loop",
   },
   {
@@ -367,14 +367,14 @@ export const primeLandmarks: Landmark[] = [
     id: "com-mahindra-sez",
     name: "Mahindra World City Multi-Product SEZ",
     category: "commercial",
-    categoryLabel: "3,000-Acre Multi-Product SEZ",
+    categoryLabel: "Multi-Product SEZ",
     region: "Rajasthan",
     city: "Jaipur",
     coordinates: {
       latitude: 26.8510,
       longitude: 75.6120,
     },
-    description: "3,000-acre global business city hosting Infosys, JCB, Deutsche Bank, Appirio, Pawa & 70+ multinational companies.",
+    description: "Multi-product SEZ on Ajmer Road, Jaipur.",
     highlight: "100,000+ Direct High-Skill Employment Hub",
   },
   {

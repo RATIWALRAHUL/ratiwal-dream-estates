@@ -32,7 +32,7 @@ const corridors: CorridorOption[] = [
     name: "Jaipur Ring Road Expressway Belt",
     location: "Jaipur, Rajasthan",
     catalysts: [
-      "Completion of Phase 1 & 2 6-Lane Expressway",
+      "Jaipur Ring Road expressway",
       "High-speed logistics & commercial warehousing nodes",
       "Massive outward economic spillover from central Jaipur",
     ],
@@ -42,8 +42,8 @@ const corridors: CorridorOption[] = [
     name: "Ajmer Road SEZ & IT Corridor",
     location: "Jaipur, Rajasthan",
     catalysts: [
-      "Mahindra World City (3,000+ Acre Mega SEZ) job expansion",
-      "Direct NH-48 connectivity to Delhi-Mumbai Expressway",
+      "Mahindra World City SEZ on Ajmer Road",
+      "NH-48 connectivity",
       "Rapidly developing luxury plotted gated communities",
     ],
   },
@@ -53,7 +53,7 @@ const corridors: CorridorOption[] = [
     location: "Navi Mumbai / Panvel",
     catalysts: [
       "Navi Mumbai International Airport (NMIA) operationalization",
-      "Atal Setu (MTHL) 20-minute connectivity to South Mumbai",
+      "Atal Setu (MTHL) link to South Mumbai",
       "Virar-Alibaug Multi-Modal Corridor infrastructure",
     ],
   },

@@ -16,7 +16,7 @@ export function LocalExpertisePreview({ properties }: LocalExpertisePreviewProps
       city: "Jaipur, Rajasthan",
       slug: "jaipur",
       corridorName: "Ajmer Road & Ring Road Zone",
-      highlights: "Mahindra World City SEZ, 6-lane express connectivity, luxury plotted masterplans.",
+      highlights: "Mahindra World City SEZ, expressway connectivity, luxury plotted masterplans.",
       categories: ["Gated Residential Townships", "Logistics & Commercial Hubs"],
     },
     {

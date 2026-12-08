@@ -13,7 +13,7 @@ export function AboutCorridors() {
       highlight: "Ajmer Road, Ring Road and Tonk Road corridors",
       corridors: [
         { name: "Ajmer Road Expressway", desc: "SEZ zone, Mahindra World City, luxury plotted townships." },
-        { name: "Jaipur Ring Road Zone", desc: "High-speed 6-lane ring connectivity & logistics corridor." },
+        { name: "Jaipur Ring Road Zone", desc: "Ring Road connectivity & logistics corridor." },
         { name: "Tonk Road & Diggi Highway", desc: "Residential suburbs along Tonk Road and the Diggi Highway." },
         { name: "Jagatpura & Mahal Road", desc: "Established premium educational & residential enclave." },
       ],

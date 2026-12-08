@@ -15,7 +15,7 @@ import { siteConfig } from "@/config/site";
 export const metadata = getMetadata({
   title: "Land Investment & Growth Corridors",
   description:
-    "Understand land investment with Ratiwal Dream Estates: model returns, compare growth corridors in Jaipur and Navi Mumbai, and review title verification.",
+    "Understand land investment with Ratiwal Dream Estates: compare growth corridors in Jaipur and Navi Mumbai, and review title verification.",
   slug: "/investment",
 });
 

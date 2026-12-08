@@ -30,7 +30,7 @@ export const locations: Location[] = [
         propertyTypes: ["Residential Plots", "Township Villa Land"],
         connectivityContext: "Direct NH-48 expressway access and feeder connectivity to the Ring Road interchange.",
         highlights: [
-          "Adjacent to 3,000-acre Mahindra World City Multi-Product SEZ",
+          "Adjacent to Mahindra World City Multi-Product SEZ",
           "Wide 60ft & 40ft sectoral road grids with underground cabling",
           "Concentration of top schools, universities & hospital campuses",
         ],
@@ -73,11 +73,11 @@ export const locations: Location[] = [
     infrastructure: [
       {
         id: "inf-jaipur-ring-road",
-        name: "Jaipur 6-Lane Ring Road (Phase 1 & 2)",
+        name: "Jaipur Ring Road",
         category: "Highway & Expressways",
         status: "Operational",
         description:
-          "47-km operational 6-lane access-controlled expressway linking Ajmer Road, Tonk Road, and Agra Road, drastically reducing freight transit times and creating peripheral commercial corridors.",
+          "Ring Road expressway linking Ajmer Road, Tonk Road, and Agra Road. Check the current status of each section with the authority.",
         source: "Jaipur Development Authority (JDA) Project Report",
         sourceUrl: "https://jda.urban.rajasthan.gov.in",
         lastVerifiedAt: "2026-08-01",
@@ -88,7 +88,7 @@ export const locations: Location[] = [
         category: "Highway & Expressways",
         status: "Operational",
         description:
-          "Direct 8-lane expressway connectivity reducing Jaipur-to-Delhi transit time to ~3.5 hours, with key interchanges connecting to the Ring Road.",
+          "Expressway connectivity towards Delhi, with interchanges connecting to the Ring Road. Check the current status of each section with the authority.",
         source: "National Highways Authority of India (NHAI)",
         sourceUrl: "https://nhai.gov.in",
         lastVerifiedAt: "2026-07-15",
@@ -110,7 +110,7 @@ export const locations: Location[] = [
         category: "Industrial & Logistics",
         status: "Operational",
         description:
-          "3,000-acre operational multi-product Special Economic Zone housing 100+ global enterprises (Infosys, JCB, Deutsche Bank, Genpact) employing over 40,000 professionals.",
+          "Operational multi-product Special Economic Zone on Ajmer Road. Check current occupancy and employment figures with the SEZ operator.",
         source: "Mahindra World City Jaipur Operations",
         lastVerifiedAt: "2026-08-10",
       },
@@ -245,7 +245,7 @@ export const locations: Location[] = [
       {
         id: "mm-nm-mthl-corridor",
         name: "Atal Setu (MTHL) Coastal Growth Axis",
-        tagline: "Direct 20-minute vehicular conduit to South Mumbai",
+        tagline: "Vehicular link to South Mumbai",
         description:
           "The coastal and trans-harbour landing corridor providing unprecedented speed of connectivity between Sewri (Mumbai) and Chirle/Ulwe nodes, transforming commercial and plotted land dynamics.",
         propertyTypes: ["Commercial Plots", "Institutional Land"],

@@ -21,11 +21,11 @@ export function InvestmentCorridors() {
 
   const corridorData = [
     {
-      title: "Jaipur Ring Road 6-Lane Corridor",
+      title: "Jaipur Ring Road Corridor",
       hub: "Jaipur, Rajasthan",
       badge: "Ring Road corridor",
       description:
-        "The 47km 6-lane Ring Road has revolutionized Jaipur's connectivity, interconnecting Ajmer Road, Tonk Road, and Agra Road into a massive economic loop.",
+        "The Jaipur Ring Road links Ajmer Road, Tonk Road and Agra Road.",
       catalysts: [
         "Direct bypass for inter-state commercial freight traffic",
         "Designated transport terminals and commercial warehousing hubs",
@@ -39,10 +39,10 @@ export function InvestmentCorridors() {
       hub: "Jaipur, Rajasthan",
       badge: "Institutional Growth Hub",
       description:
-        "Anchored by Mahindra World City (a 3,000-acre multi-product SEZ), this corridor hosts global tech leaders, universities, and premier gated residential developments.",
+        "Mahindra World City, a multi-product SEZ, is on this corridor, which also has plotted residential developments.",
       catalysts: [
-        "Over 50,000+ active direct white-collar jobs created in the SEZ",
-        "Direct 8-lane connection to NH-48 and Delhi-Mumbai Expressway",
+        "Business units and jobs located in the SEZ",
+        "Connection to NH-48",
         "High demand for luxury plotted townships and gated communities",
       ],
       idealFor: "Family nest-egg plots, gated community villa construction",
@@ -56,7 +56,7 @@ export function InvestmentCorridors() {
         "The convergence of the Navi Mumbai International Airport (NMIA) and Atal Setu (MTHL) has transformed Panvel and NAINA into India's most dynamic urban growth frontier.",
       catalysts: [
         "NMIA airport commercial operations and aerotropolis ecosystem",
-        "20-minute direct expressway transit to South Mumbai via Atal Setu",
+        "Expressway link to South Mumbai via Atal Setu",
         "Virar-Alibaug Multi-Modal Transit Corridor integration",
       ],
       idealFor: "Buyers looking at the Mumbai Metropolitan Region",
