@@ -20,15 +20,13 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
       value: summarizePlotSizes(property.plotSizes),
       subtext: property.verified ? "Standard & Corner Plots" : undefined,
     },
-    // Shown only when a RERA number is on record; one row, no stored "Registered & Verified" status text.
-    ...(property.reraInfo?.reraNumber
-      ? [{
-          icon: ShieldCheck,
-          label: "RERA registered",
-          value: property.reraInfo.reraNumber,
-          subtext: "Check it on the RERA portal",
-        }]
-      : []),
+    // Always shown. With no number on record it reads "RERA No.: —" and makes no approval claim.
+    {
+      icon: ShieldCheck,
+      label: property.reraInfo?.reraNumber ? "RERA registered" : "RERA No.",
+      value: property.reraInfo?.reraNumber || "—",
+      subtext: property.reraInfo?.reraNumber ? "Check it on the RERA portal" : undefined,
+    },
     // Stored possession text always; the generic "Immediate Registry" fallback and the audit row only for verified listings.
     ...(property.verified || property.possessionTimeline
       ? [{

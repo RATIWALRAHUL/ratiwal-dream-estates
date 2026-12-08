@@ -17,7 +17,7 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
       q: `Is ${property.name} RERA registered?`,
       a: property.reraInfo?.reraNumber
         ? `The RERA registration number shown for ${property.name} is ${property.reraInfo.reraNumber}. You can check it on the RERA portal. Ask our team for the layout plan and approval documents available for this project.`
-        : `RERA registration details for ${property.name} are available on request. Ask our team for the documents available for this project.`,
+        : `A RERA number is not listed for ${property.name} yet. Ask our team which documents are available for this project.`,
     },
     // A property without a public price must not answer as if a rate were displayed ("Price on Request").
     property.publicPriceInr
