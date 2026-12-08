@@ -1,4 +1,7 @@
 import { InsightArticle } from "../types/insight";
+import { getWhatsAppNumber } from "@/lib/whatsapp";
+
+const whatsapp90aUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent("Hello Ratiwal Dream Estates, I would like my plot's 90-A documents checked.")}`;
 
 export const insights: InsightArticle[] = [
   {
@@ -499,12 +502,12 @@ export const insights: InsightArticle[] = [
   },
   {
     slug: "section-90a-land-conversion-rajasthan",
-    title: "Section 90-A Rajasthan Land Revenue Act: Complete Agricultural to Non-Agricultural Plot Conversion Guide",
-    metaTitle: "Section 90-A Land Conversion Guide",
-    metaDescription: "Step-by-step statutory guide to Section 90-A land conversion in Rajasthan: surrender procedure, Tehsildar inquiry, JDA layout sanction and Patta issuance.",
-    excerpt: "A comprehensive statutory breakdown of Section 90-A under the Rajasthan Land Revenue Act, explaining how agricultural land is legally surrendered, regularized, and approved for residential plotted townships.",
+    title: "Rajasthan Section 90-A Land Conversion Rules 2026: A Plot Buyer's Guide",
+    metaTitle: "Rajasthan 90-A Land Conversion Rules 2026",
+    metaDescription: "Section 90-A in Rajasthan: 2026 urban and rural rules, eligibility, process, charges and how plot buyers can verify the order.",
+    excerpt: "What Section 90-A land conversion means for plot buyers in Rajasthan, what the 2026 urban rules say, and which rural points are still only press reports.",
     category: "Legal & Documentation",
-    tags: ["Section 90-A", "Land Conversion", "Rajasthan Land Revenue Act", "JDA Approval", "Plot Registry", "Due Diligence"],
+    tags: ["Section 90-A", "Land Conversion", "Rajasthan Land Revenue Act", "Urban Areas Rules 2026", "Plot Registry", "Due Diligence"],
     author: {
       name: "Ratiwal Dream Estates Editorial Team",
       role: "Land Advisory & Due Diligence Desk",
@@ -512,72 +515,190 @@ export const insights: InsightArticle[] = [
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-01",
-    updatedAt: "2026-10-15",
-    lastReviewedAt: "2026-10-15",
-    reviewNotice:
-      "Rajasthan has notified new land-use rules in 2026. This guide is under review. Please confirm the current procedure with the department or an advocate before acting.",
+    updatedAt: "2026-12-08",
+    lastReviewedAt: "2026-12-08",
     reviewStatus: "approved",
+    seo: { title: "Rajasthan 90-A Land Conversion Rules 2026 | Ratiwal" },
     featured: false,
-    readingTimeMinutes: 8,
+    readingTimeMinutes: 11,
     relatedLocationSlugs: ["jaipur", "ajmer", "kishangarh"],
     relatedPropertySlugs: ["neelkanth-nagar", "bhumija-green-block-a"],
-    relatedArticleSlugs: ["understanding-property-documentation", "types-of-jda-patta-jaipur-verification", "essential-guide-plot-buying"],
+    relatedArticleSlugs: ["types-of-jda-patta-jaipur-verification", "rera-fundamentals-for-plot-buyers", "understanding-property-documentation", "essential-guide-plot-buying"],
     downloadableResourceSlugs: ["plot-buying-due-diligence-checklist", "property-document-request-sheet"],
     keyTakeaways: [
-      "Section 90-A of the Rajasthan Land Revenue Act, 1956 provides the statutory framework for converting agricultural tenancy land to non-agricultural plotted use in urbanizable zones.",
-      "The conversion process requires physical revenue verification, Jamabandi extract audits, public objection notices, and Tehsildar clearance before land vests in the local planning authority.",
-      "Purchasing unapproved plots on agricultural land without a formal 90-A sanction leaves buyers vulnerable to demolition notices, municipal refusal of utilities, and absence of legal registry.",
-      "Town Planning layout sanction and building bylaws only take legal effect once the 90-A conversion order is formally notified and development levies are paid.",
+      "Urban agricultural land is now converted under the Rajasthan Urban Areas Rules, 2026 (Gazette, 12 November 2026), which repeal the 2012 rules.",
+      "In urban areas the Form-B permission order is issued automatically if the land is not restricted, but the officer can still reject the application and cancel the order after scrutiny.",
+      "A conversion order is not layout approval and it is not a patta. Each is a separate step with a separate document.",
+      "Rural land has its own 2026 rules. The rural points in this guide are press reports, not checked against the gazette.",
+      "The premium is set by the State. This guide does not quote rates; check the current notified rate with the department.",
     ],
     sections: [
       {
-        id: "statutory-foundation-of-section-90a",
-        heading: "1. What Is Section 90-A of the Rajasthan Land Revenue Act?",
+        id: "rules-in-force-now",
+        heading: "What are the 90-A land conversion rules in Rajasthan now?",
         paragraphs: [
-          "Section 90-A is the provision under which a Khatedar formally surrenders agricultural tenancy rights to the State Government or local development body, so that agricultural land can lawfully become residential or commercial parcels. This conversion is an absolute prerequisite before purchasing residential plots in Jaipur or any other urban jurisdiction in Rajasthan.",
-          "In Rajasthan, all land initially categorized as agricultural (Khatedari land) is governed by the Rajasthan Tenancy Act, 1955 and the Rajasthan Land Revenue Act, 1956. Private individuals and developers cannot simply subdivide agricultural land into residential plots and sell them directly to home builders.",
-          "To convert agricultural acreage into lawful residential or commercial parcels, the landholder must invoke Section 90-A of the Rajasthan Land Revenue Act. Under this statutory mechanism, the Khatedar formally surrenders agricultural tenancy rights to the State Government or local development body. This legal conversion is an absolute prerequisite before purchasing [residential plots in Jaipur](/locations/jaipur) or any other urban jurisdiction in the state.",
+          "Urban agricultural land is now converted under the Rajasthan Urban Areas (Use of Agricultural Land for Non-agricultural Purposes and Allotment) Rules, 2026, published in the Gazette on 12 November 2026 and in force at once. You apply online in Form-A. Rural land has separate 2026 rules, not yet checked against the gazette.",
+          "Section 90-A of the Rajasthan Land Revenue Act, 1956 is the provision under which these urban rules are made. Below is what the gazette text says for urban land.",
         ],
         callout: {
           type: "important",
-          title: "Surrender Rather Than Mere Permission",
-          text: "Unlike simple land-use change in some states, Section 90-A legally extinguishes agricultural tenancy. The land vests in the urban local body or development authority, which subsequently grants plotted leases or Pattas with sanctioned road networks.",
+          title: "What changed in 2026",
+          text: "Urban rules: notification dated 10 November 2026, published 12 November 2026, in force at once, replacing the 2012 rules. Rural rules: shown on the Revenue Department's rules page as dated 29-09-2026 and reported to apply from 2 November 2026, not yet checked against the gazette.",
+        },
+        checklist: [
+          "Applications are made online in Form-A, an application cum self-declaration (Rules 4 and 18).",
+          "If the land is not in a restricted category, the Form-B permission order is issued automatically. The authorised officer then scrutinises the application within ten days (Rule 5).",
+          "If the officer has not decided within thirty days, the system updates the mutation entries on day 30. No third-party rights may be created on the land during those thirty days (Rule 5).",
+          "The premium is set by the State and paid with the application. The fine under Section 90-A(5) is four times the premium (Rules 7 and 8).",
+          "Layout or site plan approval from the local authority is separate, and must come before any use or construction (Rules 6 and 10(3)).",
+          "An appeal goes to the Divisional Commissioner within 30 days, with proof of deposit of 50% of the premium, penalty and interest (Rule 36).",
+          "The 2012 urban rules are repealed. Applications pending when the new rules began are decided under the old rules (Rule 39).",
+        ],
+      },
+      {
+        id: "urban-vs-rural",
+        heading: "Urban and rural rules side by side",
+        paragraphs: [
+          "The two sets of rules are separate. The urban column is taken from the gazette text. The rural column is reported in the press and has not been checked against the gazette, so confirm it with the SDO office.",
+        ],
+        table: {
+          headers: ["Point", "Urban areas (gazette, 12 Nov 2026)", "Rural areas (reported, not checked)"],
+          rows: [
+            ["Rules", "Rajasthan Urban Areas (Use of Agricultural Land for Non-agricultural Purposes and Allotment) Rules, 2026", "Rajasthan Land Revenue (Use of Agricultural Land for Non-Agricultural Purposes in Rural Areas) Rules, 2026"],
+            ["Date", "Notification dated 10 Nov 2026, published 12 Nov 2026; in force at once (Rule 1)", "Listed by the Revenue Department as dated 29-09-2026; reported in force from 2 Nov 2026"],
+            ["Where you apply", "Online, to the authorised officer in the Schedule, for example the Deputy Commissioner of a Development Authority or the Secretary of an Urban Improvement Trust", "Reported: online, with the SDO verifying"],
+            ["Permission order", "Form-B, issued automatically unless the land is restricted (Rule 5)", "Reported: issued on the day of application"],
+            ["Checking and mutation", "Scrutiny within 10 days; automatic mutation on day 30 if undecided (Rule 5)", "Reported: SDO verifies within one month; automatic mutation on day 30"],
+            ["Layout and building approval", "Separate approval from the local authority (Rules 6 and 10)", "Reported: still separate"],
+            ["Appeal", "Divisional Commissioner within 30 days (Rule 36)", "Reported: Collector within 30 days"],
+            ["Charges", "Premium set by the State, paid with the application (Rule 7). Amounts are not listed here.", "Not listed here until checked against the gazette"],
+          ],
+          caption: "Urban and rural 90-A conversion rules, 2026",
         },
       },
       {
-        id: "the-conversion-workflow-and-revenue-inquiry",
-        heading: "2. How Does the 90-A Revenue Inquiry & Tehsildar Verification Work?",
+        id: "who-is-eligible-for-90a-conversion",
+        heading: "Who is eligible for 90-A conversion?",
         paragraphs: [
-          "The application triggers a multi-tier review. The competent authority, typically the Sub-Divisional Officer or an authorized JDA officer, directs the local Tehsildar and Patwari to audit the field and title. They confirm the land is not Siway Chak, Charagah, a water-body catchment or subject to ceiling litigation.",
-          "The Section 90-A application triggers a mandatory multi-tier administrative review. The competent authority—typically the Sub-Divisional Officer (SDO) or Authorized Officer of the Jaipur Development Authority (JDA)—directs the local Tehsildar and Patwari to conduct an exhaustive field and title audit.",
-          "The revenue inquiry verifies that the land is not government Siway Chak (unoccupied state land), Charagah (pasture land), catchment area of water bodies, or subject to land ceiling litigation under the Rajasthan Imposition of Ceiling on Agricultural Holdings Act.",
+          "Any person who holds agricultural land in an urban area and wants to use it for a non-agricultural purpose can apply in Form-A (Rule 4). The application is rejected if the land falls in a restricted category under Rule 3, such as land under acquisition, forest land, or land restricted by a court.",
+          "Rule 3 also bars land that does not fit the master plan, land within railway, highway or road limits, land within 200 metres of protected monuments, government, deity, trust or waqf land (with an exception for registered public trusts using the proceeds for their aims), water bodies, burial and cremation grounds, and land with pending ceiling proceedings. In Mount Abu, Jaisalmer, Nathdwara and Pushkar the permission order needs prior State Government approval.",
+        ],
+      },
+      {
+        id: "convert-agricultural-land-to-residential",
+        heading: "How do I convert agricultural land to residential in Rajasthan?",
+        paragraphs: [
+          "In an urban area, file Form-A online with its enclosures. A Form-B permission order is generated unless the land is restricted, and the officer then checks your papers. You then pay the premium, get the layout plan approved by the local authority, and receive a lease deed or single patta. Rural land follows its own rules.",
         ],
         checklist: [
-          "Title check against current Jamabandi (Record of Rights) and Girdawari (crop inspection register)",
-          "Public notice and objection review conducted as prescribed under applicable conversion rules",
-          "Verification of non-encumbrance and absence of pending revenue court disputes",
-          "Deposit of applicable conversion fees and charges as assessed in the official order",
+          "Step 1, file Form-A online. It asks for the village and tehsil, khasra number and area, the intended use, any acquisition, ceiling or court case, whether the land belongs to a deity, trust or waqf, any power line or transformer on the plot, and the distance from railway and roads.",
+          "Step 2, pay the premium with the application (Rule 7). The Form-B order is generated if the land is not restricted (Rule 5).",
+          "Step 3, the authorised officer checks the application within ten days. If papers are deficient you get ten days' notice. If you do not fix them, the order can be cancelled and the premium is not refunded (Rule 5).",
+          "Step 4, get the layout plan or site plan approved by the local authority. No one may use the land or build before this (Rules 6 and 10(3)).",
+          "Step 5, once the order, urban assessment, layout approval and development charges are in place, the local authority allots the land and executes a lease deed or single patta within fifteen days (Rule 10(1)).",
         ],
       },
       {
-        id: "layout-sanction-and-town-planning-controls",
-        heading: "3. Layout Sanction, Open Spaces & Infrastructure Standards",
+        id: "conversion-charges",
+        heading: "What are the conversion charges?",
         paragraphs: [
-          "Upon formal acceptance of the surrender under Section 90-A, the planning authority examines the layout scheme submitted by the developer. The layout must comply strictly with state town planning standards, allocating minimum sector road widths (typically 40ft, 60ft, or 80ft) and mandatory reservations for parks, commercial conveniences, and public utilities.",
-          "Before paying an advance, verify internal road widths and utility alignments against the approved layout map held by the developer and relevant authority; you can also review active Rajasthan listings such as [Neelkanth Nagar](/properties/neelkanth-nagar).",
+          "The premium is set by the State Government from time to time and is paid online with the application (Rule 7). Rule 8 sets the fine under Section 90-A(5) at four times the premium. We do not quote rates here. Check the current notified rate with the department before you rely on any figure.",
+          "After the order you may also pay urban assessment or ground rent, and development charges and layout approval fees fixed by the State or the local authority. Current rates are published by the [Urban Development & Housing Department](https://urban.rajasthan.gov.in). Rural charges are not published here until the rural rules are checked against the gazette.",
         ],
       },
       {
-        id: "buyer-verification-checklist",
-        heading: "4. How Do You Check That a 90-A Conversion Is Authentic?",
+        id: "which-portal-to-apply-on",
+        heading: "Which portal do I apply on?",
         paragraphs: [
-          "Never accept verbal assurances of \"pending\" or \"applied-for\" status. Ask for the certified copy of the Section 90-A Conversion Order bearing the official seal, dispatch number and scheduled Khasra numbers. Then cross-reference those Khasra numbers with the physical plot demarcation and the registered title deeds before paying any token advance.",
-          "Prospective plot buyers must never accept verbal assurances of 'pending' or 'applied-for' 90-A status. Always request the certified copy of the Section 90-A Conversion Order bearing the official seal, dispatch number, and scheduled Khasra numbers.",
-          "Cross-reference the Khasra numbers listed in the 90-A order with the physical plot demarcation and the registered title deeds. Buyers can safeguard their investment by following [Ratiwal Dream Estates due diligence](/why-choose-us), ensuring complete legal title clarity before disbursing token advances.",
+          "Rule 18 says the State will run one unified online portal with application, automated premium assessment, online payment and real-time tracking. The gazette does not name the portal. The [Revenue Department rules page](https://landrevenue.rajasthan.gov.in/content/landrevenuenew/en/rajasthan-revenue-department/documents/rule.html) links a Conversion Portal Dashboard. Confirm the official address with the department and avoid unofficial links.",
         ],
+      },
+      {
+        id: "sdo-converted-plot-vs-jda-approved",
+        heading: "What does 'SDO converted plot' mean? Is it the same as JDA approved?",
+        paragraphs: [
+          "The term 'SDO converted plot' is not defined in the rules we checked, so do not rely on it. Ask the seller for the conversion order itself. It is also not the same as JDA approval: the local authority approves the layout plan and issues the lease deed or patta as separate steps (Rules 6 and 10).",
+        ],
+      },
+      {
+        id: "difference-between-90a-and-90b",
+        heading: "What is the difference between 90-A and 90-B?",
+        paragraphs: [
+          "The 2026 urban rules are made under Section 90-A of the Rajasthan Land Revenue Act, 1956. We have not verified how Section 90-B works or which land it covers, so we do not describe it here. Ask the department or an advocate which section applies to your land before you act.",
+        ],
+      },
+      {
+        id: "what-happened-to-the-2007-rules",
+        heading: "What happened to the 2007 rules?",
+        paragraphs: [
+          "Rule 39 of the 2026 urban rules repeals the 2012 urban rules. The 2007 rules are the earlier rural conversion rules. The Revenue Department's list still shows them, updated till December 2023, next to the 2026 rural rules, and press reports say they were replaced. We have not seen a repeal clause, so check before you rely on either set.",
+        ],
+      },
+      {
+        id: "verify-a-90a-order-before-buying",
+        heading: "How do I verify a 90-A order before buying?",
+        paragraphs: [
+          "Ask the seller for the Form-B order and match its khasra numbers with the plot and the registered deed. Because Form-B is issued automatically, also ask whether the officer accepted the application and that the order was not cancelled. Then ask for the approved layout plan and the lease deed or patta.",
+          `Our team can review these papers with you: [Get your plot's 90-A documents checked](${whatsapp90aUrl}).`,
+        ],
+        checklist: [
+          "Match the khasra numbers in the order with your plot, the registered title deed and the current jamabandi.",
+          "Check the application status on the official portal. Rule 18 provides real-time application tracking.",
+          "Confirm that the officer has accepted the application and the order has not been cancelled (Rule 5).",
+          "Ask for the approved layout or site plan from the local authority. Nothing may be built without it (Rule 10(3)).",
+          "Ask for the lease deed or single patta, and read our [JDA patta guide](/insights/types-of-jda-patta-jaipur-verification) on how to check it.",
+          "Confirm that the land is not in a Rule 3 restricted category and that no court order covers it.",
+        ],
+      },
+      {
+        id: "old-applications-and-regularisation",
+        heading: "Old applications and regularisation of old colonies",
+        paragraphs: [
+          "Urban applications pending when the 2026 rules began are decided under the repealed 2012 rules (Rule 39). Regularisation of land whose khatedari rights were terminated under Section 90-A(8) is a separate process in Chapter III, with its own seven-day notice, public notice and Tehsildar concurrence (Rule 12). It is not part of the permission process described above.",
+          "For the 17 June 1999 cutoff for housing society pattas, see the [JDA patta guide](/insights/types-of-jda-patta-jaipur-verification). For project registration, see the [RERA guide for plot buyers](/insights/rera-fundamentals-for-plot-buyers).",
+        ],
+      },
+      {
+        id: "reported-rural-changes",
+        heading: "Reported changes, confirm with the SDO office",
+        paragraphs: [
+          "These points come from a press report (Patrika, 17 October 2026) about the Rajasthan Land Revenue (Use of Agricultural Land for Non-Agricultural Purposes in Rural Areas) Rules, 2026. We have not checked them against the gazette text.",
+        ],
+        checklist: [
+          "Reported in force from 2 November 2026.",
+          "Reported: applications are online, and the order is issued on the day of application.",
+          "Reported: the SDO verifies within one month, and mutation is automatic on day 30, with no transfer of the land in the meantime.",
+          "Reported: layout and building approval remain separate, and a 30 ft approach road is required.",
+          "Reported: an appeal goes to the Collector within 30 days.",
+        ],
+        callout: {
+          type: "warning",
+          title: "Confirm before acting",
+          text: "We could not read the gazette scan of the rural rules, so rural fees, premium percentages and penalties are not published here. Confirm the current procedure with the SDO office or an advocate before acting.",
+        },
       },
     ],
     sources: [
+      {
+        title: "Rajasthan Urban Areas (Use of Agricultural Land for Non-agricultural Purposes and Allotment) Rules, 2026, Rajasthan Gazette Extraordinary, No. F.17(2) UDH/Rules/2026",
+        publisher: "Urban Development & Housing Department, Government of Rajasthan (copy on a third-party gazette mirror; confirm against the official gazette)",
+        url: "https://egazette.servantsofknowledge.in/details/in.gazette.rajasthan_extraordinary.2026-11-12.5120496/pdf/",
+        publishedAt: "2026-11-12",
+        accessedAt: "2026-12-08",
+      },
+      {
+        title: "Revenue Department rules list (shows the Rural Areas Rules, 2026 dated 29-09-2026)",
+        publisher: "Revenue Department, Government of Rajasthan",
+        url: "https://landrevenue.rajasthan.gov.in/content/landrevenuenew/en/rajasthan-revenue-department/documents/rule.html",
+        accessedAt: "2026-12-08",
+      },
+      {
+        title: "Rajasthan land conversion rules from November 2 (press report, not an official source)",
+        publisher: "Patrika",
+        url: "https://www.patrika.com/jaipur-news/rajasthan-land-conversion-rules-from-november-2-instant-orders-no-office-visits-20990160",
+        publishedAt: "2026-10-17",
+        accessedAt: "2026-12-08",
+      },
       {
         title: "The Rajasthan Land Revenue Act, 1956 (Act No. 15 of 1956)",
         publisher: "Revenue Department, Government of Rajasthan",
@@ -585,13 +706,7 @@ export const insights: InsightArticle[] = [
         accessedAt: "2026-09-01",
       },
       {
-        title: "Section 90-A Land Conversion Rules and Orders",
-        publisher: "Jaipur Development Authority (JDA)",
-        url: "https://urban.rajasthan.gov.in/content/raj/udh/jda-jaipur/en/home.html",
-        accessedAt: "2026-09-01",
-      },
-      {
-        title: "Model Town Planning Regulations for Plotted Developments",
+        title: "Urban Development & Housing Department, Rajasthan",
         publisher: "Urban Development & Housing (UDH) Department, Rajasthan",
         url: "https://urban.rajasthan.gov.in",
         accessedAt: "2026-09-01",
@@ -602,7 +717,7 @@ export const insights: InsightArticle[] = [
     slug: "types-of-jda-patta-jaipur-verification",
     title: "Types of JDA Patta in Jaipur: Complete Verification, Registry & Legal Validity Guide",
     metaTitle: "Types of JDA Patta in Jaipur",
-    metaDescription: "Comprehensive guide to JDA Patta types in Jaipur: 90-A Plotted Patta, Regularization Patta, Lease Deed vs Freehold, Society Patta risks, and verification.",
+    metaDescription: "How to verify a JDA patta in Jaipur: patta types, freehold vs leasehold, society patta risk and a step-by-step buyer checklist.",
     excerpt: "An exhaustive legal guide analyzing every category of JDA Patta in Jaipur, contrasting planned 90-A township deeds with regularization Pattas and warning against high-risk society paper.",
     category: "Legal & Documentation",
     tags: ["JDA Patta", "Jaipur Real Estate", "Patta Verification", "Property Due Diligence", "Jaipur Development Authority", "Land Registry"],
@@ -613,8 +728,9 @@ export const insights: InsightArticle[] = [
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-10",
-    updatedAt: "2026-10-20",
-    lastReviewedAt: "2026-10-20",
+    updatedAt: "2026-12-08",
+    lastReviewedAt: "2026-12-08",
+    seo: { title: "JDA Patta Types & Verification in Jaipur | Ratiwal" },
     reviewStatus: "approved",
     featured: false,
     readingTimeMinutes: 9,
@@ -623,24 +739,24 @@ export const insights: InsightArticle[] = [
     relatedArticleSlugs: ["section-90a-land-conversion-rajasthan", "understanding-property-documentation", "essential-guide-plot-buying"],
     downloadableResourceSlugs: ["plot-buying-due-diligence-checklist", "property-document-request-sheet"],
     keyTakeaways: [
-      "A JDA Patta represents conclusive municipal title issued under the Jaipur Development Authority Act, 1982, guaranteeing legal ownership and mortgage eligibility.",
+      "A JDA patta is the lease deed or single patta the local authority issues for a plot. Banks usually ask for it, and it is key evidence of title for that plot, but it is not a guarantee of ownership. Confirm the full document chain with an advocate.",
       "Plotted Scheme Pattas (issued following Section 90-A conversion) offer the highest grade of title security with pre-sanctioned infrastructure and transparent layout plans.",
-      "Regularization Pattas issued under state campaigns (such as Prashasan Shahron Ke Sang) validate pre-existing unapproved colonies but require verification of internal road widths and civic levies.",
-      "Housing Society Pattas issued after June 17, 1999 without subsequent JDA conversion are void under Rajasthan High Court directives and cannot be registered.",
+      "Regularization Pattas are said to be issued under state campaigns (such as Prashasan Shahron Ke Sang) for older unapproved colonies. We have not verified the campaign terms, so confirm with an advocate and check internal road widths and civic levies.",
+      "Under Rule 13(1) of the Rajasthan Urban Areas Rules, 2026, the regularisation chapter does not apply where a housing society allotment or patta was given after 16 June 1999. Rule 15(1) covers those given before 17 June 1999. Confirm your society papers with an advocate.",
     ],
     sections: [
       {
         id: "what-is-a-jda-patta",
         heading: "1. What Is a JDA Patta & Why Does It Matter in Jaipur?",
         paragraphs: [
-          "A JDA Patta is a statutory lease deed or conveyance document issued by the [Jaipur Development Authority](https://urban.rajasthan.gov.in/content/raj/udh/jda-jaipur/en/home.html) under the JDA Act, 1982, transferring title of a demarcated urban plot. Banks require a verified JDA Patta before sanctioning construction loans, and authorities require it for water, electricity and building permission.",
+          "A JDA patta is the lease deed or single patta that the Jaipur Development Authority issues for a demarcated urban plot under the Jaipur Development Authority Act, 1982. Banks usually ask for it before a construction loan, and authorities may ask for it for building permission. Confirm the exact papers you need with your lender and an advocate.",
           "A JDA Patta is a statutory lease deed or conveyance document issued by the Jaipur Development Authority under the Jaipur Development Authority Act, 1982. It transfers leasehold or freehold title of a demarcated urban plot from the municipal planning body to an individual allottee or developer.",
-          "In the [Jaipur property investment corridor](/locations/jaipur), owning a property backed by a genuine JDA Patta is the gold standard of real estate security. Nationalized and private commercial banks mandate a verified JDA Patta before sanctioning home construction loans, and municipal authorities require it for granting water, electricity, and building permission sanctions.",
+          "In the [Jaipur property corridor](/locations/jaipur), a genuine JDA patta is one of the first documents a buyer should ask for. Lenders and municipal bodies often ask to see it, but requirements differ, so confirm with them and with an advocate before you pay.",
         ],
         callout: {
           type: "tip",
           title: "Bank Collateral Standard",
-          text: "Banks and housing finance companies (HFCs) strictly refuse mortgage lending on unapproved society receipts. A formal JDA Patta with Sub-Registrar endorsement is essential for institutional finance.",
+          text: "Banks and housing finance companies usually do not lend against unapproved society receipts, though each lender has its own policy. A registered patta with an approved layout is what most lenders ask to see. Ask your bank in writing and confirm with an advocate.",
         },
       },
       {
@@ -659,7 +775,7 @@ export const insights: InsightArticle[] = [
           {
             heading: "B. Regularization Patta (Prashasan Shahron Ke Sang)",
             paragraphs: [
-              "Issued during periodic state government regularization campaigns to regularize historic settlements and unapproved colonies developed prior to cutoff dates. While legally valid, buyers must confirm that all betterment charges, development levies, and lease rentals were fully paid.",
+              "Issued during state government regularization campaigns for older settlements and unapproved colonies, subject to cutoff dates. We have not verified the terms of the Prashasan Shahron Ke Sang campaign, so confirm with an advocate whether your patta falls under it. Also confirm that all betterment charges, development levies, and lease rentals were paid.",
             ],
           },
           {
@@ -672,16 +788,16 @@ export const insights: InsightArticle[] = [
       },
       {
         id: "the-society-patta-hazard",
-        heading: "3. Why Are Housing Society Pattas Risky After the 1999 Cutoff?",
+        heading: "3. Is a housing cooperative society patta valid? The 17 June 1999 cutoff",
         paragraphs: [
-          "Housing cooperative society pattas are risky because societies distributed private allotment letters on farmland without municipal approval. Following Rajasthan High Court rulings and state notifications, any society allotment dated after June 17, 1999 on unapproved land is legally void, and the holder must go through JDA regularization to obtain lawful municipal title.",
+          "Housing society pattas are risky because many societies gave private allotment letters on farmland without municipal approval. Under Rule 13(1) of the Rajasthan Urban Areas Rules, 2026, the regularisation chapter does not apply where a society gave an allotment or patta after 16 June 1999. Confirm any society paper with an advocate before you pay.",
           "A pervasive risk in the Jaipur land market involves Housing Cooperative Society Pattas (Grah Nirman Sahakari Samiti). Decades ago, cooperative societies purchased farmland and distributed private allotment letters without municipal approval.",
-          "By virtue of landmark rulings by the Rajasthan High Court and state government notifications, any society allotment dated post-June 17, 1999 on unapproved land is legally void. Buyers holding raw society paper must undergo formal JDA regularization camps to acquire lawful municipal title. Thorough [due diligence and legal verification](/insights/understanding-property-documentation) should always precede any transaction involving society origins.",
+          "Rule 15(1) allows regularisation for people in possession on the basis of a society allotment or patta given before 17 June 1999, or a will or other transfer document, through an application to the local authority in Form-E. This cutoff applies to that regularisation chapter (Chapter III) only. It does not settle every other legal question about a society plot, so confirm with an advocate. See also our [due diligence guide](/insights/understanding-property-documentation).",
         ],
         callout: {
           type: "warning",
           title: "Backdated Society Paper Risk",
-          text: "Unscrupulous intermediaries often fabricate pre-1999 society receipts to mislead buyers. Authentic registration at the Sub-Registrar office with verified stamp duty receipts is the only proof of genuine acquisition.",
+          text: "Backdated society receipts are a known risk. Check any pre-1999 date against registered documents, and confirm with an advocate before you pay.",
         },
       },
       {
@@ -698,8 +814,44 @@ export const insights: InsightArticle[] = [
           "Non-Encumbrance Certificate (NEC): Obtain a certified 30-year NEC from a practicing revenue advocate to rule out prior mortgages or court attachments.",
         ],
       },
+      {
+        id: "freehold-vs-leasehold-patta",
+        heading: "5. What is a JDA freehold patta and how is it different from leasehold?",
+        paragraphs: [
+          "Under the 2026 urban rules a lease runs for 99 years (Rule 22). An allottee who pays one-time urban assessment equal to ten times the full yearly amount becomes eligible for a freehold lease deed (Rule 19). Paying eight times only exempts you from further urban assessment. These rules apply to land allotted under them; older schemes may differ.",
+          "Check your own deed to see whether it is leasehold or freehold, and which rules or scheme it was issued under. Confirm with an advocate before you pay for a conversion.",
+        ],
+      },
+      {
+        id: "how-a-jda-patta-is-issued",
+        heading: "6. How is a JDA patta registered?",
+        paragraphs: [
+          "For land converted under the 2026 urban rules, the local authority executes the lease deed or single patta within fifteen days once the permission order, urban assessment, layout approval and development charges are in place (Rule 10(1)). The rules do not describe Sub-Registrar registration steps, so ask the Registration & Stamps Department or an advocate.",
+        ],
+      },
+      {
+        id: "is-a-90a-order-a-patta",
+        heading: "7. Is a 90-A order the same as a patta?",
+        paragraphs: [
+          "No. A 90-A permission order only allows agricultural land to be used for non-agricultural purposes. The layout plan is approved separately, and the local authority then issues the lease deed or patta (Rules 6 and 10). Ask for the order, the approved layout and the patta. Read our [90-A guide](/insights/section-90a-land-conversion-rajasthan) for the steps.",
+        ],
+      },
+      {
+        id: "bank-loan-on-a-society-patta",
+        heading: "8. Can I get a bank loan on a society patta?",
+        paragraphs: [
+          "That depends on each lender's policy, and we have no official source that fixes it. Many lenders ask for an approved layout and a registered title. Ask your bank in writing before you pay anything, and have an advocate review the society papers and the regularisation position.",
+        ],
+      },
     ],
     sources: [
+      {
+        title: "Rajasthan Urban Areas (Use of Agricultural Land for Non-agricultural Purposes and Allotment) Rules, 2026, Rajasthan Gazette Extraordinary, No. F.17(2) UDH/Rules/2026 (Rules 10, 13, 15, 19, 22)",
+        publisher: "Urban Development & Housing Department, Government of Rajasthan (copy on a third-party gazette mirror; confirm against the official gazette)",
+        url: "https://egazette.servantsofknowledge.in/details/in.gazette.rajasthan_extraordinary.2026-11-12.5120496/pdf/",
+        publishedAt: "2026-11-12",
+        accessedAt: "2026-12-08",
+      },
       {
         title: "The Jaipur Development Authority Act, 1982 (Act No. 25 of 1982)",
         publisher: "Urban Development & Housing Department, Rajasthan",

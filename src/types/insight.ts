@@ -67,8 +67,6 @@ export interface InsightArticle {
   publishedAt: string;
   updatedAt?: string;
   lastReviewedAt?: string;
-  /** Visible notice shown above the article body (e.g. "under review"). Does not change updatedAt. */
-  reviewNotice?: string;
   reviewStatus: "draft" | "review-required" | "approved" | "archived";
   featured?: boolean;
   /** Emit HowTo JSON-LD from the article's sections (step name = heading, text = first paragraph). */

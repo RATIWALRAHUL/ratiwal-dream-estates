@@ -32,7 +32,9 @@ export async function generateMetadata({ params }: InsightDetailPageProps) {
   }
 
   return getMetadata({
-    title: article.metaTitle || article.title,
+    // seo.title already carries the brand, so it is used as-is.
+    title: article.seo?.title ?? (article.metaTitle || article.title),
+    absoluteTitle: Boolean(article.seo?.title),
     description: fitMetaText(article.metaDescription || article.excerpt),
     slug: `/insights/${article.slug}`,
     image: `${siteConfig.url}${article.heroImage}`,
@@ -146,12 +148,6 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
 
             {/* Main Reading Column (8 cols on lg) */}
             <div className="lg:col-span-8 order-1 lg:order-2">
-              {article.reviewNotice && (
-                <p role="note" className="mb-6 rounded-2xl border border-amber-300/70 bg-amber-50 p-4 text-sm leading-relaxed text-[#031C2B]">
-                  {article.reviewNotice}
-                </p>
-              )}
-
               {/* Key Takeaways Box */}
               <KeyTakeaways takeaways={article.keyTakeaways} />
 
