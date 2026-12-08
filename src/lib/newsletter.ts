@@ -41,6 +41,11 @@ function unsubscribeSecret(): string {
   return secret;
 }
 
+/** Keyed hash of a value (e.g. an IP) for use in rate-limit keys, so no raw IP is stored. */
+export function keyedHash(value: string): string {
+  return createHmac("sha256", unsubscribeSecret()).update(`keyed:${value}`).digest("hex");
+}
+
 /** Stateless unsubscribe token for a subscriber id. No personal data goes in the link. */
 export function signUnsubscribeToken(subscriberId: string): string {
   return createHmac("sha256", unsubscribeSecret()).update(`newsletter-unsubscribe:${subscriberId}`).digest("base64url");

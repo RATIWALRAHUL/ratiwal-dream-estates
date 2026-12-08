@@ -9,9 +9,10 @@
  * after the response (so timing and status codes do not reveal who is on the list). If the email cannot
  * be sent, that is logged and recorded on the subscriber (confirmEmailFailedAt, shown in the dashboard).
  *
- * Abuse limits that hold across serverless instances live in the database: at most one confirmation
- * email per address every 10 minutes, and a global cap per hour. The per-IP limit is in memory (best
- * effort per instance). Add a CAPTCHA if abuse appears.
+ * Abuse limits live in the database so they hold across serverless instances: a per-IP limit (the IP is
+ * stored only as a keyed hash, and the row expires by TTL), at most one confirmation email per address
+ * every 10 minutes, and a global hourly cap as a last-resort guard for the sending domain. One IP cannot
+ * use up the global cap alone. If sign-ups are abused from many addresses, add a CAPTCHA.
  */
 import "server-only";
 import { after, NextRequest, NextResponse } from "next/server";
@@ -21,12 +22,14 @@ import {
   NEWSLETTER_CONSENT_TEXT,
   NEWSLETTER_CONSENT_VERSION,
   getConfirmUrl,
+  keyedHash,
   newConfirmToken,
   newsletterSubscribeSchema,
 } from "@/lib/newsletter";
 import { sendNewsletterConfirmation } from "@/lib/newsletter-email";
 import { normalizeEmail } from "@/lib/utils/phone";
 import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { checkSharedRateLimit } from "@/lib/shared-rate-limit";
 import { logger } from "@/lib/logger";
 
 const MAX_BODY_BYTES = 4 * 1024;
@@ -35,7 +38,7 @@ const BUSY = "Sign-ups are temporarily busy. Please try again in a little while.
 /** At most one confirmation email per address in this window. */
 const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
 /** Global ceiling on confirmation emails per hour (database-backed, so it holds across instances). */
-const MAX_CONFIRMATIONS_PER_HOUR = 60;
+const MAX_CONFIRMATIONS_PER_HOUR = 100;
 const CHECK_INBOX =
   "Thank you. If this address can be subscribed, we have sent a confirmation link to it. Please open the email and confirm to complete your subscription.";
 
@@ -70,7 +73,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, status: "check_email", message: CHECK_INBOX });
     }
 
-    const ipLimit = checkRateLimit(`nl:ip:${clientIp(req)}`, RATE_LIMITS.NEWSLETTER_PER_IP.limit, RATE_LIMITS.NEWSLETTER_PER_IP.windowMs);
+    const ip = clientIp(req);
+    // Cheap in-memory check first; the shared per-IP limit follows once the database is connected.
+    const ipLimit = checkRateLimit(`nl:ip:${ip}`, RATE_LIMITS.NEWSLETTER_PER_IP.limit, RATE_LIMITS.NEWSLETTER_PER_IP.windowMs);
     if (!ipLimit.allowed) {
       return NextResponse.json({ success: false, error: "Too many attempts. Please try again later." }, { status: 429 });
     }
@@ -85,6 +90,12 @@ export async function POST(req: NextRequest) {
     }
 
     await connectToDatabase();
+    if (ip !== "unknown") {
+      const shared = await checkSharedRateLimit(`nl:ip:${keyedHash(ip)}`, RATE_LIMITS.NEWSLETTER_PER_IP.limit, RATE_LIMITS.NEWSLETTER_PER_IP.windowMs);
+      if (!shared.allowed) {
+        return NextResponse.json({ success: false, error: "Too many attempts. Please try again later." }, { status: 429 });
+      }
+    }
     const now = new Date();
     // Checked before looking at the address, so it never depends on whether the address is known.
     const sentLastHour = await NewsletterSubscriber.countDocuments({ confirmSentAt: { $gte: new Date(now.getTime() - 60 * 60 * 1000) } });

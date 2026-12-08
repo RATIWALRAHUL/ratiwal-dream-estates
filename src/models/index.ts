@@ -12,6 +12,7 @@ export { NotificationDelivery } from "./NotificationDelivery";
 export { NotificationTemplate } from "./NotificationTemplate";
 export { InAppNotification } from "./InAppNotification";
 export { NewsletterSubscriber } from "./NewsletterSubscriber";
+export { RateLimitBucket } from "./RateLimitBucket";
 export { CommunicationConsent } from "./CommunicationConsent";
 export { WebhookReceipt } from "./WebhookReceipt";
 export { LeadStageHistory } from "./LeadStageHistory";
