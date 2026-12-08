@@ -106,7 +106,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-slate-900 tracking-wide uppercase">
+                    <h3 className="text-sm font-semibold text-slate-900">
                       {item.title}
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
@@ -316,7 +316,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                  <span className="text-xs font-medium text-slate-500 block">
                     Direct Advisory Line
                   </span>
                   <span className="font-semibold text-slate-900 text-sm group-hover:text-[#087fc3] transition-colors">
@@ -334,7 +334,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="overflow-hidden min-w-0">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                  <span className="text-xs font-medium text-slate-500 block">
                     Inquiries & Proposals
                   </span>
                   <span className="font-semibold text-slate-900 text-xs sm:text-sm break-all block group-hover:text-[#087fc3] transition-colors">
@@ -372,7 +372,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
         {/* Newsletter / Property Alerts Inline Strip */}
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-50 via-sky-50/40 to-slate-50 border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#087fc3] mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087fc3] mb-1">
               <Mail className="w-3.5 h-3.5" />
               <span>Property Opportunities Newsletter</span>
             </div>
@@ -419,7 +419,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
             <span className="hidden sm:inline text-slate-300">•</span>
-            <p className="text-slate-400 text-[11px]">
+            <p className="text-slate-400 text-xs">
               Lifelong Property Consultancy & Land Advisory
             </p>
           </div>

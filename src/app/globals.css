@@ -385,10 +385,10 @@ main { padding-top: 0; }
   align-items: center;
   gap: 9px;
   color: #1b84c4;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  text-transform: none;
+  letter-spacing: 0.04em;
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .eyebrow::before {
   content: "";
