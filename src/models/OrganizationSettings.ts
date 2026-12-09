@@ -27,16 +27,16 @@ export interface IOrganizationSettings extends Document {
 const GeneralSettingsSchema = new Schema<GeneralSettings>(
   {
     orgDisplayName: { type: String, default: "Ratiwal Dream Estates" },
-    legalBusinessName: { type: String, default: "Ratiwal Dream Estates Private Limited" },
+    legalBusinessName: { type: String, default: "Ratiwal Dream Estates" },
     supportEmail: { type: String, default: siteConfig.contact.email },
     supportPhone: { type: String, default: siteConfig.contact.phone },
     registeredOfficeAddress: {
       type: String,
-      default: "Ratiwal Towers, Tonk Road, Jaipur, Rajasthan 302015, India",
+      default: siteConfig.contact.address,
     },
     websiteUrl: { type: String, default: siteConfig.url },
-    companyRegistrationNumber: { type: String, default: "U70109RJ2023PTC088219" },
-    gstNumber: { type: String, default: "08AABCR1234F1Z5" },
+    companyRegistrationNumber: { type: String, default: "" },
+    gstNumber: { type: String, default: "" },
     socialLinks: {
       facebook: { type: String, default: "https://facebook.com/ratiwaldreamestates" },
       instagram: { type: String, default: "https://instagram.com/ratiwaldreamestates" },
@@ -60,9 +60,9 @@ const RegionalSettingsSchema = new Schema<RegionalSettings>(
     phoneCountryDefault: { type: String, default: "+91" },
     businessWorkingDays: {
       type: [String],
-      default: ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"],
+      default: ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"],
     },
-    businessWorkingHoursStart: { type: String, default: "09:00" },
+    businessWorkingHoursStart: { type: String, default: "10:00" },
     businessWorkingHoursEnd: { type: String, default: "19:00" },
   },
   { _id: false }

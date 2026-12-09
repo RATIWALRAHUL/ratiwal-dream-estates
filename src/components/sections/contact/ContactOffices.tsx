@@ -17,7 +17,7 @@ export function ContactOffices() {
       hours: siteConfig.contact.officeHours,
       corridors: ["Ajmer Road Expressway", "Jaipur Ring Road Zone", "Tonk Road & Diggi Highway", "Jagatpura & Mahal Road"],
       amenities: ["Private Fiduciary Consultation Room", "Direct Revenue Title Dossier Review", "On-Ground Site Visit Fleet Departure"],
-      mapQuery: "Jaipur, Rajasthan, India",
+      mapQuery: siteConfig.contact.address,
     },
     {
       city: "Maharashtra & NCR Liaison Desk",
@@ -159,7 +159,7 @@ export function ContactOffices() {
               </div>
 
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Jaipur, Rajasthan, India")}`}
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--ratiwal-blue)] text-white text-xs font-bold hover:bg-[var(--ratiwal-blue-deep)] transition-all shadow-xs"
@@ -172,7 +172,7 @@ export function ContactOffices() {
             <div className="aspect-[16/7] w-full min-h-[340px] relative bg-[var(--mist-blue)]">
               <iframe
                 title="Ratiwal Dream Estates Jaipur Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113888.16738914619!2d75.72051792942468!3d26.885141679093077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4adf4c57e281%3A0xce163dd0d59e66b0!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.contact.address)}&output=embed`}
                 className="w-full h-full border-0 absolute inset-0 filter saturate-90"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

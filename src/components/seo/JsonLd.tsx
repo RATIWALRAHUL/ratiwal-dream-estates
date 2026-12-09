@@ -35,10 +35,12 @@ const baseUrl = siteConfig.url.replace(/\/$/, "");
  */
 export function getRealEstateAgentSchema() {
   // Only verified URLs: entity.sameAs plus any social link that is not the "#" placeholder.
-  const sameAs = [
-    ...siteConfig.entity.sameAs,
-    ...[siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.linkedin].filter((u) => u && u !== "#"),
-  ];
+  const sameAs = Array.from(
+    new Set([
+      ...siteConfig.entity.sameAs,
+      ...[siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.youtube, siteConfig.social.linkedin].filter((u) => u && u !== "#"),
+    ]),
+  );
   return {
     "@context": "https://schema.org",
     "@type": ["RealEstateAgent", "Organization"],

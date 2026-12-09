@@ -30,8 +30,10 @@ export const siteConfig = {
     phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+91-9929533436",
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+91-9929533436",
     email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "sureshkumawat6917@gmail.com",
-    address: "Jaipur, Rajasthan, India",
-    officeHours: "10:00 AM - 7:00 PM (IST)",
+    // Owner-confirmed office address (2026-12-09). Keep in sync with entity.streetAddress/postalCode.
+    address: "Plot No. 6, Shree Vinayak Plaza, Dharam Nagar, Badarwas (Near Mansarovar Metro Station), Jaipur, Rajasthan 302020",
+    // Owner-confirmed: open all seven days (2026-12-09). Keep in sync with JsonLd openingHoursSpecification.
+    officeHours: "Mon – Sun, 10:00 AM - 7:00 PM (IST)",
   },
   agent: {
     name: "Suresh Ratiwal",
@@ -58,13 +60,15 @@ export const siteConfig = {
       "https://instagram.com/ratiwaldreamestates",
       "https://youtube.com/@ratiwaldreamestates",
     ] as string[],
-    streetAddress: "", // confirmed office street address
-    postalCode: "", // confirmed PIN code
+    streetAddress: "Plot No. 6, Shree Vinayak Plaza, Dharam Nagar, Badarwas (Near Mansarovar Metro Station)", // owner-confirmed 2026-12-09
+    postalCode: "302020", // owner-confirmed 2026-12-09
     geo: null as { latitude: number; longitude: number } | null, // optional office coordinates
   },
   social: {
-    facebook: "#",
-    instagram: "#",
+    // Owner-confirmed 2026-12-09 (same profiles as entity.sameAs).
+    facebook: "https://facebook.com/ratiwaldreamestates",
+    instagram: "https://instagram.com/ratiwaldreamestates",
+    youtube: "https://youtube.com/@ratiwaldreamestates",
     linkedin: "#",
     twitter: "#",
   },

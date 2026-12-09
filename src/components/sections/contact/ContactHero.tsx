@@ -17,7 +17,7 @@ export function ContactHero() {
       icon: Phone,
       title: "Direct Phone Line",
       value: siteConfig.contact.phone,
-      subtext: "Mon – Sat: 10:00 AM – 7:00 PM IST",
+      subtext: "Mon – Sun: 10:00 AM – 7:00 PM IST",
       href: `tel:${siteConfig.contact.phone.replace(/[^0-9+]/g, "")}`,
       actionText: "Call Advisor Now",
       badge: "Instant Support",

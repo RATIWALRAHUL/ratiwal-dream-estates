@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 import {
   Compass,
   CheckCircle2,
@@ -209,14 +210,14 @@ Sitemap: https://ratiwaldreamestates.com/sitemap.xml`}
   "@type": "RealEstateAgent",
   "name": "Ratiwal Dream Estates",
   "url": "https://ratiwaldreamestates.com",
-  "telephone": "+91 98290 12345",
+  "telephone": "${siteConfig.contact.phone}",
   "email": "sureshkumawat6917@gmail.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Ratiwal Tower, Tonk Road",
+    "streetAddress": "${siteConfig.entity.streetAddress}",
     "addressLocality": "Jaipur",
     "addressRegion": "Rajasthan",
-    "postalCode": "302015",
+    "postalCode": "${siteConfig.entity.postalCode}",
     "addressCountry": "IN"
   }
 }`}

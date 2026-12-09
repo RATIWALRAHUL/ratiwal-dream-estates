@@ -102,7 +102,7 @@ export function AuthBrandPanel() {
           <Lock className="w-3.5 h-3.5 text-[#42b7e8]" />
           <span>256-Bit SSL Encrypted Admin Portal</span>
         </div>
-        <span>© 2026 Ratiwal Dream Estates Pvt. Ltd.</span>
+        <span>© 2026 Ratiwal Dream Estates</span>
       </div>
     </div>
   );

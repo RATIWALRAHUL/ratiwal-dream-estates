@@ -31,26 +31,17 @@ export class SeoMetadataService {
       name: siteConfig.name,
       description: siteConfig.tagline,
       url: siteConfig.url,
-      telephone: "+91 98290 12345",
+      telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Ratiwal Tower, Tonk Road",
+        streetAddress: siteConfig.entity.streetAddress,
         addressLocality: "Jaipur",
         addressRegion: "Rajasthan",
-        postalCode: "302015",
+        postalCode: siteConfig.entity.postalCode,
         addressCountry: "IN",
       },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "26.8851",
-        longitude: "75.8091",
-      },
-      priceRange: "₹₹₹",
-      sameAs: [
-        "https://www.linkedin.com/company/ratiwal-dream-estates",
-        "https://twitter.com/ratiwalestates",
-      ],
+      sameAs: siteConfig.entity.sameAs,
     };
   }
 

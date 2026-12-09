@@ -235,7 +235,7 @@ export class PaymentReceiptService {
     <div class="disclaimer">
       <strong>Statutory Disclaimer:</strong> ${receipt.disclaimerText}
       <br><br>
-      <em>Ratiwal Dream Estates Private Limited • Registered Office: Jaipur, Rajasthan, India.</em>
+      <em>Ratiwal Dream Estates • Office: Jaipur, Rajasthan, India.</em>
     </div>
   </div>
 </body>
