@@ -1,5 +1,6 @@
 import { BarChart3, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { VerifiedMarketData } from "@/types/location";
+import { formatVerifiedDate } from "@/lib/utils/verified-date";
 
 interface MarketSnapshotProps {
   marketData?: VerifiedMarketData;
@@ -118,7 +119,7 @@ export function MarketSnapshot({ marketData, locationName }: MarketSnapshotProps
             <span>{marketData.sourceNote}</span>
           </span>
           <span className="font-mono text-[#7a93a5] text-[11px]">
-            Data Period: {marketData.lastVerifiedAt}
+            Data Period: {formatVerifiedDate(marketData.lastVerifiedAt)}
           </span>
         </div>
       </div>

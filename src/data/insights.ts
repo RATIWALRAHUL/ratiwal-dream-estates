@@ -1,7 +1,7 @@
 import { InsightArticle } from "../types/insight";
 import { getWhatsAppNumber } from "@/lib/whatsapp";
 
-const whatsapp90aUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent("Hello Ratiwal Dream Estates, I would like my plot's 90-A documents checked.")}`;
+const whatsapp90aUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent("Hello Ratiwal Dream Estates, I would like my plot's 90-A documents checked.").replace(/'/g, "%27")}`;
 
 export const insights: InsightArticle[] = [
   {
@@ -250,8 +250,8 @@ export const insights: InsightArticle[] = [
         id: "quarterly-compliance-audit",
         heading: "3. How Do You Check a Project on the RERA Portal?",
         paragraphs: [
-          "Before issuing any cheque, open the official state RERA portal, such as [rera.rajasthan.gov.in](https://rera.rajasthan.gov.in) or [maharera.mahaonline.gov.in](https://maharera.mahaonline.gov.in), and enter the project registration number. Then compare the sanctioned layout plan, the encumbrance certificate and the quarterly progress reports uploaded there with the sales brochure.",
-          "Before issuing any cheque, visit the official state RERA portal (e.g., rera.rajasthan.gov.in or maharera.mahaonline.gov.in) and enter the project registration number, a transparency standard maintained across verified projects like [Vrindavan Viihaar](/properties/vrindavan-viihaar) in the [Ajmer corridor](/locations/ajmer).",
+          "Before issuing any cheque, open the official state RERA portal, such as [rera.rajasthan.gov.in](https://rera.rajasthan.gov.in) or [maharera.maharashtra.gov.in](https://maharera.maharashtra.gov.in), and enter the project registration number. Then compare the sanctioned layout plan, the encumbrance certificate and the quarterly progress reports uploaded there with the sales brochure.",
+          "Before issuing any cheque, visit the official state RERA portal (e.g., rera.rajasthan.gov.in or maharera.maharashtra.gov.in) and enter the project registration number, a transparency standard maintained across verified projects like [Vrindavan Viihaar](/properties/vrindavan-viihaar) in the [Ajmer corridor](/locations/ajmer).",
         ],
         checklist: [
           "Verify the Sanctioned Layout Plan uploaded on the RERA portal matches the sales brochure",
@@ -271,7 +271,7 @@ export const insights: InsightArticle[] = [
       {
         title: "Maharashtra Real Estate Regulatory Authority (MahaRERA)",
         publisher: "MahaRERA Official Portal",
-        url: "https://maharera.mahaonline.gov.in",
+        url: "https://maharera.maharashtra.gov.in",
         accessedAt: "2026-08-16",
       },
     ],

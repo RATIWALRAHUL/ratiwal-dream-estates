@@ -6,6 +6,7 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
 import { staticPageDate } from "@/lib/page-dates";
+import { legalApproval } from "@/config/legal";
 import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -43,6 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" as const },
+    // Unapproved policy: listed only once NEXT_PUBLIC_BOOKING_POLICY_APPROVED=true.
+    ...(legalApproval.bookingPolicy ? [{ path: "/booking-refund-policy", priority: 0.3, changeFrequency: "yearly" as const }] : []),
   ];
   const staticUrls: Entry[] = staticRoutes.map((r) => ({
     url: `${baseUrl}${r.path}`,

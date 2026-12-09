@@ -19,6 +19,7 @@ import { ChatProjectCard, type ProjectCardData } from "./ChatProjectCard";
 import { ChatMessageContent } from "./ChatMessageContent";
 import { cn } from "@/lib/utils";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
+import { FormPolicyNotice } from "@/components/legal/FormPolicyNotice";
 
 interface MessageItem {
   id: string;
@@ -527,6 +528,9 @@ export function ChatWidget() {
                   <Send size={14} />
                 </button>
               </form>
+              <div className="px-3 pb-2.5 pt-1 bg-white shrink-0">
+                <FormPolicyNotice kind="chat" />
+              </div>
             </>
           )}
         </div>

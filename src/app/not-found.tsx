@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Compass, Home, Building2, MapPin, BookOpen, MessageCircle } from "lucide-react";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
+import { getMetadata } from "@/lib/seo";
+
+// Next adds noindex to 404 responses itself; this only replaces the brand tagline with a real page title.
+export const metadata = getMetadata({ title: "Page not found", omitCanonical: true, omitRobots: true });
 
 export default function RootNotFound() {
   const whatsappUrl = generateWhatsAppUrl({ type: "general" });

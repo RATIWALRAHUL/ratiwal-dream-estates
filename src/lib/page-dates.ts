@@ -23,6 +23,7 @@ export const STATIC_PAGE_DATES: Record<string, string> = {
   "/privacy-policy": "2026-11-29",
   "/terms-of-service": "2026-11-29",
   "/disclaimer": "2026-11-29",
+  "/booking-refund-policy": "2026-12-09",
 };
 
 export function staticPageDate(path: string): Date {

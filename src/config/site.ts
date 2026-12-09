@@ -29,7 +29,7 @@ export const siteConfig = {
   contact: {
     phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+91-9929533436",
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+91-9929533436",
-    email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "sureshkumawat6917@gmail.com",
+    email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "ratiwaldreamrealty@gmail.com",
     // Owner-confirmed office address (2026-12-09). Keep in sync with entity.streetAddress/postalCode.
     address: "Plot No. 6, Shree Vinayak Plaza, Dharam Nagar, Badarwas (Near Mansarovar Metro Station), Jaipur, Rajasthan 302020",
     // Owner-confirmed: open all seven days (2026-12-09). Keep in sync with JsonLd openingHoursSpecification.
@@ -39,7 +39,7 @@ export const siteConfig = {
     name: "Suresh Ratiwal",
     legalName: "Suresh Kumawat",
     role: "Senior Property Advisor",
-    email: "Sureshkumawat6917@gmail.com",
+    email: "ratiwaldreamrealty@gmail.com",
     phone: "+91-9929533436",
     displayPhone: "+91 99295 33436",
     rawPhone: "9929533436",

@@ -33,7 +33,7 @@ const AGENT = {
   designation: "Real Estate Consultant",
   phone: "+91 99295 33436",
   phoneRaw: "919929533436",
-  email: "Sureshkumawat6917@gmail.com",
+  email: "ratiwaldreamrealty@gmail.com",
   rera: "RAJ/A/2019/983",
   photo: "/images/brand/suresh-kumawat.jpg",
   logoWhite: "/images/brand/ratiwal-logo-white.svg",
@@ -122,7 +122,7 @@ function CardFront() {
             <Mail size={8} className="text-white" />
           </span>
           <span className="text-[#2c3e50] text-[8px] sm:text-[9.5px] font-medium truncate group-hover:text-[#087FC3] transition-colors">
-            sureshkumawat6917@gmail.com
+            ratiwaldreamrealty@gmail.com
           </span>
         </a>
         <div className="flex items-center gap-2">

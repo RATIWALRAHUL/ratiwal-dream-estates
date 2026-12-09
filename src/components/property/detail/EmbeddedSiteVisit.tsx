@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Property } from "@/types/property";
+import { FormPolicyNotice } from "@/components/legal/FormPolicyNotice";
 
 interface EmbeddedSiteVisitProps {
   property: Property;
@@ -711,6 +712,8 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               <p className="text-[11px] text-[#7a93a5] text-center italic">
                 * Preferred times are subject to advisor and property confirmation.
               </p>
+
+              <FormPolicyNotice kind="site-visit" tone="dark" />
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#7a93a5] text-center pt-0.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#24D17F]" />

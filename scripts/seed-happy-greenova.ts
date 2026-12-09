@@ -33,7 +33,7 @@ import { MediaAsset } from "../src/models/MediaAsset";
 const APPLY = process.argv.includes("--apply");
 const DB_NAME = "ratiwal_dream_estates";
 const SITE = "https://www.ratiwaldreamestates.com";
-const UPLOADER_EMAIL = "sureshkumawat6917@gmail.com"; // official business email (never a placeholder)
+const UPLOADER_EMAIL = "ratiwaldreamrealty@gmail.com"; // official business email (never a placeholder)
 const STAGING = resolve(process.cwd(), "docs/reports/happy-greenova/staging");
 
 interface ManifestEntry { url: string; fileId: string; filePath: string; originalFilename: string; safeDisplayName: string; altText: string; caption: string; width: number; height: number; sizeBytes: number }

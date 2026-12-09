@@ -112,7 +112,7 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
         </div>
 
         {/* Advisory Action Callout */}
-        <div className="mt-10 sm:mt-12 text-center p-6 rounded-2xl bg-gradient-to-r from-slate-50 via-sky-50/40 to-slate-50 border border-slate-200/80 max-w-xl mx-auto">
+        <div className="mt-10 sm:mt-12 text-center p-6 rounded-2xl bg-slate-50 border border-slate-200/80 max-w-xl mx-auto">
           <p className="text-sm font-semibold text-[#0B2239] mb-1">
             Still have questions about {locationName}?
           </p>

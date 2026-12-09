@@ -5,6 +5,19 @@ import Image from "next/image";
 import { Map, Download, Maximize2, X } from "lucide-react";
 import { MasterplanInfo } from "@/types/property";
 
+/** "Download PDF" was shown for image files too. Label by the real file type instead. */
+function fileKind(url: string): "PDF" | "image" | "file" {
+  const path = url.split("?")[0].toLowerCase();
+  if (path.endsWith(".pdf")) return "PDF";
+  if (/\.(jpe?g|png|webp|avif|gif)$/.test(path)) return "image";
+  return "file";
+}
+
+/** The `download` attribute is ignored (or misleading) for cross-origin URLs, so only set it for same-origin files. */
+function isSameOrigin(url: string): boolean {
+  return url.startsWith("/") && !url.startsWith("//");
+}
+
 interface PropertyMasterplanProps {
   masterplan?: MasterplanInfo;
   propertyName: string;
@@ -12,10 +25,19 @@ interface PropertyMasterplanProps {
 
 export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterplanProps) {
   const [isZoomed, setIsZoomed] = useState(false);
+  // A broken or blocked image URL must never show as a broken image to visitors.
+  const [imageFailed, setImageFailed] = useState(false);
 
   if (!masterplan) {
     return null;
   }
+
+  const hasImage = Boolean(masterplan.imageUrl) && !imageFailed;
+  // Hide the file link too when it is the same URL as an image that just failed to load (for example a blocked CDN):
+  // it would lead visitors to the same error page.
+  const hasFile = Boolean(masterplan.fileUrl) && !(imageFailed && masterplan.fileUrl === masterplan.imageUrl);
+  const kind = hasFile ? fileKind(masterplan.fileUrl) : "file";
+  const downloadLabel = kind === "PDF" ? "Download PDF" : kind === "image" ? "View full layout" : "Open layout file";
 
   return (
     <section aria-labelledby="masterplan-heading" className="mb-8 sm:mb-12">
@@ -46,22 +68,36 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
         <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-[rgba(8,127,195,0.2)] shadow-xs transition-all hover:border-[rgba(8,127,195,0.35)]">
           <div
             className="relative aspect-[16/10] sm:aspect-[16/9] w-full cursor-pointer group bg-[#072435]"
-            onClick={() => setIsZoomed(true)}
+            onClick={() => hasImage && setIsZoomed(true)}
           >
-            <Image
-              src={masterplan.imageUrl}
-              alt={`${propertyName} official masterplan layout`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 800px"
-              className="object-cover transition-transform duration-500 group-hover:scale-103"
-            />
+            {hasImage ? (
+              <Image
+                src={masterplan.imageUrl as string}
+                alt={`${propertyName} official masterplan layout`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 800px"
+                className="object-cover transition-transform duration-500 group-hover:scale-103"
+                onError={() => setImageFailed(true)}
+                // The image is in the server HTML, so a blocked or missing file can fail before React attaches
+                // onError. Check once on mount as well.
+                ref={(el) => {
+                  if (el && el.complete && el.naturalWidth === 0) setImageFailed(true);
+                }}
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-white/70">
+                The layout image is not available online right now. Ask us for the sanctioned layout plan.
+              </div>
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B]/30 via-transparent to-transparent opacity-60" />
 
             {/* Top-right quick enlarge pill */}
+            {hasImage && (
             <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(3,28,43,0.85)] hover:bg-[#0784C8] text-white text-[11px] sm:text-xs font-semibold backdrop-blur-md border border-[rgba(255,255,255,0.2)] shadow-sm transition-colors">
               <Maximize2 className="w-3.5 h-3.5 text-[#52BDE9]" />
               <span>Tap to Enlarge</span>
             </div>
+            )}
           </div>
 
           {/* Details & Actions Footer Bar (Underneath the image) */}
@@ -77,6 +113,7 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
 
             {/* Actions Grid (perfect 50/50 on mobile, flex on desktop) */}
             <div className="grid grid-cols-2 gap-2.5 w-full sm:w-auto sm:flex sm:items-center flex-shrink-0">
+              {hasImage && (
               <button
                 type="button"
                 onClick={() => setIsZoomed(true)}
@@ -86,22 +123,27 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span>Fullscreen</span>
               </button>
+              )}
 
-              <a
-                href={masterplan.fileUrl}
-                download
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0784C8] hover:bg-[#129be0] text-white text-xs font-bold transition-colors shadow-xs whitespace-nowrap min-h-[40px] text-center"
-                aria-label={`Download ${masterplan.title}`}
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download PDF</span>
-              </a>
+              {hasFile && (
+                <a
+                  href={masterplan.fileUrl}
+                  {...(isSameOrigin(masterplan.fileUrl)
+                    ? { download: true }
+                    : { target: "_blank", rel: "noopener noreferrer" })}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0784C8] hover:bg-[#129be0] text-white text-xs font-bold transition-colors shadow-xs whitespace-nowrap min-h-[40px] text-center"
+                  aria-label={`${downloadLabel}: ${masterplan.title}`}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{downloadLabel}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
 
         {/* Masterplan Modal */}
-        {isZoomed && (
+        {isZoomed && hasImage && (
           <div
             role="dialog"
             aria-modal="true"
@@ -123,10 +165,12 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
 
             <div className="relative flex-1 my-4">
               <Image
-                src={masterplan.imageUrl}
+                src={masterplan.imageUrl as string}
                 alt={masterplan.title}
                 fill
+                sizes="100vw"
                 className="object-contain"
+                onError={() => setImageFailed(true)}
               />
             </div>
           </div>

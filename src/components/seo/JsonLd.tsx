@@ -84,12 +84,22 @@ export function getRealEstateAgentSchema() {
         "@type": "AdministrativeArea",
         name: "Rajasthan",
       },
-      {
-        "@type": "AdministrativeArea",
-        name: "Navi Mumbai / Panvel, Maharashtra",
-      },
+      // Cities with real projects or advisory work (owner-confirmed 2026-12-09).
+      { "@type": "City", name: "Ajmer" },
+      { "@type": "City", name: "Kishangarh" },
+      { "@type": "City", name: "Dholera" },
+      { "@type": "City", name: "Bhiwadi" },
+      { "@type": "City", name: "Navi Mumbai" },
+      { "@type": "City", name: "Panvel" },
     ],
-    priceRange: "₹₹₹",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: siteConfig.contact.phone,
+      email: siteConfig.contact.email,
+      areaServed: "IN",
+      availableLanguage: ["en", "hi"],
+    },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

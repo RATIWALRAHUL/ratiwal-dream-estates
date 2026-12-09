@@ -92,7 +92,6 @@ export function HomeFAQ() {
           <Reveal className="lg:col-span-5 flex order-4 lg:order-none" delay={80}>
             <div
               className="w-full relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9 flex flex-col justify-center
-                         bg-[linear-gradient(rgba(66,183,232,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(66,183,232,.05)_1px,transparent_1px)] bg-[size:35px_35px]
                          shadow-[0_30px_74px_rgba(7,26,40,0.18)]"
             >
               <p className="text-[.82rem] font-semibold text-white/70">Prefer to talk?</p>
@@ -157,7 +156,7 @@ export function HomeFAQ() {
                         <span
                           className={`grid place-items-center w-8 h-8 rounded-full flex-shrink-0 transition-colors duration-300 ${
                             isOpen
-                              ? "bg-gradient-to-br from-[#087fc3] to-[#0a6ba3] text-white"
+                              ? "bg-[#087fc3] text-white"
                               : "bg-[#eaf5fa] text-[#087fc3]"
                           }`}
                         >

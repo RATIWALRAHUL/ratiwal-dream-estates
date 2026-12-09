@@ -29,25 +29,22 @@ export function PropertiesHero() {
 
         {/* Hero Title & Subheading */}
         <div className="max-w-4xl mx-auto text-center mb-6 sm:mb-10">
-          <Reveal>
-            <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[var(--advisor-ivory)] border border-[rgba(8,127,195,0.2)] shadow-2xs mb-3 sm:mb-4 max-w-full">
-              <ShieldCheck size={13} className="text-[var(--ratiwal-blue)] flex-shrink-0" />
-              <span className="text-[9.5px] xs:text-[10.5px] sm:text-[12px] font-bold tracking-[0.06em] xs:tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[var(--ratiwal-blue)] font-body leading-none text-center">
-                <span className="sm:hidden">VERIFIED PLOTTED ASSETS</span>
-                <span className="hidden sm:inline">VERIFIED PLOTTED ASSETS &amp; LAND HOLDINGS</span>
-              </span>
-            </div>
-          </Reveal>
+          {/* The label and H1 are not wrapped in <Reveal>: the H1 is this page's largest-paint element and must be visible
+              in the server HTML, not hidden (opacity 0) until JavaScript runs. */}
+          <div className="inline-flex items-center justify-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-slate-950/[0.03] border border-[rgba(8,127,195,0.2)] mb-3 sm:mb-4 max-w-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] flex-shrink-0" aria-hidden="true" />
+            <span className="text-[12px] sm:text-[13px] font-medium text-[var(--ratiwal-blue)] font-body leading-none text-center">
+              Residential and commercial plots
+            </span>
+          </div>
 
-          <Reveal delay={100}>
-            <h1
-              id="properties-hero-title"
-              className="font-instrument text-[1.95rem] xs:text-[2.35rem] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem] text-[var(--midnight)] font-normal leading-[1.1] sm:leading-[1.03] tracking-tight mb-3 sm:mb-5"
-            >
-              Residential &amp; Commercial Plots for Sale,{" "}
-              <span className="italic text-[var(--ratiwal-blue)]">verified with legal clarity.</span>
-            </h1>
-          </Reveal>
+          <h1
+            id="properties-hero-title"
+            className="font-instrument text-[1.95rem] xs:text-[2.35rem] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem] text-[var(--midnight)] font-normal leading-[1.1] sm:leading-[1.03] tracking-tight mb-3 sm:mb-5"
+          >
+            Residential &amp; Commercial Plots for Sale,{" "}
+            <span className="italic text-[var(--ratiwal-blue)]">verified with legal clarity.</span>
+          </h1>
 
           <Reveal delay={150}>
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium px-1 sm:px-0">

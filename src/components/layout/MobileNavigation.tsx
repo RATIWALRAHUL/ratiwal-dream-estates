@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -21,6 +21,15 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
   const pathname = usePathname();
   const { locations: dbLocations } = useLocations(initialLocations);
   const [isLocationsExpanded, setIsLocationsExpanded] = useState(false);
+  // The active-link state adds a dot element, so it must not differ between the server HTML and the first client
+  // render. On the live site the server HTML rendered "Home" as inactive while the browser rendered it active,
+  // which React reports as hydration error #418 on the home page. Compute it only after mount.
+  // useSyncExternalStore returns the server snapshot (false) while hydrating and true afterwards, with no effect.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   // Auto-close on route transition
   useEffect(() => {
@@ -105,7 +114,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
         >
           {navigationConfig.mainNav.map((link) => {
             const isLocationsLink = link.label === "Locations";
-            const isActive = pathname === link.href || (isLocationsLink && pathname.startsWith("/locations"));
+            const isActive = mounted && (pathname === link.href || (isLocationsLink && pathname.startsWith("/locations")));
 
             if (isLocationsLink) {
               return (

@@ -48,8 +48,15 @@
 - **Luxury Real Estate Design Language:**
   - Editorial, architectural typography (natural sentence case, clean tracking).
   - Subtle hairline borders (`border-white/10` or `border-white/[0.08]`).
-  - Dark luxury glassmorphism (`bg-slate-950/60` with `backdrop-blur-md`).
+  - Cards are solid backgrounds with a 1px border. **No `backdrop-blur` on cards** (only the fixed top bar may blur). *(Replaces the earlier "dark luxury glassmorphism" rule, 2026-12-09.)*
   - Refined status indicators: 6px emerald pulse or warm champagne accent dot (`#10b981`).
+- **Anti-"AI slop" rules (adopted 2026-12-09, measured with sitepeel's AI slop checker):**
+  - Color: primary buttons are **solid** brand blue `#087fc3` (hover `#0a6ba3`). WhatsApp green `#25d366` is used only on WhatsApp buttons. No gradients on buttons, text or section backgrounds (photo readability overlays are fine). Shadows are neutral gray only: no colored glows.
+  - Neutrals: Tailwind's `slate-*` scale is redefined in `globals.css` to grays tinted toward the brand navy `#071A28`. Do not hard-code exact Tailwind slate/gray/zinc hex values.
+  - Type: headings in **Source Serif 4**, text in **Public Sans** (mono only for reference numbers). Do not reintroduce Fraunces, Instrument Serif, Plus Jakarta Sans, Inter, Space Grotesk, DM Sans, Manrope, Outfit or Sora.
+  - Headings: one style per heading. No italic or colored accent words, no gradient text (a global rule in `globals.css` neutralises accent spans).
+  - No announcement pill above the headline; no `01 / 02 / 03` labels unless the items are real ordered steps; no tinted rounded squares behind icons; icons only where they carry meaning.
+  - At most one icon-card grid per page. Do not use placeholder images: use the project's real photo or render.
 - **Navbar Clearance:**
   - All inner pages (Locations, Properties, About, Contact) must maintain top padding `pt-28 sm:pt-32 md:pt-36` to ensure content never collides with the fixed floating navbar.
 - **Home Page Properties Grid:**
@@ -59,7 +66,7 @@
 ---
 
 ## 6. Official Business Contact Details
-- **Email:** Strictly use `sureshkumawat6917@gmail.com`. Never use placeholder emails (`info@dreamestate.in`, `test@example.com`).
+- **Email:** Strictly use `ratiwaldreamrealty@gmail.com`. Never use placeholder emails (`info@dreamestate.in`, `test@example.com`).
 - **Phone / WhatsApp:** `+91-9929533436`.
 - **RERA / Licensing:** RAJ/A/2026/... (Rajasthan Real Estate Regulatory Authority).
 

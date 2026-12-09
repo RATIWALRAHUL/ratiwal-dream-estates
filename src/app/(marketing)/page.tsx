@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Check, Clock3, FileCheck2, MapPin, Quote, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, Check, Quote, Star } from "lucide-react";
 import { getMetadata } from "@/lib/seo";
 import { firmStats } from "@/config/site";
 import { getAllProperties } from "@/lib/data/properties";
@@ -32,13 +32,14 @@ export async function generateMetadata() {
   return getMetadata({ ...homeCopy(summarizeLocations(withListings, properties)), slug: "" });
 }
 
+// Text only: the repeated shield, file and map icons carried no extra meaning.
 const marqueeItems = [
-  { icon: ShieldCheck, label: "Verified Land" },
-  { icon: FileCheck2, label: "Clear Documentation" },
-  { icon: MapPin, label: "Local Expertise" },
-  { icon: Clock3, label: `${firmStats.yearsExperience} Years Experience` },
-  { icon: Building2, label: "Documented Plotted Inventory" },
-  { icon: ShieldCheck, label: "Direct Document Review" },
+  { label: "Verified Land" },
+  { label: "Clear Documentation" },
+  { label: "Local Expertise" },
+  { label: `${firmStats.yearsExperience} Years Experience` },
+  { label: "Documented Plotted Inventory" },
+  { label: "Direct Document Review" },
 ];
 
 /**
@@ -53,20 +54,24 @@ function selectHomeProperties<T extends { featured?: boolean }>(array: T[], coun
 }
 
 export default async function HomePage() {
-  const properties = await getAllProperties();
+  const [properties, locations] = await Promise.all([getAllProperties(), getAllLocations()]);
+  // Every saved location takes a turn in the typed headline; Jaipur first (it is the main market and the H1 as crawled).
+  const heroLocations = [
+    ...locations.filter((l) => l.slug === "jaipur"),
+    ...locations.filter((l) => l.slug !== "jaipur"),
+  ].map((l) => l.name);
   const displayedProperties = selectHomeProperties(properties, 3);
   const faqJsonLd = getFaqPageSchema(HOME_FAQS);
 
   return (
     <>
       <JsonLd data={faqJsonLd} />
-      <HeroSlider />
+      <HeroSlider locations={heroLocations} />
       <HomeSearch properties={properties} />
       <div className="proof-marquee" aria-hidden="true">
         <div className="marquee-track">
           {[...marqueeItems, ...marqueeItems].map((item, index) => (
             <span className="marquee-item" key={index}>
-              <item.icon size={16} strokeWidth={1.5} />
               {item.label}
               <i />
             </span>
@@ -131,8 +136,8 @@ export default async function HomePage() {
             <div className="about-image-wrap">
               <div className="about-image">
                 <Image
-                  src="/images/placeholders/insight-placeholder.jpg"
-                  alt="Architectural plans under professional review"
+                  src="/images/properties/riyasat-heritage-extension-park.jpg"
+                  alt="Central green park and gazebo at Riyasat Heritage Extension, Jaipur (developer render)"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   quality={85}
@@ -141,7 +146,6 @@ export default async function HomePage() {
                 />
               </div>
               <div className="floating-badge">
-                <i><ShieldCheck size={18} /></i>
                 <span><strong>Verified &amp; Transparent</strong><small>Every opportunity reviewed</small></span>
               </div>
             </div>
@@ -209,8 +213,8 @@ export default async function HomePage() {
       <Reveal>
         <section className="prefooter-cta grain" aria-labelledby="cta-title">
           <Image
-            src="/images/placeholders/property-placeholder.jpg"
-            alt="Premium plotted residential avenue at twilight"
+            src="/images/hero/riyasat-paradise-demarcated-plots.jpg"
+            alt="Demarcated plot with sector signage at Riyasat Paradise II, Jaipur (developer render)"
             fill
             sizes="100vw"
             className="object-cover"

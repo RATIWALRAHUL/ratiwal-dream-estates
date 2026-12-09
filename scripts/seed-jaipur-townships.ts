@@ -594,7 +594,7 @@ async function main() {
             sortOrder: imgIdx,
             isPrimary: !!imgSpec.isPrimary,
             uploadedBy: "SYSTEM_SEED",
-            uploadedByEmail: "sureshkumawat6917@gmail.com",
+            uploadedByEmail: "ratiwaldreamrealty@gmail.com",
             uploadedAt: new Date(),
             verifiedAt: new Date(),
           },

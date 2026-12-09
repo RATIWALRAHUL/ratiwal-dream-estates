@@ -17,6 +17,8 @@ import { siteConfig } from "@/config/site";
 import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 import { getRelatedGuides } from "@/lib/related-guides";
 import { RelatedGuides } from "@/components/shared/RelatedGuides";
+import { RelatedCaseStudies } from "@/components/shared/RelatedCaseStudies";
+import { getCaseStudiesForLocation } from "@/data/testimonials";
 
 interface LocationPageProps {
   params: Promise<{ slug: string }>;
@@ -195,6 +197,11 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
           id="location-guides-heading"
           heading={`Buying guides before you buy in ${location.name}.`}
           guides={getRelatedGuides(location.slug)}
+        />
+        <RelatedCaseStudies
+          id="location-case-studies-heading"
+          heading={`Client stories from ${location.name}.`}
+          caseStudies={getCaseStudiesForLocation(location.slug)}
         />
       </div>
 

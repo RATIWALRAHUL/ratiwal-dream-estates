@@ -27,7 +27,7 @@ export const advisorData: PropertyAdvisor = {
   role: "Real Estate Consultant",
   phone: "+91 99295 33436",
   phoneRaw: "+919929533436",
-  email: "sureshkumawat6917@gmail.com",
+  email: "ratiwaldreamrealty@gmail.com",
   rera: "RAJ/A/2019/983",
   experience: `${firmStats.yearsExperience} Years`,
   experienceLabel: "Land Advisory",

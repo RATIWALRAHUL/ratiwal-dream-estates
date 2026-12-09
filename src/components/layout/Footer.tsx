@@ -434,7 +434,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
         </div>
 
         {/* Newsletter / Property Alerts Inline Strip */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-50 via-sky-50/40 to-slate-50 border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087fc3] mb-1">
               <Mail className="w-3.5 h-3.5" />
@@ -482,7 +482,12 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 {newsletterStatus === "error" && (
                   <p role="alert" className="text-xs text-red-700">{newsletterMessage}</p>
                 )}
-                <p className="text-[12px] leading-snug text-slate-500">{NEWSLETTER_CONSENT_TEXT}</p>
+                <p className="text-[12px] leading-snug text-slate-500">
+                  {NEWSLETTER_CONSENT_TEXT}{" "}
+                  <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-[#087fc3]">
+                    Privacy Policy
+                  </Link>
+                </p>
               </div>
             )}
           </form>
@@ -510,12 +515,14 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 {link.label}
               </Link>
             ))}
-            <Link
+            {/* A plain <a>, not <Link>: /sitemap.xml is an XML file, not a page. <Link> prefetches it as a page
+                (/sitemap.xml?_rsc=...), which returns 404 and logs a console error on every page view. */}
+            <a
               href="/sitemap.xml"
               className="text-slate-500 hover:text-[#087fc3] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#087fc3] rounded px-1"
             >
               Sitemap
-            </Link>
+            </a>
 
             {/* Back to top button */}
             <button

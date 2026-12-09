@@ -1,5 +1,6 @@
 import { ShieldCheck, ExternalLink, CheckCircle2, Clock, FileCheck } from "lucide-react";
 import { InfrastructureItem, InfrastructureStatus } from "@/types/location";
+import { formatVerifiedDate } from "@/lib/utils/verified-date";
 
 interface InfrastructureTimelineProps {
   infrastructure: InfrastructureItem[];
@@ -140,7 +141,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
                     )}
                   </span>
 
-                  {showVerified && <span className="text-[11px] text-[#7a93a5]">Verified: {item.lastVerifiedAt}</span>}
+                  {showVerified && <span className="text-[11px] text-[#7a93a5]">Verified: {formatVerifiedDate(item.lastVerifiedAt)}</span>}
                 </div>
               </article>
             );

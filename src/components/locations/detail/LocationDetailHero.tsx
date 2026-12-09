@@ -6,6 +6,7 @@ import { ArrowRight, Compass, MapPin, Building2, ShieldCheck, MessageCircle } fr
 import { Location } from "@/types/location";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
+import { formatVerifiedDate } from "@/lib/utils/verified-date";
 
 interface LocationDetailHeroProps {
   location: Location;
@@ -116,7 +117,7 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
               <p className="text-[11.5px] text-[var(--text-muted)] mt-5 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10b981]" />
                 <span>
-                  Statutory zoning &amp; infrastructure data verified for {location.name}: {location.lastVerifiedAt}
+                  Statutory zoning &amp; infrastructure data verified for {location.name}: {formatVerifiedDate(location.lastVerifiedAt)}
                 </span>
               </p>
             )}

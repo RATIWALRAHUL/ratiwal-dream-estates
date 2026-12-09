@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono, Playfair_Display, Alex_Brush } from "next/font/google";
+import { Source_Serif_4, Public_Sans, JetBrains_Mono, Playfair_Display, Alex_Brush } from "next/font/google";
 import { getMetadata } from "@/lib/seo";
 import { JsonLd, getRealEstateAgentSchema, getWebSiteSchema } from "@/components/seo/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { ConversionTracker } from "@/components/analytics/ConversionTracker";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
-const fraunces = Fraunces({
+// Headings: Source Serif 4, an editorial text serif with a sturdy, architectural look. Replaces Fraunces and
+// Instrument Serif. `--font-instrument` is kept as a name in globals.css and points at this same font.
+const headingSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-heading",
+  weight: ["400", "600"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
   display: "swap",
 });
 
@@ -29,14 +33,9 @@ const alexBrush = Alex_Brush({
   preload: false,
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
+// Body: Public Sans, a plain institutional sans that stays legible in long RERA and legal text.
+// Replaces Plus Jakarta Sans.
+const bodySans = Public_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "500", "600", "700"],
@@ -74,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${playfair.variable} ${alexBrush.variable} ${instrument.variable} ${jakarta.variable} ${mono.variable} h-full scroll-smooth`}
+      className={`${headingSerif.variable} ${playfair.variable} ${alexBrush.variable} ${bodySans.variable} ${mono.variable} h-full scroll-smooth`}
     >
       <head>
         <JsonLd data={sitewideSchema} />
@@ -82,6 +81,8 @@ export default function RootLayout({
       <body className="min-h-full bg-white text-text-main flex flex-col font-body antialiased selection:bg-[#087fc3] selection:text-white">
         {children}
         <Analytics />
+        <GoogleAnalytics />
+        <ConversionTracker />
       </body>
     </html>
   );

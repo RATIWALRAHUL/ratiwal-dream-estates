@@ -7,6 +7,8 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { AlertCircle, CheckCircle2, MapPin } from "lucide-react";
+import { pageTypeFromPath, trackEvent } from "@/lib/analytics";
+import { FormPolicyNotice } from "@/components/legal/FormPolicyNotice";
 
 interface SiteVisitFormProps {
   propertyId: string;
@@ -87,6 +89,8 @@ export function SiteVisitForm({
       }
 
       setConfirmedRef(data.referenceNumber || "RDE-SV-RECEIVED");
+      // Non-personal properties only: page type.
+      trackEvent("site_visit_request", { page_type: pageTypeFromPath(currentPath) });
       reset();
       if (onSuccess) {
         setTimeout(onSuccess, 2000);
@@ -245,6 +249,8 @@ export function SiteVisitForm({
           {submitError}
         </p>
       )}
+
+      <FormPolicyNotice kind="site-visit" />
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
         Schedule Tour

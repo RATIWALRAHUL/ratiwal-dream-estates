@@ -2,7 +2,7 @@ import { z } from "zod";
 import { LEAD_SOURCES, CONTACT_METHODS, PURCHASE_TIMELINES, INVESTMENT_PURPOSES } from "@/types/lead";
 
 /** Current consent and privacy-policy versions — bump when text changes */
-export const CONSENT_TEXT_VERSION = "1.0.0";
+export const CONSENT_TEXT_VERSION = "1.1.0"; // 1.1.0: notice shown above the enquiry and site-visit submit buttons
 export const PRIVACY_POLICY_VERSION = "1.0.0";
 
 /** Maximum body size for public inquiry in bytes (~32 KB) */

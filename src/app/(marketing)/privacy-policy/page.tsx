@@ -1,6 +1,8 @@
 import React from "react";
 import { getMetadata } from "@/lib/seo";
 import { privacyPolicyData } from "@/data/legal/privacyPolicyData";
+import { privacyPolicyRevisionData } from "@/data/legal/legalRevisions";
+import { legalApproval } from "@/config/legal";
 import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
 
 export const metadata = getMetadata({
@@ -11,5 +13,5 @@ export const metadata = getMetadata({
 });
 
 export default function PrivacyPolicyPage() {
-  return <LegalPageLayout data={privacyPolicyData} />;
+  return <LegalPageLayout data={legalApproval.revision ? privacyPolicyRevisionData : privacyPolicyData} />;
 }

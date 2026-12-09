@@ -1,3 +1,4 @@
+import { legalApproval } from "@/config/legal";
 export interface NavLink {
   label: string;
   href: string;
@@ -33,6 +34,8 @@ export const navigationConfig = {
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "/terms-of-service" },
       { label: "RERA & Disclaimer", href: "/disclaimer" },
+      // Unapproved policy: linked only once NEXT_PUBLIC_BOOKING_POLICY_APPROVED=true (src/config/legal.ts).
+      ...(legalApproval.bookingPolicy ? [{ label: "Booking & Refund Policy", href: "/booking-refund-policy" }] : []),
     ] as NavLink[],
   },
 };

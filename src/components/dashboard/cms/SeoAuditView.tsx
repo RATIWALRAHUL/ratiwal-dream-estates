@@ -211,7 +211,7 @@ Sitemap: https://ratiwaldreamestates.com/sitemap.xml`}
   "name": "Ratiwal Dream Estates",
   "url": "https://ratiwaldreamestates.com",
   "telephone": "${siteConfig.contact.phone}",
-  "email": "sureshkumawat6917@gmail.com",
+  "email": "ratiwaldreamrealty@gmail.com",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "${siteConfig.entity.streetAddress}",

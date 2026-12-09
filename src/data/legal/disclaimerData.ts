@@ -44,7 +44,7 @@ export const disclaimerData: LegalPageData = {
       callout: {
         type: "rera",
         title: "Official State RERA Verification",
-        text: "Prospective buyers are advised to cross-verify project approvals and registered documents directly on the official state RERA portals (Rajasthan RERA: rera.rajasthan.gov.in | MahaRERA: maharera.mahaonline.gov.in).",
+        text: "Prospective buyers are advised to cross-verify project approvals and registered documents directly on the official state RERA portals (Rajasthan RERA: rera.rajasthan.gov.in | MahaRERA: maharera.maharashtra.gov.in).",
         link: {
           label: "Visit Rajasthan RERA Portal",
           href: "https://rera.rajasthan.gov.in",

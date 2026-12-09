@@ -2,6 +2,8 @@
 
 import React, { useState, useTransition } from "react";
 import Script from "next/script";
+import Link from "next/link";
+import { legalApproval } from "@/config/legal";
 import {
   CreditCard,
   ShieldCheck,
@@ -171,9 +173,31 @@ export function PublicPaymentPortal({
               </span>
             </button>
 
+            <p className="text-[11px] leading-snug text-slate-500 text-center">
+              Before you pay, check who is receiving the payment and why. Read our{" "}
+              <Link href="/terms-of-service" className="underline underline-offset-2 text-[#087fc3]">
+                Terms of Service
+              </Link>
+              {legalApproval.bookingPolicy ? (
+                <>
+                  {", "}
+                  <Link href="/booking-refund-policy" className="underline underline-offset-2 text-[#087fc3]">
+                    Booking, Brokerage &amp; Refund Policy
+                  </Link>
+                </>
+              ) : null}{" "}
+              and{" "}
+              <Link href="/privacy-policy" className="underline underline-offset-2 text-[#087fc3]">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+
+            {/* The earlier line claimed "RBI & PCI-DSS Compliant". This site does not process card data itself and
+                holds no compliance certificate that is shown here, so the unsupported claim was removed. */}
             <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400 pt-2 border-t border-slate-100">
               <Lock className="w-3 h-3 text-emerald-600" />
-              <span>256-Bit SSL Encrypted • RBI & PCI-DSS Compliant</span>
+              <span>Encrypted connection (HTTPS) • Payments processed by Razorpay</span>
             </div>
           </div>
         )}

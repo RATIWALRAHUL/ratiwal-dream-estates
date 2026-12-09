@@ -3,18 +3,9 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  FileCheck2,
-  MapPin,
-  Pause,
-  Play,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
+import { HeroLocationTyper } from "./HeroLocationTyper";
 
 export interface HeroSlide {
   id: number;
@@ -28,10 +19,10 @@ export interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 1,
-    image: "/images/hero/hero-township-gate.jpg",
-    alt: "Riyasat Paradise II monumental grand entrance gateway and palm-lined boulevard in Vatika, Jaipur",
-    title: "Masterplanned Townships",
-    location: "Vatika & Ring Road Corridor, Jaipur",
+    image: "/images/hero/hero-happy-business-park-gate.webp",
+    alt: "Architectural render of the stone-pillared entrance gate at Happy Business Park, Gagwana, Ajmer",
+    title: "Business Park Entrance",
+    location: "Happy Business Park, Gagwana, Ajmer",
     headlineHighlight: "future begins.",
   },
   {
@@ -62,7 +53,7 @@ const HERO_SLIDES: HeroSlide[] = [
 
 const AUTO_PLAY_INTERVAL = 6000;
 
-export function HeroSlider() {
+export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -186,28 +177,16 @@ export function HeroSlider() {
         <div className="hero-grid-layout">
           {/* Left Column: Editorial Hero Copy */}
           <div className="hero-left-content">
-            {/* Top Eyebrow Tag — Refined Editorial Real Estate Aesthetic */}
-            <div className="hero-eyebrow-pill" id="hero-curated-badge">
-              <span className="hero-eyebrow-indicator" aria-hidden="true" />
-              <span className="hero-eyebrow-title">Curated Plotted Developments</span>
-              <span className="hero-eyebrow-divider" aria-hidden="true">/</span>
-              <span className="hero-eyebrow-region">Rajasthan &amp; Gujarat Corridors</span>
-            </div>
-
             {/* Main Headline */}
-            <h1 id="home-hero-title" className="hero-main-title">
+            <h1
+              id="home-hero-title"
+              className="hero-main-title"
+              aria-label={`Trusted Real Estate Consultant & Verified Plots in ${locations[0] ?? "Jaipur"}.`}
+            >
               Trusted Real Estate Consultant
               <br className="hidden md:inline" />{" "}
-              &amp; Verified Plots in{" "}
-              <span className="hero-gradient-text">
-                Jaipur.
-              </span>
+              &amp; Verified Plots in <HeroLocationTyper locations={locations} />
             </h1>
-
-            {/* Brand tagline (kept visible; the H1 now states the service and place) */}
-            <p className="hero-main-desc" style={{ fontStyle: "italic", marginBottom: "0.5rem" }}>
-              Where Vision Meets Value, and Every Plot Builds a Better Tomorrow.
-            </p>
 
             {/* Subtitle */}
             <p className="hero-main-desc">
@@ -219,13 +198,11 @@ export function HeroSlider() {
               <MagneticButton strength={8} className="flex-1 sm:flex-initial min-w-0">
                 <Link href="/properties" className="button-primary hero-btn-main">
                   <span>Explore <span className="hidden sm:inline">All </span>Properties</span>
-                  <ArrowRight size={17} className="shrink-0" />
                 </Link>
               </MagneticButton>
               <MagneticButton strength={8} className="flex-1 sm:flex-initial min-w-0">
                 <Link href="/contact" className="button-ghost hero-btn-secondary">
                   <span>Talk to an expert</span>
-                  <ArrowRight size={17} className="shrink-0" />
                 </Link>
               </MagneticButton>
             </div>
@@ -233,17 +210,14 @@ export function HeroSlider() {
             {/* Trust Checklist Row */}
             <div className="hero-trust-row">
               <div className="hero-trust-item">
-                <ShieldCheck size={16} className="text-[#38bdf8]" />
                 <span>Verified Land</span>
               </div>
               <span className="hero-trust-sep" />
               <div className="hero-trust-item">
-                <FileCheck2 size={16} className="text-[#38bdf8]" />
                 <span>Clear Documentation</span>
               </div>
               <span className="hero-trust-sep" />
               <div className="hero-trust-item">
-                <MapPin size={16} className="text-[#38bdf8]" />
                 <span>Local Expertise</span>
               </div>
             </div>
@@ -265,7 +239,6 @@ export function HeroSlider() {
                   className={`hero-tab-btn ${isActive ? "active" : ""}`}
                 >
                   <div className="hero-tab-meta">
-                    <span className="hero-tab-num">0{idx + 1}</span>
                     <span className="hero-tab-title">{slide.title}</span>
                   </div>
                   <div className="hero-tab-bar">

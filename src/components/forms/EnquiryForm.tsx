@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import type { PropertyType } from "@/types/property";
+import { pageTypeFromPath, trackEvent } from "@/lib/analytics";
+import { FormPolicyNotice } from "@/components/legal/FormPolicyNotice";
 
 interface EnquiryFormProps {
   propertyId?: string;
@@ -113,6 +115,11 @@ export function EnquiryForm({
       }
 
       setConfirmedRef(data.referenceNumber || "RDE-ENQ-CONFIRMED");
+      // Non-personal properties only: page type and property slug.
+      trackEvent(propertySlug ? "property_inquiry_submit" : "contact_form_submit", {
+        page_type: pageTypeFromPath(currentPath),
+        ...(propertySlug ? { property: propertySlug } : {}),
+      });
       reset();
       if (onSuccess) {
         setTimeout(onSuccess, 2000);
@@ -268,6 +275,8 @@ export function EnquiryForm({
           {submitError}
         </p>
       )}
+
+      <FormPolicyNotice kind="enquiry" />
 
       <Button type="submit" isLoading={isSubmitting} className="w-full">
         Send Enquiry

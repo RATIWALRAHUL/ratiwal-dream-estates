@@ -10,9 +10,9 @@ import { buildBreadcrumbSchema, buildWebPageSchema, sanitizeJsonLd } from "@/lib
 import { siteConfig } from "@/config/site";
 
 export const metadata = getMetadata({
-  title: "Contact Us — Site Visits & Advisory",
+  title: "Book a Site Visit in Jaipur",
   description:
-    "Schedule a land consultation with Ratiwal Dream Estates advisors in Jaipur, arrange an accompanied site visit, or chat with us directly on WhatsApp.",
+    "Visit our Jaipur office near Mansarovar Metro Station, Badarwas, or book an accompanied site visit. Call or WhatsApp +91-9929533436.",
   slug: "/contact",
 });
 

@@ -109,7 +109,6 @@ export function PropertyAdvisorSection() {
           {/* Contact strip: dark card, same navy as the hero and closing banner */}
           <div
             className="lg:col-span-12 relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9
-                       bg-[linear-gradient(rgba(66,183,232,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(66,183,232,.05)_1px,transparent_1px)] bg-[size:35px_35px]
                        shadow-[0_30px_74px_rgba(7,26,40,0.18)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
           >
             <div>

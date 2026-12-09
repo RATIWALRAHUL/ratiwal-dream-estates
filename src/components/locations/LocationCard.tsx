@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Building2, CheckCircle2, Layers } from "lucide-reac
 import { Location } from "@/types/location";
 import type { Property } from "@/types/property";
 import { getLocationSummaryStats } from "@/lib/utils/location-stats";
+import { formatVerifiedDate } from "@/lib/utils/verified-date";
 
 interface LocationCardProps {
   location: Location;
@@ -105,7 +106,7 @@ export function LocationCard({ location, properties }: LocationCardProps) {
         {/* Card Footer & Action */}
         <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex items-center justify-between gap-3 mt-auto">
           <span className="text-[11px] text-[#7a93a5]">
-            Verified: {location.marketData?.lastVerifiedAt || "Aug 2026"}
+            {formatVerifiedDate(location.marketData?.lastVerifiedAt) ? `Verified: ${formatVerifiedDate(location.marketData?.lastVerifiedAt)}` : ""}
           </span>
 
           <Link
