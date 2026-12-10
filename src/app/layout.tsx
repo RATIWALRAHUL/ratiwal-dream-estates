@@ -73,6 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${headingSerif.variable} ${playfair.variable} ${alexBrush.variable} ${bodySans.variable} ${mono.variable} h-full scroll-smooth`}
     >
       <head>
