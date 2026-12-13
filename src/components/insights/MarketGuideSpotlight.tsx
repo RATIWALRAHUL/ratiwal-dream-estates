@@ -39,13 +39,15 @@ export function MarketGuideSpotlight({ locations }: MarketGuideSpotlightProps) {
             >
               {/* Image */}
               <div className="relative aspect-[16/10] w-full bg-[#072435] overflow-hidden">
-                <Image
-                  src={loc.heroImage}
-                  alt={`${loc.name} Real Estate Market Analysis`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {loc.heroImage?.trim() && (
+                  <Image
+                    src={loc.heroImage.trim()}
+                    alt={`${loc.name} Real Estate Market Analysis`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B] via-transparent to-transparent opacity-75" />
 
                 <div className="absolute bottom-3 left-3.5 text-white z-10">

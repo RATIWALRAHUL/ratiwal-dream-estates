@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, ShieldCheck } from "lucide-react";
-import { Reveal } from "@/components/home/Reveal";
 import { whyChooseUsData } from "@/data/whyChooseUsData";
 
 export function WhyChooseHero() {
@@ -31,7 +30,7 @@ export function WhyChooseHero() {
           
           {/* Left Column: Headline & Value Proposition (7 of 12 cols) */}
           <div className="lg:col-span-7">
-            <Reveal>
+            
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--ratiwal-blue)] px-2.5 py-1 rounded bg-white border border-[rgba(7,26,40,0.08)] shadow-2xs">
                   {hero.index}
@@ -84,12 +83,12 @@ export function WhyChooseHero() {
                   {hero.geoLine}
                 </span>
               </div>
-            </Reveal>
+            
           </div>
 
           {/* Right Column: Premium Advisory Showcase Visual (5 of 12 cols) */}
           <div className="lg:col-span-5">
-            <Reveal delay={200}>
+            
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[rgba(7,26,40,0.12)] shadow-xl bg-[var(--midnight)] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full group">
                 <Image
                   src="/images/about/office-consultation.jpg"
@@ -120,7 +119,7 @@ export function WhyChooseHero() {
                   </p>
                 </div>
               </div>
-            </Reveal>
+            
           </div>
 
         </div>

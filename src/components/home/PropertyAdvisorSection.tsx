@@ -1,3 +1,4 @@
+import { CountUp } from "./CountUp";
 import Image from "next/image";
 import { Mail, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/home/Reveal";
@@ -100,7 +101,9 @@ export function PropertyAdvisorSection() {
                   }`}
                 >
                   <dt className="text-[.86rem] text-[#566773]">{row.label}</dt>
-                  <dd className="text-[.92rem] font-semibold text-[#071a28] tabular-nums">{row.value}</dd>
+                  <dd className="text-[.92rem] font-semibold text-[#071a28] tabular-nums">{row.label === "Land transacted"
+                    ? <CountUp end={Number(firmStats.sqYardsTransacted.replace(/[^0-9]/g, ""))} suffix="+ sq. yards" />
+                    : row.value}</dd>
                 </div>
               ))}
             </dl>

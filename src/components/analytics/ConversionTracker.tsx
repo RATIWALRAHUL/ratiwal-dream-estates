@@ -2,12 +2,6 @@
 
 import { useEffect } from "react";
 import { pageTypeFromPath, trackEvent } from "@/lib/analytics";
-
-/**
- * One document-level click listener that reports WhatsApp and phone clicks from every link on the site
- * (header, footer, cards, property pages, floating button) without editing each component.
- * Mounted once in the root layout, so a click is never counted twice.
- */
 export function ConversionTracker() {
   useEffect(() => {
     function onClick(e: MouseEvent) {

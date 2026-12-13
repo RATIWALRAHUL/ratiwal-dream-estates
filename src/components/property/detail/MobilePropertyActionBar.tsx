@@ -40,7 +40,7 @@ export function MobilePropertyActionBar({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xs transition-transform active:scale-95"
+            className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xs transition-transform duration-150 active:scale-[0.98]"
             aria-label="Chat on WhatsApp"
           >
             <MessageCircle className="w-5 h-5 text-white" />
@@ -49,7 +49,7 @@ export function MobilePropertyActionBar({
           <button
             type="button"
             onClick={onOpenSiteVisitModal}
-            className="px-4 py-2.5 rounded-full bg-[#031C2B] hover:bg-[#0784C8] active:scale-95 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs transition-all whitespace-nowrap min-h-[40px]"
+            className="px-4 py-2.5 rounded-full bg-[#031C2B] hover:bg-[#0784C8] active:scale-[0.98] text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs transition-all whitespace-nowrap min-h-[40px]"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>Site Visit</span>

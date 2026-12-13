@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
-import { HeroLocationTyper } from "./HeroLocationTyper";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 export interface HeroSlide {
   id: number;
@@ -52,9 +52,11 @@ const HERO_SLIDES: HeroSlide[] = [
 ];
 
 const AUTO_PLAY_INTERVAL = 6000;
+const INITIAL_SLIDE_INDEX = 1;
 
 export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const [currentIndex, setCurrentIndex] = useState(INITIAL_SLIDE_INDEX);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
@@ -88,7 +90,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   };
 
   useEffect(() => {
-    if (!isPlaying) {
+    if (!isPlaying || reduceMotion) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -100,7 +102,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, nextSlide]);
+  }, [isPlaying, nextSlide, reduceMotion]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
@@ -130,8 +132,6 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [nextSlide, prevSlide]);
 
-  const currentSlide = HERO_SLIDES[currentIndex];
-
   return (
     <section
       className="hero-slider-section"
@@ -156,8 +156,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
                   src={slide.image}
                   alt={slide.alt}
                   fill
-                  priority={index === 0}
-                  loading={index === 0 ? undefined : "lazy"}
+                  preload={index === INITIAL_SLIDE_INDEX}
                   sizes="100vw"
                   className="hero-slide-image"
                 />
@@ -185,7 +184,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
             >
               Trusted Real Estate Consultant
               <br className="hidden md:inline" />{" "}
-              &amp; Verified Plots in <HeroLocationTyper locations={locations} />
+              &amp; Verified Plots in {locations[0] ?? "Jaipur"}.
             </h1>
 
             {/* Subtitle */}
@@ -273,9 +272,10 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
               <ChevronRight size={18} />
             </button>
             <button
+              hidden={reduceMotion}
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? "Pause auto-slide" : "Play auto-slide"}
-              className="hero-pause-pill"
+              className={reduceMotion ? "hidden" : "hero-pause-pill"}
               title={isPlaying ? "Pause slideshow" : "Play slideshow"}
             >
               {isPlaying ? <Pause size={12} /> : <Play size={12} />}

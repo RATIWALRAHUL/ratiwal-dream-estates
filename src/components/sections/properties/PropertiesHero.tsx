@@ -2,8 +2,7 @@
 
 import React from "react";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { Reveal } from "@/components/home/Reveal";
-import { ShieldCheck, MapPin, Sparkles, FileCheck2, Scale } from "lucide-react";
+import { ShieldCheck, MapPin, FileCheck2, Scale } from "lucide-react";
 
 export function PropertiesHero() {
   const breadcrumbItems = [{ label: "Properties Portfolio", href: "/properties" }];
@@ -46,14 +45,14 @@ export function PropertiesHero() {
             <span className="italic text-[var(--ratiwal-blue)]">verified with legal clarity.</span>
           </h1>
 
-          <Reveal delay={150}>
+          <div>
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium px-1 sm:px-0">
               Explore our vetted collection of development-ready residential and commercial plots across Rajasthan and Maharashtra.
             </p>
-          </Reveal>
+          </div>
 
           {/* Quick Badges */}
-          <Reveal delay={200}>
+          <div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-4xl mx-auto mt-6 sm:mt-8">
               {trustBadges.map((b, idx) => (
                 <div
@@ -74,7 +73,7 @@ export function PropertiesHero() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
 
       </div>

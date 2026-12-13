@@ -3,9 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, TrendingUp, ShieldCheck, Sparkles, Award, Compass, Calculator } from "lucide-react";
+import { ArrowRight, TrendingUp, ShieldCheck, Award, Compass, Calculator } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { Reveal } from "@/components/home/Reveal";
 import { MagneticButton } from "@/components/home/MagneticButton";
 
 export function InvestmentHero() {
@@ -33,7 +32,7 @@ export function InvestmentHero() {
 
         {/* Hero Copy */}
         <div className="max-w-4xl mx-auto text-center mb-8 sm:mb-10">
-          <Reveal>
+          
             <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[var(--advisor-ivory)] border border-[rgba(8,127,195,0.2)] shadow-2xs mb-3 sm:mb-4 max-w-full">
               <ShieldCheck size={13} className="text-[var(--ratiwal-blue)] flex-shrink-0" />
               <span className="text-[9.5px] xs:text-[10.5px] sm:text-[12px] font-bold tracking-[0.06em] xs:tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[var(--ratiwal-blue)] font-body leading-none text-center">
@@ -41,9 +40,9 @@ export function InvestmentHero() {
                 <span className="hidden sm:inline">Land allocation with document checks</span>
               </span>
             </div>
-          </Reveal>
+          
 
-          <Reveal delay={100}>
+          
             <h1
               id="investment-hero-title"
               className="font-instrument text-[1.95rem] xs:text-[2.35rem] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem] text-[var(--midnight)] font-normal leading-[1.1] sm:leading-[1.03] tracking-tight mb-3 sm:mb-5"
@@ -51,15 +50,15 @@ export function InvestmentHero() {
               Buying strategic land with{" "}
               <span className="italic text-[var(--ratiwal-blue)]">clear documents.</span>
             </h1>
-          </Reveal>
+          
 
-          <Reveal delay={150}>
+          
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium mb-6 sm:mb-8 px-1 sm:px-0">
               A document-first approach to buying verified land parcels near expressways and airports in Rajasthan and Maharashtra, with the title and approvals checked before you pay.
             </p>
-          </Reveal>
+          
 
-          <Reveal delay={200}>
+          
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8 max-w-md sm:max-w-none mx-auto w-full">
               <MagneticButton strength={6} className="w-full sm:w-auto flex justify-center">
                 <a
@@ -81,12 +80,12 @@ export function InvestmentHero() {
                 </Link>
               </MagneticButton>
             </div>
-          </Reveal>
+          
         </div>
 
         {/* Key Metric Highlights - Fully Responsive Multi-Screen Grid */}
         <div className="max-w-7xl mx-auto mb-8 sm:mb-14">
-          <Reveal delay={250}>
+          
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
               {highlights.map((h, idx) => (
                 <div
@@ -107,11 +106,11 @@ export function InvestmentHero() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          
         </div>
 
         {/* Hero Visual Banner */}
-        <Reveal delay={300}>
+        
           <div className="relative mt-8 sm:mt-12 rounded-2xl sm:rounded-3xl overflow-hidden border border-[rgba(7,26,40,0.12)] shadow-xl bg-[var(--midnight)] min-h-[280px] sm:min-h-[360px] md:min-h-[440px] aspect-[16/11] sm:aspect-[16/8.5] max-h-[520px] w-full">
             <Image
               src="/images/about/township-development.jpg"
@@ -133,7 +132,7 @@ export function InvestmentHero() {
               </p>
             </div>
           </div>
-        </Reveal>
+        
 
       </div>
     </section>

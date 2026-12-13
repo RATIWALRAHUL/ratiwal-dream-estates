@@ -3,10 +3,9 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Scale, Sparkles, MapPin, Award } from "lucide-react";
+import { ArrowRight, ShieldCheck, Scale, MapPin, Award } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { MagneticButton } from "@/components/home/MagneticButton";
-import { Reveal } from "@/components/home/Reveal";
 import { firmStats } from "@/config/site";
 
 export function AboutHero() {
@@ -34,16 +33,16 @@ export function AboutHero() {
 
         {/* Hero Copy Container */}
         <div className="max-w-4xl mx-auto text-center">
-          <Reveal>
+          
             <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[var(--advisor-ivory)] border border-[rgba(8,127,195,0.2)] shadow-xs mb-3 sm:mb-4 max-w-full">
               <span className="w-2 h-2 rounded-full bg-[var(--ratiwal-blue)] animate-pulse flex-shrink-0" />
               <span className="text-[9.5px] xs:text-[10.5px] sm:text-[12px] font-bold tracking-[0.06em] xs:tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[var(--ratiwal-blue)] font-body whitespace-nowrap leading-none">
                 FOUNDED ON TRUST &amp; TRANSPARENCY
               </span>
             </div>
-          </Reveal>
+          
 
-          <Reveal delay={100}>
+          
             <h1
               id="about-hero-title"
               className="font-instrument text-[1.95rem] xs:text-[2.35rem] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem] text-[var(--midnight)] font-normal leading-[1.1] sm:leading-[1.03] tracking-tight mb-3 sm:mb-5"
@@ -51,16 +50,16 @@ export function AboutHero() {
               Guiding buyers towards{" "}
               <span className="italic text-[var(--ratiwal-blue)]">verified land assets.</span>
             </h1>
-          </Reveal>
+          
 
-          <Reveal delay={200}>
+          
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto mb-6 sm:mb-8 font-normal sm:font-medium px-1 sm:px-0">
               We eliminate the ambiguity, opaque pricing, and legal risks of property acquisition. 
               Every plot we advise on is backed by 30-year title diligence, ground verification, and unwavering fiduciary commitment.
             </p>
-          </Reveal>
+          
 
-          <Reveal delay={250}>
+          
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 max-w-md sm:max-w-none mx-auto w-full">
               <MagneticButton strength={6} className="w-full sm:w-auto flex justify-center">
                 <Link href="/contact" className="button-primary shadow-glow w-full sm:w-auto justify-center whitespace-nowrap text-xs sm:text-sm px-6 py-3.5 min-h-[48px] sm:min-h-[52px]">
@@ -73,10 +72,10 @@ export function AboutHero() {
                 </Link>
               </MagneticButton>
             </div>
-          </Reveal>
+          
 
           {/* Quick Pill Badges */}
-          <Reveal delay={300}>
+          
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-3xl mx-auto">
               {badges.map((b, idx) => (
                 <div
@@ -92,11 +91,11 @@ export function AboutHero() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          
         </div>
 
         {/* Hero Visual Showcase Banner */}
-        <Reveal delay={350}>
+        
           <div className="relative mt-10 sm:mt-16 rounded-2xl sm:rounded-3xl overflow-hidden border border-[rgba(7,26,40,0.12)] shadow-xl bg-[var(--midnight)] min-h-[280px] sm:min-h-[360px] md:min-h-[440px] aspect-[16/11] sm:aspect-[16/8.5] max-h-[580px] w-full">
             <Image
               src="/images/about/office-consultation.jpg"
@@ -126,7 +125,7 @@ export function AboutHero() {
               </p>
             </div>
           </div>
-        </Reveal>
+        
       </div>
     </section>
   );

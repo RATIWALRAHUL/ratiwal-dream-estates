@@ -140,7 +140,7 @@ export function AdvisorNavyPanel() {
           <div className="flex items-center flex-shrink-0">
             <a
               href={`tel:${advisorData.phoneRaw}`}
-              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0798D8] hover:bg-[#0684bd] text-white transition-transform duration-200 active:scale-95 shadow-[0_2px_10px_rgba(7,152,216,0.4)]"
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0798D8] hover:bg-[#0684bd] text-white transition-transform duration-150 active:scale-[0.98] shadow-[0_2px_10px_rgba(7,152,216,0.4)]"
               title={`Call ${advisorData.name}`}
               aria-label={`Call ${advisorData.name}`}
             >

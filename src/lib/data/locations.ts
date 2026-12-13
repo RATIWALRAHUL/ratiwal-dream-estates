@@ -70,22 +70,25 @@ function mapLocation(doc: LocationDoc): StaticLocation {
     tagline: doc.tagline || "",
     shortDescription: doc.shortDescription,
     longDescription: doc.longDescription || doc.shortDescription,
-    heroImage: doc.heroImage?.url || "",
-    coordinates: doc.coordinates?.latitude != null && doc.coordinates?.longitude != null ? doc.coordinates : undefined,
-    featured: doc.featured,
-    propertyTypes: doc.supportedPropertyTypes.map(pluralizePropertyTypeLabel),
-    microMarkets: doc.microMarkets.map((m) => ({
+    heroImage: doc.heroImage?.url?.trim() || "",
+    coordinates:
+      doc.coordinates?.latitude != null && doc.coordinates?.longitude != null
+        ? { latitude: doc.coordinates.latitude, longitude: doc.coordinates.longitude }
+        : undefined,
+    featured: Boolean(doc.featured),
+    propertyTypes: (doc.supportedPropertyTypes || []).map(pluralizePropertyTypeLabel),
+    microMarkets: (doc.microMarkets || []).map((m) => ({
       id: m._id || m.name,
       name: m.name,
       tagline: m.tagline || "",
       description: m.description,
-      propertyTypes: m.propertyTypes,
+      propertyTypes: [...(m.propertyTypes || [])],
       connectivityContext: m.connectivityContext || "",
-      highlights: m.highlights,
+      highlights: [...(m.highlights || [])],
       regulatoryAuthority: m.regulatoryAuthority || "",
-      relevantPropertySlugs: m.relevantPropertySlugs || [],
+      relevantPropertySlugs: [...(m.relevantPropertySlugs || [])],
     })),
-    infrastructure: doc.infrastructureHighlights.map((i) => ({
+    infrastructure: (doc.infrastructureHighlights || []).map((i) => ({
       id: i._id || i.name,
       name: i.name,
       category: i.category,
@@ -95,7 +98,7 @@ function mapLocation(doc: LocationDoc): StaticLocation {
       sourceUrl: i.sourceUrl,
       lastVerifiedAt: i.lastVerifiedAt || doc.updatedAt,
     })),
-    connectivity: doc.connectivityHighlights.map((c) => ({
+    connectivity: (doc.connectivityHighlights || []).map((c) => ({
       destination: c.destination,
       distanceKm: c.distanceKm,
       approxTravelTime: c.approxTravelTime,
@@ -103,34 +106,68 @@ function mapLocation(doc: LocationDoc): StaticLocation {
       route: c.route,
       lastVerifiedAt: c.lastVerifiedAt || doc.updatedAt,
     })),
-    buyerConsiderations: doc.buyerConsiderations,
+    buyerConsiderations: (doc.buyerConsiderations || []).map((b) => ({
+      title: b.title,
+      category: b.category,
+      description: b.description,
+      importance: b.importance,
+    })),
     marketData: undefined,
-    faq: doc.faq,
+    faq: (doc.faq || []).map((f) => ({
+      question: f.question,
+      answer: f.answer,
+    })),
     lastVerifiedAt: doc.lastVerifiedAt || doc.updatedAt,
     hasVerifiedDate: Boolean(doc.lastVerifiedAt),
   };
 }
 
+const toIsoString = (v: unknown) => (v instanceof Date ? v.toISOString() : (v as string | undefined));
+
 /** Fast plain object serializer avoiding JSON.parse(JSON.stringify) memory overhead */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() documents include BSON ObjectIds and Dates
 function serializeLocationDoc(doc: Record<string, any>): LocationDoc {
   return {
     ...doc,
     _id: doc._id?.toString() || doc.id,
-    updatedAt: doc.updatedAt instanceof Date ? doc.updatedAt.toISOString() : doc.updatedAt,
-    lastVerifiedAt: doc.lastVerifiedAt instanceof Date ? doc.lastVerifiedAt.toISOString() : doc.lastVerifiedAt,
+    updatedAt: toIsoString(doc.updatedAt) || "",
+    lastVerifiedAt: toIsoString(doc.lastVerifiedAt),
+    coordinates: doc.coordinates
+      ? {
+          latitude: doc.coordinates.latitude,
+          longitude: doc.coordinates.longitude,
+        }
+      : undefined,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() subdocuments carry BSON _id
     microMarkets: (doc.microMarkets || []).map((m: any) => ({
       ...m,
       _id: m._id?.toString() || m.id,
+      lastVerifiedAt: toIsoString(m.lastVerifiedAt),
     })),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() subdocuments carry BSON _id
     infrastructureHighlights: (doc.infrastructureHighlights || []).map((i: any) => ({
       ...i,
       _id: i._id?.toString() || i.id,
-      lastVerifiedAt: i.lastVerifiedAt instanceof Date ? i.lastVerifiedAt.toISOString() : i.lastVerifiedAt,
+      sourceDate: toIsoString(i.sourceDate),
+      lastVerifiedAt: toIsoString(i.lastVerifiedAt),
     })),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() subdocuments carry BSON _id
     connectivityHighlights: (doc.connectivityHighlights || []).map((c: any) => ({
       ...c,
       _id: c._id?.toString() || c.id,
-      lastVerifiedAt: c.lastVerifiedAt instanceof Date ? c.lastVerifiedAt.toISOString() : c.lastVerifiedAt,
+      lastVerifiedAt: toIsoString(c.lastVerifiedAt),
+    })),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() subdocuments carry BSON _id
+    buyerConsiderations: (doc.buyerConsiderations || []).map((b: any) => ({
+      title: b.title,
+      category: b.category,
+      description: b.description,
+      importance: b.importance,
+    })),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() subdocuments carry BSON _id
+    faq: (doc.faq || []).map((f: any) => ({
+      question: f.question,
+      answer: f.answer,
     })),
   } as LocationDoc;
 }

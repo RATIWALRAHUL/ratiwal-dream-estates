@@ -125,15 +125,31 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
 
           {/* Right Column: Hero Visual */}
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] rounded-2xl overflow-hidden border border-[rgba(7,26,40,0.1)] shadow-lg bg-white">
-              <Image
-                src={location.heroImage}
-                alt={`Planned plotted development in ${location.name}, ${location.state}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] rounded-2xl overflow-hidden border border-[rgba(7,26,40,0.1)] shadow-lg bg-[#072435]">
+              {location.heroImage?.trim() ? (
+                <Image
+                  src={location.heroImage.trim()}
+                  alt={`Planned plotted development in ${location.name}, ${location.state}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div
+                  className="absolute inset-0 bg-gradient-to-br from-[#071a28] via-[#0c314a] to-[#087fc3]/60 flex items-center justify-center p-6 text-center"
+                  aria-label={`${location.name}, ${location.state} investment corridor`}
+                >
+                  <div className="space-y-1.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-[#52BDE9]">
+                      {location.state}
+                    </span>
+                    <p className="font-instrument text-2xl sm:text-3xl text-white">
+                      {location.name}
+                    </p>
+                  </div>
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-[rgba(3,28,43,0.75)] via-transparent to-transparent opacity-80" />
 
               {/* Coordinates Pill */}

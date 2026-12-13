@@ -55,11 +55,11 @@ function selectHomeProperties<T extends { featured?: boolean }>(array: T[], coun
 
 export default async function HomePage() {
   const [properties, locations] = await Promise.all([getAllProperties(), getAllLocations()]);
-  // Every saved location takes a turn in the typed headline; Jaipur first (it is the main market and the H1 as crawled).
-  const heroLocations = [
-    ...locations.filter((l) => l.slug === "jaipur"),
-    ...locations.filter((l) => l.slug !== "jaipur"),
-  ].map((l) => l.name);
+  const openingLocation = locations.find((location) => location.slug === "kishangarh")
+    ?? locations.find((location) => location.slug === "jaipur");
+  const heroLocations = openingLocation
+    ? [openingLocation, ...locations.filter((location) => location !== openingLocation)].map((location) => location.name)
+    : locations.map((location) => location.name);
   const displayedProperties = selectHomeProperties(properties, 3);
   const faqJsonLd = getFaqPageSchema(HOME_FAQS);
 

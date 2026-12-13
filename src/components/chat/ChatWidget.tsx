@@ -306,7 +306,7 @@ export function ChatWidget() {
   return (
     <>
       {/* Floating Robot Launcher Button */}
-      <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center">
+      <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center motion-bot">
         {!isOpen && (
           <button
             type="button"
@@ -317,11 +317,12 @@ export function ChatWidget() {
             className={cn(
               "relative w-13 h-13 sm:w-14 sm:h-14 rounded-full",
               "bg-[#071a28] hover:bg-[#0c2f49] text-white shadow-xl hover:shadow-2xl border border-sky-400/30",
-              "flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline"
+              "motion-launcher flex items-center justify-center cursor-pointer focus-visible:outline"
             )}
             aria-label="Open Property Advisor"
             title="Chat with Property Advisor"
           >
+            <span aria-hidden="true" className="motion-launcher-pulse" />
             <Bot className="w-6 h-6 sm:w-7 sm:h-7 text-sky-400" />
             <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#071a28]" />
           </button>

@@ -1,36 +1,46 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
+﻿"use client";
 
-export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null); 
-  const [visible, setVisible] = useState(false);
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
-  useEffect(() => { 
-    const node = ref.current; 
-    if (!node) return; 
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+export function Reveal({ children, className = "", delay = 0 }: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || reduceMotion || typeof IntersectionObserver === "undefined") return;
+    if (node.classList.contains("is-visible")) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) {
+      node.classList.add("is-visible");
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => { 
-        if (entry.isIntersecting) { 
-          setVisible(true); 
-          observer.disconnect(); 
-        } 
-      }, 
-      { threshold: 0.05, rootMargin: "0px 0px 50px 0px" }
-    ); 
-    observer.observe(node); 
-    return () => observer.disconnect(); 
-  }, []);
+
+    if (node.classList.contains("reveal-stagger")) {
+      Array.from(node.children).forEach((child, index) => {
+        if (child instanceof HTMLElement) child.style.setProperty("--i", String(index));
+      });
+    }
+    node.dataset.revealPending = "";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      node.classList.add("is-visible");
+      observer.disconnect();
+    }, { rootMargin: "0px 0px -10% 0px" });
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      delete node.dataset.revealPending;
+    };
+  }, [reduceMotion]);
 
   return (
-    <div 
-      ref={ref} 
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`} 
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
-    >
+    <div ref={ref} className={`reveal ${className}`} style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}>
       {children}
     </div>
   );

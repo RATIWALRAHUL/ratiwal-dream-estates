@@ -220,7 +220,7 @@ export function HomeSearch({ properties }: { properties: Property[] }) {
           {matches.length ? (
             <div className="property-grid">
               {matches.map((property) => (
-                <PropertyCard property={property} key={property.id} />
+                <PropertyCard property={property} key={property.id} useSharedTransition={false} />
               ))}
             </div>
           ) : (

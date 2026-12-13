@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ViewTransition } from "react";
+import { PropertyImage } from "./PropertyImage";
 import { useRouter } from "next/navigation";
 import { Heart, MapPin, Maximize, MessageCircle } from "lucide-react";
 import { Property } from "@/types/property";
@@ -16,12 +17,13 @@ import { displayListOrFallback, displayOrFallback, stripPlaceholder } from "@/li
 
 interface PropertyCardProps {
   property: Property;
+  useSharedTransition?: boolean;
 }
 
 import { shouldPrefetch } from "@/lib/utils/network";
 import { MAX_LISTED_PLOT_SIZES, summarizePlotSizes } from "@/lib/utils/plot-sizes";
 
-export function PropertyCard({ property }: PropertyCardProps) {
+export function PropertyCard({ property, useSharedTransition = true }: PropertyCardProps) {
   const router = useRouter();
   const [saved, setSaved] = useState(false);
 
@@ -65,33 +67,39 @@ export function PropertyCard({ property }: PropertyCardProps) {
   });
 
   const initialImage = property.images[0] || "/images/placeholders/property-placeholder.jpg";
-  const [imgSrc, setImgSrc] = useState(initialImage);
-
-  useEffect(() => {
-    setImgSrc(property.images[0] || "/images/placeholders/property-placeholder.jpg");
-  }, [property.images]);
+  const [imageFailedFor, setImageFailedFor] = useState<string | null>(null);
+  const imgSrc = imageFailedFor === initialImage
+    ? "/images/placeholders/property-placeholder.jpg"
+    : initialImage;
+  const propertyImage = (
+    <div className="absolute inset-0 overflow-hidden">
+      <PropertyImage
+        src={imgSrc}
+        alt={displayName}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        quality={80}
+        loading="lazy"
+        onError={() => setImageFailedFor(initialImage)}
+        className="property-card-image object-cover"
+      />
+    </div>
+  );
 
   return (
     <Card
       onMouseEnter={prefetchDetail}
       onTouchStart={prefetchDetail}
-      className="property-card flex flex-col h-full bg-white border border-[#0B2239]/8 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow"
+      className="property-card flex flex-col h-full bg-white border border-[#0B2239]/8 rounded-2xl shadow-xs"
     >
       {/* Thumbnail Aspect Container */}
-      <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+      <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden rounded-t-[inherit]">
         {imgSrc ? (
-          <Image
-            src={imgSrc}
-            alt={displayName}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            quality={80}
-            loading="lazy"
-            onError={() => {
-              setImgSrc("/images/placeholders/property-placeholder.jpg");
-            }}
-            className="property-card-image object-cover"
-          />
+          useSharedTransition ? (
+            <ViewTransition name={`property-${property.slug}`} share="property-share" default="none">
+              {propertyImage}
+            </ViewTransition>
+          ) : propertyImage
         ) : (
           <div className="flex items-center justify-center h-full text-slate-400 text-xs bg-slate-100">
             Image coming soon

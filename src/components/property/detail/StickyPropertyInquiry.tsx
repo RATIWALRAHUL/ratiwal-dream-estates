@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Calendar, Send, ShieldCheck, CheckCircle2, Sparkles, PhoneCall } from "lucide-react";
+import { MessageCircle, Calendar, Send, ShieldCheck, CheckCircle2, PhoneCall } from "lucide-react";
 import { Property, PlotOption } from "@/types/property";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -50,7 +50,7 @@ export function StickyPropertyInquiry({
           </div>
           {selectedOption ? (
             <span className="text-xs text-[#0784C8] font-mono block mt-1 font-medium">
-              {selectedOption.areaSqYd} Sq. Yds ({selectedOption.widthFt} × {selectedOption.lengthFt} ft)
+              {selectedOption.areaSqYd} Sq. Yds{selectedOption.widthFt > 0 && selectedOption.lengthFt > 0 ? ` (${selectedOption.widthFt} x ${selectedOption.lengthFt} ft)` : " - Dimensions on request"}
             </span>
           ) : property.verified ? (
             <span className="text-[11px] text-[#667d8f] font-mono block mt-1">

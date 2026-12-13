@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import Image from "next/image";
+import { PropertyImage } from "../PropertyImage";
 import { Images, Maximize2, Play } from "lucide-react";
 import type { PropertyVideo } from "@/types/property";
 import { PropertyLightboxModal } from "./PropertyLightboxModal";
@@ -13,9 +14,10 @@ interface PropertyCinematicGalleryProps {
   /** Videos from the media records; shown as tiles under the photos and played in the lightbox. */
   videos?: PropertyVideo[];
   propertyName: string;
+  propertySlug: string;
 }
 
-export function PropertyCinematicGallery({ images, imageAlts, videos, propertyName }: PropertyCinematicGalleryProps) {
+export function PropertyCinematicGallery({ images, imageAlts, videos, propertyName, propertySlug }: PropertyCinematicGalleryProps) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
@@ -44,14 +46,18 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
           }`}
           onClick={() => openLightbox(0)}
         >
-          <Image
-            src={leadImage}
-            alt={imageAlts?.[0] || `${propertyName} primary photograph`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 65vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          <ViewTransition name={`property-${propertySlug}`} share="property-share" default="none">
+            <div className="absolute inset-0 overflow-hidden">
+              <PropertyImage
+                src={leadImage}
+                alt={imageAlts?.[0] || `${propertyName} primary photograph`}
+                fill
+                preload
+                sizes="(max-width: 1024px) 100vw, 65vw"
+                className="object-cover motion-gallery-image"
+              />
+            </div>
+          </ViewTransition>
           <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B] via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
 
           <button

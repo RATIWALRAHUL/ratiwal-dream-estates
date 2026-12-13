@@ -252,7 +252,7 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
           fileUrl: doc.brochure.fileUrl,
           fileSize: doc.brochure.sizeBytes ? `${(doc.brochure.sizeBytes / (1024 * 1024)).toFixed(1)} MB` : "",
           fileType: "PDF",
-          lastUpdated: doc.brochure.lastUpdated || doc.updatedAt,
+          lastUpdated: ((doc.brochure.lastUpdated as unknown) instanceof Date ? (doc.brochure.lastUpdated as unknown as Date).toISOString() : doc.brochure.lastUpdated) || doc.updatedAt,
         }
       : undefined,
     reraInfo: doc.rera?.applicable

@@ -21,15 +21,21 @@ export function LocationCard({ location, properties }: LocationCardProps) {
     >
       {/* Visual Header with Real Image */}
       <div className="relative aspect-[16/10] w-full bg-[#072435] overflow-hidden">
-        <Image
-          src={location.heroImage}
-          alt={`Planned property development in ${location.name}, ${location.state}`}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          quality={80}
-          loading="lazy"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+        {location.heroImage?.trim() ? (
+          <Image
+            src={location.heroImage.trim()}
+            alt={`Planned property development in ${location.name}, ${location.state}`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            quality={80}
+            loading="lazy"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-gradient-to-br from-[#071a28] via-[#0c314a] to-[#087fc3]/50 flex items-center justify-center p-4">
+            <span className="font-instrument text-xl text-white/85">{location.name}</span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B] via-transparent to-transparent opacity-75" />
 
         {/* State Badge & Verified Pill */}

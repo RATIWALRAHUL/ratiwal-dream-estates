@@ -5,10 +5,10 @@ import React, {
   useCallback,
   useEffect,
   useRef,
-  useSyncExternalStore,
   CSSProperties,
 } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { siteConfig } from "@/config/site";
 import {
   RotateCcw,
@@ -267,17 +267,11 @@ function ShareModal({ onClose, pageUrl }: { onClose: () => void; pageUrl: string
       aria-modal="true"
       aria-label="Share contact"
     >
-      <style>{`
-        @keyframes rdCardModalIn {
-          from { opacity:0; transform:translateY(20px) scale(0.96); }
-          to   { opacity:1; transform:translateY(0)    scale(1);    }
-        }
-      `}</style>
+
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-[360px] shadow-[0_24px_56px_rgba(6,30,46,0.22)] outline-none"
-        style={{ animation: "rdCardModalIn 0.28s cubic-bezier(0.34,1.56,0.64,1) both" }}
+        className="motion-card-dialog bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-[360px] shadow-[0_24px_56px_rgba(6,30,46,0.22)] outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -356,33 +350,11 @@ function ShareModal({ onClose, pageUrl }: { onClose: () => void; pageUrl: string
   );
 }
 
-// ─── prefers-reduced-motion as an external store (no setState in effects) ─────
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(onChange: () => void) {
-  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-
-function getReducedMotionSnapshot() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
-
-// ─── DigitalVisitingCard — main export ────────────────────────────────────────
 export default function DigitalVisitingCard() {
   const [isFlipped, setIsFlipped] = useState(false);
   const [showShare, setShowShare] = useState(false);
   const [dlStatus, setDlStatus] = useState<"idle" | "done">("idle");
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
+  const reducedMotion = useReducedMotion();
   // Share the canonical production origin (not whatever host served the page).
   const pageUrl = siteConfig.url;
 
@@ -430,7 +402,7 @@ export default function DigitalVisitingCard() {
     transformStyle: "preserve-3d",
     transition: reducedMotion
       ? "none"
-      : "transform 0.72s cubic-bezier(0.4, 0, 0.2, 1)",
+      : "transform 720ms var(--ease-out)",
     transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
     cursor: "pointer",
   };

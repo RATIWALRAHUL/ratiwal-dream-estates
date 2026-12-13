@@ -100,7 +100,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               <div>
                 <span className="text-[#667d8f] uppercase font-semibold block mb-1">Primary Highway &amp; Freight Vectors</span>
                 <span className="text-sm text-[#2c3e50] font-medium block">
-                  {location.connectivity.map((c) => c.route).slice(0, 2).join(" • ")}
+                  {Array.from(new Set(location.connectivity.map((c) => c.route).filter(Boolean))).slice(0, 2).join(" • ")}
                 </span>
               </div>
 

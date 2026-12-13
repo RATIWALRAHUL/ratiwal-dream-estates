@@ -80,8 +80,8 @@ export function PropertyAreaCalculator({
 
   const handleReset = () => {
     if (selectedOption) {
-      setWidth(selectedOption.widthFt);
-      setLength(selectedOption.lengthFt);
+      setWidth(selectedOption.widthFt > 0 ? selectedOption.widthFt : 30);
+      setLength(selectedOption.lengthFt > 0 ? selectedOption.lengthFt : 50);
       setRatePerSqYd(selectedOption.ratePerSqYd);
     } else {
       setWidth(30);
@@ -161,7 +161,7 @@ export function PropertyAreaCalculator({
                         </span>
                         {matchedPreset && (
                           <span className="text-[10.5px] text-[#a0b6c6] font-mono truncate">
-                            {matchedPreset.widthFt} × {matchedPreset.lengthFt} ft • {matchedPreset.areaSqYd} Sq. Yd
+                            {matchedPreset.widthFt > 0 && matchedPreset.lengthFt > 0 ? `${matchedPreset.widthFt} x ${matchedPreset.lengthFt} ft` : "Dimensions on request"} - {matchedPreset.areaSqYd} Sq. Yd
                           </span>
                         )}
                       </div>
@@ -208,8 +208,8 @@ export function PropertyAreaCalculator({
                             role="option"
                             aria-selected={isSelected}
                             onClick={() => {
-                              setWidth(opt.widthFt);
-                              setLength(opt.lengthFt);
+                              setWidth(opt.widthFt > 0 ? opt.widthFt : 30);
+                              setLength(opt.lengthFt > 0 ? opt.lengthFt : 50);
                               setRatePerSqYd(opt.ratePerSqYd);
                               setIsPresetOpen(false);
                             }}
@@ -224,7 +224,7 @@ export function PropertyAreaCalculator({
                                 {opt.label}
                               </span>
                               <span className="text-[11px] text-[#a0b6c6] font-mono mt-0.5">
-                                {opt.widthFt} × {opt.lengthFt} ft — {opt.areaSqYd} Sq. Yd
+                                {opt.widthFt > 0 && opt.lengthFt > 0 ? `${opt.widthFt} x ${opt.lengthFt} ft` : "Dimensions on request"} - {opt.areaSqYd} Sq. Yd
                               </span>
                             </div>
                             {isSelected && <Check size={16} className="text-[#52BDE9] flex-shrink-0" />}

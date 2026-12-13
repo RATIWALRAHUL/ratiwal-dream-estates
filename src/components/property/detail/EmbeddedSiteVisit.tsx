@@ -91,7 +91,7 @@ function DarkFloatingInput({
 
   return (
     <div className="w-full flex flex-col space-y-1">
-      <div className="relative w-full pt-1.5">
+      <div className="relative w-full pt-5">
         <input
           ref={inputRef}
           id={id}
@@ -119,10 +119,10 @@ function DarkFloatingInput({
             htmlFor={id}
             className={`absolute transition-all duration-200 ease-out pointer-events-none select-none flex items-center leading-none ${
               isFloating
-                ? "top-1.5 -translate-y-1/2 left-4 px-1.5 bg-[#062132] text-[11px] sm:text-xs font-semibold text-white z-10"
-                : "top-1/2 -translate-y-1/2 left-4 text-xs sm:text-sm font-normal text-[#8ba3b5]"
+                ? "top-0.5 left-1.5 bg-transparent text-[11px] sm:text-xs font-semibold z-10"
+                : "top-[calc(50%+10px)] -translate-y-1/2 left-4 text-xs sm:text-sm font-normal"
             } ${
-              error ? "text-red-400" : isFloating ? "text-white" : "text-[#8ba3b5]"
+              error ? "text-red-400" : isFloating ? (isFocused ? "text-[#52BDE9]" : "text-white") : "text-[#8ba3b5]"
             }`}
           >
             <span>{label}</span>
@@ -198,7 +198,7 @@ function DarkFloatingTextarea({
 
   return (
     <div className="w-full flex flex-col space-y-1">
-      <div className="relative w-full pt-1.5">
+      <div className="relative w-full pt-5">
         <textarea
           id={id}
           value={value}
@@ -224,10 +224,10 @@ function DarkFloatingTextarea({
             htmlFor={id}
             className={`absolute transition-all duration-200 ease-out pointer-events-none select-none flex items-center leading-none ${
               isFloating
-                ? "top-1.5 -translate-y-1/2 left-4 px-1.5 bg-[#062132] text-[11px] sm:text-xs font-semibold text-white z-10"
-                : "top-5 -translate-y-1/2 left-4 text-xs sm:text-sm font-normal text-[#8ba3b5]"
+                ? "top-0.5 left-1.5 bg-transparent text-[11px] sm:text-xs font-semibold z-10"
+                : "top-[34px] -translate-y-1/2 left-4 text-xs sm:text-sm font-normal"
             } ${
-              error ? "text-red-400" : isFloating ? "text-white" : "text-[#8ba3b5]"
+              error ? "text-red-400" : isFloating ? (isFocused ? "text-[#52BDE9]" : "text-white") : "text-[#8ba3b5]"
             }`}
           >
             <span>{label}</span>

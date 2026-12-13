@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Property, PlotOption } from "@/types/property";
+import { Reveal } from "@/components/home/Reveal";
 import { PropertyDetailHero } from "./PropertyDetailHero";
 import { PropertyCinematicGallery } from "./PropertyCinematicGallery";
 import { PropertyQuickFacts } from "./PropertyQuickFacts";
@@ -79,6 +80,7 @@ export function PropertyDetailPageClient({
           images={property.images}
           imageAlts={property.imageAlts}
           videos={property.videos}
+          propertySlug={property.slug}
           propertyName={property.name}
         />
 
@@ -90,7 +92,9 @@ export function PropertyDetailPageClient({
             <PropertyQuickFacts property={property} />
 
             {/* Property Overview */}
-            <PropertyOverview property={property} />
+            <Reveal>
+              <PropertyOverview property={property} />
+            </Reveal>
 
             {/* Plot Options & Pricing Table */}
             <PlotOptionsTable
@@ -107,47 +111,65 @@ export function PropertyDetailPageClient({
             />
 
             {/* Masterplan & Layout Plan */}
-            <PropertyMasterplan
-              masterplan={property.masterplan}
-              propertyName={property.name}
-            />
+            <Reveal>
+              <PropertyMasterplan
+                masterplan={property.masterplan}
+                propertyName={property.name}
+              />
+            </Reveal>
 
             {/* Brochure & Document Downloads */}
-            <PropertyBrochureDownloads
-              brochure={property.brochure}
-              propertyName={property.name}
-            />
+            <Reveal>
+              <PropertyBrochureDownloads
+                brochure={property.brochure}
+                propertyName={property.name}
+              />
+            </Reveal>
 
             {/* Documentation & Verification Status */}
-            <PropertyDocumentStatus
-              documents={property.documentsList}
-              propertyName={property.name}
-            />
+            <Reveal>
+              <PropertyDocumentStatus
+                documents={property.documentsList}
+                propertyName={property.name}
+              />
+            </Reveal>
 
             {/* Amenities & Project Highlights */}
-            <PropertyAmenities
-              amenities={property.amenitiesList}
-              propertyName={property.name}
-            />
+            <Reveal>
+              <PropertyAmenities
+                amenities={property.amenitiesList}
+                propertyName={property.name}
+              />
+            </Reveal>
 
             {/* Infrastructure & Connectivity Timeline */}
-            <PropertyConnectivityTimeline property={property} />
+            <Reveal>
+              <PropertyConnectivityTimeline property={property} />
+            </Reveal>
 
             {/* Location Map */}
-            <PropertyLocationMap property={property} />
+            <Reveal>
+              <PropertyLocationMap property={property} />
+            </Reveal>
 
             {/* Embedded Site-Visit Booking Experience */}
-            <EmbeddedSiteVisit property={property} />
+            <Reveal>
+              <EmbeddedSiteVisit property={property} />
+            </Reveal>
 
             {/* Property FAQ Accordion */}
-            <PropertyFAQ property={property} />
+            <Reveal>
+              <PropertyFAQ property={property} />
+            </Reveal>
 
             {/* Internal links: buying guides relevant to this property's market */}
-            <RelatedGuides
-              id="property-guides-heading"
-              heading={`Buying guides for ${property.name} plot buyers.`}
-              guides={guides}
-            />
+            <Reveal>
+              <RelatedGuides
+                id="property-guides-heading"
+                heading={`Buying guides for ${property.name} plot buyers.`}
+                guides={guides}
+              />
+            </Reveal>
           </div>
 
           {/* Sticky Inquiry Side Panel (4 cols on desktop) */}
@@ -162,10 +184,12 @@ export function PropertyDetailPageClient({
         </div>
 
         {/* Related Properties */}
-        <RelatedPropertiesGrid
-          relatedProperties={relatedProperties}
-          currentPropertyName={property.name}
-        />
+        <Reveal>
+          <RelatedPropertiesGrid
+            relatedProperties={relatedProperties}
+            currentPropertyName={property.name}
+          />
+        </Reveal>
       </div>
 
       {/* Final Conversion Section */}

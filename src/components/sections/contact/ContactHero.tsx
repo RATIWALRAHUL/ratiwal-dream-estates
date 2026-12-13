@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { Reveal } from "@/components/home/Reveal";
 import { siteConfig } from "@/config/site";
 import { Phone, MessageSquare, MapPin } from "lucide-react";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
@@ -58,16 +56,16 @@ export function ContactHero() {
 
         {/* Hero Title & Subheading */}
         <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14">
-          <Reveal>
+          
             <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[var(--advisor-ivory)] border border-[rgba(8,127,195,0.2)] shadow-xs mb-4 max-w-full">
               <span className="w-2 h-2 rounded-full bg-[#20c978] animate-pulse flex-shrink-0" />
               <span className="text-[10px] xs:text-[11px] sm:text-[12.5px] font-bold tracking-[0.06em] xs:tracking-[0.1em] sm:tracking-[0.16em] uppercase text-[var(--ratiwal-blue)] font-body whitespace-nowrap leading-none">
                 PRIVATE CLIENT ADVISORY DESK
               </span>
             </div>
-          </Reveal>
+          
 
-          <Reveal delay={100}>
+          
             <h1
               id="contact-hero-title"
               className="font-instrument text-[2.75rem] sm:text-[3.6rem] md:text-[4.4rem] lg:text-[4.9rem] text-[var(--midnight)] font-normal leading-[1.02] tracking-tight mb-5"
@@ -75,20 +73,20 @@ export function ContactHero() {
               Let’s discuss your land investment with{" "}
               <span className="italic text-[var(--ratiwal-blue)]">complete clarity.</span>
             </h1>
-          </Reveal>
+          
 
-          <Reveal delay={150}>
+          
             <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-medium">
               Schedule a 1-on-1 consultation with our senior property advisors, coordinate an on-ground site inspection, or connect directly on WhatsApp.
             </p>
-          </Reveal>
+          
         </div>
 
         {/* 3 Interactive Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {contactCards.map((card, idx) => (
-            <Reveal key={idx} delay={200 + idx * 75}>
               <div
+                key={idx}
                 className={`p-6 sm:p-7 rounded-2xl border transition-all duration-300 flex flex-col justify-between h-full group ${
                   card.isPrimary
                     ? "bg-white border-[rgba(8,127,195,0.3)] shadow-md hover:shadow-lg hover:-translate-y-1"
@@ -149,7 +147,7 @@ export function ContactHero() {
                   </a>
                 </div>
               </div>
-            </Reveal>
+            
           ))}
         </div>
 

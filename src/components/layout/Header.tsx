@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, MapPin, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { navigationConfig } from "@/config/navigation";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
@@ -22,7 +22,8 @@ export default function Header({ initialLocations }: { initialLocations?: Public
   const closeMobileNav = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
-    setIsLocationDropdownOpen(false);
+    const frame = window.requestAnimationFrame(() => setIsLocationDropdownOpen(false));
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
   const handleLocationMouseEnter = () => {
@@ -39,15 +40,24 @@ export default function Header({ initialLocations }: { initialLocations?: Public
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 60) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+
+    // A fresh visit to the home page opens at the top with the transparent header: undo any scroll the
+    // browser restored (a reload, or a position left over from an earlier visit) before and just after load.
+    const startAtTop = () => {
+      if (window.location.pathname === "/" && !window.location.hash && window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
+      handleScroll();
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    startAtTop();
+    window.addEventListener("load", startAtTop, { once: true });
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("load", startAtTop);
+    };
   }, []);
 
   const whatsappUrl = generateWhatsAppUrl({ type: "general" });
@@ -59,11 +69,6 @@ export default function Header({ initialLocations }: { initialLocations?: Public
     <>
       <header className={cn("site-header", isScrolled && "is-scrolled", !isHomePage && "is-inner-page")}>
         <div className="nav-shell">
-          {/* Accessibility skip-to-content helper */}
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-
           {/* Logo Brand Title */}
           <Link href="/" className="nav-logo flex items-center justify-center my-auto shrink-0 relative" aria-label="Ratiwal Dream Estates home">
             {/* White logo for transparent navbar state on homepage hero */}
@@ -246,7 +251,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold tracking-tight transition-all duration-300 active:scale-95",
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold tracking-tight transition-transform duration-150 active:scale-[0.98]",
                 showDarkTheme
                   ? "bg-gradient-to-r from-[#0784C8] to-[#0284c7] text-white shadow-[0_2px_10px_rgba(7,132,200,0.3)] hover:brightness-105"
                   : "bg-white/95 hover:bg-white text-[#071a28] shadow-[0_2px_10px_rgba(0,0,0,0.18)]"
