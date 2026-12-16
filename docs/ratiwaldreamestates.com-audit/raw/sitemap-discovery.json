@@ -1,0 +1,130 @@
+{
+  "target": "https://www.ratiwaldreamestates.com",
+  "robots_url": "https://www.ratiwaldreamestates.com/robots.txt",
+  "declared": [
+    {
+      "url": "https://www.ratiwaldreamestates.com/sitemap.xml",
+      "query_redacted": false
+    }
+  ],
+  "found": [
+    {
+      "url": "https://www.ratiwaldreamestates.com/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    }
+  ],
+  "checked": [
+    {
+      "url": "https://www.ratiwaldreamestates.com/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/sitemap_index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/sitemap-index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/wp-sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    }
+  ],
+  "warnings": [],
+  "error": null,
+  "expanded": {
+    "files": [
+      {
+        "url": "https://www.ratiwaldreamestates.com/sitemap.xml",
+        "query_redacted": false,
+        "source": "robots.txt",
+        "status_code": 200,
+        "kind": "urlset",
+        "valid": true,
+        "error": null,
+        "gzip": false,
+        "bytes": 14393,
+        "decompressed_bytes": null,
+        "url_count": 41,
+        "child_count": 0,
+        "invalid_loc_count": 0,
+        "duplicate_count": 0,
+        "lastmod_count": 41,
+        "lastmod_invalid_count": 0,
+        "lastmod_oldest": "2026-08-01T00:00:00.000Z",
+        "lastmod_newest": "2026-12-08T11:05:13.228Z",
+        "lastmod_most_common": "2026-12-08T10:26:47.770Z",
+        "lastmod_identical_share": 0.2683,
+        "cross_host_url_count": 0,
+        "cross_host_url_examples": [],
+        "redacted_url_count": 0,
+        "redacted_url_examples": [],
+        "findings": [],
+        "sample_urls": [
+          "https://www.ratiwaldreamestates.com",
+          "https://www.ratiwaldreamestates.com/properties",
+          "https://www.ratiwaldreamestates.com/locations",
+          "https://www.ratiwaldreamestates.com/investment",
+          "https://www.ratiwaldreamestates.com/about",
+          "https://www.ratiwaldreamestates.com/why-choose-us",
+          "https://www.ratiwaldreamestates.com/testimonials",
+          "https://www.ratiwaldreamestates.com/insights",
+          "https://www.ratiwaldreamestates.com/contact",
+          "https://www.ratiwaldreamestates.com/privacy-policy",
+          "https://www.ratiwaldreamestates.com/terms-of-service",
+          "https://www.ratiwaldreamestates.com/disclaimer",
+          "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+          "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+          "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+          "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+          "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+          "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+          "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+        ]
+      }
+    ],
+    "totals": {
+      "sitemap_files": 1,
+      "total_urls": 41,
+      "unique_urls": 41,
+      "duplicates_within_files": 0,
+      "duplicates_across_files": 0,
+      "invalid_locs": 0
+    },
+    "children": {
+      "limit": 50,
+      "listed": 0,
+      "fetched": 0,
+      "skipped": 0
+    },
+    "truncated": false,
+    "sample_size": 20
+  }
+}

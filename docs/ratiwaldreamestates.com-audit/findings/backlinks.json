@@ -1,0 +1,30 @@
+{
+  "domain": "ratiwaldreamestates.com",
+  "date": "2026-12-09",
+  "tier": 0,
+  "sources_used": ["Common Crawl web graph (confidence 0.50)", "Homepage HTML parse (raw/homepage.html, 0.95)"],
+  "sources_unavailable": ["Moz (no key)", "Bing Webmaster (no key)", "Keywords Everywhere (no key)", "DataForSEO (not passed by orchestrator)"],
+  "common_crawl": {
+    "release": "cc-main-2026-sep-oct-nov",
+    "in_crawl": false,
+    "in_rankings": false,
+    "pagerank": null,
+    "harmonic_centrality": null,
+    "interpretation": "Absent from the domain graph. This means too small/new/not linked enough to be in the graph, NOT that the site has zero backlinks or is penalized."
+  },
+  "health_score": "INSUFFICIENT DATA",
+  "health_score_reason": "Tier 0: 0 of 7 scoring factors have data (referring domains, quality distribution, anchors, toxic ratio, velocity, follow ratio, geo all need Moz/Bing/DataForSEO).",
+  "verification": {"run": false, "reason": "No known backlink list supplied."},
+  "homepage_outbound": {
+    "external_non_whatsapp_links": 0,
+    "whatsapp_links": 9,
+    "sameAs_in_jsonld": ["facebook.com/ratiwaldreamestates", "instagram.com/ratiwaldreamestates", "youtube.com/@ratiwaldreamestates"],
+    "note": "sameAs profiles were not fetched or verified as existing (unverified)."
+  },
+  "findings": [
+    {"priority": "High", "finding": "No measurable off-site authority signal available; Common Crawl has no record of the domain.", "source": "CC (0.50)"},
+    {"priority": "High", "finding": "Cannot assess referring domains, anchors or toxicity without a data source. Connect Google Search Console (Links report, free, authoritative for own site) and/or add a free Moz key.", "source": "tier limit"},
+    {"priority": "Medium", "finding": "sameAs lists facebook/instagram/youtube profiles; confirm they exist and are owned by the business before keeping them (project rule: no unverified business info).", "source": "Parsed (0.95) for presence; existence unverified"},
+    {"priority": "Low", "finding": "Local citation building (Google Business Profile, RERA listing, reputable Jaipur property portals) is the usual way to earn first links; no ranking outcome is promised.", "source": "recommendation"}
+  ]
+}

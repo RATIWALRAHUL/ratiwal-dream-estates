@@ -1,17 +1,19 @@
-import Script from "next/script";
+"use client";
 
-/**
- * Loads GA4 only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set (format G-XXXXXXXXXX). No ID is built in.
- * Consent Mode starts with every storage type DENIED, so GA4 sets no cookies until a consent banner grants
- * `analytics_storage` (not built yet). Until then it can only receive cookieless pings.
- */
+import { useSyncExternalStore } from "react";
+import Script from "next/script";
+import { getConsent, subscribeConsent } from "@/lib/consent";
+
+
 export function GoogleAnalytics() {
   const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-  if (!id || !/^G-[A-Z0-9]{6,}$/.test(id)) return null;
+  const consent = useSyncExternalStore(subscribeConsent, getConsent, () => null);
+
+  if (!id || !/^G-[A-Z0-9]{6,}$/.test(id) || consent !== "all") return null;
   return (
     <>
       <Script id="ga4-consent-default" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});`}
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});gtag('consent','update',{analytics_storage:'granted'});`}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
       <Script id="ga4-config" strategy="afterInteractive">

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ratiwaldreamestates.com/",
+  "above_fold": {
+    "h1_visible": true,
+    "cta_visible": true,
+    "hero_image": "/_next/image?url=%2Fimages%2Fhero%2Fhero-township-gate.jpg&w=1920&q=75"
+  },
+  "mobile": {
+    "viewport_meta": true,
+    "horizontal_scroll": false,
+    "touch_targets_ok": true
+  },
+  "layout": {
+    "overlapping_elements": [],
+    "text_overflow": []
+  },
+  "fonts": {
+    "base_size": 16,
+    "readable": true
+  },
+  "sandbox": true,
+  "error": null
+}

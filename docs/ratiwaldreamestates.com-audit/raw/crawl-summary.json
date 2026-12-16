@@ -1,0 +1,1546 @@
+{
+  "meta": {
+    "start_url": "https://www.ratiwaldreamestates.com/",
+    "canonical_host": "www.ratiwaldreamestates.com",
+    "pages_crawled": 46,
+    "max_pages": 150,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 41,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 46
+    },
+    "duplicate_titles": [
+      {
+        "title": "Contact Us \u2014 Site Visits & Advisory | Ratiwal Dream Estates",
+        "urls": [
+          "https://www.ratiwaldreamestates.com/contact",
+          "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+        ]
+      },
+      {
+        "title": "Plots for Sale in Jaipur & More | Ratiwal Dream Estates",
+        "urls": [
+          "https://www.ratiwaldreamestates.com/properties",
+          "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+          "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+          "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+          "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+        ]
+      }
+    ],
+    "duplicate_descriptions": [
+      {
+        "meta_description": "Residential and commercial plots for sale in Jaipur, Ajmer, Kishangarh, Dholera & More. Compare plot sizes in Sq. Yds and Sq. Ft, price status and documents.",
+        "urls": [
+          "https://www.ratiwaldreamestates.com/properties",
+          "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+          "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+          "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+          "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+        ]
+      },
+      {
+        "meta_description": "Schedule a land consultation with Ratiwal Dream Estates advisors in Jaipur, arrange an accompanied site visit, or chat with us directly on WhatsApp.",
+        "urls": [
+          "https://www.ratiwaldreamestates.com/contact",
+          "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+        ]
+      }
+    ],
+    "duplicate_h1s": [
+      {
+        "h1": "Let\u2019s discuss your land investment with complete clarity.",
+        "urls": [
+          "https://www.ratiwaldreamestates.com/contact",
+          "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+        ]
+      },
+      {
+        "h1": "Residential & Commercial Plots for Sale, verified with legal clarity.",
+        "urls": [
+          "https://www.ratiwaldreamestates.com/properties",
+          "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+          "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+          "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+          "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+        ]
+      }
+    ],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://www.ratiwaldreamestates.com/",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/about",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/contact",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/disclaimer",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/insights",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/investment",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/locations",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "inlinks": 45
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/locations/dholera",
+        "inlinks": 45
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/properties?city=Kishangarh",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+        "inlinks": 1
+      },
+      {
+        "url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+        "inlinks": 2
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://www.ratiwaldreamestates.com/",
+      "final_url": "https://www.ratiwaldreamestates.com/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Ratiwal Dream Estates | Plots in Jaipur, Ajmer & More",
+      "title_len": 53,
+      "meta_description": "Ratiwal Dream Estates: verified plots in Jaipur, Ajmer, Kishangarh & More, Rajasthan & Gujarat. Clear documents, escorted site visits. Book a free site visit.",
+      "desc_len": 158,
+      "h1": [
+        "Trusted Real Estate Consultant & Verified Plots in Jaipur."
+      ],
+      "h1_count": 1,
+      "word_count": 991,
+      "canonical": "https://www.ratiwaldreamestates.com",
+      "inlinks": 45,
+      "outlinks": 21,
+      "images_total": 14,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "FAQPage",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/about",
+      "final_url": "https://www.ratiwaldreamestates.com/about",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Property Advisor in Jaipur: About Us | Ratiwal Dream Estates",
+      "title_len": 60,
+      "meta_description": "Meet Ratiwal Dream Estates, a Jaipur-based property consultancy. Learn our land verification process and how we guide plot buyers and investors.",
+      "desc_len": 144,
+      "h1": [
+        "Guiding buyers towards verified land assets."
+      ],
+      "h1_count": 1,
+      "word_count": 1132,
+      "canonical": "https://www.ratiwaldreamestates.com/about",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 9,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "AboutPage",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/contact",
+      "final_url": "https://www.ratiwaldreamestates.com/contact",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Contact Us \u2014 Site Visits & Advisory | Ratiwal Dream Estates",
+      "title_len": 59,
+      "meta_description": "Schedule a land consultation with Ratiwal Dream Estates advisors in Jaipur, arrange an accompanied site visit, or chat with us directly on WhatsApp.",
+      "desc_len": 148,
+      "h1": [
+        "Let\u2019s discuss your land investment with complete clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 755,
+      "canonical": "https://www.ratiwaldreamestates.com/contact",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "ContactPage",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+      "final_url": "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Contact Us \u2014 Site Visits & Advisory | Ratiwal Dream Estates",
+      "title_len": 59,
+      "meta_description": "Schedule a land consultation with Ratiwal Dream Estates advisors in Jaipur, arrange an accompanied site visit, or chat with us directly on WhatsApp.",
+      "desc_len": 148,
+      "h1": [
+        "Let\u2019s discuss your land investment with complete clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 755,
+      "canonical": "https://www.ratiwaldreamestates.com/contact",
+      "inlinks": 1,
+      "outlinks": 19,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "ContactPage",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/disclaimer",
+      "final_url": "https://www.ratiwaldreamestates.com/disclaimer",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "RERA & Legal Disclaimer for Buyers | Ratiwal Dream Estates",
+      "title_len": 58,
+      "meta_description": "Statutory real estate disclaimer, RERA compliance disclosure, title diligence advisory, and dynamic pricing disclosures for Ratiwal Dream Estates.",
+      "desc_len": 146,
+      "h1": [
+        "RERA & Legal Disclaimer"
+      ],
+      "h1_count": 1,
+      "word_count": 1203,
+      "canonical": "https://www.ratiwaldreamestates.com/disclaimer",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 4,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights",
+      "final_url": "https://www.ratiwaldreamestates.com/insights",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Property Insights & Buying Guides | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "Explore property-buying guides, documentation checklists, RERA education, location insights, and market resources from Ratiwal Dream Estates.",
+      "desc_len": 141,
+      "h1": [
+        "Knowledge for more considered decisions."
+      ],
+      "h1_count": 1,
+      "word_count": 1389,
+      "canonical": "https://www.ratiwaldreamestates.com/insights",
+      "inlinks": 45,
+      "outlinks": 26,
+      "images_total": 17,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Blog",
+        "CollectionPage",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plot Pricing & Additional Charges | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "Understand every cost in a land purchase: base rate, corner plot premium, external development charges and registration taxes such as stamp duty.",
+      "desc_len": 145,
+      "h1": [
+        "Land Pricing Architecture: Base Price, PLC, Stamp Duty & Development Charges"
+      ],
+      "h1_count": 1,
+      "word_count": 709,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+      "inlinks": 6,
+      "outlinks": 22,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plot Buying Due Diligence Guide | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Step-by-step due diligence for buying plotted land: check statutory sanctions, understand conversion orders and avoid unapproved agricultural layouts.",
+      "desc_len": 150,
+      "h1": [
+        "The Comprehensive Land & Plot Buying Due Diligence Guide"
+      ],
+      "h1_count": 1,
+      "word_count": 962,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+      "inlinks": 24,
+      "outlinks": 23,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Verify Infrastructure Claims | Ratiwal Dream Estates",
+      "title_len": 52,
+      "meta_description": "How to tell approved, funded infrastructure from speculative announcements along the Delhi-Mumbai Expressway, ring roads and airport corridors.",
+      "desc_len": 143,
+      "h1": [
+        "Auditing Masterplan & Infrastructure Claims in Growth Corridors"
+      ],
+      "h1_count": 1,
+      "word_count": 651,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+      "inlinks": 4,
+      "outlinks": 22,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "RERA Safeguards for Plot Buyers | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "How the RERA Act protects plot buyers: escrow account rules, layout disclosure requirements and project completion timelines, explained simply.",
+      "desc_len": 143,
+      "h1": [
+        "RERA Compliance & Buyer Safeguards for Plotted Townships"
+      ],
+      "h1_count": 1,
+      "word_count": 790,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+      "inlinks": 12,
+      "outlinks": 22,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Rajasthan 90-A Land Conversion Rules 2026 | Ratiwal",
+      "title_len": 51,
+      "meta_description": "Section 90-A in Rajasthan: 2026 urban and rural rules, eligibility, process, charges and how plot buyers can verify the order.",
+      "desc_len": 126,
+      "h1": [
+        "Rajasthan Section 90-A Land Conversion Rules 2026: A Plot Buyer's Guide"
+      ],
+      "h1_count": 1,
+      "word_count": 2343,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+      "inlinks": 7,
+      "outlinks": 23,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plot Site Visit Inspection Protocol | Ratiwal Dream Estates",
+      "title_len": 59,
+      "meta_description": "A practical protocol for inspecting a plot on site: access roads, natural drainage, boundary pegs and power line setbacks, before you commit.",
+      "desc_len": 141,
+      "h1": [
+        "The On-Ground Plot & Land Inspection Protocol"
+      ],
+      "h1_count": 1,
+      "word_count": 709,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+      "inlinks": 6,
+      "outlinks": 22,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "JDA Patta Types & Verification in Jaipur | Ratiwal",
+      "title_len": 50,
+      "meta_description": "How to verify a JDA patta in Jaipur: patta types, freehold vs leasehold, society patta risk and a step-by-step buyer checklist.",
+      "desc_len": 127,
+      "h1": [
+        "Types of JDA Patta in Jaipur: Complete Verification, Registry & Legal Validity Guide"
+      ],
+      "h1_count": 1,
+      "word_count": 1644,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+      "inlinks": 2,
+      "outlinks": 23,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+      "final_url": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Land Titles, 90A & Revenue Extracts | Ratiwal Dream Estates",
+      "title_len": 59,
+      "meta_description": "A legal guide to Jamabandi, Khasra Milan maps, 7/12 extracts, title deeds and mutation, explained for plot buyers in Rajasthan and Maharashtra.",
+      "desc_len": 143,
+      "h1": [
+        "Understanding Land Titles, 90A Sanctions & Revenue Extracts"
+      ],
+      "h1_count": 1,
+      "word_count": 848,
+      "canonical": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+      "inlinks": 19,
+      "outlinks": 23,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/investment",
+      "final_url": "https://www.ratiwaldreamestates.com/investment",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Land Investment & Growth Corridors | Ratiwal Dream Estates",
+      "title_len": 58,
+      "meta_description": "Understand land investment with Ratiwal Dream Estates: compare growth corridors in Jaipur and Navi Mumbai, and review title verification.",
+      "desc_len": 137,
+      "h1": [
+        "Buying strategic land with clear documents."
+      ],
+      "h1_count": 1,
+      "word_count": 1322,
+      "canonical": "https://www.ratiwaldreamestates.com/investment",
+      "inlinks": 45,
+      "outlinks": 19,
+      "images_total": 6,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations",
+      "final_url": "https://www.ratiwaldreamestates.com/locations",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Property Locations in Jaipur & More | Ratiwal Dream Estates",
+      "title_len": 59,
+      "meta_description": "Explore property locations in Jaipur, Ajmer, Kishangarh, Dholera & More: micro-markets, infrastructure, connectivity and buyer guidance from our advisors.",
+      "desc_len": 154,
+      "h1": [
+        "Prime Locations & Township Hubs"
+      ],
+      "h1_count": 1,
+      "word_count": 1305,
+      "canonical": "https://www.ratiwaldreamestates.com/locations",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/ajmer",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/ajmer",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Ajmer | Ratiwal Dream Estates",
+      "title_len": 49,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Ajmer, Rajasthan. Book a site visit.",
+      "desc_len": 145,
+      "h1": [
+        "Residential & Commercial Plots in Ajmer."
+      ],
+      "h1_count": 1,
+      "word_count": 1392,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/ajmer",
+      "inlinks": 45,
+      "outlinks": 25,
+      "images_total": 8,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Bhiwadi | Ratiwal Dream Estates",
+      "title_len": 51,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Bhiwadi, Rajasthan. Book a site visit.",
+      "desc_len": 147,
+      "h1": [
+        "Residential & Commercial Plots in Bhiwadi."
+      ],
+      "h1_count": 1,
+      "word_count": 1293,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+      "inlinks": 45,
+      "outlinks": 21,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/dholera",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/dholera",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Dholera | Ratiwal Dream Estates",
+      "title_len": 51,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Dholera, Gujarat. Book a site visit.",
+      "desc_len": 145,
+      "h1": [
+        "Residential & Commercial Plots in Dholera."
+      ],
+      "h1_count": 1,
+      "word_count": 1929,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/dholera",
+      "inlinks": 45,
+      "outlinks": 23,
+      "images_total": 6,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/jaipur",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/jaipur",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Jaipur | Ratiwal Dream Estates",
+      "title_len": 50,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Jaipur, Rajasthan. Book a site visit.",
+      "desc_len": 146,
+      "h1": [
+        "Residential & Commercial Plots in Jaipur."
+      ],
+      "h1_count": 1,
+      "word_count": 1658,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/jaipur",
+      "inlinks": 45,
+      "outlinks": 26,
+      "images_total": 9,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Kishangarh | Ratiwal Dream Estates",
+      "title_len": 54,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Kishangarh, Rajasthan. Book a site visit.",
+      "desc_len": 150,
+      "h1": [
+        "Residential & Commercial Plots in Kishangarh."
+      ],
+      "h1_count": 1,
+      "word_count": 677,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+      "inlinks": 45,
+      "outlinks": 24,
+      "images_total": 7,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Navi Mumbai | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Navi Mumbai, Maharashtra. Book a site visit.",
+      "desc_len": 153,
+      "h1": [
+        "Residential & Commercial Plots in Navi Mumbai."
+      ],
+      "h1_count": 1,
+      "word_count": 1463,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+      "inlinks": 45,
+      "outlinks": 21,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/panvel",
+      "final_url": "https://www.ratiwaldreamestates.com/locations/panvel",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots & Property in Panvel | Ratiwal Dream Estates",
+      "title_len": 50,
+      "meta_description": "Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for Panvel, Maharashtra. Book a site visit.",
+      "desc_len": 148,
+      "h1": [
+        "Residential & Commercial Plots in Panvel."
+      ],
+      "h1_count": 1,
+      "word_count": 1241,
+      "canonical": "https://www.ratiwaldreamestates.com/locations/panvel",
+      "inlinks": 45,
+      "outlinks": 21,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/privacy-policy",
+      "final_url": "https://www.ratiwaldreamestates.com/privacy-policy",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Privacy Policy & Data Protection | Ratiwal Dream Estates",
+      "title_len": 56,
+      "meta_description": "How Ratiwal Dream Estates protects your personal information, handles property inquiries and WhatsApp communications, and keeps your data confidential.",
+      "desc_len": 151,
+      "h1": [
+        "Privacy Policy"
+      ],
+      "h1_count": 1,
+      "word_count": 1530,
+      "canonical": "https://www.ratiwaldreamestates.com/privacy-policy",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 4,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties",
+      "final_url": "https://www.ratiwaldreamestates.com/properties",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Plots for Sale in Jaipur & More | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Residential and commercial plots for sale in Jaipur, Ajmer, Kishangarh, Dholera & More. Compare plot sizes in Sq. Yds and Sq. Ft, price status and documents.",
+      "desc_len": 157,
+      "h1": [
+        "Residential & Commercial Plots for Sale, verified with legal clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 731,
+      "canonical": "https://www.ratiwaldreamestates.com/properties",
+      "inlinks": 45,
+      "outlinks": 28,
+      "images_total": 14,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Aero Crystal Plots in Kishangarh B | Ratiwal Dream Estates",
+      "title_len": 58,
+      "meta_description": "Aero Crystal in Kishangarh B, Kishangarh: residential plots for sale from 100 to 200 Sq. Yds. Price on Request. View documents and book a site visit.",
+      "desc_len": 149,
+      "h1": [
+        "Aero Crystal Plots in Kishangarh B"
+      ],
+      "h1_count": 1,
+      "word_count": 1805,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+      "inlinks": 11,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Balaji Puram Plots in Chandiyawas | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "Balaji Puram in Chandiyawas, Ajmer: residential plots for sale from 88 to 200 Sq. Yds. Price on Request. View documents, connectivity and book a site visit.",
+      "desc_len": 156,
+      "h1": [
+        "Balaji Puram Plots in Chandiyawas"
+      ],
+      "h1_count": 1,
+      "word_count": 1853,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+      "inlinks": 10,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bhumija Green Block A Plots | Ratiwal Dream Estates",
+      "title_len": 51,
+      "meta_description": "Bhumija Green Block A in Sikar Road, Jaipur: residential plots for sale from 100 to 523.22 Sq. Yds. Price on Request. View documents and book a site visit.",
+      "desc_len": 155,
+      "h1": [
+        "Bhumija Green Block A Plots"
+      ],
+      "h1_count": 1,
+      "word_count": 2163,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+      "inlinks": 11,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Happy Business Park Plots in Gagwana | Ratiwal Dream Estates",
+      "title_len": 60,
+      "meta_description": "Happy Business Park in Gagwana, Ajmer: commercial plots for sale from 106 to 200 Sq. Yds. Price on Request. View documents, connectivity and book a site visit.",
+      "desc_len": 159,
+      "h1": [
+        "Happy Business Park Plots in Gagwana"
+      ],
+      "h1_count": 1,
+      "word_count": 1820,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+      "inlinks": 10,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Happy Greenova City | Plots in Dholera, Gujarat",
+      "title_len": 47,
+      "meta_description": "Happy Greenova City in Pipli, Dholera: residential plots for sale from 100 to 271.92 Sq. Yds. Price on Request. View documents and book a site visit.",
+      "desc_len": 149,
+      "h1": [
+        "Happy Greenova City Plots in Dholera"
+      ],
+      "h1_count": 1,
+      "word_count": 4332,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+      "inlinks": 6,
+      "outlinks": 25,
+      "images_total": 12,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Neelkanth Nagar Plots in Chaksu | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Neelkanth Nagar in Chaksu, Jaipur: residential plots for sale from 100 to 250 Sq. Yds. Price on Request. View documents, connectivity and book a site visit.",
+      "desc_len": 156,
+      "h1": [
+        "Neelkanth Nagar Plots in Chaksu"
+      ],
+      "h1_count": 1,
+      "word_count": 1962,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+      "inlinks": 11,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "One Kishangarh Plots in Madanganj | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "One Kishangarh in Madanganj, Kishangarh: commercial plots for sale from 150 to 750 Sq. Ft. Price on Request. View documents, connectivity and book a site visit.",
+      "desc_len": 160,
+      "h1": [
+        "One Kishangarh Plots in Madanganj"
+      ],
+      "h1_count": 1,
+      "word_count": 1917,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+      "inlinks": 8,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Riyasat Heritage Extension Plots | Ratiwal Dream Estates",
+      "title_len": 56,
+      "meta_description": "Riyasat Heritage Extension in Salagrampura\u2013Dahar, Jaipur: residential plots for sale from 100 to 500 Sq. Yds. Price on Request. Book a site visit.",
+      "desc_len": 146,
+      "h1": [
+        "Riyasat Heritage Extension Plots"
+      ],
+      "h1_count": 1,
+      "word_count": 1900,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+      "inlinks": 9,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Riyasat Paradise II Plots in Vatika | Ratiwal Dream Estates",
+      "title_len": 59,
+      "meta_description": "Riyasat Paradise II in Vatika, Jaipur: residential plots for sale from 100 to 250 Sq. Yds. Price on Request. View documents, connectivity and book a site visit.",
+      "desc_len": 160,
+      "h1": [
+        "Riyasat Paradise II Plots in Vatika"
+      ],
+      "h1_count": 1,
+      "word_count": 1972,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+      "inlinks": 12,
+      "outlinks": 25,
+      "images_total": 10,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+      "final_url": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Vrindavan Viihaar Plots in Gagwana | Ratiwal Dream Estates",
+      "title_len": 58,
+      "meta_description": "Vrindavan Viihaar in Gagwana, Ajmer: residential plots for sale from 100 to 200 Sq. Yds. Price on Request. View documents, connectivity and book a site visit.",
+      "desc_len": 158,
+      "h1": [
+        "Vrindavan Viihaar Plots in Gagwana"
+      ],
+      "h1_count": 1,
+      "word_count": 1756,
+      "canonical": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+      "inlinks": 12,
+      "outlinks": 25,
+      "images_total": 11,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "Place",
+        "RealEstateAgent",
+        "RealEstateListing",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+      "final_url": "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plots for Sale in Jaipur & More | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Residential and commercial plots for sale in Jaipur, Ajmer, Kishangarh, Dholera & More. Compare plot sizes in Sq. Yds and Sq. Ft, price status and documents.",
+      "desc_len": 157,
+      "h1": [
+        "Residential & Commercial Plots for Sale, verified with legal clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 731,
+      "canonical": "https://www.ratiwaldreamestates.com/properties",
+      "inlinks": 1,
+      "outlinks": 29,
+      "images_total": 14,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+      "final_url": "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plots for Sale in Jaipur & More | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Residential and commercial plots for sale in Jaipur, Ajmer, Kishangarh, Dholera & More. Compare plot sizes in Sq. Yds and Sq. Ft, price status and documents.",
+      "desc_len": 157,
+      "h1": [
+        "Residential & Commercial Plots for Sale, verified with legal clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 731,
+      "canonical": "https://www.ratiwaldreamestates.com/properties",
+      "inlinks": 1,
+      "outlinks": 29,
+      "images_total": 14,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+      "final_url": "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plots for Sale in Jaipur & More | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Residential and commercial plots for sale in Jaipur, Ajmer, Kishangarh, Dholera & More. Compare plot sizes in Sq. Yds and Sq. Ft, price status and documents.",
+      "desc_len": 157,
+      "h1": [
+        "Residential & Commercial Plots for Sale, verified with legal clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 731,
+      "canonical": "https://www.ratiwaldreamestates.com/properties",
+      "inlinks": 1,
+      "outlinks": 29,
+      "images_total": 14,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties?city=Kishangarh",
+      "final_url": "https://www.ratiwaldreamestates.com/properties?city=Kishangarh",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Plots for Sale in Jaipur & More | Ratiwal Dream Estates",
+      "title_len": 55,
+      "meta_description": "Residential and commercial plots for sale in Jaipur, Ajmer, Kishangarh, Dholera & More. Compare plot sizes in Sq. Yds and Sq. Ft, price status and documents.",
+      "desc_len": 157,
+      "h1": [
+        "Residential & Commercial Plots for Sale, verified with legal clarity."
+      ],
+      "h1_count": 1,
+      "word_count": 731,
+      "canonical": "https://www.ratiwaldreamestates.com/properties",
+      "inlinks": 1,
+      "outlinks": 29,
+      "images_total": 14,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/terms-of-service",
+      "final_url": "https://www.ratiwaldreamestates.com/terms-of-service",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Terms of Service & Conditions of Use | Ratiwal Dream Estates",
+      "title_len": 60,
+      "meta_description": "Terms and conditions for using the Ratiwal Dream Estates website, including property inquiries, consultation services and corridor intelligence tools.",
+      "desc_len": 150,
+      "h1": [
+        "Terms of Service"
+      ],
+      "h1_count": 1,
+      "word_count": 1504,
+      "canonical": "https://www.ratiwaldreamestates.com/terms-of-service",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 4,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials",
+      "final_url": "https://www.ratiwaldreamestates.com/testimonials",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Client Stories & Case Studies | Ratiwal Dream Estates",
+      "title_len": 53,
+      "meta_description": "Read client experiences and property advisory case studies from Ratiwal Dream Estates, covering plot buying, due diligence and site visits in Jaipur.",
+      "desc_len": 149,
+      "h1": [
+        "Trust built through clearer decisions."
+      ],
+      "h1_count": 1,
+      "word_count": 1345,
+      "canonical": "https://www.ratiwaldreamestates.com/testimonials",
+      "inlinks": 45,
+      "outlinks": 22,
+      "images_total": 10,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CollectionPage",
+        "ItemList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+      "final_url": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "JDA 90A Plot Selection Case Study | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "How first-time plot buyers navigated 90A land conversion and secured a JDA-sanctioned residential plot with immediate mutation, in a 45-day advisory.",
+      "desc_len": 149,
+      "h1": [
+        "Navigating JDA 90A Sanctions & Sectoral Plot Selection"
+      ],
+      "h1_count": 1,
+      "word_count": 430,
+      "canonical": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+      "inlinks": 1,
+      "outlinks": 19,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+      "final_url": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Ring Road Commercial Land Case Study | Ratiwal Dream Estates",
+      "title_len": 60,
+      "meta_description": "Case study: acquiring commercial land with 200ft Ring Road frontage, power sanction and heavy vehicle access checks for a logistics buyer in Jaipur.",
+      "desc_len": 148,
+      "h1": [
+        "Commercial Frontage & Heavy Freight Access Due Diligence"
+      ],
+      "h1_count": 1,
+      "word_count": 376,
+      "canonical": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+      "inlinks": 1,
+      "outlinks": 19,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+      "final_url": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "NRI Land Purchase in Panvel-NAINA | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "How an NRI investor bought plotted land in the Panvel-NAINA airport influence corridor through remote due diligence, without travelling from Dubai.",
+      "desc_len": 147,
+      "h1": [
+        "Remote Due Diligence & NAINA Aerotropolis Land Acquisition"
+      ],
+      "h1_count": 1,
+      "word_count": 412,
+      "canonical": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+      "inlinks": 1,
+      "outlinks": 19,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+      "final_url": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Ajmer Pushkar Bypass Plot Case Study | Ratiwal Dream Estates",
+      "title_len": 60,
+      "meta_description": "How a family acquired a holiday-home plot on the Pushkar Bypass in Ajmer after ADA scheme, forest boundary and Jamabandi verification. Read the case study.",
+      "desc_len": 155,
+      "h1": [
+        "Scenic Foothill Verification & ADA Layout Scrutiny"
+      ],
+      "h1_count": 1,
+      "word_count": 361,
+      "canonical": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+      "inlinks": 1,
+      "outlinks": 19,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "RealEstateAgent",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/why-choose-us",
+      "final_url": "https://www.ratiwaldreamestates.com/why-choose-us",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Why Choose Us \u2014 Verified Advisory | Ratiwal Dream Estates",
+      "title_len": 57,
+      "meta_description": "Discover Ratiwal Dream Estates\u2019 verification-first approach to property discovery, documentation support, pricing transparency, and local real-estate guidance.",
+      "desc_len": 159,
+      "h1": [
+        "Clarity before commitment."
+      ],
+      "h1_count": 1,
+      "word_count": 1911,
+      "canonical": "https://www.ratiwaldreamestates.com/why-choose-us",
+      "inlinks": 45,
+      "outlinks": 18,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "RealEstateAgent",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

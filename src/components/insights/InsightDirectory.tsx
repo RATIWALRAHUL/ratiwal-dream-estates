@@ -64,24 +64,28 @@ export function InsightDirectory({ articles }: InsightDirectoryProps) {
   );
 
   return (
-    <section id="insights-directory" className="py-16 md:py-24 bg-[#F5F1E9] border-b border-[rgba(7,26,40,0.08)]" aria-labelledby="directory-heading">
+    <section
+      id="insights-directory"
+      className="py-16 md:py-24 bg-[var(--alabaster)] border-b border-[var(--line-soft)]"
+      aria-labelledby="directory-heading"
+    >
       <Suspense fallback={null}>
         <InsightQuerySync onSync={handleSync} />
       </Suspense>
 
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         <div className="max-w-[720px] mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--ratiwal-blue)_8%,transparent)] border border-[color-mix(in_srgb,var(--ratiwal-blue)_22%,transparent)] text-[var(--ratiwal-blue)] text-xs font-bold uppercase tracking-wider mb-3">
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Explore The Journal</span>
           </div>
           <h2
             id="directory-heading"
-            className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-tight tracking-tight mb-3"
+            className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[var(--foreground)] font-normal leading-tight tracking-tight mb-3"
           >
             Guides for every stage of the property journey.
           </h2>
-          <p className="text-sm sm:text-base text-[#4a6171] leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
             Browse our research database of legal frameworks, masterplan analyses, and site inspection standards.
           </p>
         </div>
@@ -105,18 +109,18 @@ export function InsightDirectory({ articles }: InsightDirectoryProps) {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 px-6 rounded-2xl bg-white border border-[rgba(7,26,40,0.08)] max-w-[620px] mx-auto">
-            <BookOpen className="w-10 h-10 text-[#0784C8] mx-auto mb-4" aria-hidden="true" />
-            <h3 className="font-heading text-2xl text-[#031C2B] font-normal mb-2">
+          <div className="text-center py-16 px-6 rounded-[var(--radius-md)] bg-[var(--background)] border border-[var(--line-soft)] max-w-[620px] mx-auto">
+            <BookOpen className="w-10 h-10 text-[var(--ratiwal-blue)] mx-auto mb-4" aria-hidden="true" />
+            <h3 className="font-heading text-2xl text-[var(--foreground)] font-normal mb-2">
               No matching research guides found
             </h3>
-            <p className="text-sm text-[#4a6171] mb-6">
+            <p className="text-sm text-[var(--color-text-muted)] mb-6">
               We couldn&apos;t find any approved publications matching your current search criteria. Try modifying your keywords or category.
             </p>
             <Link
               href="/insights#insights-directory"
               onClick={() => handleSync("all", "")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#031C2B] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#082B3B] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--midnight)] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[var(--navy)] transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Show All Guides</span>

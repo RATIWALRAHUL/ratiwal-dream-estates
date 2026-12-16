@@ -1,0 +1,24 @@
+{
+  "category": "Performance",
+  "date": "2026-12-09",
+  "method": "lab-only (Lighthouse 13.5.0 mobile, local, simulated throttling; 1 run/page). PSI rate-limited with no API key; no CrUX/field data.",
+  "field_data_available": false,
+  "score": 55,
+  "score_range": "50-58",
+  "confidence": "medium-low",
+  "pages": {
+    "/": {"perf": 54, "fcp_s": 1.6, "lcp_s": 4.9, "tbt_ms": 1860, "cls": 0, "ttfb_s": 0.28, "transfer_kib": 1056, "html_raw_kb": 221, "html_br_kb": 31, "lcp_element": "img.hero-slide-image (first slide)", "lcp_render_delay_ms": 1188},
+    "/properties": {"perf": 58, "fcp_s": 1.4, "lcp_s": 5.3, "tbt_ms": 950, "cls": 0, "ttfb_s": 0.32, "transfer_kib": 970, "lcp_element": "h1#properties-hero-title (.reveal opacity:0 until JS)", "lcp_render_delay_ms": 2213},
+    "/properties/riyasat-paradise-ii": {"perf": 52, "fcp_s": 1.6, "lcp_s": 4.4, "tbt_ms": 3930, "cls": 0, "ttfb_s": 0.68, "transfer_kib": 941, "lcp_element": "main gate img (ImageKit via /_next/image), no priority/preload", "lcp_render_delay_ms": 1533}
+  },
+  "cwv_lab_status": {"LCP": "fail", "INP": "unknown (TBT poor, high risk)", "CLS": "pass"},
+  "issues": [
+    {"severity": "high", "issue": "Hydration main-thread cost: ~320 KB JS over 31-36 requests, TBT 950-3930ms, LCP element render delay 1.2-2.2s", "fix": "dynamic-import below-fold client components, reduce RSC payload"},
+    {"severity": "high", "issue": ".reveal (opacity:0 until JS) hides the LCP H1 on /properties", "fix": "do not gate above-the-fold content on JS"},
+    {"severity": "high", "issue": "Detail-page LCP image lacks priority/fetchpriority=high/preload; home hero lacks fetchpriority hint", "fix": "priority + sizes"},
+    {"severity": "medium", "issue": "Six Google fonts, four preloaded, 150 KB + 121 KB woff2", "fix": "reduce to 2-3 families, subset, drop non-critical preloads"},
+    {"severity": "medium", "issue": "2 render-blocking CSS files (45 KB br), est. 300ms", "fix": "inline critical CSS, purge unused"},
+    {"severity": "low", "issue": "14 KiB legacy JS, 23 KiB image savings, duplicate logo preload, placeholder image on home, double image hop (optimizer + ImageKit), detail page ~1,693 DOM elements"}
+  ],
+  "passes": ["TTFB < 0.8s", "CLS 0", "brotli", "immutable static assets", "avif/webp enabled", "hero preloaded on home", "no heavy third-party scripts"]
+}

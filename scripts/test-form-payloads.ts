@@ -3,6 +3,7 @@
  * Run: npx tsx --conditions=react-server scripts/test-form-payloads.ts
  */
 import { publicInquirySchema } from "../src/lib/validations/lead";
+import { leadModalConfig, isModalSkippedPath } from "../src/config/lead-modal";
 import { publicSiteVisitRequestSchema } from "../src/lib/validations/site-visit-request";
 import { Types } from "mongoose";
 import { getOwnerAlertEmail, ownerAlertReplyTo } from "../src/lib/communications/owner-alert";
@@ -30,6 +31,7 @@ import { SiteVisit } from "../src/models/SiteVisit";
 import {
   buildEmbeddedSiteVisitPayload,
   buildEnquiryPayload,
+  buildSignupModalPayload,
   buildSiteVisitPayload,
   inferEnquirySource,
 } from "../src/lib/forms/payloads";
@@ -58,6 +60,14 @@ for (const [path, propertyId, propertySlug] of [
   );
   const r = publicInquirySchema.safeParse(payload);
   check(`enquiry form on ${path} -> source ${payload.source}`, r.success, r.success ? undefined : r.error.flatten().fieldErrors);
+}
+{
+  const modal = buildSignupModalPayload({ ...person, honeypot: "" }, { path: "/", interest: "Dholera", propertyId: OID, propertySlug: "happy-greenova-city" });
+  const r = publicInquirySchema.safeParse(modal);
+  check("sign-up modal payload passes the enquiry API validation (source SIGNUP_MODAL)", r.success && modal.source === "SIGNUP_MODAL", r.success ? undefined : r.error.flatten().fieldErrors);
+  check("sign-up modal payload carries no _formStartedAt", !("_formStartedAt" in modal));
+  check("modal is skipped on legal and contact pages only", ["/privacy-policy", "/contact", "/terms-of-service", "/unsubscribe"].every(isModalSkippedPath) && !["/", "/properties", "/properties/happy-greenova-city", "/contactus"].some(isModalSkippedPath));
+  check("mustSignup defaults to false", leadModalConfig.mustSignup === false);
 }
 check("inferEnquirySource covers its own outputs", ["PROPERTY_DETAIL", "CONTACT_PAGE", "LOCATION_PAGE", "HOMEPAGE_CTA", "DIRECT"].every((s) => publicInquirySchema.shape.source.safeParse(s).success));
 

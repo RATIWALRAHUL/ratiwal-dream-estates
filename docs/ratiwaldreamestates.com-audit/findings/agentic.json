@@ -1,0 +1,21 @@
+{
+  "category": "AI Search Readiness",
+  "subcategory": "agentic",
+  "checked_on": "2026-12-09",
+  "lighthouse_agentic": {"status": "unavailable", "reason": "PSI HTTP 429 quota exceeded", "mobile": null, "desktop": null},
+  "agent_ux": {"score": 96, "status": "complete"},
+  "access_policy": {
+    "training": "blocked in robots.txt: GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended",
+    "search": "allowed: OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot",
+    "user_triggered": "allowed in robots.txt; Perplexity-User and Google-Agent generally ignore robots.txt, ChatGPT-User may not apply"
+  },
+  "findings": [
+    {"title": "Content-Signal documented but absent from live robots.txt", "severity": "P1", "description": "docs/AGENT_READINESS_IMPLEMENTATION.md says robots.txt carries Content-Signal; live robots.txt has none. Next MetadataRoute.Robots (src/app/robots.ts) cannot emit it. The policy exists only in api-catalog JSON and llms.txt. Content-Signal is a preference-only draft/CC0 policy.", "recommendation": "Serve robots.txt from a route handler with the same groups plus the Content-Signal line, or correct the doc."},
+    {"title": "api-catalog not in RFC 9727 form", "severity": "P2", "description": "Served as application/json with a custom object; Link uses rel=service-desc rather than rel=api-catalog.", "recommendation": "Serve application/linkset+json with a linkset body and rel=api-catalog, or describe it as a site descriptor."},
+    {"title": "HTML responses lack Vary: Accept", "severity": "P2", "description": "Markdown responses send Vary: Accept; HTML responses send only Next RSC Vary values, contrary to the implementation doc. Negotiation works in tests; shared-cache risk not confirmed.", "recommendation": "Add Vary: Accept to HTML responses in middleware."},
+    {"title": "Newsletter email input has no accessible label", "severity": "P3", "description": "Home page input id=newsletter-email relies on placeholder; Agent-UX deduction of 4.", "recommendation": "Add aria-label or a visible label."},
+    {"title": "llms.txt format hygiene and unverified RERA number", "severity": "P3", "description": "Summary facts sit in link-less H2 sections; one malformed item on line 49. Advisor RERA number RAJ/A/2019/983 unverified by this audit.", "recommendation": "Move summary above first H2; confirm the RERA number with the owner."},
+    {"title": "api-catalog rate-limit claim unverified", "severity": "P3", "description": "States 10 requests per minute per IP for POST /api/enquiries, which robots.txt disallows; real limits are per IP, phone and email.", "recommendation": "Match the figure to RATE_LIMITS or remove it."},
+    {"title": "WebMCP, ai-catalog.json and Markdown sibling absent", "severity": "P3", "description": "Opportunities, not defects: 0 registerTool calls, ai-catalog 404, /index.md 404. All draft or unconfirmed-consumer standards.", "recommendation": "Optional; only if a safe agent-submittable form or real agent resource exists."}
+  ]
+}

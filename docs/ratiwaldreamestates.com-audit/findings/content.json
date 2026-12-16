@@ -1,0 +1,195 @@
+{
+ "content_quality_score": 66,
+ "eeat": {
+  "experience": 55,
+  "expertise": 70,
+  "authoritativeness": 45,
+  "trustworthiness": 55,
+  "total": 56
+ },
+ "ai_citation_readiness": 62,
+ "content_quality_py": {
+  "overall_range": "80-98",
+  "filler": 0,
+  "ai_pattern": 0,
+  "low_density_pages": [
+   "/why-choose-us",
+   "/locations/panvel"
+  ]
+ },
+ "metadata_template": {
+  "site_risk": "low",
+  "templated_ratio": 0.0,
+  "shared_cta_phrases": {},
+  "brand_suffix_in_description_pages": 9
+ },
+ "findings": [
+  {
+   "id": 1,
+   "severity": "high",
+   "issue": "Unverified absolute trust claims (100% verified, zero encumbrances, 65% rejection, 250+ families, 50,000+ sq yd, 8+ years)",
+   "pages": [
+    "/",
+    "/about",
+    "/why-choose-us"
+   ]
+  },
+  {
+   "id": 2,
+   "severity": "high",
+   "issue": "Identity/licence mismatch Ratiwal vs Kumawat; RERA agent no. 2019 vs CLAUDE.md 2026 format; no address/establishment year in sampled text"
+  },
+  {
+   "id": 3,
+   "severity": "high",
+   "issue": "Testimonials not verifiable (initials, no dates/projects); Panvel case study with no Panvel inventory",
+   "pages": [
+    "/testimonials",
+    "/testimonials/*"
+   ]
+  },
+  {
+   "id": 4,
+   "severity": "high",
+   "issue": "Project RERA numbers and JDA approvals asserted without portal links/verified-on dates (not verified by auditor)",
+   "pages": [
+    "/properties/*"
+   ]
+  },
+  {
+   "id": 5,
+   "severity": "medium",
+   "issue": "Location pages Panvel/Bhiwadi/Navi Mumbai have no inventory yet claim 'every parcel verified'; Kishangarh titled Plots but only commercial shops; ~21-27% shared template lines; placeholder 'under annual statutory audit'",
+   "pages": [
+    "/locations/panvel",
+    "/locations/bhiwadi",
+    "/locations/navi-mumbai",
+    "/locations/kishangarh"
+   ]
+  },
+  {
+   "id": 6,
+   "severity": "medium",
+   "issue": "Fact contradictions across pages (see fact_contradictions)"
+  },
+  {
+   "id": 7,
+   "severity": "medium",
+   "issue": "No named author/reviewer/last-reviewed on legal guides; 90-A guide is the model (sourced, hedged)",
+   "pages": [
+    "/insights/*"
+   ]
+  },
+  {
+   "id": 8,
+   "severity": "medium",
+   "issue": "4 of 8 guides 650-850 words on legal topics",
+   "pages": [
+    "/insights/*"
+   ]
+  },
+  {
+   "id": 9,
+   "severity": "medium",
+   "issue": "All prices Price on Request; low decision value (honest, keep unless owner supplies verified rates)"
+  },
+  {
+   "id": 10,
+   "severity": "low",
+   "issue": "Happy Greenova page bloated with plot-number lists",
+   "pages": [
+    "/properties/happy-greenova-city"
+   ]
+  },
+  {
+   "id": 11,
+   "severity": "low",
+   "issue": "Brand suffix in 9 descriptions; param URLs duplicate parent (canonicals correct)"
+  },
+  {
+   "id": 12,
+   "severity": "low",
+   "issue": "Possible mojibake in 2 titles / raw ISO timestamp visible on location page"
+  }
+ ],
+ "fact_contradictions": [
+  {
+   "field": "founder/registered name",
+   "values": [
+    "Suresh Ratiwal (home, about)",
+    "Suresh Kumawat (home RERA block, testimonials FAQ, contact email)"
+   ],
+   "severity": "high"
+  },
+  {
+   "field": "agent RERA number",
+   "values": [
+    "RAJ/A/2019/983 (site, 6x)",
+    "RAJ/A/2026/... (project CLAUDE.md)"
+   ],
+   "severity": "high"
+  },
+  {
+   "field": "experience vs registration year",
+   "values": [
+    "8+ years",
+    "RERA agent no. dated 2019"
+   ],
+   "severity": "medium"
+  },
+  {
+   "field": "plot sizes",
+   "values": [
+    "Cards: 100 and 250 Sq. Yds (Neelkanth, Riyasat Paradise II); 100 and 523.22 (Bhumija)",
+    "Property page Riyasat Paradise II: 100, 111.11, 120, 150, 180, 200, 250"
+   ],
+   "severity": "medium"
+  },
+  {
+   "field": "verification stages",
+   "values": [
+    "6-stage (about, why-choose-us)",
+    "7-stage framework (testimonials)"
+   ],
+   "severity": "medium"
+  },
+  {
+   "field": "geography",
+   "values": [
+    "Meta/home: Rajasthan & Gujarat",
+    "Body/about/testimonials: Rajasthan and Maharashtra; no Maharashtra inventory"
+   ],
+   "severity": "info",
+   "note": "Not an error: owner confirmed the business works in Rajasthan, Gujarat and Maharashtra (2026-12-09)."
+  },
+  {
+   "field": "verification claim strength",
+   "values": [
+    "100% verified, guarantee zero encumbrances (home/about)",
+    "preliminary information synthesis, available documentation (why-choose-us)"
+   ],
+   "severity": "high"
+  }
+ ],
+ "sampled": [
+  "/",
+  "/about",
+  "/why-choose-us",
+  "/locations/kishangarh",
+  "/locations/jaipur",
+  "/locations/panvel",
+  "/locations/bhiwadi",
+  "/properties/riyasat-paradise-ii",
+  "/properties/happy-greenova-city",
+  "/insights/section-90a-land-conversion-rajasthan",
+  "/testimonials",
+  "/testimonials/remote-nri-due-diligence-panvel-naina-node"
+ ],
+ "not_verified": [
+  "RERA numbers",
+  "JDA approvals",
+  "gazette dates",
+  "testimonial identities",
+  "/disclaimer content (fetch timed out)"
+ ]
+}

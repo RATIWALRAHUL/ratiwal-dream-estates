@@ -1,0 +1,63 @@
+{
+  "category": "Local SEO",
+  "audit_date": "2026-12-09",
+  "url": "https://www.ratiwaldreamestates.com/",
+  "score": 40,
+  "dimensions": {
+    "gbp_signals": {"weight": 25, "score": 6},
+    "reviews_reputation": {"weight": 20, "score": 6},
+    "local_on_page": {"weight": 20, "score": 13},
+    "nap_citations": {"weight": 15, "score": 6},
+    "local_schema": {"weight": 10, "score": 6},
+    "local_links_authority": {"weight": 10, "score": 3}
+  },
+  "business_type": "appointment-only hybrid, leaning SAB (no public street address)",
+  "vertical": "real_estate",
+  "nap": {
+    "name": "Ratiwal Dream Estates",
+    "address_published": "Jaipur, Rajasthan, India (city only; no street or PIN)",
+    "phone": "+91-9929533436 (matches official)",
+    "email": "sureshkumawat6917@gmail.com (matches official; mixed case in schema founder and one mailto)",
+    "discrepancies": [
+      "Hours: schema Mon-Sun 10:00-19:00 vs visible Mon-Sat 10:00-19:00",
+      "areaServed in schema omits Ajmer, Kishangarh, Dholera, Bhiwadi; includes Navi Mumbai/Panvel",
+      "Person name Suresh Kumawat vs Suresh Ratiwal",
+      "RERA RAJ/A/2019/983 on site vs RAJ/A/2026/... in project guide (TO CONFIRM)",
+      "Response time: Under 2-Hour vs Average under 15 mins on /contact"
+    ]
+  },
+  "findings": [
+    {"id": "L1", "severity": "critical", "area": "gbp", "issue": "GBP existence, verification, category not evidenced; no GBP/CID link or review link on site", "status": "TO CONFIRM"},
+    {"id": "L2", "severity": "critical", "area": "nap", "issue": "No street address/PIN published; site says 'Visit our offices' while only city given", "status": "verified"},
+    {"id": "L3", "severity": "high", "area": "nap", "issue": "Opening hours conflict between schema (7 days) and visible text (Mon-Sat)", "status": "verified"},
+    {"id": "L4", "severity": "high", "area": "schema", "issue": "RealEstateAgent schema lacks streetAddress, postalCode, geo, hasMap, contactPoint; areaServed mismatched with inventory", "status": "verified"},
+    {"id": "L5", "severity": "high", "area": "gbp", "issue": "Maps embed is generic Jaipur city view, not a business place; directions link is a city search", "status": "verified"},
+    {"id": "L6", "severity": "high", "area": "reviews", "issue": "No third-party reviews/ratings shown; only 4 anonymised consent-based case studies; no aggregateRating (correct)", "status": "verified"},
+    {"id": "L7", "severity": "high", "area": "reviews", "issue": "Unverifiable claims: 100% authentic, 250+ families, 50,000+ sq yd, 8+ yrs; case study cites 'Royal Palms Township' not in roster", "status": "TO CONFIRM"},
+    {"id": "L8", "severity": "medium", "area": "location_pages", "issue": "Kishangarh thin (663 words, 49.5% unique 6-grams, no FAQ, blank fact-sheet fields); Dholera Place has no geo", "status": "verified"},
+    {"id": "L9", "severity": "medium", "area": "location_pages", "issue": "Bhiwadi, Navi Mumbai, Panvel have 0 listings and no local office but 'View available properties' CTAs (doorway-edge)", "status": "verified"},
+    {"id": "L10", "severity": "medium", "area": "citations", "issue": "No Justdial/Sulekha/99acres/MagicBricks/Housing/IndiaMART/social links on site; sameAs handles unverified", "status": "TO CONFIRM"},
+    {"id": "L11", "severity": "low", "area": "nap", "issue": "Email capitalisation and phone display formats vary; Gmail address instead of domain email", "status": "verified"}
+  ],
+  "location_pages": [
+    {"slug": "jaipur", "words": 1619, "unique_pct": 74.6, "listings": 4, "faq": true},
+    {"slug": "dholera", "words": 1879, "unique_pct": 80.4, "listings": 1, "faq": true, "geo": false},
+    {"slug": "ajmer", "words": 1363, "unique_pct": 74.2, "listings": 3, "faq": true},
+    {"slug": "navi-mumbai", "words": 1428, "unique_pct": 68.0, "listings": 0, "faq": true},
+    {"slug": "bhiwadi", "words": 1271, "unique_pct": 66.5, "listings": 0, "faq": true},
+    {"slug": "panvel", "words": 1219, "unique_pct": 63.0, "listings": 0, "faq": true},
+    {"slug": "kishangarh", "words": 663, "unique_pct": 49.5, "listings": 2, "faq": false}
+  ],
+  "to_confirm": [
+    "GBP existence/ownership/verification/category/SAB setting/hours/reviews",
+    "Real staffed Jaipur office and street address+PIN; Navi Mumbai desk existence",
+    "Current RERA agent number (RAJ/A/2019/983 vs RAJ/A/2026/...) and holder; MahaRERA status for Maharashtra",
+    "sameAs social profiles exist and are owned",
+    "Citations on Justdial, Sulekha, 99acres, MagicBricks, Housing.com, IndiaMART",
+    "Testimonial consent records, 'Royal Palms Township', 250+/50,000+/8+ claims",
+    "Hours: 7-day vs Mon-Sat",
+    "Keep Bhiwadi/Navi Mumbai/Panvel pages indexed with no inventory",
+    "Local backlink profile"
+  ],
+  "limitations": "No WebSearch/MCP tools: GBP, citations, third-party reviews, backlinks, rankings not verified. Raw HTML only. No DataForSEO data supplied."
+}

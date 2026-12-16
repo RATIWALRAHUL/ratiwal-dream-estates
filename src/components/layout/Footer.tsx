@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CONSENT_REOPEN_EVENT } from "@/lib/consent";
 import {
   ArrowRight,
   ArrowUp,
@@ -523,6 +524,13 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
             >
               Sitemap
             </a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(CONSENT_REOPEN_EVENT))}
+              className="text-slate-500 hover:text-[#087fc3] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#087fc3] rounded px-1 cursor-pointer"
+            >
+              Cookie settings
+            </button>
 
             {/* Back to top button */}
             <button

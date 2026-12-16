@@ -1,0 +1,37 @@
+{
+  "agent": "seo-technical",
+  "url": "https://www.ratiwaldreamestates.com/",
+  "date": "2026-12-09",
+  "technical_score": 88,
+  "categories": {
+    "crawlability": {"status": "pass", "score": 92},
+    "indexability": {"status": "pass_with_notes", "score": 85},
+    "security": {"status": "pass", "score": 90},
+    "url_structure_redirects": {"status": "pass", "score": 95},
+    "mobile": {"status": "pass", "score": 90, "note": "viewport only; no render test"},
+    "core_web_vitals_potential": {"status": "needs_lab_data", "score": 80},
+    "structured_data": {"status": "pass", "score": 92},
+    "js_rendering": {"status": "pass", "score": 95},
+    "indexnow": {"status": "not_detected", "score": null}
+  },
+  "findings": [
+    {"id": "param-url-duplicates", "severity": "Medium", "url": "https://www.ratiwaldreamestates.com/properties?city=Ajmer", "detail": "5 parameter URLs (/properties?city=*, /contact?budget=...&location=...) return 200 with duplicate title/description/H1; canonical correctly points to the clean URL; internally linked (1 inlink each); invalid city value also 200; not in sitemap", "fix": "Stop internally linking parameter URLs or give filters unique routes; keep canonical to clean URL"},
+    {"id": "images-missing-dimensions", "severity": "Medium", "url": "https://www.ratiwaldreamestates.com/", "detail": "6 of 14 images lack width/height (next/image fill in sized containers; low real CLS risk)", "fix": "Verify with Lighthouse/CrUX CLS"},
+    {"id": "csp-missing", "severity": "Low", "url": "https://www.ratiwaldreamestates.com/", "detail": "No Content-Security-Policy header", "fix": "Add CSP (report-only first) via next.config headers"},
+    {"id": "404-title-generic", "severity": "Low", "url": "https://www.ratiwaldreamestates.com/this-page-does-not-exist-xyz", "detail": "404 status and noindex correct; title is generic brand tagline", "fix": "Set 'Page not found' title"},
+    {"id": "case-insensitive-slug", "severity": "Low", "url": "https://www.ratiwaldreamestates.com/properties/Neelkanth-Nagar", "detail": "Mixed-case slug returns 200 with lowercase canonical", "fix": "Optional 308 to lowercase"},
+    {"id": "sitemap-lastmod-uniform", "severity": "Low", "url": "https://www.ratiwaldreamestates.com/sitemap.xml", "detail": "27% of lastmod values identical (likely build-time stamp)", "fix": "Use real content update dates"},
+    {"id": "least-linked-testimonials", "severity": "Low", "url": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar", "detail": "4 testimonial detail pages have 1 inlink each; two are ~360-376 words", "fix": "Add contextual internal links"}
+  ],
+  "passes": {
+    "https_tls": "TLS1.3, Let's Encrypt, expires 2027-02-17",
+    "hsts": "max-age 63072000, includeSubDomains, preload",
+    "redirects": "http->https 308 single hop; apex->www 308; no chains",
+    "sitemap": "41 valid URLs, matches crawl except 5 parameter URLs, 0 uncrawled",
+    "robots": "search bots allowed; GPTBot/ClaudeBot/Google-Extended/CCBot/Applebot-Extended blocked",
+    "not_found": "true 404 + noindex",
+    "rendering": "SSR; content in initial HTML",
+    "crawl": "46 pages, all 200, 0 broken links, 0 orphans, 0 missing titles/descriptions"
+  },
+  "on_page_summary": {"checks_run": 45, "homepage_findings": 1}
+}

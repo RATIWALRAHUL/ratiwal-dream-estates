@@ -12,6 +12,8 @@ interface MetadataInput {
   description?: string;
   slug?: string;
   image?: string;
+  /** Explicit pixel dimensions for Open Graph images when known (e.g. 1200x630). */
+  imageSize?: { width: number; height: number };
   /** Accurate alt text for the social image (defaults to the page title). */
   imageAlt?: string;
   noIndex?: boolean;
@@ -56,6 +58,7 @@ export function getMetadata({
   description,
   slug,
   image,
+  imageSize,
   imageAlt,
   noIndex = false,
   omitCanonical = false,
@@ -115,8 +118,8 @@ export function getMetadata({
       images: [
         {
           url: ogImageUrl,
-          // Only declare dimensions we actually know (the bundled default image).
-          ...(usingDefaultImage ? DEFAULT_OG_IMAGE_SIZE : {}),
+          // Declare dimensions for the bundled default image or when explicitly provided.
+          ...(usingDefaultImage ? DEFAULT_OG_IMAGE_SIZE : imageSize || {}),
           alt: imageAlt || title || siteConfig.name,
         },
       ],

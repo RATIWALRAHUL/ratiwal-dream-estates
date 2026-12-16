@@ -1,7 +1,7 @@
 import { CheckCircle2, Bookmark } from "lucide-react";
 
 interface KeyTakeawaysProps {
-  takeaways: string[];
+  takeaways?: string[];
 }
 
 export function KeyTakeaways({ takeaways }: KeyTakeawaysProps) {
@@ -10,16 +10,19 @@ export function KeyTakeaways({ takeaways }: KeyTakeawaysProps) {
   }
 
   return (
-    <div className="p-6 sm:p-7 rounded-2xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.1)] mb-10 shadow-2xs" aria-label="Key Takeaways">
-      <div className="flex items-center gap-2 text-xs font-bold text-[#0784C8] uppercase tracking-wider mb-3">
+    <div
+      className="p-6 sm:p-7 rounded-[var(--radius-md)] bg-[var(--alabaster)] border border-[var(--line)] mb-10 shadow-[var(--shadow-xs)]"
+      aria-label="Key Takeaways"
+    >
+      <div className="flex items-center gap-2 text-xs font-bold text-[var(--ratiwal-blue)] uppercase tracking-wider mb-3">
         <Bookmark className="w-4 h-4" aria-hidden="true" />
         <span>Executive Summary &amp; Key Points</span>
       </div>
 
       <div className="space-y-3">
         {takeaways.map((point, index) => (
-          <div key={index} className="flex items-start gap-3 text-xs sm:text-sm text-[#031C2B] leading-relaxed">
-            <CheckCircle2 className="w-4 h-4 text-[#24D17F] flex-shrink-0 mt-0.5" />
+          <div key={index} className="flex items-start gap-3 text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+            <CheckCircle2 className="w-4 h-4 text-[var(--advisor-green)] flex-shrink-0 mt-0.5" />
             <span>{point}</span>
           </div>
         ))}

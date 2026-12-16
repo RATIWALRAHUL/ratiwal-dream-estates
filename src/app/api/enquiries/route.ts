@@ -30,6 +30,8 @@ import { publicInquirySchema, CONSENT_TEXT_VERSION, PRIVACY_POLICY_VERSION, DUPL
 import { normalizePhone, normalizeEmail } from "@/lib/utils/phone";
 import { generateReferenceNumber } from "@/lib/utils/reference";
 import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { checkSharedRateLimit } from "@/lib/shared-rate-limit";
+import { leadModalConfig } from "@/config/lead-modal";
 import { logger } from "@/lib/logger";
 import { createHash } from "crypto";
 import { Types } from "mongoose";
@@ -45,6 +47,7 @@ const CONTROLLED_SOURCES = new Set<LeadSource>([
   "HOMEPAGE_CTA",
   "CONTACT_PAGE",
   "ADVISOR_SECTION",
+  "SIGNUP_MODAL",
   "DIRECT",
   "OTHER",
 ]);
@@ -71,6 +74,18 @@ function buildFingerprint(normalizedPhone: string, propertyId?: string, location
   const salt = process.env.LEAD_FINGERPRINT_SALT || "ratiwal-lead-salt-change-in-prod";
   const payload = `${normalizedPhone}|${propertyId ?? ""}|${locationId ?? ""}`;
   return createHash("sha256").update(`${salt}:${payload}`).digest("hex").slice(0, 32);
+}
+
+/** A real submission sets rde_lead (30 days) so the sign-up modal does not open again. Readable by script, not HttpOnly. */
+function withLeadCookie(res: NextResponse): NextResponse {
+  res.cookies.set(leadModalConfig.leadCookie, "1", {
+    maxAge: leadModalConfig.leadCookieDays * 86400,
+    path: "/",
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    httpOnly: false,
+  });
+  return res;
 }
 
 /** Counts suspicious link-like patterns in a message */
@@ -255,6 +270,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     // ── 10. Validate Property / Location references ──────────────────────────
     await connectToDatabase();
 
+    // Database-backed per-IP limit: the in-memory one above is per serverless instance only.
+    if (clientIp !== "unknown") {
+      const ipKey = createHash("sha256").update(clientIp).digest("hex").slice(0, 32);
+      const shared = await checkSharedRateLimit(`enq:ip:${ipKey}`, RATE_LIMITS.INQUIRY_PER_IP.limit, RATE_LIMITS.INQUIRY_PER_IP.windowMs);
+      if (!shared.allowed) {
+        return NextResponse.json({ success: false, error: "Too many requests. Please try again later." }, { status: 429 });
+      }
+    }
+
     let resolvedPropertyId: Types.ObjectId | undefined;
     let resolvedLocationId: Types.ObjectId | undefined;
 
@@ -317,11 +341,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       logger.info("[Inquiry] Duplicate submission detected, returning existing reference", {
         category: "inquiry-duplicate",
       });
-      return NextResponse.json({
-        success: true,
-        message: "Thank you. Our property advisory team will contact you shortly.",
-        referenceNumber: existingLead.referenceNumber,
-      });
+      return withLeadCookie(
+        NextResponse.json({
+          success: true,
+          message: "Thank you. Our property advisory team will contact you shortly.",
+          referenceNumber: existingLead.referenceNumber,
+        })
+      );
     }
 
     // ── 12. Build and persist Lead ────────────────────────────────────────────
@@ -518,11 +544,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     // ── 13. Generic success response — no internal IDs ────────────────────────
-    return NextResponse.json({
-      success: true,
-      message: "Thank you. Our property advisory team will contact you shortly.",
-      referenceNumber,
-    });
+    return withLeadCookie(
+      NextResponse.json({
+        success: true,
+        message: "Thank you. Our property advisory team will contact you shortly.",
+        referenceNumber,
+      })
+    );
   } catch (error) {
     // Never leak internal details — log on server only
     logger.error("[Inquiry] Internal error", {

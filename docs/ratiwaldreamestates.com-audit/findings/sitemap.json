@@ -1,0 +1,27 @@
+{
+  "category": "Sitemap",
+  "score": 88,
+  "sitemap": "https://www.ratiwaldreamestates.com/sitemap.xml",
+  "declared_in_robots": true,
+  "files": 1,
+  "kind": "urlset",
+  "valid_xml": true,
+  "url_count": 41,
+  "unique_urls": 41,
+  "duplicates": 0,
+  "invalid_locs": 0,
+  "over_limits": false,
+  "lastmod": {"present": 41, "invalid": 0, "oldest": "2026-08-01", "newest": "2026-12-08", "future_dated": 0, "bulk_identical_timestamp": {"value": "2026-12-08T10:26:47.770Z", "count": 11, "share": 0.268}},
+  "deprecated_tags": {"priority": 41, "changefreq": 41},
+  "image_sitemap": {"images": 42, "non_200": 0, "note": "3 URLs carry ?updatedAt= query; 3 properties use local /images/properties/ not ImageKit"},
+  "coverage": {"crawled_pages": 46, "sitemap_urls_crawled": 41, "missing_from_sitemap": [], "orphans": [], "uncrawled_sitemap_urls": [], "parameter_urls_crawled_not_in_sitemap": 5, "parameter_urls_canonicalised_correctly": 5},
+  "url_status": {"non_200": 0, "redirects": 0, "noindex": 0, "x_robots_noindex": 0, "canonical_mismatch": 0},
+  "location_gate": {"location_pages": 7, "warning_30": false, "hard_stop_50": false, "kishangarh_thin": true, "approx_unique_content_pct": {"dholera": 69, "jaipur": 62, "ajmer": 60, "navi-mumbai": 55, "bhiwadi": 53, "panvel": 49, "kishangarh": 33}},
+  "findings": [
+    {"severity": "Medium", "item": "/locations/kishangarh thin (677 words, ~33% unique vs other location pages, no image in sitemap)"},
+    {"severity": "Low", "item": "11 URLs share lastmod 2026-12-08T10:26:47.770Z (looks like seed/deploy run, not content change)"},
+    {"severity": "Low", "item": "Parameter URLs (?city=, ?budget=&location=) crawlable and internally linked; canonical correct, absent from sitemap, but duplicate title/description/H1"},
+    {"severity": "Info", "item": "priority/changefreq on all 41 URLs, ignored by Google"},
+    {"severity": "Info", "item": "Homepage loc has no trailing slash; matches canonical, consistent"}
+  ]
+}

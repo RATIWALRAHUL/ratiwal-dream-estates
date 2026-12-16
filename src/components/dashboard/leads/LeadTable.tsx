@@ -56,6 +56,7 @@ const SOURCE_SHORT: Record<string, string> = {
   HOMEPAGE_CTA: "Homepage",
   CONTACT_PAGE: "Contact",
   ADVISOR_SECTION: "Advisor",
+  SIGNUP_MODAL: "Sign-up modal",
   DIRECT: "Direct",
   OTHER: "Other",
 };

@@ -18,7 +18,7 @@ const PRIORITY_LABELS: Record<string, string> = {
 const SOURCE_LABELS: Record<string, string> = {
   PROPERTY_DETAIL: "Property Detail", PROPERTY_CARD: "Property Card",
   LOCATION_PAGE: "Location Page", HOMEPAGE_CTA: "Homepage CTA",
-  CONTACT_PAGE: "Contact Page", ADVISOR_SECTION: "Advisor Section",
+  CONTACT_PAGE: "Contact Page", ADVISOR_SECTION: "Advisor Section", SIGNUP_MODAL: "Sign-up Modal",
   DIRECT: "Direct", OTHER: "Other",
 };
 

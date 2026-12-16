@@ -1,0 +1,22 @@
+{
+  "audited": "2026-12-09",
+  "sandbox": true,
+  "screenshots_dir": "raw/screenshots",
+  "pages": {
+    "/": {"h1_atf": true, "cta_atf": true, "hscroll": false, "cls": {"desktop": 0.00001, "mobile": 0.00023}, "lcp_ms": {"desktop": 3488, "mobile": 1304}, "navbar_bottom_px": {"desktop": 84, "mobile": 62}, "h1_top_px": {"desktop": 189, "mobile": 165}, "home_cards": 3},
+    "/properties": {"h1_atf": true, "cta_atf": true, "hscroll": false, "cls": {"desktop": 0, "mobile": 0}, "lcp_ms": {"desktop": 2152, "mobile": 1928}, "navbar_bottom_px": {"desktop": 84, "mobile": 62}, "h1_top_px": {"desktop": 255, "mobile": 203}},
+    "/locations/jaipur": {"h1_atf": true, "cta_atf": true, "hscroll": false, "cls": {"desktop": 0.000006, "mobile": 0}, "lcp_ms": {"desktop": 964, "mobile": 688}, "navbar_bottom_px": {"desktop": 84, "mobile": 62}, "h1_top_px": {"desktop": 262, "mobile": 222}}
+  },
+  "supplementary": {"visual_mobile": {"viewport_meta": true, "horizontal_scroll": false, "base_font_px": 16, "targets_under_24px": {"/": 25, "/properties": 23, "/locations/jaipur": 30}, "note": "upper bound, includes off-screen drawer/footer links"}},
+  "navbar_clearance": "pass",
+  "findings": [
+    {"id": "V1", "severity": "high", "page": "/locations/jaipur", "issue": "Raw ISO timestamp 2026-08-15T00:00:00.000Z displayed to users"},
+    {"id": "V2", "severity": "medium", "page": "/properties", "issue": "Uppercase shield pill 'VERIFIED PLOTTED ASSETS' violates CLAUDE.md design rule"},
+    {"id": "V3", "severity": "medium", "page": "/locations/jaipur", "issue": "Uppercase CTAs/pill (VIEW PROPERTIES IN JAIPUR, EXPLORE ALL JAIPUR LISTINGS, MARKET FUNDAMENTALS)"},
+    {"id": "V4", "severity": "medium", "page": "all (mobile)", "issue": "Chat FAB overlaps search input/dropdown chevron"},
+    {"id": "V5", "severity": "medium", "page": "all", "issue": "23-32 targets under 24x24px (footer, breadcrumb, text links) - WCAG 2.5.8"},
+    {"id": "V6", "severity": "low", "page": "/locations/jaipur", "issue": "4 Verified Listings vs 1 Available Parcel inconsistency"},
+    {"id": "V7", "severity": "low", "page": "all", "issue": "Many img without width/height attributes"},
+    {"id": "V8", "severity": "info", "page": "/", "issue": "Hero image provenance (Zero-AI policy) not verifiable visually"}
+  ]
+}

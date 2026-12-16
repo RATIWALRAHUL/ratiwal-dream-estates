@@ -58,6 +58,7 @@ const SOURCE_LABELS: Record<string, string> = {
   HOMEPAGE_CTA: "Homepage Discovery CTA",
   CONTACT_PAGE: "Contact Advisory Hub",
   ADVISOR_SECTION: "Direct Senior Advisor Desk",
+  SIGNUP_MODAL: "Website Sign-up Modal",
   DIRECT: "Direct Inbound Lead",
   OTHER: "Other Channel",
 };

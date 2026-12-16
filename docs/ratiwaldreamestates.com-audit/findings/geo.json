@@ -1,0 +1,60 @@
+{
+  "tested_date": "2026-12-09",
+  "recheck_date": "2027-01-08",
+  "geo_readiness_score": 67,
+  "score_note": "Heuristic checklist score, not a predicted citation rate",
+  "dimensions": {"citability": "19/25", "structural_readability": "16/20", "multi_modal": "6/15", "authority_brand": "8/20", "technical_accessibility": "18/20"},
+  "ai_crawlers": {
+    "allowed": ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Googlebot", "Bingbot"],
+    "blocked_training_only": ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot", "Applebot-Extended"],
+    "notes": "Blocked bots are training/grounding-training controls; they do not affect ChatGPT Search, Claude search, Google AI Overviews or Siri/Spotlight."
+  },
+  "llms_txt": {"status": "present", "llms_full_txt": "present", "issues": ["Attribution requirement line reads as a directive; reword neutrally", "RERA number repeated, unverified"], "hidden_or_prompt_like_instructions": false},
+  "citability": {
+    "guides_listed": 8,
+    "guides_sampled": ["section-90a-land-conversion-rajasthan", "types-of-jda-patta-jaipur-verification", "rera-fundamentals-for-plot-buyers"],
+    "strengths": ["question H2s", "executive summary blocks", "dated primary-source lists", "visible published/updated dates", "BlogPosting+BreadcrumbList schema"],
+    "weaknesses": ["Organization-only author, no named reviewer", "RERA guide thin (~1,090 words)", "few tables", "dateModified refresh should reflect real edits"]
+  },
+  "assistant_visibility": {
+    "label": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "live_assistant_snapshot": false,
+    "disclaimer": "LLM and AI-search answers are non-deterministic and vary by model, session and location; directional evidence only.",
+    "queries": [
+      {"query": "Ratiwal Dream Estates", "query_type": "Brand", "appeared": false, "domain_cited": false, "sources_cited": ["haryanarera.gov.in", "dream-estate-group.odoo.com", "housiey.com", "housing.com", "realestateindia.com"], "factual_errors": "Namesake confusion only (Dhariwal Developers, Dream Realtors suggested as nearest)"},
+      {"query": "Ratiwal Dream Estates Jaipur RERA registration Suresh Kumawat", "query_type": "Brand", "appeared": false, "domain_cited": false, "sources_cited": ["pinkcitypost.com", "bankbazaar.com", "ashianahousing.com", "indiafilings.com", "godrejcapital.com", "1acre.in"], "factual_errors": "None observed; RERA number unconfirmable"},
+      {"query": "JDA approved plots in Jaipur", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["housing.com", "indiamart.com", "cake.me", "squareyards.com"], "factual_errors": "None observed"},
+      {"query": "property advisor plots for sale Jaipur Ajmer Kishangarh", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["indiamart.com", "realestateindia.com", "housing.com", "squareyards.com", "1acre.in"], "factual_errors": "None observed"},
+      {"query": "types of JDA patta Jaipur how to verify", "query_type": "Use-Case", "appeared": false, "domain_cited": false, "sources_cited": ["ipleaders.in", "supremetoday.ai", "nobroker.in", "housing.com", "bajajfinserv.in", "pinkcitypost.com", "landeed.com"], "factual_errors": "None observed"},
+      {"query": "Rajasthan Section 90-A land conversion rules 2026 plot buyer", "query_type": "Use-Case", "appeared": false, "domain_cited": false, "sources_cited": ["gktoday.in", "1acre.in", "latestlaws.com", "livelaw.in", "indiankanoon.org", "egovtschemes.com", "nobroker.in"], "factual_errors": "None observed"}
+    ],
+    "summary": "0/6 appeared, 0/6 domain cited"
+  },
+  "offsite_entity": {
+    "matrix": [
+      {"platform": "Facebook", "url": "https://facebook.com/ratiwaldreamestates", "links_to_site": "unverified", "name_match": "partial (case)", "facts_status": "unverified", "notes": "page body not retrievable"},
+      {"platform": "Instagram", "url": "https://instagram.com/ratiwaldreamestates", "links_to_site": "unverified", "name_match": "unknown", "facts_status": "unverified", "notes": "login wall/empty"},
+      {"platform": "YouTube", "url": "https://youtube.com/@ratiwaldreamestates", "links_to_site": "unverified", "name_match": "yes", "facts_status": "unverified", "notes": "channel title resolves; About not retrieved"},
+      {"platform": "LinkedIn", "url": null, "links_to_site": "n/a", "name_match": "n/a", "facts_status": "missing", "notes": "not in sameAs"},
+      {"platform": "Google Business Profile", "url": null, "links_to_site": "n/a", "name_match": "n/a", "facts_status": "missing/unknown", "notes": "schema address locality only"},
+      {"platform": "Rajasthan RERA record", "url": "https://rera.rajasthan.gov.in", "links_to_site": "n/a", "name_match": "n/a", "facts_status": "unverified", "notes": "RAJ/A/2019/983 not confirmable via search"}
+    ],
+    "fact_contradictions": [
+      "Name split: schema founder Suresh Kumawat / alternateName Suresh Ratiwal; About shows Suresh Ratiwal (Regd: Suresh Kumawat)",
+      "RERA number: public RAJ/A/2019/983 vs repo CLAUDE.md format RAJ/A/2026/... - owner to confirm on portal",
+      "'8+ years' experience vs 2019 registration (~7 yrs); state basis",
+      "Unverified claims: 250+ families, 50,000+ sq yd transacted, 100% verified titles",
+      "Email casing in schema (Sureshkumawat6917) vs official lowercase",
+      "areaServed in schema omits Ajmer/Kishangarh/Dholera/Bhiwadi listed in llms.txt"
+    ]
+  },
+  "platform_readiness_qualitative": {"google_aio": "crawlable; lacks third-party signals", "chatgpt_search": "crawlable; no brand evidence", "perplexity": "crawlable; not surfaced", "bing_copilot": "crawlable; IndexNow/Bing WMT not checked"},
+  "top_changes": [
+    {"rank": 1, "change": "Verify and publicly link RERA agent record; reconcile Kumawat/Ratiwal naming", "effort": "1-2h", "surface": "Codebase/CMS"},
+    {"rank": 2, "change": "Named author/reviewer + Person schema on /insights guides", "effort": "3-4h", "surface": "Codebase/CMS"},
+    {"rank": 3, "change": "Substantiate/soften About metrics; fix email casing and areaServed", "effort": "1-2h", "surface": "Codebase/CMS"},
+    {"rank": 4, "change": "Complete YouTube/Facebook/Instagram bios linking to canonical domain; add LinkedIn/GBP only if real; add to sameAs; publish real walkthrough videos", "effort": "1-2 days", "surface": "Off-Site Accounts"},
+    {"rank": 5, "change": "Expand thin RERA guide, add tables, reword llms.txt attribution line", "effort": "4-6h", "surface": "Codebase/CMS"}
+  ],
+  "not_verified": ["social profile bodies", "legal accuracy of guides", "5 of 8 guides not content-scored", "no render_page.py/browser render run (SSR inferred from raw HTML)"]
+}

@@ -1,0 +1,776 @@
+{
+ "/|desktop": {
+  "vw": 1920,
+  "vh": 1080,
+  "scrollW": 1920,
+  "hscroll": false,
+  "nav": {
+   "tag": "HEADER",
+   "pos": "fixed",
+   "top": 0,
+   "bottom": 84
+  },
+  "h1": {
+   "text": "Trusted Real Estate Consultant\n& Verified Plots in Jaipur.",
+   "top": 189,
+   "bottom": 419,
+   "size": "73.6px"
+  },
+  "h1Count": 1,
+  "firstMainChild": {
+   "tag": "SCRIPT",
+   "cls": "",
+   "top": 0,
+   "pt": "0px",
+   "mt": "0px"
+  },
+  "mainPt": "0px",
+  "bodyFont": "16px",
+  "smallTargets": [
+   {
+    "t": "https://www.ratiwaldreamestates.com/loca",
+    "w": 26,
+    "h": 17
+   },
+   {
+    "t": "View all properties",
+    "w": 148,
+    "h": 21
+   },
+   {
+    "t": "Read all client story",
+    "w": 151,
+    "h": 18
+   },
+   {
+    "t": "Full contact page",
+    "w": 137,
+    "h": 21
+   },
+   {
+    "t": "\u203a\nAbout Us",
+    "w": 71,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nWhy Choose Us",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nTestimonials",
+    "w": 92,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInsights",
+    "w": 62,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInvestment Advisory",
+    "w": 144,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBook Consultation",
+    "w": 134,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAll Properties",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAjmer",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBhiwadi",
+    "w": 63,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nJaipur",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nKishangarh",
+    "w": 84,
+    "h": 20
+   }
+  ],
+  "smallCount": 25,
+  "lt44Count": 47,
+  "totalTargets": 94,
+  "atfCtas": [
+   "Ratiwal Dream Estates home",
+   "Home",
+   "Properties",
+   "Locations",
+   "Investment",
+   "About Us",
+   "Contact",
+   "WhatsApp Us",
+   "Talk to an Expert",
+   "Explore All Properties",
+   "Talk to an expert",
+   "01\nMasterplanned Townships",
+   "02\nHeritage Enclaves",
+   "03\nApproved Plotted Layouts",
+   "04\nDivine Gated Living"
+  ],
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "imgsNoDims": 10,
+  "imgsTotal": 14,
+  "cls": 9.184433108985178e-06,
+  "lcp_ms": 3488
+ },
+ "/|mobile": {
+  "vw": 375,
+  "vh": 812,
+  "scrollW": 375,
+  "hscroll": false,
+  "nav": {
+   "tag": "HEADER",
+   "pos": "fixed",
+   "top": 0,
+   "bottom": 62
+  },
+  "h1": {
+   "text": "Trusted Real Estate Consultant & Verified Plots in Jaipur.",
+   "top": 165,
+   "bottom": 266,
+   "size": "29.6px"
+  },
+  "h1Count": 1,
+  "firstMainChild": {
+   "tag": "SCRIPT",
+   "cls": "",
+   "top": 0,
+   "pt": "0px",
+   "mt": "0px"
+  },
+  "mainPt": "0px",
+  "bodyFont": "16px",
+  "smallTargets": [
+   {
+    "t": "https://www.ratiwaldreamestates.com/loca",
+    "w": 226,
+    "h": 20
+   },
+   {
+    "t": "View all properties",
+    "w": 148,
+    "h": 21
+   },
+   {
+    "t": "Read all client story",
+    "w": 151,
+    "h": 18
+   },
+   {
+    "t": "Full contact page",
+    "w": 137,
+    "h": 21
+   },
+   {
+    "t": "\u203a\nAbout Us",
+    "w": 71,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nWhy Choose Us",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nTestimonials",
+    "w": 92,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInsights",
+    "w": 62,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInvestment Advisory",
+    "w": 144,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBook Consultation",
+    "w": 134,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAll Properties",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAjmer",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBhiwadi",
+    "w": 63,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nJaipur",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nKishangarh",
+    "w": 84,
+    "h": 20
+   }
+  ],
+  "smallCount": 25,
+  "lt44Count": 61,
+  "totalTargets": 92,
+  "atfCtas": [
+   "Ratiwal Dream Estates home",
+   "Enquire",
+   "Toggle navigation menu",
+   "Close navigation panel",
+   "Toggle locations sub-menu",
+   "Enquire via WhatsApp",
+   "Explore Properties",
+   "Talk to an expert",
+   "01\nMasterplanned Townships",
+   "02\nHeritage Enclaves",
+   "03\nApproved Plotted Layouts",
+   "04\nDivine Gated Living",
+   "Previous slide",
+   "Next slide",
+   "Pause auto-slide"
+  ],
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "imgsNoDims": 10,
+  "imgsTotal": 14,
+  "cls": 0.00023461071408349308,
+  "lcp_ms": 1304
+ },
+ "/properties|desktop": {
+  "vw": 1920,
+  "vh": 1080,
+  "scrollW": 1920,
+  "hscroll": false,
+  "nav": {
+   "tag": "HEADER",
+   "pos": "fixed",
+   "top": 0,
+   "bottom": 84
+  },
+  "h1": {
+   "text": "Residential & Commercial Plots for Sale, verified with legal clarity.",
+   "top": 255,
+   "bottom": 407,
+   "size": "73.6px"
+  },
+  "h1Count": 1,
+  "firstMainChild": {
+   "tag": "DIV",
+   "cls": "flex flex-col w-full",
+   "top": 0,
+   "pt": "0px",
+   "mt": "0px"
+  },
+  "mainPt": "0px",
+  "bodyFont": "16px",
+  "smallTargets": [
+   {
+    "t": "https://www.ratiwaldreamestates.com/loca",
+    "w": 26,
+    "h": 17
+   },
+   {
+    "t": "Home",
+    "w": 61,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAbout Us",
+    "w": 71,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nWhy Choose Us",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nTestimonials",
+    "w": 92,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInsights",
+    "w": 62,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInvestment Advisory",
+    "w": 144,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBook Consultation",
+    "w": 134,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAll Properties",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAjmer",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBhiwadi",
+    "w": 63,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nJaipur",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nKishangarh",
+    "w": 84,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nNavi Mumbai",
+    "w": 94,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nPanvel",
+    "w": 53,
+    "h": 20
+   }
+  ],
+  "smallCount": 23,
+  "lt44Count": 56,
+  "totalTargets": 114,
+  "atfCtas": [
+   "Ratiwal Dream Estates home",
+   "Home",
+   "Properties",
+   "Locations",
+   "Investment",
+   "About Us",
+   "Contact",
+   "WhatsApp Us",
+   "Talk to an Expert",
+   "Home",
+   "All Parcels\n10",
+   "Commercial Plots\n2",
+   "Residential Plots\n8",
+   "Sort by:\nFeatured First",
+   "All"
+  ],
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "imgsNoDims": 10,
+  "imgsTotal": 14,
+  "cls": 0,
+  "lcp_ms": 2152
+ },
+ "/properties|mobile": {
+  "vw": 375,
+  "vh": 812,
+  "scrollW": 375,
+  "hscroll": false,
+  "nav": {
+   "tag": "HEADER",
+   "pos": "fixed",
+   "top": 0,
+   "bottom": 62
+  },
+  "h1": {
+   "text": "Residential & Commercial Plots for Sale, verified with legal clarity.",
+   "top": 203,
+   "bottom": 272,
+   "size": "31.2px"
+  },
+  "h1Count": 1,
+  "firstMainChild": {
+   "tag": "DIV",
+   "cls": "flex flex-col w-full",
+   "top": 0,
+   "pt": "0px",
+   "mt": "0px"
+  },
+  "mainPt": "0px",
+  "bodyFont": "16px",
+  "smallTargets": [
+   {
+    "t": "https://www.ratiwaldreamestates.com/loca",
+    "w": 226,
+    "h": 20
+   },
+   {
+    "t": "Home",
+    "w": 61,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAbout Us",
+    "w": 71,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nWhy Choose Us",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nTestimonials",
+    "w": 92,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInsights",
+    "w": 62,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInvestment Advisory",
+    "w": 144,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBook Consultation",
+    "w": 134,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAll Properties",
+    "w": 98,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nAjmer",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBhiwadi",
+    "w": 63,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nJaipur",
+    "w": 49,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nKishangarh",
+    "w": 84,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nNavi Mumbai",
+    "w": 94,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nPanvel",
+    "w": 53,
+    "h": 20
+   }
+  ],
+  "smallCount": 23,
+  "lt44Count": 92,
+  "totalTargets": 106,
+  "atfCtas": [
+   "Ratiwal Dream Estates home",
+   "Enquire",
+   "Toggle navigation menu",
+   "Close navigation panel",
+   "Toggle locations sub-menu",
+   "Enquire via WhatsApp",
+   "Home",
+   "All Parcels\n10",
+   "Commercial Plots\n2",
+   "Residential Plots\n8",
+   "Enquire on WhatsApp (opens in ",
+   "Open Property Advisor"
+  ],
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "imgsNoDims": 10,
+  "imgsTotal": 14,
+  "cls": 0,
+  "lcp_ms": 1928
+ },
+ "/locations/jaipur|desktop": {
+  "vw": 1920,
+  "vh": 1080,
+  "scrollW": 1920,
+  "hscroll": false,
+  "nav": {
+   "tag": "HEADER",
+   "pos": "fixed",
+   "top": 0,
+   "bottom": 84
+  },
+  "h1": {
+   "text": "Residential & Commercial Plots in Jaipur.",
+   "top": 262,
+   "bottom": 392,
+   "size": "60px"
+  },
+  "h1Count": 1,
+  "firstMainChild": {
+   "tag": "SCRIPT",
+   "cls": "",
+   "top": 0,
+   "pt": "0px",
+   "mt": "0px"
+  },
+  "mainPt": "0px",
+  "bodyFont": "16px",
+  "smallTargets": [
+   {
+    "t": "https://www.ratiwaldreamestates.com/loca",
+    "w": 26,
+    "h": 17
+   },
+   {
+    "t": "Home",
+    "w": 61,
+    "h": 20
+   },
+   {
+    "t": "Locations",
+    "w": 66,
+    "h": 20
+   },
+   {
+    "t": "1 Available Parcel",
+    "w": 119,
+    "h": 16
+   },
+   {
+    "t": "Jaipur Development Authority (JDA) Proje",
+    "w": 306,
+    "h": 16
+   },
+   {
+    "t": "National Highways Authority of India (NH",
+    "w": 264,
+    "h": 16
+   },
+   {
+    "t": "Jaipur Metro Rail Corporation (JMRC)",
+    "w": 226,
+    "h": 16
+   },
+   {
+    "t": "EXPLORE ALL JAIPUR LISTINGS",
+    "w": 217,
+    "h": 16
+   },
+   {
+    "t": "Our Verification Process",
+    "w": 141,
+    "h": 16
+   },
+   {
+    "t": "RERA Disclaimer",
+    "w": 95,
+    "h": 16
+   },
+   {
+    "t": "View available properties in Jaipur",
+    "w": 216,
+    "h": 16
+   },
+   {
+    "t": "\u203a\nAbout Us",
+    "w": 71,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nWhy Choose Us",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nTestimonials",
+    "w": 92,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInsights",
+    "w": 62,
+    "h": 20
+   }
+  ],
+  "smallCount": 32,
+  "lt44Count": 51,
+  "totalTargets": 90,
+  "atfCtas": [
+   "Ratiwal Dream Estates home",
+   "Home",
+   "Properties",
+   "Locations",
+   "Investment",
+   "About Us",
+   "Contact",
+   "WhatsApp Us",
+   "Talk to an Expert",
+   "Home",
+   "Locations",
+   "VIEW PROPERTIES IN JAIPUR",
+   "Speak with an advisor",
+   "Enquire on WhatsApp (opens in ",
+   "Open Property Advisor"
+  ],
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "imgsNoDims": 5,
+  "imgsTotal": 9,
+  "cls": 5.874468956464602e-06,
+  "lcp_ms": 964
+ },
+ "/locations/jaipur|mobile": {
+  "vw": 375,
+  "vh": 812,
+  "scrollW": 375,
+  "hscroll": false,
+  "nav": {
+   "tag": "HEADER",
+   "pos": "fixed",
+   "top": 0,
+   "bottom": 62
+  },
+  "h1": {
+   "text": "Residential & Commercial Plots in Jaipur.",
+   "top": 222,
+   "bottom": 308,
+   "size": "40px"
+  },
+  "h1Count": 1,
+  "firstMainChild": {
+   "tag": "SCRIPT",
+   "cls": "",
+   "top": 0,
+   "pt": "0px",
+   "mt": "0px"
+  },
+  "mainPt": "0px",
+  "bodyFont": "16px",
+  "smallTargets": [
+   {
+    "t": "https://www.ratiwaldreamestates.com/loca",
+    "w": 226,
+    "h": 20
+   },
+   {
+    "t": "Home",
+    "w": 61,
+    "h": 20
+   },
+   {
+    "t": "Locations",
+    "w": 66,
+    "h": 20
+   },
+   {
+    "t": "1 Available Parcel",
+    "w": 119,
+    "h": 16
+   },
+   {
+    "t": "Jaipur Metro Rail Corporation (JMRC)",
+    "w": 226,
+    "h": 16
+   },
+   {
+    "t": "EXPLORE ALL JAIPUR LISTINGS",
+    "w": 217,
+    "h": 16
+   },
+   {
+    "t": "Our Verification Process",
+    "w": 141,
+    "h": 16
+   },
+   {
+    "t": "RERA Disclaimer",
+    "w": 95,
+    "h": 16
+   },
+   {
+    "t": "View available properties in Jaipur",
+    "w": 216,
+    "h": 16
+   },
+   {
+    "t": "\u203a\nAbout Us",
+    "w": 71,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nWhy Choose Us",
+    "w": 114,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nTestimonials",
+    "w": 92,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInsights",
+    "w": 62,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nInvestment Advisory",
+    "w": 144,
+    "h": 20
+   },
+   {
+    "t": "\u203a\nBook Consultation",
+    "w": 134,
+    "h": 20
+   }
+  ],
+  "smallCount": 30,
+  "lt44Count": 68,
+  "totalTargets": 88,
+  "atfCtas": [
+   "Ratiwal Dream Estates home",
+   "Enquire",
+   "Toggle navigation menu",
+   "Close navigation panel",
+   "Toggle locations sub-menu",
+   "Enquire via WhatsApp",
+   "Home",
+   "Locations",
+   "VIEW PROPERTIES IN JAIPUR",
+   "Speak with an advisor",
+   "Enquire on WhatsApp (opens in ",
+   "Open Property Advisor"
+  ],
+  "viewportMeta": "width=device-width, initial-scale=1",
+  "imgsNoDims": 5,
+  "imgsTotal": 9,
+  "cls": 0,
+  "lcp_ms": 688
+ }
+}

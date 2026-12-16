@@ -119,6 +119,28 @@ const nextConfig: NextConfig = {
         destination: "/properties",
         permanent: true,
       },
+      // Search Console 404s (Dec 2026): duplicate/retired URLs mapped to their live equivalent.
+      {
+        source: "/properties/neelkanth-nagar-33",
+        destination: "/properties/neelkanth-nagar",
+        permanent: true,
+      },
+      {
+        source: "/locations/jaipur-366",
+        destination: "/locations/jaipur",
+        permanent: true,
+      },
+      {
+        source: "/why-choose-us-178",
+        destination: "/why-choose-us",
+        permanent: true,
+      },
+      {
+        // Retired demo listing; the Bhiwadi location page is the closest relevant page.
+        source: "/properties/dmic-industrial-commercial-logistics-bhiwadi",
+        destination: "/locations/bhiwadi",
+        permanent: true,
+      },
     ];
   },
 };

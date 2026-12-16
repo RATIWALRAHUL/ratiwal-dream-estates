@@ -220,13 +220,31 @@ ${articles
     const sectionsMd = article.sections
       .map((sec) => {
         const parts: string[] = [`## ${sec.heading}`, ...sec.paragraphs];
+        if (sec.statusColumns?.length) {
+          for (const col of sec.statusColumns) {
+            parts.push(`### ${col.label}\n` + col.items.map((it) => `- **${it.title}**${it.detail ? ` (${it.detail})` : ""}`).join("\n"));
+          }
+        }
+        if (sec.bullets?.length) {
+          parts.push(sec.bullets.map((b) => `- ${b}`).join("\n"));
+        }
         if (sec.subsections?.length) {
           for (const sub of sec.subsections) {
             parts.push(`### ${sub.heading}`, ...sub.paragraphs);
           }
         }
         if (sec.checklist?.length) {
-          parts.push(sec.checklist.map((c) => `- [ ] ${c}`).join("\n"));
+          parts.push(sec.checklist.map((c, idx) => (sec.numberedChecklist ? `${idx + 1}. ${c}` : `- [ ] ${c}`)).join("\n"));
+        }
+        const resolvedFaqs = sec.faqs?.length ? sec.faqs : sec.useArticleFaqs ? article.faqs : undefined;
+        if (resolvedFaqs?.length) {
+          parts.push(resolvedFaqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n"));
+        }
+        if (sec.quoteNote) {
+          parts.push(sec.quoteNote);
+        }
+        if (sec.closingParagraphs?.length) {
+          parts.push(...sec.closingParagraphs);
         }
         if (sec.callout) {
           parts.push(`> **${sec.callout.title}:** ${sec.callout.text}`);
@@ -234,6 +252,11 @@ ${articles
         return parts.join("\n\n");
       })
       .join("\n\n");
+
+    const takeawaysMd =
+      article.keyTakeaways && article.keyTakeaways.length > 0
+        ? `## Key Takeaways\n${article.keyTakeaways.map((k) => `- ${k}`).join("\n")}\n\n`
+        : "";
 
     return `# ${article.title}
 > ${article.excerpt}
@@ -243,10 +266,7 @@ ${articles
 - **Published:** ${article.publishedAt} | **Updated:** ${article.updatedAt || article.publishedAt}
 - **Canonical URL:** ${baseUrl}/insights/${article.slug}
 
-## Key Takeaways
-${article.keyTakeaways.map((k) => `- ${k}`).join("\n")}
-
-${sectionsMd}
+${article.leadParagraphs?.length ? `${article.leadParagraphs.join("\n\n")}\n\n` : ""}${takeawaysMd}${sectionsMd}
 
 ${article.sources?.length ? `## Sources\n${article.sources.map((s) => `- [${s.title}](${s.url}) — ${s.publisher}`).join("\n")}\n` : ""}
 `;

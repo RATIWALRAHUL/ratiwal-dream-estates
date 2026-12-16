@@ -84,6 +84,18 @@
   --advisor-muted: #7a8b99;
   --advisor-border: rgba(11, 34, 57, 0.12);
   --advisor-green: #20c978;
+
+  /* Stacking for the sign-up modal and the cookie bar (the bar sits above the modal so both stay clickable) */
+  --z-modal: 60;
+  --z-consent: 70;
+}
+
+@keyframes lead-modal-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lead-modal-in {
+  animation: lead-modal-in var(--dur-base) var(--ease-out) both;
 }
 
 .font-playfair {

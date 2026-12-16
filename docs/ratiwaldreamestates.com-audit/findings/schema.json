@@ -1,0 +1,65 @@
+{
+  "agent": "seo-schema",
+  "audit_date": "2026-12-09",
+  "site": "https://www.ratiwaldreamestates.com/",
+  "score": 74,
+  "summary": "Valid, clean JSON-LD graph (Organization/RealEstateAgent, WebSite, BreadcrumbList, page types, BlogPosting). No fabricated ratings or reviews, no deprecated types. Main issues: schema data that conflicts with or is unsupported by the site (opening days, sameAs, credentials), incomplete LocalBusiness address, thin listing markup, FAQPage on 18 pages (info only).",
+  "pages_checked": [
+    "/", "/about", "/contact", "/locations/jaipur", "/properties",
+    "/properties/riyasat-paradise-ii",
+    "/insights/section-90a-land-conversion-rajasthan",
+    "/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur"
+  ],
+  "detected": {
+    "format": "JSON-LD only",
+    "site_wide_types": ["RealEstateAgent", "Organization", "Person", "WebSite", "BreadcrumbList", "AboutPage", "ContactPage", "CollectionPage", "ItemList", "Place", "RealEstateListing", "BlogPosting", "Article", "FAQPage"],
+    "faqpage_page_count": 18,
+    "aggregate_rating_or_review_found": false,
+    "deprecated_types_found": []
+  },
+  "contact_consistency": {
+    "email_official": "sureshkumawat6917@gmail.com",
+    "phone_official": "+91-9929533436",
+    "phone_match": true,
+    "email_match": "org yes; founder Person uses Sureshkumawat6917@gmail.com (casing differs)",
+    "hours_match": false
+  },
+  "findings": [
+    {"id": 1, "severity": "high", "title": "Opening hours in schema (Mon-Sun) contradict /contact (Mon-Sat 10:00-19:00)", "fix": "fixes/01-organization-schema.jsonld"},
+    {"id": 2, "severity": "high", "title": "sameAs Facebook/Instagram/YouTube URLs unverifiable; not linked anywhere on the site", "fix": "removed in fix; TO CONFIRM"},
+    {"id": 3, "severity": "high", "title": "Founder identifier RAJ/A/2019/983, jobTitle and '8+ years' claim in JSON-LD unverified", "fix": "omitted in fix; TO CONFIRM"},
+    {"id": 4, "severity": "medium", "title": "Founder email casing differs from official email", "fix": "fixes/01-organization-schema.jsonld"},
+    {"id": 5, "severity": "medium", "title": "areaServed incomplete/merged (misses Ajmer, Kishangarh, Bhiwadi, Dholera; 'Navi Mumbai / Panvel' in one name)", "fix": "fixes/01-organization-schema.jsonld"},
+    {"id": 6, "severity": "medium", "title": "LocalBusiness PostalAddress lacks streetAddress/postalCode/geo", "fix": "TO CONFIRM"},
+    {"id": 7, "severity": "medium", "title": "priceRange '₹₹₹' has no basis", "fix": "removed"},
+    {"id": 8, "severity": "medium", "title": "Place and RealEstateListing disconnected; listing lacks image/address/provider", "fix": "fixes/02-property-riyasat-paradise-ii-schema.jsonld"},
+    {"id": 9, "severity": "medium", "title": "datePosted/dateModified on listings look like DB seed timestamps (2026-12-08T10:26:47.770Z shared with ~27% of sitemap lastmods)", "fix": "omitted; emit only on real change"},
+    {"id": 10, "severity": "medium", "title": "Project RERA numbers (e.g. RAJ/P/2026/5205) in structured text not verified", "fix": "omitted from fix; TO CONFIRM"},
+    {"id": 11, "severity": "medium", "title": "Place description is a full marketing paragraph with literal newlines", "fix": "use short factual description"},
+    {"id": 12, "severity": "low", "title": "BlogPosting/Article author is an Organization and publisher is an inline duplicate; use @id and optionally a real Person"},
+    {"id": 13, "severity": "low", "title": "Generic shared image (/images/locations/jaipur.jpg) on BlogPosting and testimonial Article"},
+    {"id": 14, "severity": "low", "title": "Testimonial pages are Article (safe, no Review markup); confirm client consent/authenticity of case studies"},
+    {"id": 15, "severity": "low", "title": "Org @type array RealEstateAgent+Organization is redundant"},
+    {"id": 16, "severity": "low", "title": "Location pages have Place/ItemList/FAQ without a page node linking them"},
+    {"id": 17, "severity": "low", "title": "FAQ/process wording inconsistent (4-step vs 6-stage vs 30-year search)"},
+    {"id": 18, "severity": "low", "title": "Riyasat Paradise II plot sizes unordered and differ from master sheet maxima (277.77/500); data check"},
+    {"id": 19, "severity": "low", "title": "Home FAQ states stamp duty/registration rates that change by budget; re-verify"},
+    {"id": 20, "severity": "info", "title": "FAQPage on 18 pages: no Google SERP benefit since 2026-05-07; AI/GEO benefit unconfirmed; do not add more"},
+    {"id": 21, "severity": "info", "title": "No AggregateRating/Review markup present; keep it that way unless real verifiable reviews exist"}
+  ],
+  "unconfirmed_facts": [
+    "sameAs: facebook.com/ratiwaldreamestates, instagram.com/ratiwaldreamestates, youtube.com/@ratiwaldreamestates",
+    "Agent RERA registration RAJ/A/2019/983 and '8+ years experience'",
+    "Project RERA numbers for all 10 listings (e.g. RAJ/P/2026/5205)",
+    "Office streetAddress, postalCode, geo, walk-in availability",
+    "Opening days (Mon-Sat per contact page assumed)",
+    "foundingDate, priceRange",
+    "Real datePosted/dateModified per listing",
+    "Client consent and authenticity of testimonial case studies (Sunil & Rashmi K.; Royal Palms Township; 45-day engagement)"
+  ],
+  "fix_files": [
+    {"path": "fixes/01-organization-schema.jsonld", "purpose": "Corrected RealEstateAgent + Person + WebSite graph (verified facts only)"},
+    {"path": "fixes/02-property-riyasat-paradise-ii.jsonld", "actual_path": "fixes/02-property-riyasat-paradise-ii-schema.jsonld", "purpose": "Linked RealEstateListing + Place; template for the other 9 properties"}
+  ],
+  "sandbox_warning": false
+}

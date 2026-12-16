@@ -9,30 +9,30 @@ interface ArticleHeroProps {
 
 export function ArticleHero({ article }: ArticleHeroProps) {
   return (
-    <section className="bg-gradient-to-b from-[#031C2B] via-[#072435] to-[#082B3B] text-white pt-28 pb-12 md:pt-36 md:pb-16 border-b border-[rgba(255,255,255,0.08)]">
+    <section className="bg-[linear-gradient(to_bottom,var(--midnight),var(--midnight-2),var(--navy))] text-white pt-28 pb-12 md:pt-36 md:pb-16 border-b border-white/10">
       <div className="max-w-[1100px] w-[calc(100%-48px)] mx-auto">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-[#a0b6c6] mb-6" aria-label="Breadcrumb">
+        <nav className="flex items-center gap-2 text-xs text-[var(--cyan-soft)]/80 mb-6" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <span>/</span>
           <Link href="/insights" className="hover:text-white transition-colors">Insights</Link>
           <span>/</span>
-          <span className="text-[#52BDE9] truncate max-w-[220px] sm:max-w-none">{article.title}</span>
+          <span className="text-[var(--cyan)] truncate max-w-[220px] sm:max-w-none">{article.title}</span>
         </nav>
 
         {/* Category & Status */}
         <div className="flex flex-wrap items-center gap-2 mb-4">
-          <span className="px-3 py-1 rounded-full bg-[rgba(82,189,233,0.14)] border border-[rgba(82,189,233,0.3)] text-[#52BDE9] text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[var(--cyan)]/15 border border-[var(--cyan)]/35 text-[var(--cyan)] text-xs font-bold uppercase tracking-wider">
             {article.category}
           </span>
           {article.reviewer ? (
-            <span className="px-3 py-1 rounded-full bg-[rgba(36,209,127,0.14)] border border-[rgba(36,209,127,0.3)] text-[#24D17F] text-xs font-bold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[var(--advisor-green)]/15 border border-[var(--advisor-green)]/35 text-[var(--advisor-green)] text-xs font-bold flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               Statutorily Reviewed
             </span>
           ) : (
-            <span className="px-3 py-1 rounded-full bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.18)] text-[#d2ecf8] text-xs font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#52BDE9]" />
+            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[var(--cyan-soft)] text-xs font-semibold flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[var(--cyan)]" />
               Due Diligence Guide
             </span>
           )}
@@ -44,47 +44,47 @@ export function ArticleHero({ article }: ArticleHeroProps) {
         </h1>
 
         {/* Excerpt */}
-        <p className="text-base sm:text-lg text-[#d2ecf8] leading-relaxed max-w-[820px] mb-8 font-light">
+        <p className="text-base sm:text-lg text-[var(--cyan-soft)] leading-relaxed max-w-[820px] mb-8 font-light">
           {article.excerpt}
         </p>
 
         {/* Author & Reviewer Meta Rail */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-[var(--radius-md)] bg-white/6 border border-white/10 text-xs">
           {/* Author */}
           <div>
-            <span className="text-[#7a93a5] block mb-1">Author</span>
+            <span className="text-[var(--advisor-muted)] block mb-1">Author</span>
             <strong className="text-white block font-medium">{article.author.name}</strong>
-            <span className="text-[11px] text-[#a0b6c6]">{article.author.role}</span>
+            <span className="text-[11px] text-[var(--cyan-soft)]/80">{article.author.role}</span>
           </div>
 
           {/* Reviewer */}
           {article.reviewer ? (
             <div>
-              <span className="text-[#7a93a5] block mb-1">Reviewed By</span>
+              <span className="text-[var(--advisor-muted)] block mb-1">Reviewed By</span>
               <strong className="text-white block font-medium">{article.reviewer.name}</strong>
-              <span className="text-[11px] text-[#24D17F] flex items-center gap-1">
+              <span className="text-[11px] text-[var(--advisor-green)] flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3" /> {article.reviewer.role}
               </span>
             </div>
           ) : (
             <div>
-              <span className="text-[#7a93a5] block mb-1">Editorial Desk</span>
+              <span className="text-[var(--advisor-muted)] block mb-1">Editorial Desk</span>
               <strong className="text-white block font-medium">Ratiwal Research</strong>
-              <span className="text-[11px] text-[#a0b6c6]">Source-Cited Guide</span>
+              <span className="text-[11px] text-[var(--cyan-soft)]/80">Source-Cited Guide</span>
             </div>
           )}
 
           {/* Reading Time */}
           <div>
-            <span className="text-[#7a93a5] block mb-1">Reading Time</span>
+            <span className="text-[var(--advisor-muted)] block mb-1">Reading Time</span>
             <strong className="text-white block font-medium flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-[#52BDE9]" /> {article.readingTimeMinutes} Minutes
+              <Clock className="w-3.5 h-3.5 text-[var(--cyan)]" /> {article.readingTimeMinutes} Minutes
             </strong>
           </div>
 
           {/* Last Updated */}
           <div>
-            <span className="text-[#7a93a5] block mb-1">Published &amp; Updated</span>
+            <span className="text-[var(--advisor-muted)] block mb-1">Published &amp; Updated</span>
             <strong className="text-white block font-medium font-mono text-[11px]">
               Pub: <time dateTime={article.publishedAt}>{article.publishedAt}</time> &bull; Upd: <time dateTime={article.updatedAt || article.publishedAt}>{article.updatedAt || article.publishedAt}</time>
             </strong>
@@ -92,16 +92,16 @@ export function ArticleHero({ article }: ArticleHeroProps) {
         </div>
 
         {/* Hero Image */}
-        <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden mt-8 border border-[rgba(255,255,255,0.12)] shadow-xl">
+        <div className="relative aspect-[16/9] w-full rounded-[var(--radius-md)] overflow-hidden mt-8 border border-white/12 shadow-[var(--shadow-lg)]">
           <Image
             src={article.heroImage}
-            alt={article.title}
+            alt={article.heroImageAlt || article.title}
             fill
             priority
             sizes="(max-width: 1100px) 100vw, 1100px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B] via-transparent to-transparent opacity-60" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--midnight),transparent,transparent)] opacity-60" />
         </div>
       </div>
     </section>

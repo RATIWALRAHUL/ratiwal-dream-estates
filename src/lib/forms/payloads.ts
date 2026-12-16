@@ -46,6 +46,32 @@ export function buildEnquiryPayload(
   };
 }
 
+export interface SignupModalValues {
+  name: string;
+  phone: string;
+  email: string;
+  honeypot?: string;
+}
+
+/** Sign-up modal: the same /api/enquiries body, with its own source. No _formStartedAt: the API's 5-second floor would silently drop an autofilled, fast submit. */
+export function buildSignupModalPayload(
+  values: SignupModalValues,
+  ctx: { path: string; interest?: string; propertyId?: string; propertySlug?: string }
+) {
+  return {
+    fullName: values.name,
+    name: values.name,
+    phone: values.phone,
+    email: values.email,
+    preferredLocation: ctx.interest || undefined,
+    propertyId: ctx.propertyId,
+    propertySlug: ctx.propertySlug,
+    source: "SIGNUP_MODAL" as const,
+    landingPath: ctx.path || undefined,
+    _honeypot: values.honeypot,
+  };
+}
+
 /** The site-visit API accepts only its own SITE_VISIT_SOURCES; general requests are "OTHER". */
 export function inferSiteVisitSource(propertyId?: string): "PUBLIC_PROPERTY_PAGE" | "OTHER" {
   return propertyId && propertyId !== "general-consultation" ? "PUBLIC_PROPERTY_PAGE" : "OTHER";

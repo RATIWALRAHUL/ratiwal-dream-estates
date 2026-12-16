@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateListing",
+      "@id": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii#listing",
+      "name": "Riyasat Paradise II",
+      "url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+      "description": "JDA and RERA-approved gated luxury township in Vatika, Jaipur with wide avenues, underground electrification, and landscaped recreational zones.",
+      "category": "Residential Plot",
+      "inLanguage": "en-IN",
+      "about": { "@id": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii#place" },
+      "provider": { "@id": "https://www.ratiwaldreamestates.com/#organization" }
+    },
+    {
+      "@type": "Place",
+      "@id": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii#place",
+      "name": "Riyasat Paradise II",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vatika, Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "containedInPlace": { "@id": "https://www.ratiwaldreamestates.com/locations/jaipur#place" }
+    }
+  ]
+}

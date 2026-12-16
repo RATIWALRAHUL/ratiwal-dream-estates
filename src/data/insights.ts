@@ -1,7 +1,8 @@
 import { InsightArticle } from "../types/insight";
-import { getWhatsAppNumber } from "@/lib/whatsapp";
+import { getWhatsAppNumber, generateWhatsAppUrl } from "@/lib/whatsapp";
 
 const whatsapp90aUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent("Hello Ratiwal Dream Estates, I would like my plot's 90-A documents checked.").replace(/'/g, "%27")}`;
+const whatsappDholeraUrl = generateWhatsAppUrl({ type: "location", locationName: "Dholera" });
 
 export const insights: InsightArticle[] = [
   {
@@ -869,6 +870,233 @@ export const insights: InsightArticle[] = [
         publisher: "Registration & Stamps Department, Rajasthan",
         url: "https://epanjiyan.rajasthan.gov.in",
         accessedAt: "2026-09-10",
+      },
+    ],
+  },
+  {
+    slug: "dholera-plots-2026-buyer-checklist",
+    title: "Dholera in 2026: Is It Finally Real? What to Check Before You Book a Plot",
+    focusKeyword: "Dholera plots",
+    metaTitle: "Dholera Plots 2026: What's Real & What to Check",
+    seo: {
+      title: "Dholera Plots 2026: What's Real & What to Check",
+    },
+    metaDescription:
+      "Tata's chip fab, a new airport and a 109-km expressway are changing Dholera. Here is what is real, what is still coming, and how to buy safely.",
+    excerpt:
+      "A plain-spoken look at what has actually been built in Dholera, what is still coming, and a 7-point checklist before you book a plot.",
+    category: "Dholera",
+    tags: ["Dholera plots", "Dholera", "Dholera SIR", "Gujarat", "Plot Buying", "DSIRDA", "Due Diligence"],
+    author: {
+      name: "Ratiwal Dream Estates",
+      role: "Land Advisory & Corridor Research Desk",
+      bio: "Advisory team documenting plotted developments, infrastructure timelines, and statutory due diligence across Gujarat, Rajasthan, and Maharashtra.",
+    },
+    heroImage: "/images/insights/dholera-2026/dholera-2026-hero.webp",
+    heroImageAlt: "Aerial view of the Ahmedabad-Dholera Expressway and open plots near Dholera SIR",
+    ogImage: "/images/insights/dholera-2026/dholera-2026-og.webp",
+    leadParagraphs: [
+      'For years, Dholera was a story people told at dinner tables. "Smart city, bro. Get in early." Half of us nodded, the other half asked, "But has anything actually been built?"',
+      "Fair question. In 2026, the honest answer is: yes, a lot has. And some things are still on the way. Let's walk through both, without the hype, because a plot is a big decision and you deserve the plain version.",
+    ],
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    lastReviewedAt: "2026-12-15",
+    reviewStatus: "approved",
+    featured: false,
+    readingTimeMinutes: 6,
+    relatedLocationSlugs: ["dholera"],
+    relatedPropertySlugs: ["happy-greenova-city"],
+    relatedArticleSlugs: [
+      "essential-guide-plot-buying",
+      "understanding-property-documentation",
+      "rera-fundamentals-for-plot-buyers",
+    ],
+    sections: [
+      {
+        id: "what-has-actually-moved-on-the-ground",
+        heading: "What has actually moved on the ground",
+        paragraphs: [
+          "**The chip plant is no longer a PowerPoint slide.** Tata Electronics is building India's first commercial semiconductor fab in the Dholera Special Investment Region, with Taiwan's PSMC as technology partner, at an investment of up to ₹91,000 crore. In late November, Tata Sons chairman N. Chandrasekaran and the Tata Electronics board visited the site to review progress. At SEMICON India in early December the company announced new partnerships and said the fab is in advanced stages of construction.",
+          "**The airport is close.** Dholera International Airport has already seen a successful calibration flight landing, and the Gujarat government has spoken of a year-end launch. Airports have a habit of slipping by a few months, so treat the date as a target, not a promise.",
+          "**Getting there is easier.** The Ahmedabad–Dholera Expressway is a 109-km, four-lane, access-controlled road built by NHAI. A 134-km semi-high-speed rail link between Ahmedabad, Dholera, the airport and Lothal has also been approved, at an estimated ₹20,667 crore.",
+          "**Daily life is being planned too.** The Chief Minister's recent review included a 200-bed hospital and an integrated school. That matters, because factories bring jobs, but hospitals and schools are what make people stay.",
+        ],
+        images: [
+          {
+            src: "/images/insights/dholera-2026/dholera-tata-semiconductor-fab.webp",
+            alt: "Construction of Tata Electronics semiconductor fab in Dholera SIR",
+            width: 1200,
+            height: 675,
+            afterParagraphIndex: 0,
+          },
+          {
+            src: "/images/insights/dholera-2026/dholera-expressway-airport.webp",
+            alt: "Dholera International Airport Phase 1 runway and terminal area work-in-progress",
+            width: 1200,
+            height: 675,
+            caption: "Dholera International Airport Phase 1 work-in-progress. Photo: Sarvajanik Puralekh / Wikimedia Commons (CC BY-SA 4.0).",
+            afterParagraphIndex: 2,
+          },
+        ],
+      },
+      {
+        id: "at-a-glance-where-dholera-stands-today",
+        heading: "At a glance: where Dholera stands today",
+        paragraphs: [],
+        statusColumns: [
+          {
+            tone: "built",
+            label: "Built / open",
+            items: [
+              { title: "Ahmedabad–Dholera Expressway", detail: "109 km, four-lane, NHAI" },
+              { title: "A calibration flight has landed at the airport." },
+            ],
+          },
+          {
+            tone: "in-progress",
+            label: "In progress",
+            items: [
+              { title: "Tata–PSMC chip fab", detail: "up to ₹91,000 crore" },
+              { title: "Dholera International Airport" },
+              { title: "A 200-bed hospital and an integrated school." },
+            ],
+          },
+          {
+            tone: "planned",
+            label: "Planned / approved",
+            items: [
+              { title: "134-km semi-high-speed rail", detail: "₹20,667 crore approved" },
+              { title: "Housing for the fab workforce" },
+              { title: "Full city build-out." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "what-is-still-a-work-in-progress",
+        heading: "What is still a work in progress",
+        paragraphs: [
+          "Being honest here is the whole point. Dholera is a greenfield city. It is being built from scratch, which means:",
+        ],
+        bullets: [
+          "Large parts of the region are still open land. Do not expect Gurgaon or GIFT City on day one.",
+          "Rail, the airport's full operations and housing for the fab workforce will keep rolling out over the next several years.",
+          "Prices and rental demand will follow people moving in, and that takes time.",
+        ],
+        quoteNote:
+          "If someone promises you a guaranteed return in 12 months, that is your cue to walk away.",
+      },
+      {
+        id: "the-risk-nobody-puts-in-the-brochure",
+        heading: "The risk nobody puts in the brochure",
+        paragraphs: [
+          'Here is the part that worries us most. Because "Dholera Smart City" has become a brand, some sellers use the name for farmland that sits **outside** the official Dholera SIR boundary. The land may be cheap, but it is not part of the planned city, and it may never get roads, water or approvals.',
+          "The good news: you can check this. Before you pay a single rupee, run through the list below.",
+        ],
+        images: [
+          {
+            src: "/images/insights/dholera-2026/dholera-sir-boundary-map.webp",
+            alt: "Map of Dholera SIR boundary showing Happy Greenova City location",
+            width: 1200,
+            height: 800,
+            afterParagraphIndex: 1,
+          },
+        ],
+      },
+      {
+        id: "our-7-point-checklist-before-booking-a-plot-in-dholera",
+        heading: "Our 7-point checklist before booking a plot in Dholera",
+        paragraphs: [],
+        numberedChecklist: true,
+        hideChecklistLabel: true,
+        checklist: [
+          "**Confirm the plot is inside the SIR.** Ask for the survey number and match it with the DSIRDA (Dholera SIR Development Authority) town planning maps.",
+          "**Check the TP scheme status.** Know which town planning scheme the plot falls under and what stage it has reached.",
+          "**Verify the land title.** Ask for the 7/12 extract, 8A and the sale chain. A clean title should trace back without gaps.",
+          "**Look for Gujarat RERA registration** and confirm the project number on the official portal yourself.",
+          '**Ask what is already built.** Internal roads, drainage, water lines, electricity and fencing: do they exist today or are they "planned"?',
+          "**Read every payment term.** Registry charges, development charges, maintenance. There should be no surprises after booking.",
+          "**Visit the site in person.** Or send someone you trust. Photos and drone videos can be flattering. A walk on the plot is not.",
+        ],
+        closingParagraphs: [
+          "NRI buyers: yes, you can do most of this remotely. A good advisor will share the documents as a proper dossier and arrange a verified site visit on your behalf.",
+        ],
+      },
+      {
+        id: "so-is-dholera-worth-it",
+        heading: "So, is Dholera worth it?",
+        paragraphs: [
+          "We will not tell you it is a sure thing. No honest advisor can. What we can say is this: the signals in 2026 are stronger than at any earlier point. There is real construction, real money and real government attention. For a buyer with a long horizon, say five to ten years, and the patience to buy the right plot rather than the cheapest one, it is a story worth taking seriously.",
+          "The winners will not be the people who bought fastest. They will be the ones who checked the boundary, the title and the approvals before they paid.",
+        ],
+      },
+      {
+        id: "quick-answers",
+        heading: "Quick answers",
+        paragraphs: [],
+        useArticleFaqs: true,
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Dholera only for big investors?",
+        answer: "No. Plot sizes and budgets vary a lot. The key is the quality of the project, not the size of the cheque.",
+      },
+      {
+        question: "Can I buy a plot in Dholera from abroad?",
+        answer:
+          "Usually yes, with the right paperwork such as a power of attorney. Check the current rules for your situation with a qualified lawyer.",
+      },
+      {
+        question: "How long should I plan to hold a Dholera plot?",
+        answer: "Think in years, not months. This is a long-term development story.",
+      },
+      {
+        question: "Is it safe to rely on a seller's word when buying in Dholera?",
+        answer: "Not alone. Always verify the documents independently.",
+      },
+    ],
+    bottomBanner: {
+      image: {
+        src: "/images/insights/dholera-2026/dholera-site-visit.webp",
+        alt: "Plot layout map and site-visit checklist along demarcated plots and internal roads in Dholera",
+        width: 1600,
+        height: 600,
+      },
+      title: "Thinking about Dholera?",
+      body:
+        "At Ratiwal Dream Estates, we share the documents first and the sales pitch later. If you would like to see what [Happy Greenova City, Dholera](/properties/happy-greenova-city) offers, along with its maps, brochure and approvals, [talk to our team](/contact) or **book a free site visit**. No pressure. Just straight answers.",
+      primaryCta: { label: "Talk to our team", href: whatsappDholeraUrl, external: true },
+      secondaryCta: { label: "Book a free site visit", href: "/contact" },
+      exploreLink: { label: "Explore Dholera listings", href: "/locations/dholera" },
+    },
+    disclaimer:
+      "Investing in land involves risk. This article is for general information and is not financial or legal advice. Please verify details independently before making a decision.",
+    sources: [
+      {
+        title: "Desh Gujarat, 25 Nov 2026 and 3 Dec 2026, on Tata's Dholera fab progress",
+        publisher: "Desh Gujarat",
+        url: "https://www.deshgujarat.com",
+        accessedAt: "2026-12-15",
+      },
+      {
+        title: "NewKerala, 28 Oct 2026, on the airport calibration flight, rail approval, hospital and school",
+        publisher: "NewKerala",
+        url: "https://www.newkerala.com",
+        accessedAt: "2026-12-15",
+      },
+      {
+        title: "Dholera SIR official FAQ (dholera.gujarat.gov.in) on the expressway and DSIRDA",
+        publisher: "DSIRDA",
+        url: "https://dholera.gujarat.gov.in",
+        accessedAt: "2026-12-15",
+      },
+      {
+        title: "1acre.in on land sold outside the SIR boundary",
+        publisher: "1acre.in",
+        url: "https://www.1acre.in",
+        accessedAt: "2026-12-15",
       },
     ],
   },

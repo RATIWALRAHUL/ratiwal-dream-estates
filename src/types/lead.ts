@@ -7,6 +7,7 @@ export const LEAD_SOURCES = [
   "HOMEPAGE_CTA",
   "CONTACT_PAGE",
   "ADVISOR_SECTION",
+  "SIGNUP_MODAL",
   "DIRECT",
   "OTHER",
 ] as const;

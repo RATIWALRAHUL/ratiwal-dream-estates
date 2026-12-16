@@ -1,0 +1,66 @@
+{
+  "sxo_gap_score": 63,
+  "date": "2026-12-09",
+  "data_source": "websearch_not_live_google",
+  "serp_dominant_type": "Product Page (listing/aggregator variant)",
+  "serp_consensus_pct_estimate": 90,
+  "mismatch": {
+    "severity_head_terms": "HIGH",
+    "severity_longtail_and_other_cities": "MEDIUM",
+    "summary": "Right page kind (inventory pages) but missing price, locality granularity, volume (10 projects vs ~7,400 listings) and freshness. All 10 cards show Price on Request. City filter URLs canonicalise to /properties.",
+    "pages": {
+      "/properties": "Product Page (catalog) - HIGH",
+      "/locations/jaipur": "Hybrid guide + 4 listings - HIGH",
+      "/properties/riyasat-paradise-ii": "Product Page - MEDIUM (no price, exact location on request, RealEstateListing without offers/image/address)",
+      "/": "Landing Page - HIGH for inventory queries"
+    }
+  },
+  "dimension_scores": {
+    "page_type": 9, "content_depth": 10, "ux_signals": 9, "schema": 11,
+    "media": 10, "authority": 8, "freshness": 6
+  },
+  "serp_features": {
+    "ai_overview": "not_observable",
+    "featured_snippet": "not_observable",
+    "paa": "hidden_in_websearch",
+    "video_image_packs": "not_observable",
+    "local_pack": "not_observable",
+    "discussions": "none_seen",
+    "related_searches": "not_returned",
+    "news": "yes_for_jda_query (JDA December 2026 schemes: Bhojpur, Manpura Tilawala)",
+    "aggregator_dominance": "Housing.com 60-100% of results per query; 1acre.in RERA layout pages for Kishangarh"
+  },
+  "question_signals": {
+    "label": "Question-mining fallback (live Google PAA box hidden in WebSearch). Fallback search returned listings only; questions below are inferred, not observed PAA.",
+    "questions": [
+      "Is this plot really JDA approved and how do I check?",
+      "What is the price per Sq. Yd or gaj in [locality]?",
+      "Is a 90A conversion or patta needed?",
+      "Can an NRI buy and register remotely?",
+      "Is it RERA registered (number)?"
+    ]
+  },
+  "personas": [
+    {"name": "Local end-user buyer (Jaipur)", "relevance": 18, "clarity": 12, "trust": 17, "action": 18, "total": 65},
+    {"name": "Approval / due-diligence verifier", "relevance": 19, "clarity": 14, "trust": 15, "action": 15, "total": 63},
+    {"name": "Investor / land-banker", "relevance": 15, "clarity": 11, "trust": 15, "action": 14, "total": 55},
+    {"name": "Ajmer/Kishangarh/Dholera researcher", "relevance": 14, "clarity": 12, "trust": 14, "action": 15, "total": 55},
+    {"name": "NRI / remote buyer (owner-requested; no direct SERP evidence)", "relevance": 12, "clarity": 8, "trust": 14, "action": 12, "total": 46},
+    {"name": "Price comparer", "relevance": 10, "clarity": 5, "trust": 12, "action": 12, "total": 39}
+  ],
+  "weakest_persona": "Price comparer",
+  "top_actions": [
+    "Owner-approved price bands per plot size on /properties and detail pages; add offers/price/image/address to RealEstateListing",
+    "NRI remote-purchase page/guide (POA, video registry, FEMA/RBI basics with legal review)",
+    "JDA approved plots in Jaipur hub with project-specific approval/RERA numbers and document links; fix blanket JDA/CIDCO/ADA and 90A/90B claims on /properties (covers Dholera and a Nagar Palika project)",
+    "Expand /locations/kishangarh (677 words, no FAQ) and Dholera (different regulator, GujRERA); no thin locality pages",
+    "Fix raw ISO timestamp on location pages; show Sq. Yds / Sq. Ft on cards",
+    "Claim/optimise aggregator listings (1acre.in, Housing.com) and check Google Business Profile"
+  ],
+  "limitations": [
+    "WebSearch is not live Google; SERP features, rankings and volumes unmeasured; GSC unconnected",
+    "Pages fetched raw (--mode never, no Chromium); no mobile/render testing",
+    "4 pages deep-parsed; rest from crawl-summary.json",
+    "Approval/RERA/JDA claims not verified against registries"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ratiwaldreamestates.com/properties",
+  "above_fold": {
+    "h1_visible": true,
+    "cta_visible": true,
+    "hero_image": "/images/brand/ratiwal-logo-white.svg"
+  },
+  "mobile": {
+    "viewport_meta": true,
+    "horizontal_scroll": false,
+    "touch_targets_ok": true
+  },
+  "layout": {
+    "overlapping_elements": [],
+    "text_overflow": []
+  },
+  "fonts": {
+    "base_size": 16,
+    "readable": true
+  },
+  "sandbox": true,
+  "error": null
+}

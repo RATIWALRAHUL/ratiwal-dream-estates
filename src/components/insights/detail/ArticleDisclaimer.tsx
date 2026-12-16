@@ -3,9 +3,10 @@ import { InsightCategory } from "@/types/insight";
 
 interface ArticleDisclaimerProps {
   category: InsightCategory;
+  customText?: string;
 }
 
-export function ArticleDisclaimer({ category }: ArticleDisclaimerProps) {
+export function ArticleDisclaimer({ category, customText }: ArticleDisclaimerProps) {
   const isLegalOrRera =
     category === "Legal & Documentation" || category === "RERA Education";
 
@@ -14,13 +15,13 @@ export function ArticleDisclaimer({ category }: ArticleDisclaimerProps) {
     : "Market and infrastructure information is provided for general educational purposes. Property values, zoning classifications, statutory development timelines, and investment outcomes are subject to regulatory changes. Independent on-ground verification and professional advice are recommended.";
 
   return (
-    <div className="my-10 p-5 rounded-2xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.1)] flex items-start gap-3.5">
-      <Scale className="w-5 h-5 text-[#0784C8] flex-shrink-0 mt-0.5" />
-      <div className="text-xs text-[#536574] leading-relaxed">
-        <strong className="text-[#031C2B] block mb-1">
+    <div className="my-10 p-5 rounded-[var(--radius-md)] bg-[var(--alabaster)] border border-[var(--line)] flex items-start gap-3.5">
+      <Scale className="w-5 h-5 text-[var(--ratiwal-blue)] flex-shrink-0 mt-0.5" />
+      <div className="text-xs text-[var(--text-secondary)] leading-relaxed">
+        <strong className="text-[var(--foreground)] block mb-1">
           {isLegalOrRera ? "Statutory Legal Notice:" : "Market Advisory Notice:"}
         </strong>
-        <p>{disclaimerText}</p>
+        <p>{customText || disclaimerText}</p>
       </div>
     </div>
   );

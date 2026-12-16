@@ -1,0 +1,907 @@
+{
+  "meta": {
+    "domain": "ratiwaldreamestates.com",
+    "url": "https://www.ratiwaldreamestates.com/",
+    "audit_date": "2026-12-09",
+    "pages_crawled": 46,
+    "html_pages": 46,
+    "sitemap_urls": 41,
+    "data_sources": [
+      "crawl_site",
+      "sitemap_discovery",
+      "page_checks",
+      "transport_check",
+      "local Lighthouse 13.5",
+      "WebSearch",
+      "Common Crawl web graph",
+      "Playwright screenshots"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "PSI (quota)",
+      "Moz",
+      "Bing Webmaster",
+      "DataForSEO",
+      "Google Business Profile"
+    ]
+  },
+  "summary": {
+    "health_score": 71,
+    "business_type": "Real estate: plotted land advisory (Jaipur-led, appointment-only)",
+    "top_findings": [
+      "Unverified authority claims: RERA number/year conflict (RAJ/A/2019/983 vs RAJ/A/2026/...), Kumawat/Ratiwal name split, absolute '100% verified' claims, testimonials without consent record",
+      "No verifiable local presence: no street address, generic Jaipur map embed, Google Business Profile unconfirmed",
+      "Lab LCP 4.4-5.3s on three pages; hydration cost and .reveal gating on above-the-fold text",
+      "Raw ISO timestamp shown on /locations/jaipur; hours conflict between schema and /contact",
+      "Head terms are portal-dominated; winnable angle is verification-led guides and project/brand queries"
+    ],
+    "quick_wins": [
+      "Owner checks RERA portal and confirms registered name/number",
+      "Format or remove the raw timestamp on /locations/jaipur",
+      "Align opening hours across schema, /contact and llms.txt",
+      "Remove .reveal gating from above-the-fold text",
+      "Stop internal links to ?city= and ?budget= parameter URLs"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 88,
+      "weight": 23,
+      "what_works": [
+        "Single-hop 308 http->https and apex->www",
+        "41-URL sitemap valid, all 200, 0 orphans, 0 broken internal links",
+        "SSR HTML with JSON-LD in initial response",
+        "HSTS preload-eligible, nosniff, XFO, Referrer-Policy"
+      ],
+      "findings": [
+        {
+          "title": "Parameter URLs duplicate clean pages",
+          "severity": "Medium",
+          "description": "/properties?city=Ajmer|Dholera|Jaipur|Kishangarh and /contact?budget=..&location=.. return 200 with identical title/description/H1; canonicals point to the clean URL; each has 1 internal inlink; invalid city value also returns 200.",
+          "recommendation": "Stop linking parameter URLs internally, or give each city filter a unique route with unique metadata.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Crawl shows 0 internal links to ?city= URLs; Search Console shows them as 'Duplicate, Google chose different canonical' or absent."
+        },
+        {
+          "title": "No Content-Security-Policy header",
+          "severity": "Low",
+          "description": "All other security headers present.",
+          "recommendation": "Add CSP in report-only mode via next.config headers first.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -I shows content-security-policy-report-only; no violations on key pages."
+        },
+        {
+          "title": "Generic 404 title and mixed-case slug returns 200",
+          "severity": "Low",
+          "description": "404 returns a true 404 + noindex but title is the brand tagline; /properties/Neelkanth-Nagar returns 200 with canonical to lowercase.",
+          "recommendation": "Give the 404 a 'Page not found' title; 308 mixed-case slugs to lowercase.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -I on both URLs."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality and On-Page",
+      "score": 66,
+      "weight": 45,
+      "what_works": [
+        "Unique titles/descriptions on sampled pages",
+        "No missing alt text",
+        "Strong legal disclaimers; layout 'as supplied by developer' disclosed",
+        "Section 90-A guide is a model: rule numbers, gazette dates, verified vs press-reported split"
+      ],
+      "findings": [
+        {
+          "title": "Absolute, unproven claims on homepage and /about",
+          "severity": "High",
+          "description": "'100% Verified', 'guarantee zero encumbrances', 'reject over 65% of properties', '250+ families', '50,000+ sq yds transacted', '8+ years' have no shown evidence; /why-choose-us hedges the same process, contradicting them.",
+          "recommendation": "Owner to substantiate each claim with records, or soften wording. Do not publish until confirmed.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Each claim maps to a record the owner can produce; wording consistent across home, /about and /why-choose-us."
+        },
+        {
+          "title": "Identity and RERA number conflict",
+          "severity": "High",
+          "description": "Founder shown as 'Suresh Ratiwal' on the site but 'Suresh Kumawat' in schema, email and RERA name; site shows RAJ/A/2019/983 while project docs record the format RAJ/A/2026/...; '8+ years' does not fit a 2019 registration.",
+          "recommendation": "Owner to check the Rajasthan RERA portal and confirm the registered name, number and year; then make every page, schema block and llms.txt agree.",
+          "effort": "Low",
+          "surface": "Owner + Codebase/CMS",
+          "verify_check": "Registered name and number on the RERA portal match site text and schema."
+        },
+        {
+          "title": "Testimonials cannot be verified",
+          "severity": "High",
+          "description": "Initials-only, no dates or projects, yet labelled 'genuine recorded purchases' with a 'Verified' badge; Panvel NRI case claims '100% statutory clearance' with no Panvel inventory.",
+          "recommendation": "Confirm consent and authenticity per case study; remove 'Verified' badge and absolute claims where no record exists.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Consent record exists per story; no claim exceeds the evidence."
+        },
+        {
+          "title": "Project RERA numbers and 'JDA approved' stated as fact without source",
+          "severity": "High",
+          "description": "e.g. RAJ/P/2026/5205; no portal link, certificate or verified-on date. Portals show conflicting RERA data for the same projects.",
+          "recommendation": "Publish a project RERA number only after the owner checks it on the RERA portal; add a 'verified on' date and source link.",
+          "effort": "Medium",
+          "surface": "Owner + Codebase/CMS",
+          "verify_check": "Each number resolves on the RERA portal to the same project name."
+        },
+        {
+          "title": "Location pages with no inventory or thin content",
+          "severity": "Medium",
+          "description": "Kishangarh 663-677 words, ~33-50% unique, no FAQ, blank fact-sheet fields; Bhiwadi, Navi Mumbai, Panvel have 0 listings and no office but say 'every parcel carries complete documentation'.",
+          "recommendation": "Do not add new city pages. Enrich Kishangarh with sourced, dated facts; owner decides whether no-inventory pages stay indexed, are consolidated, or get noindex; remove 'every parcel' claim.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Pages meet unique-content gate or are consolidated; no claim without inventory."
+        },
+        {
+          "title": "Contradictions inside the site",
+          "severity": "Medium",
+          "description": "'6-stage' vs '7-stage' process; plot sizes differ between cards and detail pages; raw ISO timestamp visible on /locations/jaipur; hero says '4 Verified Listings' vs '1 Available Parcel'.",
+          "recommendation": "Reconcile each against the database; format or remove the timestamp.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-crawl; no raw timestamps; counts match the database."
+        },
+        {
+          "title": "Legal guides lack named author, reviewer and review date",
+          "severity": "Medium",
+          "description": "Four of eight guides are 650-850 words on legal topics; authorship is 'Editorial Team'.",
+          "recommendation": "Add a named author/reviewer and last-reviewed date; legal review before publishing statutory detail.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Each guide shows a reviewer and date."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 74,
+      "weight": 11,
+      "what_works": [
+        "Valid JSON-LD @graph on every page, absolute URLs, ISO dates",
+        "No fabricated ratings, reviews or HowTo",
+        "Phone +91-9929533436 consistent everywhere"
+      ],
+      "findings": [
+        {
+          "title": "Opening hours in schema contradict /contact",
+          "severity": "High",
+          "description": "Schema says Mon-Sun 10:00-19:00; /contact says Mon-Sat 10:00-19:00.",
+          "recommendation": "Owner confirms real hours; align schema, page and llms.txt.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "All three sources show the same days."
+        },
+        {
+          "title": "sameAs lists profiles the site does not link to",
+          "severity": "High",
+          "description": "Facebook, Instagram and YouTube URLs in schema; none linked from the homepage; ownership unverified.",
+          "recommendation": "Confirm the profiles belong to the business, link them visibly, or remove from sameAs.",
+          "effort": "Low",
+          "surface": "Owner + Codebase/CMS",
+          "verify_check": "Profiles open and show the business name and contact details."
+        },
+        {
+          "title": "Organization schema gaps",
+          "severity": "Medium",
+          "description": "Founder email has a capital S; areaServed omits Ajmer, Kishangarh, Bhiwadi, Dholera; no streetAddress/postalCode/geo; priceRange has no basis; RealEstateListing lacks image/address/provider.",
+          "recommendation": "Apply fixes/01 and fixes/02 drafts after the owner confirms address and credentials.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Rich Results Test / schema validator shows no errors; values match site text."
+        },
+        {
+          "title": "FAQPage on 18 pages",
+          "severity": "Info",
+          "description": "Google retired FAQ rich results for all sites on 2026-05-07.",
+          "recommendation": "No removal needed; do not add more for SERP benefit.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "n/a"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV, lab only)",
+      "score": 55,
+      "weight": 11,
+      "what_works": [
+        "CLS 0 on all tested pages",
+        "TTFB under 0.8s",
+        "Brotli on, immutable static assets, avif/webp enabled",
+        "Home hero image preloaded"
+      ],
+      "findings": [
+        {
+          "title": "LCP fails in lab on all three pages",
+          "severity": "High",
+          "description": "Lighthouse 13.5 mobile simulated: / LCP 4.9s (perf 54), /properties 5.3s (58), detail page 4.4s (52). Render delay 1.2-2.2s: hydration cost, ~320 KB JS across 31-36 requests. No field data (no API key).",
+          "recommendation": "Dynamic-import below-the-fold client components; trim RSC payload; re-measure with CrUX/PSI once an API key is set.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Lighthouse LCP under 2.5s lab and CrUX p75 passes."
+        },
+        {
+          "title": "Above-the-fold text gated by .reveal opacity:0",
+          "severity": "High",
+          "description": "On /properties the LCP element is the H1 inside .reveal, hidden until JS runs.",
+          "recommendation": "Remove .reveal from above-the-fold text.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "H1 visible without JS; LCP element paints earlier."
+        },
+        {
+          "title": "Detail-page gate image not prioritised; fonts heavy",
+          "severity": "Medium",
+          "description": "No priority/fetchpriority/preload on the main gate image; six Google fonts, four preloaded (~270 KB for two files); two render-blocking CSS files.",
+          "recommendation": "Add priority to LCP images; cut to 2-3 font families; drop non-critical preloads.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "LCP load delay drops; font bytes lower."
+        },
+        {
+          "title": "INP risk",
+          "severity": "Medium",
+          "description": "9-12 long tasks per page; one 2.9s task on the detail page (~1,690 DOM nodes). TBT may be inflated by the test machine.",
+          "recommendation": "Reduce hydration and DOM size; confirm with field INP.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Field INP p75 under 200ms."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 67,
+      "weight": 10,
+      "what_works": [
+        "Search bots allowed, training bots blocked (a deliberate choice)",
+        "llms.txt and llms-full.txt, Markdown via Accept header, api-catalog, mcp.json",
+        "Agent-UX heuristic 96/100",
+        "Server-rendered content"
+      ],
+      "findings": [
+        {
+          "title": "Brand not found in 6 test searches",
+          "severity": "Medium",
+          "description": "WebSearch proxy on 2026-12-09: 0/6 queries showed the brand or cited the domain; brand search returned namesakes. Directional only; GSC not connected.",
+          "recommendation": "Connect Search Console; recheck the same 6 queries on 2027-01-08.",
+          "effort": "Low",
+          "surface": "Off-Site Accounts",
+          "verify_check": "Same queries rechecked and compared."
+        },
+        {
+          "title": "Thin off-site entity signals",
+          "severity": "Medium",
+          "description": "No LinkedIn, Google Business Profile, directory listings or Wikidata; sameAs unverified.",
+          "recommendation": "Create only real, verifiable profiles; link them from the site.",
+          "effort": "Medium",
+          "surface": "Off-Site Accounts",
+          "verify_check": "Profiles exist and carry the same name, address, phone."
+        },
+        {
+          "title": "Content-Signal documented but not live",
+          "severity": "Low",
+          "description": "docs/AGENT_READINESS_IMPLEMENTATION.md says robots.txt has it; live file does not (Next MetadataRoute.Robots cannot emit it).",
+          "recommendation": "Serve robots.txt from a route handler, or correct the doc.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Live robots.txt shows the line, or the doc is corrected."
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Search volume, difficulty and position are unmeasured without a paid keyword tool or GSC; numeric fields are null.",
+    "items": [
+      {
+        "keyword": "plots in jaipur",
+        "cluster": "Jaipur plots (commercial)",
+        "intent": "commercial",
+        "est_difficulty": "very high",
+        "opportunity": "low (broad head term)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "aggregator listings dominate (Housing.com, RealEstateIndia, Square Yards, 1acre)",
+        "recommended_action": "Strengthen /locations/jaipur as the single Jaipur hub; do not chase head term via new pages",
+        "target_url": "/locations/jaipur"
+      },
+      {
+        "keyword": "jda approved plots in jaipur",
+        "cluster": "Jaipur plots (commercial)",
+        "intent": "commercial",
+        "est_difficulty": "very high",
+        "opportunity": "medium (trust-led angle)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing.com listing pages only in top results; claims often inconsistent",
+        "recommended_action": "Add owner-verified approval/registration block per project; link to JDA patta guide",
+        "target_url": "/properties + /insights/types-of-jda-patta-jaipur-verification"
+      },
+      {
+        "keyword": "riyasat paradise ii vatika",
+        "cluster": "Project / brand",
+        "intent": "navigational-commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high (own project)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Square Yards, 1acre, RealEstateIndia, Housing listings; conflicting location (Vatika vs Sanganer) and RERA numbers across portals",
+        "recommended_action": "Make project page the authoritative source: verified RERA no., location, layout map, plot sizes",
+        "target_url": "/properties/riyasat-paradise-ii"
+      },
+      {
+        "keyword": "neelkanth nagar chaksu plots",
+        "cluster": "Project / brand",
+        "intent": "navigational-commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high (own project)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "RealEstateIndia project/listing pages, Square Yards, Housing; figures conflict (133 bigha vs 182 acre; plot counts)",
+        "recommended_action": "Publish only owner-confirmed area/plot count/RERA; add price-status clarity",
+        "target_url": "/properties/neelkanth-nagar"
+      },
+      {
+        "keyword": "plots in kishangarh",
+        "cluster": "Ajmer/Kishangarh plots",
+        "intent": "commercial",
+        "est_difficulty": "medium-high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "1acre RERA layout pages, Housing, RealEstateIndia; Aero Crystal appears on 1acre",
+        "recommended_action": "Expand /locations/kishangarh (677 words, no FAQPage) with verified corridor, approval and project comparison content",
+        "target_url": "/locations/kishangarh"
+      },
+      {
+        "keyword": "aero crystal kishangarh",
+        "cluster": "Project / brand",
+        "intent": "navigational-commercial",
+        "est_difficulty": "low-medium",
+        "opportunity": "high (own project)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "1acre RERA layout page present",
+        "recommended_action": "Ensure RERA number and layout details on page match the portal",
+        "target_url": "/properties/aero-crystal"
+      },
+      {
+        "keyword": "plots in ajmer",
+        "cluster": "Ajmer/Kishangarh plots",
+        "intent": "commercial",
+        "est_difficulty": "medium-high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing resale listings, 1acre layouts, RealEstateIndia",
+        "recommended_action": "Clarify authority (ADA vs RERA-only) in a short buyer-verification section on /locations/ajmer",
+        "target_url": "/locations/ajmer"
+      },
+      {
+        "keyword": "ajmer pushkar bypass plots",
+        "cluster": "Ajmer/Kishangarh plots",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing listings, 1acre; few plots truly on the bypass and ADA-approved",
+        "recommended_action": "Tie existing Pushkar bypass case study to /locations/ajmer; no new page",
+        "target_url": "/locations/ajmer + /testimonials/scenic-retreat-villa-plot-ajmer-pushkar"
+      },
+      {
+        "keyword": "dholera plots for sale",
+        "cluster": "Dholera",
+        "intent": "commercial",
+        "est_difficulty": "high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing.com listings dominate; per-sq-yd asking prices only, dev charges often extra",
+        "recommended_action": "Show development-charge/price-status transparency on Happy Greenova City and /locations/dholera",
+        "target_url": "/locations/dholera + /properties/happy-greenova-city"
+      },
+      {
+        "keyword": "is dholera investment safe",
+        "cluster": "Dholera",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "high (site has no Dholera guide)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Tata Capital blog, ThePrint, developer-sourced pieces; mostly promotional",
+        "recommended_action": "New balanced guide: DSIRDA approval, TP scheme, title, NA conversion, phased-delivery risk. No return promises",
+        "target_url": "/insights/ (new)"
+      },
+      {
+        "keyword": "types of patta in jaipur",
+        "cluster": "Legal and documents",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "high (page exists, 2 inlinks)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "SupremeToday, NoBroker lease-deed guide, iPleaders, Indian Kanoon; no clean taxonomy found",
+        "recommended_action": "Raise internal links to the JDA patta guide (currently 2 inlinks); add society vs JDA patta table",
+        "target_url": "/insights/types-of-jda-patta-jaipur-verification"
+      },
+      {
+        "keyword": "90a conversion rajasthan",
+        "cluster": "Legal and documents",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium-high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "services.india.gov.in, 1acre guide, Scribd, Indian Kanoon",
+        "recommended_action": "Keep as canonical 90A page; cite official sources; clarify split with understanding-property-documentation",
+        "target_url": "/insights/section-90a-land-conversion-rajasthan"
+      },
+      {
+        "keyword": "how to check rera registration rajasthan plot",
+        "cluster": "Legal and documents",
+        "intent": "informational",
+        "est_difficulty": "medium-high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing News, NoBroker, BankBazaar, Godrej Capital, Bajaj Finserv blogs",
+        "recommended_action": "Add step-by-step portal search + plot thresholds (verify against current RERA rules) to RERA guide",
+        "target_url": "/insights/rera-fundamentals-for-plot-buyers"
+      },
+      {
+        "keyword": "plot buying checklist jaipur",
+        "cluster": "Legal and documents",
+        "intent": "informational",
+        "est_difficulty": "medium-high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "iPleaders, Housing News, NoBroker, Business Standard; a competitor developer blog (Bhumija Group) also appears",
+        "recommended_action": "Keep essential-guide as the pillar; add Jaipur-specific jamabandi/Apna Khata/mutation steps",
+        "target_url": "/insights/essential-guide-plot-buying"
+      },
+      {
+        "keyword": "jamabandi mutation verification rajasthan",
+        "cluster": "Legal and documents",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium-high (thin coverage)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "1acre Rajasthan guides, iPleaders",
+        "recommended_action": "Section inside documentation guide or one new how-to; verify steps with a Rajasthan advocate",
+        "target_url": "/insights/understanding-property-documentation"
+      },
+      {
+        "keyword": "plot registration charges stamp duty jaipur",
+        "cluster": "Pricing and costs",
+        "intent": "informational",
+        "est_difficulty": "medium-high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing News registration guide; rates change",
+        "recommended_action": "Extend pricing guide only with currently verified government rates and a dated source",
+        "target_url": "/insights/demystifying-land-pricing-additional-charges"
+      },
+      {
+        "keyword": "111 gaj plot jaipur price",
+        "cluster": "Pricing and costs",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium-high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "RealEstateIndia and Housing listings use 111 sq yd / 1000 sq ft; local buyers use gaj",
+        "recommended_action": "Add sq yd / sq ft / gaj conversion on /properties and plot-size explainer; never invent prices (use 'price on request' status)",
+        "target_url": "/properties"
+      },
+      {
+        "keyword": "jaipur ring road commercial land investment",
+        "cluster": "Corridors and investment",
+        "intent": "commercial-informational",
+        "est_difficulty": "medium-high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "RealEstateIndia commercial land listings, WintWealth blog, broker pages",
+        "recommended_action": "Link ring-road case study to corridor-claims guide and /investment; add Ajmer Road vs Tonk Road vs Ring Road comparison section",
+        "target_url": "/investment + /insights/evaluating-corridor-infrastructure-claims"
+      },
+      {
+        "keyword": "ajmer road plots jaipur",
+        "cluster": "Corridors and investment",
+        "intent": "commercial",
+        "est_difficulty": "high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing area overview, RealEstateIndia; Silver Dunes etc. on Ajmer Road",
+        "recommended_action": "Cover as a corridor section within /locations/jaipur; no separate page",
+        "target_url": "/locations/jaipur"
+      },
+      {
+        "keyword": "chaksu tonk road plots",
+        "cluster": "Corridors and investment",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium-high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "Housing, RealEstateIndia, Square Yards, Nestoria",
+        "recommended_action": "Corridor section in /locations/jaipur linking to Neelkanth Nagar",
+        "target_url": "/locations/jaipur"
+      },
+      {
+        "keyword": "plot site visit checklist",
+        "cluster": "Buyer process",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "unknown (no GSC)",
+        "serp_features": "not observed in this pass",
+        "recommended_action": "Keep inspection protocol; link to /contact booking flow",
+        "target_url": "/insights/site-visit-inspection-framework"
+      },
+      {
+        "keyword": "ratiwal dream estates",
+        "cluster": "Brand",
+        "intent": "navigational",
+        "est_difficulty": "low",
+        "opportunity": "high (entity not found)",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "WebSearch returned no result for the brand name; not equal to Google",
+        "serp_features": "none observed; unrelated Dream-named builders returned",
+        "recommended_action": "Verify Google Business Profile, Rajasthan RERA agent/promoter listing, consistent NAP; check in GSC",
+        "target_url": "/"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "question-mining fallback: WebSearch result themes + question phrasing from keyword_discover.py outputs. Live Google PAA boxes were NOT observable. keyword-discovery.json inferred questions were template artifacts ('How does plots for sale work?') and were discarded.",
+    "items": [
+      {
+        "question": "How do I check whether a plot in Jaipur is RERA registered?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "partial",
+        "target_url": "/insights/rera-fundamentals-for-plot-buyers",
+        "serp_format": "numbered steps"
+      },
+      {
+        "question": "What is the difference between a JDA patta and a society patta?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "partial",
+        "target_url": "/insights/types-of-jda-patta-jaipur-verification",
+        "serp_format": "comparison table"
+      },
+      {
+        "question": "Is a 90A order the same as a patta?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "answered_on_site": "yes",
+        "target_url": "/insights/section-90a-land-conversion-rajasthan",
+        "serp_format": "short definition"
+      },
+      {
+        "question": "What documents should I verify before buying a plot in Jaipur?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "yes",
+        "target_url": "/insights/essential-guide-plot-buying",
+        "serp_format": "checklist"
+      },
+      {
+        "question": "What does jamabandi show and where do I get it?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "answered_on_site": "partial",
+        "target_url": "/insights/understanding-property-documentation",
+        "serp_format": "definition + steps"
+      },
+      {
+        "question": "Does a plot under 500 sq m need RERA registration?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "unverified",
+        "target_url": "/insights/rera-fundamentals-for-plot-buyers",
+        "serp_format": "short answer (verify threshold before publishing)"
+      },
+      {
+        "question": "Is Dholera a safe place to invest in plots?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "no",
+        "target_url": "/insights/ (new Dholera guide)",
+        "serp_format": "long-form guide"
+      },
+      {
+        "question": "What approvals should a Dholera plot have (DSIRDA, TP scheme)?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "no",
+        "target_url": "/locations/dholera FAQ or new guide",
+        "serp_format": "checklist"
+      },
+      {
+        "question": "Are additional development charges included in the plot price?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "decision",
+        "answered_on_site": "partial",
+        "target_url": "/insights/demystifying-land-pricing-additional-charges",
+        "serp_format": "short answer"
+      },
+      {
+        "question": "How many square feet is a 111 sq yd (gaj) plot?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "answered_on_site": "partial",
+        "target_url": "/properties (plot size explainer)",
+        "serp_format": "calculator / table"
+      },
+      {
+        "question": "Is ADA approval required for plots near Ajmer and Pushkar?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "partial",
+        "target_url": "/locations/ajmer",
+        "serp_format": "short answer"
+      },
+      {
+        "question": "Which Jaipur corridor suits plots: Ajmer Road, Tonk Road or Ring Road?",
+        "source_type": "inferred_question",
+        "intent": "commercial-informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "partial",
+        "target_url": "/insights/evaluating-corridor-infrastructure-claims",
+        "serp_format": "comparison"
+      },
+      {
+        "question": "Can an NRI buy a plot in Jaipur remotely?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "consideration",
+        "answered_on_site": "partial (Panvel NRI case study only)",
+        "target_url": "/testimonials/remote-nri-due-diligence-panvel-naina-node",
+        "serp_format": "guide"
+      },
+      {
+        "question": "What should I inspect during a plot site visit?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "decision",
+        "answered_on_site": "yes",
+        "target_url": "/insights/site-visit-inspection-framework",
+        "serp_format": "checklist"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Domains recurring in organic results across the 12 WebSearch queries (appeared on 5+ of 12): Housing.com, 1acre.in, RealEstateIndia. Square Yards noted as a fourth. Target metrics from crawl-summary.json; competitor observations are from search snippets only, not crawled.",
+    "competitors": [
+      "1acre.in",
+      "Housing.com",
+      "RealEstateIndia / Square Yards"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Landing pages / inventory",
+        "target": "10 project pages + 7 location pages; project pages 1,756-4,332 words",
+        "competitors": "Thousands of listing and per-layout pages; 1acre has a RERA-approved layout page per project (e.g. Aero Crystal)"
+      },
+      {
+        "dimension": "Depth / guides",
+        "target": "8 insight guides (651-2,343 words); 90A is the deepest",
+        "competitors": "1acre has Rajasthan service guides (90A, NA conversion); Housing/NoBroker/BankBazaar publish generic RERA and checklist blogs"
+      },
+      {
+        "dimension": "Proof",
+        "target": "4 case studies (361-430 words, thin); no RERA numbers surfaced in this pass",
+        "competitors": "Portal pages show RERA IDs, possession dates, plot counts (conflicting across portals)"
+      },
+      {
+        "dimension": "Schema",
+        "target": "Organization, RealEstateAgent, ItemList, BreadcrumbList, FAQPage (not on Kishangarh), BlogPosting",
+        "competitors": "Not assessed"
+      },
+      {
+        "dimension": "Tools / assets",
+        "target": "None (no calculator, no layout-map downloads detected)",
+        "competitors": "Price-per-sq-ft trend and filter tools on Housing/Square Yards"
+      },
+      {
+        "dimension": "Pricing clarity",
+        "target": "'Price on request' on cards",
+        "competitors": "Asking price and price per sq ft shown, sometimes inconsistent or obviously erroneous"
+      }
+    ],
+    "takeaway": "Do not compete with portals on listing volume. Own the verification angle: authoritative, owner-verified approval data per project, plus Rajasthan-specific legal guides."
+  },
+  "limitations": [
+    "No Search Console, GA4, CrUX or paid keyword data; keyword volumes and rankings are unmeasured",
+    "Backlink health score not produced: domain absent from Common Crawl, no Moz/Bing/DataForSEO data",
+    "Lighthouse Agentic Browsing fraction unavailable (PSI daily quota, no API key)",
+    "Performance is lab-only on a Windows dev machine; TBT may be inflated",
+    "Content audit sampled 12 pages; 8 properties, 6 guides, 3 case studies and policy pages not fully read",
+    "No RERA number, JDA approval, gazette date, testimonial identity or social profile was verified externally"
+  ],
+  "assistant_visibility": {
+    "label": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "live_assistant_snapshot": false,
+    "disclaimer": "LLM and AI-search answers are non-deterministic and vary by model, session and location; directional evidence only.",
+    "queries": [
+      {
+        "query": "Ratiwal Dream Estates",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "haryanarera.gov.in",
+          "dream-estate-group.odoo.com",
+          "housiey.com",
+          "housing.com",
+          "realestateindia.com"
+        ],
+        "factual_errors": "Namesake confusion only (Dhariwal Developers, Dream Realtors suggested as nearest)"
+      },
+      {
+        "query": "Ratiwal Dream Estates Jaipur RERA registration Suresh Kumawat",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "pinkcitypost.com",
+          "bankbazaar.com",
+          "ashianahousing.com",
+          "indiafilings.com",
+          "godrejcapital.com",
+          "1acre.in"
+        ],
+        "factual_errors": "None observed; RERA number unconfirmable"
+      },
+      {
+        "query": "JDA approved plots in Jaipur",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "housing.com",
+          "indiamart.com",
+          "cake.me",
+          "squareyards.com"
+        ],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "property advisor plots for sale Jaipur Ajmer Kishangarh",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "indiamart.com",
+          "realestateindia.com",
+          "housing.com",
+          "squareyards.com",
+          "1acre.in"
+        ],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "types of JDA patta Jaipur how to verify",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "ipleaders.in",
+          "supremetoday.ai",
+          "nobroker.in",
+          "housing.com",
+          "bajajfinserv.in",
+          "pinkcitypost.com",
+          "landeed.com"
+        ],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "Rajasthan Section 90-A land conversion rules 2026 plot buyer",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "gktoday.in",
+          "1acre.in",
+          "latestlaws.com",
+          "livelaw.in",
+          "indiankanoon.org",
+          "egovtschemes.com",
+          "nobroker.in"
+        ],
+        "factual_errors": "None observed"
+      }
+    ],
+    "summary": "0/6 appeared, 0/6 domain cited"
+  },
+  "fix_kit": {
+    "files": [
+      {
+        "filename": "fixes/01-organization-schema.jsonld"
+      },
+      {
+        "filename": "fixes/02-property-riyasat-paradise-ii-schema.jsonld"
+      },
+      {
+        "filename": "fixes/04-titles-and-descriptions.csv"
+      }
+    ],
+    "note": "Drafts only; not applied to source. Unverified items (RERA numbers, sameAs, address, credentials) are excluded and listed under TO CONFIRM."
+  }
+}
