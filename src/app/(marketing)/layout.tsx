@@ -1,7 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsAppButton from "@/components/layout/FloatingWhatsAppButton";
-import { ChatWidgetLazy } from "@/components/chat/ChatWidgetLazy";
 import { LeadModalLazy } from "@/components/lead/LeadModalLazy";
 import { CookieConsentBar } from "@/components/consent/CookieConsentBar";
 import type { LeadModalProject } from "@/components/lead/LeadModal";
@@ -47,7 +46,6 @@ export default async function MarketingLayout({
       </main>
       <Footer initialLocations={initialLocations} />
       <FloatingWhatsAppButton />
-      <ChatWidgetLazy />
       <LeadModalLazy project={leadProject} />
       <CookieConsentBar />
     </div>

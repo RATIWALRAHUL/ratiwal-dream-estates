@@ -1952,19 +1952,15 @@ select:focus-visible {
 
 
 .motion-whatsapp { view-transition-name: marketing-whatsapp; }
-.motion-bot { view-transition-name: marketing-bot; }
 ::view-transition-group(root),
 ::view-transition-group(marketing-header),
-::view-transition-group(marketing-whatsapp),
-::view-transition-group(marketing-bot) { animation: none; }
+::view-transition-group(marketing-whatsapp) { animation: none; }
 ::view-transition-old(root),
 ::view-transition-old(marketing-header),
-::view-transition-old(marketing-whatsapp),
-::view-transition-old(marketing-bot) { display: none; }
+::view-transition-old(marketing-whatsapp) { display: none; }
 ::view-transition-new(root),
 ::view-transition-new(marketing-header),
-::view-transition-new(marketing-whatsapp),
-::view-transition-new(marketing-bot) { animation: none; }
+::view-transition-new(marketing-whatsapp) { animation: none; }
 ::view-transition-old(.marketing-exit) {
   animation: marketing-exit 180ms var(--ease-out) both;
 }
