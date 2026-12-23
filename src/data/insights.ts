@@ -506,7 +506,7 @@ export const insights: InsightArticle[] = [
     slug: "section-90a-land-conversion-rajasthan",
     title: "Rajasthan Section 90-A Land Conversion Rules 2026: A Plot Buyer's Guide",
     metaTitle: "Rajasthan 90-A Land Conversion Rules 2026",
-    metaDescription: "What changed in Rajasthan's 90A rules on 12 November 2026: who can apply, Form-A, the 30-day timeline, premium, and how to check a 90A order before you buy.",
+    metaDescription: "Rajasthan's 90A land conversion rules from 12 November 2026: who can apply, Form-A, timeline, charges, 90-A vs 90-B, and how to check an order.",
     excerpt: "What Section 90-A land conversion means for plot buyers in Rajasthan, what the 2026 urban rules say, and which rural points are still only press reports.",
     category: "Legal & Documentation",
     tags: ["Section 90-A", "Land Conversion", "Rajasthan Land Revenue Act", "Urban Areas Rules 2026", "Plot Registry", "Due Diligence"],
@@ -517,8 +517,8 @@ export const insights: InsightArticle[] = [
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-01",
-    updatedAt: "2026-12-08",
-    lastReviewedAt: "2026-12-08",
+    updatedAt: "2026-12-23",
+    lastReviewedAt: "2026-12-23",
     reviewStatus: "approved",
     seo: { title: "90A Land Conversion Rules in Rajasthan 2026: Buyer's Guide" },
     featured: false,
@@ -532,7 +532,8 @@ export const insights: InsightArticle[] = [
       "In urban areas the Form-B permission order is issued automatically if the land is not restricted, but the officer can still reject the application and cancel the order after scrutiny.",
       "A conversion order is not layout approval and it is not a patta. Each is a separate step with a separate document.",
       "Rural land has its own 2026 rules. The rural points in this guide are press reports, not checked against the gazette.",
-      "The premium is set by the State. This guide does not quote rates; check the current notified rate with the department.",
+      "Section 90-B was deleted in 2012. An old 90-B order can still be part of a plot's history, but it is not a patta.",
+      "The premium is set by the State. This guide does not quote current rates; check the notified rate with the department.",
     ],
     sections: [
       {
@@ -605,29 +606,57 @@ export const insights: InsightArticle[] = [
         heading: "What are the conversion charges?",
         paragraphs: [
           "The premium is set by the State Government from time to time and is paid online with the application (Rule 7). Rule 8 sets the fine under Section 90-A(5) at four times the premium. We do not quote rates here. Check the current notified rate with the department before you rely on any figure.",
-          "After the order you may also pay urban assessment or ground rent, and development charges and layout approval fees fixed by the State or the local authority. Current rates are published by the [Urban Development & Housing Department](https://urban.rajasthan.gov.in). Rural charges are not published here until the rural rules are checked against the gazette.",
+          "After the order you may also pay urban assessment or ground rent, and development charges and layout approval fees fixed by the State or the local authority. Current rates are published by the [Urban Development & Housing Department](https://urban.rajasthan.gov.in). Current rural charges are not published here until the rural rules are checked against the gazette.",
+          "The table shows the rates in the older 2007 rural rules, as the Revenue Department's copy stood in December 2023. Press reports say new rural rules replaced them from 2 November 2026, so use the table to understand an older order, not to budget for a new one. For each purpose, the highest of the three amounts applied.",
         ],
+        table: {
+          headers: ["Purpose (2007 rural rules)", "Fixed rate", "Or share of the agricultural DLC rate", "Or share of the purchase rate in the registered sale deed"],
+          rows: [
+            ["Residential unit", "Rs 5 per sq. m", "5%", "5%"],
+            ["Residential colony or project", "Rs 7.50 per sq. m", "7.5%", "7.5%"],
+            ["Commercial", "Rs 10 per sq. m", "10%", "10%"],
+          ],
+          caption: "Older rural conversion rates, Rule 7 of the 2007 rules. Not current rates.",
+        },
       },
       {
         id: "which-portal-to-apply-on",
         heading: "Which portal do I apply on?",
         paragraphs: [
           "Rule 18 says the State will run one unified online portal with application, automated premium assessment, online payment and real-time tracking. The gazette does not name the portal. The [Revenue Department rules page](https://landrevenue.rajasthan.gov.in/content/landrevenuenew/en/rajasthan-revenue-department/documents/rule.html) links a Conversion Portal Dashboard. Confirm the official address with the department and avoid unofficial links.",
+          "For land in the JDA's area, 90-A is on the list of services on the JDA's [Online Citizen Services](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/citizen-service/ApplyOnlineCitizenServices.html) page, seen on 23 December 2026.",
         ],
       },
       {
         id: "sdo-converted-plot-vs-jda-approved",
         heading: "What does 'SDO converted plot' mean? Is it the same as JDA approved?",
         paragraphs: [
-          "The term 'SDO converted plot' is not defined in the rules we checked, so do not rely on it. Ask the seller for the conversion order itself. It is also not the same as JDA approval: the local authority approves the layout plan and issues the lease deed or patta as separate steps (Rules 6 and 10).",
+          "An 'SDO converted plot' usually means a plot on rural farmland that the Sub-Divisional Officer (SDO) allowed to be used for housing or another non-farm purpose. It is not the same as JDA approved. The order changes the permitted use of the land. It does not show that a development authority approved the layout or issued a patta.",
+          "The term itself is not defined in the rules. Under the older [2007 rural rules](https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/Rules/Rajasthan%20Land%20Revenue%20%28Conversion%20of%20agricultural%20land%20for%20non-agricultural%20purposes%20in%20rural%20areas%29%20Rules,%202007.%20updated%20till%20dec%202023.pdf), the Tehsildar could convert land for a single residential unit up to 4,000 sq. m, and the SDO for a residential colony up to 10,000 sq. m. Larger colonies went to the Collector or the State Government (Rule 9).",
+        ],
+        checklist: [
+          "Ask for the conversion order and check who signed it, the date, the khasra number, the area and the permitted use.",
+          "Ask for the layout plan and the name of the authority that approved it.",
+          "Ask which document gives you title to your own plot: a registered sale deed, a lease deed or a patta.",
         ],
       },
       {
         id: "difference-between-90a-and-90b",
         heading: "What is the difference between 90-A and 90-B?",
         paragraphs: [
-          "The 2026 urban rules are made under Section 90-A of the Rajasthan Land Revenue Act, 1956. We have not verified how Section 90-B works or which land it covers, so we do not describe it here. Ask the department or an advocate which section applies to your land before you act.",
+          "Section 90-A is in force and is used to get permission for non-farm use of farmland. Section 90-B is no longer in the Act: the Rajasthan Laws (Amendment) Act, 2012 deleted it. It dealt with urban farmland that had already been used or sold for non-farm use, where the State could end the holder's rights and take the land back.",
+          "The 2012 Act moved such older cases into Section 90-A(8), for land used or sold this way before 17 June 1999. The State can then place the land with the local authority, which can allot or regularise it for the people in possession.",
         ],
+        table: {
+          headers: ["Point", "Section 90-A", "Section 90-B"],
+          rows: [
+            ["Status", "In force", "Deleted by the 2012 amendment"],
+            ["Used for", "Permission to use farmland for a non-farm purpose; older cases under sub-section (8)", "Urban farmland already used or sold for non-farm use"],
+            ["What it is not", "Not a layout approval and not a patta", "Not a layout approval and not a patta"],
+            ["What to ask the seller", "The order, the approved layout, and the lease deed or patta", "The old order, and the lease deed or patta issued after it"],
+          ],
+          caption: "Section 90-A and Section 90-B of the Rajasthan Land Revenue Act, 1956",
+        },
       },
       {
         id: "what-happened-to-the-2007-rules",
@@ -657,7 +686,8 @@ export const insights: InsightArticle[] = [
         heading: "Old applications and regularisation of old colonies",
         paragraphs: [
           "Urban applications pending when the 2026 rules began are decided under the repealed 2012 rules (Rule 39). Regularisation of land whose khatedari rights were terminated under Section 90-A(8) is a separate process in Chapter III, with its own seven-day notice, public notice and Tehsildar concurrence (Rule 12). It is not part of the permission process described above.",
-          "For the 17 June 1999 cutoff for housing society pattas, see the [JDA patta guide](/insights/types-of-jda-patta-jaipur-verification). For project registration, see the [RERA guide for plot buyers](/insights/rera-fundamentals-for-plot-buyers).",
+          "Two dates matter here. The chapter does not apply where a housing society gave the allotment or patta after 16 June 1999 (Rule 13). Separately, Rule 14(4) covers colonies developed before 31 December 2021: the local authority can approve the layout if at least 10% is built and no more than 70% is saleable, subject to other norms. Cases outside those limits go to the State Government.",
+          "For more on housing society pattas, see the [JDA patta guide](/insights/types-of-jda-patta-jaipur-verification). For project registration, see the [RERA guide for plot buyers](/insights/rera-fundamentals-for-plot-buyers).",
         ],
       },
       {
@@ -702,6 +732,24 @@ export const insights: InsightArticle[] = [
         accessedAt: "2026-12-08",
       },
       {
+        title: "Rajasthan Laws (Amendment) Act, 2012: Section 3 deletes Section 90-B; Section 2 adds Section 90-A(8)",
+        publisher: "LegitQuest (third-party copy; confirm against the official gazette)",
+        url: "https://www.legitquest.com/act/rajasthan-laws-amendment-act-2012/3AC1",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "Bill No. 13 of 2012, with the State's reasons and the text of the old Section 90-B",
+        publisher: "Rajasthan Legislative Assembly (copy hosted by PRS Legislative Research)",
+        url: "https://prsindia.org/files/bills_acts/bills_states/rajasthan/2012/Bill13of2012RJ.pdf",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "Rajasthan Land Revenue (Conversion of agricultural land for non-agricultural purposes in rural areas) Rules, 2007, updated till December 2023 (Rules 7 and 9)",
+        publisher: "Revenue Department, Government of Rajasthan",
+        url: "https://landrevenue.rajasthan.gov.in/content/dam/landrevenue/revenuedepartment/Rules/Rajasthan%20Land%20Revenue%20%28Conversion%20of%20agricultural%20land%20for%20non-agricultural%20purposes%20in%20rural%20areas%29%20Rules,%202007.%20updated%20till%20dec%202023.pdf",
+        accessedAt: "2026-12-23",
+      },
+      {
         title: "The Rajasthan Land Revenue Act, 1956 (Act No. 15 of 1956)",
         publisher: "Revenue Department, Government of Rajasthan",
         url: "https://landrevenue.rajasthan.gov.in",
@@ -719,8 +767,8 @@ export const insights: InsightArticle[] = [
     slug: "types-of-jda-patta-jaipur-verification",
     title: "Types of JDA Patta in Jaipur: Complete Verification, Registry & Legal Validity Guide",
     metaTitle: "Types of JDA Patta in Jaipur",
-    metaDescription: "What a JDA patta is, the three types, how it differs from a society patta, and the steps to verify one in Jaipur before you pay for a plot.",
-    excerpt: "An exhaustive legal guide analyzing every category of JDA Patta in Jaipur, contrasting planned 90-A township deeds with regularization Pattas and warning against high-risk society paper.",
+    metaDescription: "JDA patta types, JDA patta vs society patta, how to check one on the JDA website, freehold e-patta services and JDA camp notices in Jaipur.",
+    excerpt: "What a JDA patta is, how it differs from a housing society patta, and how to check one with the JDA before you pay for a plot in Jaipur.",
     category: "Legal & Documentation",
     tags: ["JDA Patta", "Jaipur Real Estate", "Patta Verification", "Property Due Diligence", "Jaipur Development Authority", "Land Registry"],
     author: {
@@ -731,18 +779,18 @@ export const insights: InsightArticle[] = [
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-10",
     updatedAt: "2026-12-23",
-    lastReviewedAt: "2026-12-08",
+    lastReviewedAt: "2026-12-23",
     seo: { title: "JDA Patta: Types, Meaning & How to Verify in Jaipur" },
     reviewStatus: "approved",
     featured: false,
-    readingTimeMinutes: 9,
+    readingTimeMinutes: 11,
     relatedLocationSlugs: ["jaipur"],
     relatedPropertySlugs: ["riyasat-paradise-ii", "riyasat-heritage-extension"],
     relatedArticleSlugs: ["section-90a-land-conversion-rajasthan", "understanding-property-documentation", "essential-guide-plot-buying"],
     downloadableResourceSlugs: ["plot-buying-due-diligence-checklist", "property-document-request-sheet"],
     keyTakeaways: [
       "A JDA patta is the lease deed or single patta the local authority issues for a plot. Banks usually ask for it, and it is key evidence of title for that plot, but it is not a guarantee of ownership. Confirm the full document chain with an advocate.",
-      "Plotted Scheme Pattas (issued following Section 90-A conversion) offer the highest grade of title security with pre-sanctioned infrastructure and transparent layout plans.",
+      "The JDA website has free tools to look up a property by its service number or scheme name, and lists of rejected schemes and demolished illegal colonies. Use them before you pay.",
       "Regularization Pattas are said to be issued under state campaigns (such as Prashasan Shahron Ke Sang) for older unapproved colonies. We have not verified the campaign terms, so confirm with an advocate and check internal road widths and civic levies.",
       "Under Rule 13(1) of the Rajasthan Urban Areas Rules, 2026, the regularisation chapter does not apply where a housing society allotment or patta was given after 16 June 1999. Rule 15(1) covers those given before 17 June 1999. Confirm your society papers with an advocate.",
     ],
@@ -752,7 +800,6 @@ export const insights: InsightArticle[] = [
         heading: "1. What Is a JDA Patta & Why Does It Matter in Jaipur?",
         paragraphs: [
           "A JDA patta is the lease deed or single patta that the Jaipur Development Authority issues for a demarcated urban plot under the Jaipur Development Authority Act, 1982. Banks usually ask for it before a construction loan, and authorities may ask for it for building permission. Confirm the exact papers you need with your lender and an advocate.",
-          "A JDA Patta is a statutory lease deed or conveyance document issued by the Jaipur Development Authority under the Jaipur Development Authority Act, 1982. It transfers leasehold or freehold title of a demarcated urban plot from the municipal planning body to an individual allottee or developer.",
           "In the [Jaipur property corridor](/locations/jaipur), a genuine JDA patta is one of the first documents a buyer should ask for. Lenders and municipal bodies often ask to see it, but requirements differ, so confirm with them and with an advocate before you pay.",
         ],
         callout: {
@@ -765,13 +812,13 @@ export const insights: InsightArticle[] = [
         id: "the-three-primary-types-of-jda-patta",
         heading: "2. The Three Primary Categories of JDA Patta",
         paragraphs: [
-          "Not all Pattas carry identical origins. Understanding the legal provenance of your document is critical to assessing future resale liquidity and infrastructure standards.",
+          "JDA pattas come from three main routes. Ask the seller which one applies, because the papers behind each are different.",
         ],
         subsections: [
           {
             heading: "A. Section 90-A Plotted Scheme Patta (Township Patta)",
             paragraphs: [
-              "Issued when a private developer converts agricultural land through Section 90-A, develops internal sector roads, drainage, and parks, and hands over public utility zones to JDA. Each individual plot receives an independent Patta. Master-planned developments like [Riyasat Paradise II](/properties/riyasat-paradise-ii) exemplify this high-integrity plotted category.",
+              "For plots in a private township on farmland converted under Section 90-A. The layout plan is approved separately, and each plot then gets its own lease deed or patta. Ask for the 90-A order, the approved layout and the patta for your plot number.",
             ],
           },
           {
@@ -783,7 +830,7 @@ export const insights: InsightArticle[] = [
           {
             heading: "C. JDA Direct Allotment / Auction Patta",
             paragraphs: [
-              "Issued directly by the JDA for plots carved out in government sectors (e.g., Jagatpura, Vidyadhar Nagar, Prithviraj Nagar) via lottery schemes or public e-auctions. These represent pristine institutional title.",
+              "Issued directly by the JDA for plots carved out in government sectors (e.g., Jagatpura, Vidyadhar Nagar, Prithviraj Nagar) via lottery schemes or public e-auctions. Ask for the allotment letter, the possession letter and the lease deed, and check that no lease money is due.",
             ],
           },
         ],
@@ -793,9 +840,20 @@ export const insights: InsightArticle[] = [
         heading: "3. Is a housing cooperative society patta valid? The 17 June 1999 cutoff",
         paragraphs: [
           "Housing society pattas are risky because many societies gave private allotment letters on farmland without municipal approval. Under Rule 13(1) of the Rajasthan Urban Areas Rules, 2026, the regularisation chapter does not apply where a society gave an allotment or patta after 16 June 1999. Confirm any society paper with an advocate before you pay.",
-          "A pervasive risk in the Jaipur land market involves Housing Cooperative Society Pattas (Grah Nirman Sahakari Samiti). Decades ago, cooperative societies purchased farmland and distributed private allotment letters without municipal approval.",
           "Rule 15(1) allows regularisation for people in possession on the basis of a society allotment or patta given before 17 June 1999, or a will or other transfer document, through an application to the local authority in Form-E. This cutoff applies to that regularisation chapter (Chapter III) only. It does not settle every other legal question about a society plot, so confirm with an advocate. See also our [due diligence guide](/insights/understanding-property-documentation).",
+          "The JDA has a page on the [status of housing co-operative societies](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/notice-board/-status-of-housing-co-operative--socities.html), with notices on registered societies, societies under liquidation and cancelled registrations. Several notices are dated 2017, 2018 or 2023, so ask the Registrar of Co-operative Societies for the current position.",
         ],
+        table: {
+          headers: ["Point", "JDA patta", "Housing society patta"],
+          rows: [
+            ["Who issues it", "The Jaipur Development Authority", "A housing co-operative society (Grah Nirman Sahakari Samiti)"],
+            ["What it is", "A lease deed or single patta from the local authority", "The society's own allotment paper, not a lease deed from the JDA"],
+            ["Key date", "None for the patta itself; check its own date and terms", "Given before 17 June 1999: can apply for regularisation. Given after 16 June 1999: outside that chapter (Rules 13 and 15)"],
+            ["Bank loan", "Usually asked for by lenders, who still run their own checks", "RBI bars loans on property in an unauthorised colony until it is regularised and the charges are paid"],
+            ["Where to check it", "JDA website, JDA zone office and Sub-Registrar", "JDA zone office for regularisation, and the Registrar of Co-operative Societies for the society"],
+          ],
+          caption: "JDA patta and housing society patta compared",
+        },
         callout: {
           type: "warning",
           title: "Backdated Society Paper Risk",
@@ -806,14 +864,17 @@ export const insights: InsightArticle[] = [
         id: "online-and-offline-verification-protocol",
         heading: "4. How Do You Verify a JDA Patta Step by Step?",
         paragraphs: [
-          "Before executing an agreement to sell, run a dual check across digital and physical revenue channels. Search the JDA Citizen Portal by scheme name, zone and plot number to confirm allotment status and that no stay order exists, then audit the Sub-Registrar Index-II records, as the checklist below sets out.",
-          "Before executing an agreement to sell, every plot buyer should conduct a systematic dual verification across both digital and physical revenue channels.",
+          "Look the property up on the JDA website by its service number or scheme name, then confirm the same details at the JDA zone office and in the Sub-Registrar's records. Do all three before you sign or pay. The JDA says its online data is for information only, so a website result alone is not proof of title.",
         ],
         checklist: [
-          "Online Verification via JDA Citizen Portal: Search by Scheme Name, Zone, and Plot Number to confirm allotment status and verify that no stay order exists.",
-          "Sub-Registrar Index-II Audit: Confirm that the Patta was formally registered with the local Sub-Registrar and that stamp duty was paid on the market value.",
-          "Zone Deputy Commissioner Office Search: Request an official inspection of the scheme file at the respective JDA Zonal office (Zones 1 through 14).",
-          "Non-Encumbrance Certificate (NEC): Obtain a certified 30-year NEC from a practicing revenue advocate to rule out prior mortgages or court attachments.",
+          "Ask the seller for the JDA property ID or service number and a copy of the patta.",
+          "Search the scheme on the JDA's [Scheme and Allottees](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/citizen-service/scheme-and-allottees.html) page. It takes a property service number or a scheme name, and the advanced search has developer and zone.",
+          "Enter the property ID or service number on the JDA's [Online Verification](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/citizen-service/DocumentVerifyByTicketNo.html) page.",
+          "Check the scheme name against the JDA's [rejected scheme list](https://jdaservice.rajasthan.gov.in/CitizenServices/AadharView/RejectedSchemeList) and its [list of illegal colonies and buildings](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/notice-board/unauthorizedcoloniesandbuildingsblacklist.html). A name missing from these lists does not mean the scheme is approved.",
+          "Open the JDA's [Lease Due Details](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/citizen-service/lease-due-details.html) page, which lists lease defaulters by zone, and ask the seller for proof that the lease money is paid.",
+          "Sub-Registrar: Confirm that the patta is registered and that stamp duty was paid on it.",
+          "JDA zone office: Ask to confirm the patta, the approved layout and any dispute or stay on the scheme file. Zone numbers have changed over time and the JDA's lists now run up to Zone 25, so check which zone your plot falls in.",
+          "Earlier loans and claims: Ask an advocate to search the Sub-Registrar's records for past sales and mortgages, and to check for court cases.",
         ],
       },
       {
@@ -821,7 +882,7 @@ export const insights: InsightArticle[] = [
         heading: "5. What is a JDA freehold patta and how is it different from leasehold?",
         paragraphs: [
           "Under the 2026 urban rules a lease runs for 99 years (Rule 22). An allottee who pays one-time urban assessment equal to ten times the full yearly amount becomes eligible for a freehold lease deed (Rule 19). Paying eight times only exempts you from further urban assessment. These rules apply to land allotted under them; older schemes may differ.",
-          "Check your own deed to see whether it is leasehold or freehold, and which rules or scheme it was issued under. Confirm with an advocate before you pay for a conversion.",
+          "Check your own deed to see whether it is leasehold or freehold, and which rules or scheme it was issued under. The JDA's [Online Citizen Services](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/citizen-service/ApplyOnlineCitizenServices.html) page lists a service to issue a freehold e-patta in place of a patta already issued, and one for a One Time Lease Certificate. Confirm the charges with the JDA before you pay.",
         ],
       },
       {
@@ -843,6 +904,22 @@ export const insights: InsightArticle[] = [
         heading: "8. Can I get a bank loan on a society patta?",
         paragraphs: [
           "RBI tells banks and housing finance companies not to lend on a property in an unauthorised colony until the colony is regularised and the development and other charges are paid. The rule does not mention society pattas by name, so ask whether your colony has been regularised, and get the bank's answer in writing before you pay anything. Our [plot loan guide](/insights/plot-loan-jda-approved-plots) covers the loan limits, papers and build deadline.",
+        ],
+      },
+      {
+        id: "download-a-jda-patta-copy",
+        heading: "9. Can I download a JDA patta PDF or get a copy?",
+        paragraphs: [
+          "We did not find a public JDA page that lets anyone download a patta by plot number. The JDA's [Online Citizen Services](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/citizen-service/ApplyOnlineCitizenServices.html) page, seen on 23 December 2026, lists services for a new lease or freehold deed as an e-patta, name transfer with patta, and certified copies of documents such as the site plan, allotment letter and possession letter.",
+          "If you are buying, ask the owner for the original patta and a certified copy, and compare the two. Do not rely on a PDF sent on WhatsApp. The JDA also has online calculators for lease deed and patta charges. Its own note says the result is only an estimate and the demand note gives the actual amount.",
+        ],
+      },
+      {
+        id: "jda-patta-camp",
+        heading: "10. When is the next JDA camp for patta?",
+        paragraphs: [
+          "The JDA posts camp dates on its [Niyaman Camp](https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/notice-board/niyman-camps.html) page. Niyaman means regularisation. When we checked on 23 December 2026, the newest notice there was dated 6 October 2025, for a camp on 17 October 2025. We found no 2026 camp on that page, so confirm any date you hear with the JDA zone office.",
+          "Camps are usually announced for a named society scheme or zone. Before you go, check that your scheme is named in the notice, and carry your society papers, proof of possession and identity proof. A camp does not make every society plot eligible: the 17 June 1999 date in section 3 still matters.",
         ],
       },
     ],
@@ -867,10 +944,10 @@ export const insights: InsightArticle[] = [
         accessedAt: "2026-09-10",
       },
       {
-        title: "Guidelines for Regularization of Housing Schemes in Urban Areas",
+        title: "JDA website: Online Verification, Scheme and Allottees, Lease Due Details, Niyaman Camp and Online Citizen Services pages",
         publisher: "Jaipur Development Authority (JDA)",
-        url: "https://urban.rajasthan.gov.in",
-        accessedAt: "2026-09-10",
+        url: "https://jda.rajasthan.gov.in/content/raj/udh/jda---jaipur/en/home.html",
+        accessedAt: "2026-12-23",
       },
       {
         title: "Registration Manual & E-Panjiyan Online Verification",
