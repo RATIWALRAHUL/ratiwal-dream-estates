@@ -14,6 +14,10 @@ interface LocationDetailHeroProps {
 }
 
 export function LocationDetailHero({ location, propertyCount }: LocationDetailHeroProps) {
+  const hasCommercialPlots = location.propertyTypes.some((type) => type.startsWith("Commercial"));
+  const headlinePrefix =
+    propertyCount === 0 ? "A Plot Buyer’s Guide to" : hasCommercialPlots ? "Residential & Commercial Plots in" : "Residential Plots in";
+
   // The shared <Breadcrumbs> component already renders the leading "Home" link.
   const breadcrumbItems = [
     { label: "Locations", href: "/locations" },
@@ -62,7 +66,7 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
               id="location-detail-hero-heading"
               className="font-instrument text-[2.5rem] sm:text-[3.25rem] md:text-[3.75rem] text-[var(--midnight)] font-normal leading-[1.08] tracking-tight mb-4"
             >
-              {propertyCount > 0 ? "Residential & Commercial Plots in" : "A Plot Buyer’s Guide to"}{" "}
+              {headlinePrefix}{" "}
               <span className="italic text-[#087fc3]">{location.name}.</span>
             </h1>
 

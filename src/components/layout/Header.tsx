@@ -17,7 +17,9 @@ export default function Header({ initialLocations }: { initialLocations?: Public
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const locationDropdownTimeout = useRef<NodeJS.Timeout | null>(null);
-  const pathname = usePathname();
+  // Vercel pre-renders the home page as "/index"; without this it is served with the white inner-page header.
+  const currentPathname = usePathname();
+  const pathname = currentPathname === "/index" ? "/" : currentPathname;
   const { locations: dbLocations } = useLocations(initialLocations);
   const closeMobileNav = useCallback(() => setIsOpen(false), []);
 

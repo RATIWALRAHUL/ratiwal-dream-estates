@@ -47,7 +47,7 @@ function getStatusBadge(status: InfrastructureStatus) {
       };
     case "APPROVED":
       return {
-        label: "Statutorily Approved",
+        label: "Approved",
         bg: "bg-[rgba(242,153,74,0.14)]",
         text: "text-[#b85e13]",
         border: "border-[rgba(242,153,74,0.3)]",
@@ -56,7 +56,7 @@ function getStatusBadge(status: InfrastructureStatus) {
     case "PROPOSED":
     default:
       return {
-        label: "DPR / Proposed Stage",
+        label: "Proposed",
         bg: "bg-[rgba(108,117,125,0.12)]",
         text: "text-[#495057]",
         border: "border-[rgba(108,117,125,0.25)]",
