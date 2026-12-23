@@ -117,7 +117,7 @@ export function AboutStory() {
                     Statutory Masterplanned Projects
                   </span>
                   <p className="font-instrument text-base sm:text-lg text-white font-normal leading-snug">
-                    Every township undergoes rigorous masterplan, road connectivity, and boundary verification.
+                    We look at the masterplan, road access and boundaries, and tell you what is still open.
                   </p>
                 </div>
               </div>

@@ -98,7 +98,7 @@ export function StickyPropertyInquiry({
         <div className="mt-5 pt-4 border-t border-[rgba(7,26,40,0.06)] space-y-2 text-[11px] text-[#536574]">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-3.5 h-3.5 text-[#24D17F] flex-shrink-0" />
-            <span>30-Year Revenue Title Verification</span>
+            <span>Help with the 30-year title search</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#0784C8] flex-shrink-0" />

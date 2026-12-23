@@ -202,7 +202,7 @@ export const locations: Location[] = [
       {
         question: "How does Ratiwal Dream Estates verify Jaipur property listings?",
         answer:
-          "Every listed plot undergoes a rigorous 4-step due diligence: 30-year revenue search, JDA/ADA sanction map verification, Khasra-to-layout superimposition, and on-ground Total Station boundary verification before recommendation.",
+          "We look at the revenue record, the sanctioned layout map, how the Khasra numbers match the layout, and the boundary on the ground. What has been checked differs from project to project, so ask us for the papers of the plot you like and have your own lawyer confirm them.",
       },
     ],
     lastVerifiedAt: "2026-08-15",

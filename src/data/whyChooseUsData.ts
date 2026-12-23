@@ -92,7 +92,7 @@ export const whyChooseUsData = {
   verificationProtocol: {
     eyebrow: "OUR REVIEW PROCESS",
     headline: "A structured approach to property verification.",
-    lead: "Every plot showcased in our portfolio undergoes a six-stage preliminary information synthesis before introduction.",
+    lead: "These are the six stages we use to gather and review information on a plot. How far each one has gone differs from project to project.",
     disclaimer:
       "Document review and advisory support do not replace independent legal, financial, technical, or tax advice.",
     steps: [

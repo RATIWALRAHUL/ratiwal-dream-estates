@@ -395,7 +395,7 @@ export const DEFAULT_FAQS: PublicFaqItem[] = [
     categoryLabel: "Buying & Verification",
     question: "What additional charges should I anticipate beyond the base plot price?",
     answer:
-      "Standard statutory expenses include Rajasthan State Stamp Duty (typically 6% for males, 5% for females), Registration Fee (1%), and nominal revenue mutation / documentation charges. All charges are outlined clearly in your pre-purchase advisory breakdown with 100% transparency.",
+      "Standard statutory expenses include Rajasthan State Stamp Duty (typically 6% for males, 5% for females), Registration Fee (1%), and nominal revenue mutation / documentation charges. Rates change, so confirm the current ones with the Sub-Registrar office. We list the charges we know of before you pay.",
     order: 13,
     published: true,
     showOnHome: true,

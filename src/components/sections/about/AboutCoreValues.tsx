@@ -47,7 +47,7 @@ export function AboutCoreValues() {
       icon: Award,
       title: "Curated Portfolio Selection",
       description:
-        "We do not list hundreds of arbitrary listings. Every plot on our roster is personally vetted by our senior property advisors.",
+        "We do not list hundreds of arbitrary listings. Our advisors choose which projects to show, and tell you what has and has not been checked.",
     },
   ];
 

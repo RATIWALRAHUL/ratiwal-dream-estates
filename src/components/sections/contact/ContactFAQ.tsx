@@ -14,7 +14,7 @@ export function ContactFAQ() {
     },
     {
       q: "How do you verify the legal title of a land parcel before recommending a site visit?",
-      a: "Every land asset on our roster undergoes an exhaustive 6-stage verification protocol. This includes 30-year revenue record searches at local Tehsils (Jamabandi, Khasra, Patta history), JDA/CIDCO/RERA statutory compliance checks, and on-ground GPS boundary demarcation.",
+      a: "We look at the revenue record (Jamabandi, Khasra and patta history), the approval from the local authority, RERA registration where it applies, and the boundaries on the ground. What has been checked differs from project to project, so ask for the papers and have your own lawyer confirm them before you pay.",
     },
     {
       q: "Can you arrange transportation for on-ground site visits in Jaipur?",

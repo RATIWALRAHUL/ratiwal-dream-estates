@@ -54,8 +54,8 @@ export function AboutHero() {
 
           
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto mb-6 sm:mb-8 font-normal sm:font-medium px-1 sm:px-0">
-              We eliminate the ambiguity, opaque pricing, and legal risks of property acquisition. 
-              Every plot we advise on is backed by 30-year title diligence, ground verification, and unwavering fiduciary commitment.
+              We help you understand the price, the papers and the legal risks before you buy land.
+              That means going through the title history with you, visiting the site, and telling you plainly what is still unconfirmed.
             </p>
           
 

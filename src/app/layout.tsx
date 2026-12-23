@@ -13,7 +13,6 @@ const headingSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-heading",
   weight: ["400", "600"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 

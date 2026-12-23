@@ -37,7 +37,7 @@ export function PropertiesDiligenceStrip() {
             <div className="flex items-center justify-center gap-2 mb-2">
               <ShieldCheck size={16} className="text-[var(--ratiwal-blue)]" />
               <span className="text-[11.5px] font-bold tracking-[0.16em] uppercase text-[var(--ratiwal-blue)]">
-                FIDUCIARY ASSURANCE
+                Document checklist
               </span>
             </div>
 
@@ -45,8 +45,7 @@ export function PropertiesDiligenceStrip() {
               id="diligence-heading"
               className="font-instrument text-2xl sm:text-3xl md:text-4xl text-[var(--midnight)] font-normal leading-tight"
             >
-              Every property includes our verified{" "}
-              <span className="italic text-[var(--ratiwal-blue)]">legal dossier.</span>
+              Papers to ask for before you buy a plot.
             </h2>
           </Reveal>
         </div>
