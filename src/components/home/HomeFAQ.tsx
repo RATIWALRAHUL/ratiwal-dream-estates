@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { ChevronDown, MessageCircle, Phone, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/home/Reveal";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
-import { HOME_FAQS } from "@/data/home-faqs";
+import { HOME_FAQS, type HomeFaqItem } from "@/data/home-faqs";
 import { advisorData } from "@/data/advisorData";
 
 export { HOME_FAQS };
@@ -33,7 +33,7 @@ function FormSkeleton() {
 const card =
   "rounded-[26px] border border-[rgba(7,29,45,0.08)] bg-white shadow-[0_14px_35px_rgba(7,29,45,0.06)]";
 
-export function HomeFAQ() {
+export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   // Mount the form (and its /api/locations request) only when it is near the viewport.
@@ -85,6 +85,13 @@ export function HomeFAQ() {
                 Statutory approvals, site visits, legal due diligence and buying verified land with
                 Ratiwal Dream Estates, answered plainly.
               </p>
+              <Link
+                href="/faq"
+                className="mt-4 inline-flex items-center gap-1.5 text-[.86rem] font-bold text-[#087fc3] hover:underline self-start"
+              >
+                <span>View all FAQs</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </Reveal>
 
@@ -128,7 +135,7 @@ export function HomeFAQ() {
             <div className={`${card} w-full p-3 sm:p-5 flex`}>
               {/* Closed questions share any spare height so this card matches the form beside it */}
               <div className="w-full flex flex-col gap-2.5">
-                {HOME_FAQS.map((faq, index) => {
+                {faqs.map((faq, index) => {
                   const isOpen = openIndex === index;
                   const buttonId = `home-faq-btn-${index}`;
                   const regionId = `home-faq-content-${index}`;

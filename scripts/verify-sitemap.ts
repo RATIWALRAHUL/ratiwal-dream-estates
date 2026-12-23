@@ -7,7 +7,7 @@
  * Usage: npx tsx scripts/verify-sitemap.ts [http://localhost:3055]
  * Exit code 1 on any failure.
  */
-import { RETIRED_PATHS, expect404, BASE } from "./lib/retired-slugs";
+import { RETIRED_PATHS, REDIRECTED_RETIRED_PATHS, expect404, expectPermanentRedirect, BASE } from "./lib/retired-slugs";
 
 const CANON_ORIGIN = "https://www.ratiwaldreamestates.com";
 
@@ -58,6 +58,12 @@ async function main() {
   const retired = await Promise.all(RETIRED_PATHS.map(expect404));
   for (const r of retired) if (!r.ok) { failures++; console.log(`RETIRED NOT 404: ${r.status} ${r.path}`); }
   console.log(`Retired URLs returning 404: ${retired.filter((r) => r.ok).length}/${retired.length}`);
+
+  const redirected = await Promise.all(
+    REDIRECTED_RETIRED_PATHS.map((entry) => expectPermanentRedirect(entry.from, entry.to))
+  );
+  for (const r of redirected) if (!r.ok) { failures++; console.log(`REDIRECT CHECK FAILED: ${r.status} ${r.path} -> ${r.location}`); }
+  console.log(`Intentionally redirected retired URLs: ${redirected.filter((r) => r.ok).length}/${redirected.length}`);
 
   console.log(failures ? `\n${failures} FAILURE(S)` : "\nALL CHECKS PASSED");
   process.exitCode = failures ? 1 : 0;

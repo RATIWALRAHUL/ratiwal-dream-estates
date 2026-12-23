@@ -318,6 +318,15 @@ export function ArticleBody({ sections, articleFaqs }: ArticleBodyProps) {
               </div>
             )}
 
+            {/* Paragraphs placed immediately after a table (e.g. source citation or explanation) */}
+            {section.postTableParagraphs && section.postTableParagraphs.length > 0 && (
+              <div className="mt-4 space-y-4 text-sm sm:text-base text-[var(--color-text-main)] leading-relaxed">
+                {section.postTableParagraphs.map((pp, idx) => (
+                  <p key={idx}>{renderInlineText(pp)}</p>
+                ))}
+              </div>
+            )}
+
             {/* Subsections */}
             {section.subsections && section.subsections.length > 0 && (
               <div className="mt-6 space-y-6">

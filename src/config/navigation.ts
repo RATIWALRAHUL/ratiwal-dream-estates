@@ -22,6 +22,7 @@ export const navigationConfig = {
       { label: "Why Choose Us", href: "/why-choose-us" },
       { label: "Testimonials", href: "/testimonials" },
       { label: "Insights", href: "/insights" },
+      { label: "FAQs", href: "/faq" },
     ] as NavLink[],
     properties: [
       { label: "All Properties", href: "/properties" },

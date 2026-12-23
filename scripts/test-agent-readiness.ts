@@ -16,8 +16,8 @@ import { MarkdownGenerator } from "../src/lib/markdown/markdown-generator";
 import {
   getRealEstateAgentSchema,
   getWebSiteSchema,
-  getPropertyDetailSchema,
   getArticleSchema,
+  getBreadcrumbSchema,
   getFaqPageSchema,
 } from "../src/components/seo/JsonLd";
 
@@ -50,7 +50,7 @@ async function runTests() {
   assert(Array.isArray(robotsConfig.rules), "Robots rules is a valid multi-agent array");
 
   const userAgents = Array.isArray(robotsConfig.rules)
-    ? robotsConfig.rules.map((r: any) => r.userAgent)
+    ? robotsConfig.rules.map((r: { userAgent?: string | string[] }) => r.userAgent)
     : [];
   assert(userAgents.includes("GPTBot"), "Explicit rule group for GPTBot");
   assert(userAgents.includes("ClaudeBot"), "Explicit rule group for ClaudeBot");
@@ -90,15 +90,15 @@ async function runTests() {
   const llmsFullResponse = await llmsFullHandler();
   assert(llmsFullResponse.status === 200, "llms-full.txt returns HTTP 200");
   const llmsFullText = await llmsFullResponse.text();
-  assert(llmsFullText.includes("Verified Properties"), "llms-full.txt contains properties section");
+  assert(llmsFullText.includes("Published Properties"), "llms-full.txt contains properties section");
 
   // 4. Content Negotiation & MarkdownGenerator
   console.log("\n▶ Testing MarkdownGenerator for Content Negotiation...");
   const homeMd = await MarkdownGenerator.getHomepageMarkdown();
   assert(homeMd.includes("Executive Summary"), "Homepage Markdown generates structured executive summary");
   const propsMd = await MarkdownGenerator.getPropertiesCatalogMarkdown();
-  assert(propsMd.includes("Active Plotted Developments"), "Properties Catalog Markdown includes listings");
-  const propDetailMd = await MarkdownGenerator.getPropertyDetailMarkdown("royal-palms-township-ajmer-road-jaipur");
+  assert(propsMd.includes("Active Listings"), "Properties Catalog Markdown includes listings");
+  const propDetailMd = await MarkdownGenerator.getPropertyDetailMarkdown("neelkanth-nagar");
   assert(propDetailMd !== null && propDetailMd.includes("Property Specifications"), "Single property detail Markdown resolves specifications");
   const missingPropMd = await MarkdownGenerator.getPropertyDetailMarkdown("non-existent-plot-xyz");
   assert(missingPropMd === null, "Missing / unpublished property returns null (404)");
@@ -112,14 +112,18 @@ async function runTests() {
   const websiteSchema = getWebSiteSchema();
   assert(websiteSchema["@type"] === "WebSite", "WebSite schema has correct @type");
 
-  const propSchema = getPropertyDetailSchema({
-    title: "Jaipur Greens Prime Villa Plots",
-    slug: "jaipur-greens",
-    priceStartingPaise: 350000000,
-    areaMinSqYd: 150,
+  const articleSchema = getArticleSchema({
+    title: "Section 90-A Land Conversion in Rajasthan",
+    slug: "section-90a-land-conversion-rajasthan",
+    description: "Buyer guide to 90-A conversion orders.",
   });
-  assert(propSchema["@type"] === "RealEstateListing", "Property schema produces RealEstateListing entity");
-  assert(propSchema.offers.price === 3500000, "Property schema correctly converts paise to rupee numerical offer");
+  assert(articleSchema["@type"] === "Article", "Article schema produces valid Article entity");
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Properties", url: "/properties" },
+  ]);
+  assert(breadcrumbSchema["@type"] === "BreadcrumbList" && breadcrumbSchema.itemListElement.length === 2, "BreadcrumbList schema resolves list items");
 
   const faqSchema = getFaqPageSchema([
     { question: "Is JDA approval mandatory?", answer: "Yes, JDA approval guarantees clear layout approval." },
@@ -137,7 +141,7 @@ async function runTests() {
   const mcpRes = await mcpJsonHandler();
   assert(mcpRes.status === 200, "/.well-known/mcp.json returns HTTP 200");
   const mcpJson = await mcpRes.json();
-  assert(mcpJson.name === "ratiwal-dream-estates-mcp", "mcp.json declares correct server name");
+  assert(mcpJson.name === "ratiwal-dream-estates-knowledge", "mcp.json declares correct discovery card name");
 
   const skillsRes = await agentSkillsHandler();
   assert(skillsRes.status === 200, "/.well-known/agent-skills.json returns HTTP 200");
@@ -157,6 +161,7 @@ async function runTests() {
   if (failedCount > 0) {
     process.exit(1);
   }
+  process.exit(0);
 }
 
 runTests().catch((err) => {

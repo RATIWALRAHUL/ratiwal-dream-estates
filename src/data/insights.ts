@@ -3,6 +3,7 @@ import { getWhatsAppNumber, generateWhatsAppUrl } from "@/lib/whatsapp";
 
 const whatsapp90aUrl = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent("Hello Ratiwal Dream Estates, I would like my plot's 90-A documents checked.").replace(/'/g, "%27")}`;
 const whatsappDholeraUrl = generateWhatsAppUrl({ type: "location", locationName: "Dholera" });
+const whatsappJaipurUrl = generateWhatsAppUrl({ type: "location", locationName: "Jaipur" });
 
 export const insights: InsightArticle[] = [
   {
@@ -1097,6 +1098,183 @@ export const insights: InsightArticle[] = [
         publisher: "1acre.in",
         url: "https://www.1acre.in",
         accessedAt: "2026-12-15",
+      },
+    ],
+  },
+  {
+    slug: "jda-new-plot-scheme-2026-bhojpur-manpura-tilawala",
+    title: "JDA New Plot Schemes 2026: Bhojpur and Manpura Tilawala, and What to Check Before You Apply",
+    focusKeyword: "JDA new scheme 2026",
+    metaTitle: "JDA New Plot Scheme 2026: Bhojpur & Manpura Rates",
+    seo: {
+      title: "JDA New Plot Scheme 2026: Bhojpur & Manpura Rates",
+    },
+    metaDescription:
+      "JDA's proposed Bhojpur and Manpura Tilawala plot schemes: reported rates, plot count, how to apply and what to check before buying in Jaipur.",
+    excerpt:
+      "JDA's proposed Bhojpur and Manpura Tilawala plot schemes: reported rates, plot count, how to apply and what to check before buying in Jaipur.",
+    category: "Market Intelligence",
+    tags: [
+      "JDA new scheme 2026",
+      "JDA plot lottery Jaipur",
+      "Bhojpur JDA scheme",
+      "Manpura Tilawala scheme",
+      "JDA approved plots in Jaipur",
+    ],
+    author: {
+      name: "Ratiwal Dream Estates Editorial Team",
+      role: "Land Advisory & Due Diligence Desk",
+      bio: "Senior research analysts and statutory planning specialists focusing on plotted land corridors across Rajasthan and Maharashtra.",
+    },
+    heroImage: "/images/locations/jaipur.jpg",
+    heroImageAlt: "Residential plot corridor and urban expansion routes in Jaipur, Rajasthan",
+    ogImage: "/images/brand/og-image.jpg",
+    leadParagraphs: [
+      "The Jaipur Development Authority (JDA) has planned two new residential plot schemes, at Bhojpur and Manpura Tilawala. They were expected around December 2026, and are reported to be JDA's first new residential scheme launch in four years. If you are looking for a plot in Jaipur, here is what is known, what is not, and how to decide.",
+      "**Status as of 22 December 2026:** the figures below are proposals from news reports. We have not seen an official JDA notice with final rates, plot sizes or application dates.",
+    ],
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    lastReviewedAt: "2026-12-22",
+    reviewStatus: "approved",
+    featured: false,
+    readingTimeMinutes: 4,
+    relatedLocationSlugs: ["jaipur"],
+    relatedPropertySlugs: ["neelkanth-nagar", "riyasat-paradise-ii", "bhumija-green-block-a"],
+    relatedArticleSlugs: [
+      "section-90a-land-conversion-rajasthan",
+      "types-of-jda-patta-jaipur-verification",
+      "essential-guide-plot-buying",
+    ],
+    sections: [
+      {
+        id: "the-two-schemes-at-a-glance",
+        heading: "The two schemes at a glance",
+        paragraphs: [],
+        table: {
+          headers: ["Scheme", "Location", "Approx. plots", "Proposed reserve rate (per sq m)", "Approx. per sq yd"],
+          rows: [
+            ["Bhojpur", "Phagi / Dudu area (reports differ)", "644", "₹11,000", "₹9,200"],
+            ["Manpura Tilawala", "Sanganer tehsil", "106", "₹15,500", "₹12,960"],
+          ],
+        },
+        postTableParagraphs: [
+          "Source: [Outlook Money, 1 December 2026](https://www.outlookmoney.com/invest/jaipur-development-authority-to-launch-two-residential-plot-schemes-in-december-on-bjp-governments-anniversary)",
+          "For illustration, a 100 sq m (about 120 sq yd) plot at these rates would be about ₹11 lakh in Bhojpur and ₹15.5 lakh in Manpura Tilawala. Actual sizes, corner charges and other fees will be set out in the JDA brochure.",
+        ],
+      },
+      {
+        id: "how-to-apply-once-the-schemes-open",
+        heading: "How to apply once the schemes open",
+        paragraphs: [],
+        numberedChecklist: true,
+        hideChecklistLabel: true,
+        checklist: [
+          "Wait for the official notice on the [JDA website](https://jda.urban.rajasthan.gov.in).",
+          "Read the brochure for eligibility, income categories, plot sizes and the registration deposit.",
+          "Apply online through JDA's official portal before the last date.",
+          "Keep your payment receipt and application number.",
+        ],
+        closingParagraphs: [
+          'Do not pay anyone who promises a "confirmed" lottery allotment or an early booking.',
+        ],
+      },
+      {
+        id: "jda-lottery-plot-or-private-jda-approved-plot",
+        heading: "JDA lottery plot or private JDA-approved plot?",
+        paragraphs: [],
+        table: {
+          headers: ["Point", "JDA scheme", "Private JDA-approved plot"],
+          rows: [
+            ["Allotment", "Depends on the draw; no guarantee", "You choose the exact plot"],
+            ["Timing", "As per JDA's schedule", "Available when the seller has inventory"],
+            ["Price", "Set by JDA", "Set by market and seller"],
+            ["What to verify", "Brochure terms, location, possession timeline", "Title, 90-A conversion, approval, RERA, dues"],
+          ],
+        },
+        postTableParagraphs: [
+          "If the location suits you and you can wait, applying makes sense. If you need a particular area or want to build soon, compare verified private plots too.",
+        ],
+      },
+      {
+        id: "budget-for-government-charges",
+        heading: "Budget for government charges",
+        paragraphs: [
+          "On a regular sale deed in Rajasthan, stamp duty is generally 6% for men and 5% for women, charged on the higher of the deal price or the DLC rate, with a cess on the duty and a 1% registration fee. DLC rates were [reported to have been revised twice in 2026](https://housepartner.in/dlc-rate-rajasthan/), so check the current rate for your colony on e-Panjiyan. Charges on a JDA allotment may be calculated differently; follow the scheme brochure.",
+        ],
+      },
+      {
+        id: "checklist-before-you-buy-any-plot",
+        heading: "Checklist before you buy any plot",
+        paragraphs: [],
+        bullets: [
+          "Confirm the JDA approval or patta for the exact plot number.",
+          "Check the Section 90-A land conversion order.",
+          "Search the project on the [Rajasthan RERA portal](https://rera.rajasthan.gov.in).",
+          "Match the site on the ground with the approved layout plan.",
+          "Check road access, water, electricity and drainage yourself.",
+          "Ask for a written cost sheet with every charge.",
+        ],
+        closingParagraphs: [
+          "Our guides on [Section 90-A conversion, JDA patta types and due diligence](/insights) explain each step.",
+        ],
+      },
+      {
+        id: "frequently-asked-questions",
+        heading: "Frequently asked questions",
+        paragraphs: [],
+        useArticleFaqs: true,
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the JDA Bhojpur scheme open for applications?",
+        answer: "We have not seen an official opening notice as of 22 December 2026. Check the JDA website for updates.",
+      },
+      {
+        question: "What is the proposed rate in Manpura Tilawala?",
+        answer: "About ₹15,500 per sq m, as reported. The final rate may differ.",
+      },
+      {
+        question: "Does applying guarantee a plot?",
+        answer: "No. Allotment depends on the scheme's draw and eligibility rules.",
+      },
+    ],
+    bottomBanner: {
+      title: "Looking for a plot in Jaipur now?",
+      body:
+        "Ratiwal Dream Estates lists plotted projects in [Chaksu](/properties/neelkanth-nagar), [Vatika](/properties/riyasat-paradise-ii) and [Sikar Road](/properties/bhumija-green-block-a). Call or WhatsApp **+91 99295 33436** to arrange a site visit, and ask to see the approval documents before you book.",
+      primaryCta: { label: "WhatsApp +91 99295 33436", href: whatsappJaipurUrl, external: true },
+      secondaryCta: { label: "Book a Site Visit", href: "/contact" },
+      exploreLink: { label: "Explore Jaipur plots", href: "/locations/jaipur" },
+    },
+    disclaimer:
+      "This article is for general information and is not legal or financial advice. Scheme details can change; verify with JDA before acting.",
+    sources: [
+      {
+        title: "Jaipur Development Authority to launch two residential plot schemes in December on BJP government's anniversary",
+        publisher: "Outlook Money",
+        url: "https://www.outlookmoney.com/invest/jaipur-development-authority-to-launch-two-residential-plot-schemes-in-december-on-bjp-governments-anniversary",
+        publishedAt: "2026-12-01",
+        accessedAt: "2026-12-22",
+      },
+      {
+        title: "Official JDA Portal",
+        publisher: "Jaipur Development Authority",
+        url: "https://jda.urban.rajasthan.gov.in",
+        accessedAt: "2026-12-22",
+      },
+      {
+        title: "Rajasthan DLC Rate Revision Updates (2026)",
+        publisher: "HousePartner",
+        url: "https://housepartner.in/dlc-rate-rajasthan/",
+        accessedAt: "2026-12-22",
+      },
+      {
+        title: "Rajasthan RERA Official Portal",
+        publisher: "Rajasthan Real Estate Regulatory Authority",
+        url: "https://rera.rajasthan.gov.in",
+        accessedAt: "2026-12-22",
       },
     ],
   },

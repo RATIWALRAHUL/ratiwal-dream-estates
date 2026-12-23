@@ -63,7 +63,7 @@ export function LeadModal({ project, onClose }: { project: LeadModalProject | nu
     setFocus,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
-    mode: "onTouched",
+    mode: "onSubmit",
     defaultValues: { name: "", phone: "", email: "", interest: project?.name ?? "", honeypot: "" },
   });
 
@@ -91,7 +91,12 @@ export function LeadModal({ project, onClose }: { project: LeadModalProject | nu
     const previous = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    setFocus("name");
+    const nameInput = dialogRef.current?.querySelector<HTMLInputElement>('input[name="name"]');
+    if (nameInput) {
+      nameInput.focus({ preventScroll: true });
+    } else {
+      setFocus("name");
+    }
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -115,7 +120,7 @@ export function LeadModal({ project, onClose }: { project: LeadModalProject | nu
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
-      previous?.focus?.();
+      previous?.focus?.({ preventScroll: true });
     };
   }, [mustSignup, onClose, setFocus]);
 

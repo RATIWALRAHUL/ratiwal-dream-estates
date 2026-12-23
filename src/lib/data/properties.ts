@@ -145,6 +145,16 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
   // VIDEO media never goes into the image list (cards, gallery photos, lightbox photos).
   const imageMedia = sortedMedia.filter((m) => m.type !== "VIDEO");
   const videoMedia = sortedMedia.filter((m) => m.type === "VIDEO");
+  const fallbackLayoutUrl = imageMedia.find((m) => /layout/i.test(m.url))?.url || "";
+  const rawMasterplanImage = doc.masterplan?.imageUrl || "";
+  const resolvedMasterplanImage =
+    !rawMasterplanImage || rawMasterplanImage.includes("cdn.prod.website-files.com")
+      ? fallbackLayoutUrl || rawMasterplanImage
+      : rawMasterplanImage;
+  const resolvedMasterplanFile =
+    !doc.masterplan?.fileUrl || doc.masterplan.fileUrl.includes("cdn.prod.website-files.com")
+      ? resolvedMasterplanImage
+      : doc.masterplan.fileUrl;
 
   const isCommercial = doc.inventoryMode === "COMMERCIAL_INVENTORY" || doc.propertyType === "COMMERCIAL_PLOT";
   const plotSizes =
@@ -239,8 +249,8 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
     masterplan: doc.masterplan
       ? {
           title: doc.masterplan.title,
-          imageUrl: doc.masterplan.imageUrl || "",
-          fileUrl: doc.masterplan.fileUrl,
+          imageUrl: resolvedMasterplanImage,
+          fileUrl: resolvedMasterplanFile,
           fileSize: "",
           version: doc.masterplan.version || "",
           approvalAuthority: doc.masterplan.approvalAuthority || "",

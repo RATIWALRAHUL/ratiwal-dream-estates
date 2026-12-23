@@ -19,6 +19,7 @@ export const STATIC_PAGE_DATES: Record<string, string> = {
   "/why-choose-us": "2026-11-10",
   "/testimonials": "2026-11-29",
   "/insights": "2026-11-10",
+  "/faq": "2026-12-22",
   "/contact": "2026-11-10",
   "/privacy-policy": "2026-11-29",
   "/terms-of-service": "2026-11-29",

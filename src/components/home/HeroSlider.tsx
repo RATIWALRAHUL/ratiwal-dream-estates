@@ -3,8 +3,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
+import { HeroLocationTyper } from "./HeroLocationTyper";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 export interface HeroSlide {
@@ -58,7 +58,6 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   const reduceMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(INITIAL_SLIDE_INDEX);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -90,7 +89,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   };
 
   useEffect(() => {
-    if (!isPlaying || reduceMotion) {
+    if (reduceMotion) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -102,7 +101,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, nextSlide, reduceMotion]);
+  }, [nextSlide, reduceMotion]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
@@ -184,7 +183,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
             >
               Trusted Real Estate Consultant
               <br className="hidden md:inline" />{" "}
-              &amp; Verified Plots in {locations[0] ?? "Jaipur"}.
+              &amp; Verified Plots in <HeroLocationTyper locations={locations} />
             </h1>
 
             {/* Subtitle */}
@@ -223,63 +222,23 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
           </div>
         </div>
 
-        {/* Bottom Carousel Navigation Bar */}
+        {/* Bottom-Right Simple Slide Indicator Dots */}
         <div className="hero-bottom-bar">
-          {/* Slide Indicator Tabs with Titles */}
-          <div className="hero-tabs-track" role="tablist" aria-label="Select slide">
+          <div className="hero-slide-dots" role="tablist" aria-label="Select slide">
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === currentIndex;
               return (
                 <button
                   key={slide.id}
+                  type="button"
                   onClick={() => goToSlide(idx)}
                   role="tab"
                   aria-selected={isActive}
-                  className={`hero-tab-btn ${isActive ? "active" : ""}`}
-                >
-                  <div className="hero-tab-meta">
-                    <span className="hero-tab-title">{slide.title}</span>
-                  </div>
-                  <div className="hero-tab-bar">
-                    {isActive ? (
-                      <div
-                        key={`progress-${idx}-${currentIndex}`}
-                        className="hero-tab-progress animating"
-                      />
-                    ) : (
-                      <div className="hero-tab-progress" />
-                    )}
-                  </div>
-                </button>
+                  aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+                  className={`hero-slide-dot ${isActive ? "active" : ""}`}
+                />
               );
             })}
-          </div>
-
-          {/* Controls: Arrows + Pause */}
-          <div className="hero-arrows-group">
-            <button
-              onClick={prevSlide}
-              aria-label="Previous slide"
-              className="hero-arrow-pill"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              onClick={nextSlide}
-              aria-label="Next slide"
-              className="hero-arrow-pill"
-            >
-              <ChevronRight size={18} />
-            </button>
-            <button
-              hidden={reduceMotion}
-              onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? "Pause auto-slide" : "Play auto-slide"}
-              className={reduceMotion ? "hidden" : "hero-pause-pill"}
-              title={isPlaying ? "Pause slideshow" : "Play slideshow"}
-            >
-              {isPlaying ? <Pause size={12} /> : <Play size={12} />}
-            </button>
           </div>
         </div>
       </div>

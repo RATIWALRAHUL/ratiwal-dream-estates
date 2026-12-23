@@ -4,7 +4,7 @@
     <style>
       .brand-bold {
         font-family: -apple-system, BlinkMacSystemFont, "Montserrat", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-weight: 800;
+        font-weight: 600;
         font-size: 38px;
         letter-spacing: 1px;
       }

@@ -35,6 +35,7 @@ interface MetadataInput {
   /** ISO dates, only used when ogType is "article". */
   publishedTime?: string;
   modifiedTime?: string;
+  keywords?: string[];
 }
 
 /** Trim to a word boundary at or below `max` characters, adding an ellipsis when cut. */
@@ -67,6 +68,7 @@ export function getMetadata({
   author,
   publishedTime,
   modifiedTime,
+  keywords,
 }: MetadataInput = {}): Metadata {
   const pageTitle = title
     ? absoluteTitle
@@ -90,6 +92,7 @@ export function getMetadata({
     title: pageTitle,
     description: pageDescription,
     applicationName: siteConfig.name,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     authors: [{ name: author || "Ratiwal Dream Estates Editorial Team", url: siteConfig.url }],
     creator: siteConfig.name,
     publisher: siteConfig.name,

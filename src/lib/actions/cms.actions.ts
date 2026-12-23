@@ -6,9 +6,15 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 
 import { RedirectRule } from "@/models/RedirectRule";
 import { CmsTestimonial } from "@/models/CmsTestimonial";
-import { CmsFaqItem } from "@/models/CmsFaqItem";
+import { CmsFaqItem, CMS_FAQ_CATEGORIES } from "@/models/CmsFaqItem";
 import { CmsPublishingService } from "@/lib/services/cms-publishing.service";
 import { CmsPreviewService } from "@/lib/services/cms-preview.service";
+import { invalidateFaqCache } from "@/lib/data/faqs";
+import { slugifyFaqQuestion } from "@/data/faqs";
+import {
+  TrendingFaqService,
+  type TrendingFaqGenerationResult,
+} from "@/lib/services/trending-faq.service";
 
 import { getErrorMessage } from "@/lib/api/errors";
 export interface ActionResult<T = any> {
@@ -245,42 +251,119 @@ export async function saveFaqAction(formData: FormData): Promise<ActionResult> {
     const session = await requireSession();
     await connectToDatabase();
 
-    const id = formData.get("id") as string;
-    const category = formData.get("category") as any;
+    const id = (formData.get("id") as string)?.trim() || "";
+    const categoryRaw = (formData.get("category") as string)?.trim();
+    const category = CMS_FAQ_CATEGORIES.includes(categoryRaw as (typeof CMS_FAQ_CATEGORIES)[number])
+      ? (categoryRaw as (typeof CMS_FAQ_CATEGORIES)[number])
+      : null;
     const question = (formData.get("question") as string)?.trim();
     const answerHtml = (formData.get("answerHtml") as string)?.trim();
     const plainTextAnswer = (formData.get("plainTextAnswer") as string)?.trim() || answerHtml;
-    const status = (formData.get("status") as any) || "PUBLISHED";
+    const rawSlug = (formData.get("slug") as string)?.trim();
+    const slug = slugifyFaqQuestion(rawSlug || question || "");
+    const displayOrder = Number(formData.get("displayOrder") ?? 0) || 0;
+    const showOnHome = formData.get("showOnHome") === "true";
+    const rawSchemaOwner = (formData.get("schemaOwner") as string)?.trim();
+    const schemaOwner: "faq" | "home" | "insight" =
+      rawSchemaOwner === "home" ? "home" : rawSchemaOwner === "insight" ? "insight" : "faq";
+    const rawStatus = (formData.get("status") as string)?.trim();
+    const status: "DRAFT" | "PUBLISHED" | "ARCHIVED" =
+      rawStatus === "DRAFT" ? "DRAFT" : rawStatus === "ARCHIVED" ? "ARCHIVED" : "PUBLISHED";
 
-    if (!question || !answerHtml || !category) {
-      return { success: false, code: "VALIDATION_ERROR", message: "Category, question, and answer are required." };
+    if (!question || !answerHtml || !category || !slug) {
+      return {
+        success: false,
+        code: "VALIDATION_ERROR",
+        message: "Category, slug, question, and answer are required.",
+      };
     }
+
+    const payload = {
+      slug,
+      category,
+      question,
+      answerHtml,
+      plainTextAnswer,
+      displayOrder,
+      showOnHome,
+      schemaOwner,
+      status,
+      reviewedBy: session.user.name,
+      reviewedAt: new Date(),
+    };
 
     if (id) {
-      await CmsFaqItem.findByIdAndUpdate(id, {
-        category,
-        question,
-        answerHtml,
-        plainTextAnswer,
-        status,
-        reviewedBy: session.user.name,
-        reviewedAt: new Date(),
-      });
+      await CmsFaqItem.findByIdAndUpdate(id, payload, { runValidators: true });
     } else {
-      await CmsFaqItem.create({
-        category,
-        question,
-        answerHtml,
-        plainTextAnswer,
-        status,
-        reviewedBy: session.user.name,
-        reviewedAt: new Date(),
-      });
+      await CmsFaqItem.create(payload);
     }
 
+    invalidateFaqCache();
     revalidatePath("/dashboard/content/faqs");
+    revalidatePath("/faq");
+    revalidatePath("/");
     return { success: true, message: "FAQ saved." };
   } catch (error) {
     return { success: false, code: "SAVE_ERROR", message: getErrorMessage(error, "Failed to save FAQ.") };
+  }
+}
+
+/**
+ * Deletes an FAQ item from the knowledge base
+ */
+export async function deleteFaqAction(id: string): Promise<ActionResult> {
+  try {
+    await requireSession();
+    await connectToDatabase();
+
+    const cleanId = id?.trim();
+    if (!cleanId) {
+      return { success: false, code: "VALIDATION_ERROR", message: "FAQ id is required." };
+    }
+
+    const deleted = await CmsFaqItem.findByIdAndDelete(cleanId);
+    if (!deleted) {
+      return { success: false, code: "NOT_FOUND", message: "FAQ record not found." };
+    }
+
+    invalidateFaqCache();
+    revalidatePath("/dashboard/content/faqs");
+    revalidatePath("/faq");
+    revalidatePath("/");
+    return { success: true, message: "FAQ deleted." };
+  } catch (error) {
+    return { success: false, code: "DELETE_ERROR", message: getErrorMessage(error, "Failed to delete FAQ.") };
+  }
+}
+
+/**
+ * Manually triggers generation and auto-publication of 2 trending informative FAQs.
+ */
+export async function generateTrendingFaqsAction(): Promise<
+  ActionResult<TrendingFaqGenerationResult>
+> {
+  try {
+    const session = await requireSession();
+    const result = await TrendingFaqService.generateDailyTrendingFaqs({
+      count: 2,
+      force: true,
+      trigger: "dashboard",
+      triggeredBy: session.user.name || session.user.email || "dashboard-admin",
+    });
+
+    return {
+      success: result.success,
+      data: result,
+      message:
+        result.created.length > 0
+          ? `Published ${result.created.length} trending informative FAQ(s) to /faq.`
+          : result.reason || "No new trending FAQs generated.",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      code: "TRENDING_GEN_ERROR",
+      message: getErrorMessage(error, "Failed to generate trending FAQs."),
+    };
   }
 }

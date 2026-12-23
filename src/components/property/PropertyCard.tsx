@@ -107,7 +107,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
         )}
 
         {/* Floating tags */}
-        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
+        <div className="pointer-events-none absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
           <Badge variant={property.propertyType === "Commercial Plot" ? "primary" : "secondary"}>
             {property.propertyType}
           </Badge>
@@ -132,7 +132,12 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
       {/* Title & Metadata Headers */}
       <CardHeader className="p-4 sm:p-5 pb-0 flex-1">
         <h3 className="font-heading text-[16px] sm:text-[18px] text-[#0B2239] font-bold line-clamp-2 leading-snug">
-          {displayName}
+          <Link
+            href={`/properties/${property.slug}`}
+            className="hover:text-[#0784C8] transition-colors focus-visible:outline-none after:content-[''] after:absolute after:inset-0 after:z-[5]"
+          >
+            {displayName}
+          </Link>
         </h3>
         <div className="space-y-1 mt-2">
           <p className="text-xs sm:text-sm text-slate-500 flex items-center space-x-1.5">
@@ -159,7 +164,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
 
       {/* Interactive Actions */}
       <CardFooter className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2 sm:gap-3">
-        <Link href={`/properties/${property.slug}`} className="w-full">
+        <Link href={`/properties/${property.slug}`} className="relative z-10 w-full">
           <Button
             variant="outline"
             size="sm"
@@ -172,7 +177,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full"
+          className="relative z-10 w-full"
           aria-label={`Enquire about ${displayName} on WhatsApp`}
         >
           <Button

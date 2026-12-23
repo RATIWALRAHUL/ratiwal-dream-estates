@@ -5,6 +5,7 @@ import { getMetadata } from "@/lib/seo";
 import { firmStats } from "@/config/site";
 import { getAllProperties } from "@/lib/data/properties";
 import { getAllLocations } from "@/lib/data/locations";
+import { getHomeFaqs } from "@/lib/data/faqs";
 import { summarizeLocations } from "@/lib/utils/listing-summary";
 import { homeCopy } from "@/lib/seo-copy";
 import { testimonials } from "@/data/testimonials";
@@ -13,7 +14,6 @@ import { HomeSearch } from "@/components/home/HomeSearch";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { PropertyAdvisorSection } from "@/components/home/PropertyAdvisorSection";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
-import { HOME_FAQS } from "@/data/home-faqs";
 import { JsonLd, getFaqPageSchema } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/home/Reveal";
 import { MagneticButton } from "@/components/home/MagneticButton";
@@ -54,14 +54,18 @@ function selectHomeProperties<T extends { featured?: boolean }>(array: T[], coun
 }
 
 export default async function HomePage() {
-  const [properties, locations] = await Promise.all([getAllProperties(), getAllLocations()]);
-  const openingLocation = locations.find((location) => location.slug === "kishangarh")
-    ?? locations.find((location) => location.slug === "jaipur");
+  const [properties, locations, homeFaqs] = await Promise.all([
+    getAllProperties(),
+    getAllLocations(),
+    getHomeFaqs(),
+  ]);
+  const openingLocation = locations.find((location) => location.slug === "jaipur")
+    ?? locations[0];
   const heroLocations = openingLocation
     ? [openingLocation, ...locations.filter((location) => location !== openingLocation)].map((location) => location.name)
-    : locations.map((location) => location.name);
+    : ["Jaipur"];
   const displayedProperties = selectHomeProperties(properties, 3);
-  const faqJsonLd = getFaqPageSchema(HOME_FAQS);
+  const faqJsonLd = getFaqPageSchema(homeFaqs);
 
   return (
     <>
@@ -209,7 +213,7 @@ export default async function HomePage() {
           </div>
         </section>
       </Reveal>
-      <HomeFAQ />
+      <HomeFAQ faqs={homeFaqs} />
       <Reveal>
         <section className="prefooter-cta grain" aria-labelledby="cta-title">
           <Image

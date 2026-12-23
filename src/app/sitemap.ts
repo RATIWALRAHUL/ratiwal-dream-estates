@@ -8,6 +8,7 @@ import { Location } from "@/models/Location";
 import { staticPageDate } from "@/lib/page-dates";
 import { legalApproval } from "@/config/legal";
 import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
+import { getLatestPublishedFaqDate } from "@/lib/data/faqs";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -40,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/why-choose-us", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/testimonials", priority: 0.7, changeFrequency: "weekly" as const },
     { path: "/insights", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/faq", priority: 0.7, changeFrequency: "weekly" as const },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" as const },
@@ -47,17 +49,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Unapproved policy: listed only once NEXT_PUBLIC_BOOKING_POLICY_APPROVED=true.
     ...(legalApproval.bookingPolicy ? [{ path: "/booking-refund-policy", priority: 0.3, changeFrequency: "yearly" as const }] : []),
   ];
-  const staticUrls: Entry[] = staticRoutes.map((r) => ({
-    url: `${baseUrl}${r.path}`,
-    lastModified: staticPageDate(r.path),
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-    // Homepage carries the current logo as its sitemap image (same file as the JSON-LD logo).
-    ...(r.path === "" ? { images: [`${baseUrl}/images/brand/ratiwal-logo-square.png`] } : {}),
-  }));
-
   // 2. Published properties (database only)
   await connectToDatabase();
+  const latestFaqDate = await getLatestPublishedFaqDate();
+
+  const staticUrls: Entry[] = staticRoutes.map((r) => {
+    const baseStaticDate = staticPageDate(r.path);
+    const lastModified =
+      r.path === "/faq" && latestFaqDate && latestFaqDate > baseStaticDate
+        ? latestFaqDate
+        : baseStaticDate;
+
+    return {
+      url: `${baseUrl}${r.path}`,
+      lastModified,
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+      // Homepage carries the current logo as its sitemap image (same file as the JSON-LD logo).
+      ...(r.path === "" ? { images: [`${baseUrl}/images/brand/ratiwal-logo-square.png`] } : {}),
+    };
+  });
   const props = await Property.find(
     { publicationStatus: "PUBLISHED", archivedAt: null, "seo.noIndex": { $ne: true } },
     { slug: 1, updatedAt: 1, media: 1 }

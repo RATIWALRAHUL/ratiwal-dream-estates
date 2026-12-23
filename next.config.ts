@@ -30,23 +30,11 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "@hookform/resolvers", "date-fns"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 31536000,
+    loader: "custom",
+    loaderFile: "./src/lib/imagekit/next-loader.ts",
     qualities: [75, 80, 85],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "ik.imagekit.io",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "cdn.prod.website-files.com",
-        pathname: "/**",
-      },
-    ],
   },
   async headers() {
     return [

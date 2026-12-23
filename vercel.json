@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/internal/faqs/generate-trending",
+      "schedule": "30 2 * * *"
+    }
+  ]
+}

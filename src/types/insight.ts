@@ -67,6 +67,7 @@ export interface ArticleSection {
   numberedChecklist?: boolean;
   hideChecklistLabel?: boolean;
   closingParagraphs?: string[];
+  postTableParagraphs?: string[];
   quoteNote?: string;
   images?: ArticleImage[];
   statusColumns?: ArticleStatusColumn[];

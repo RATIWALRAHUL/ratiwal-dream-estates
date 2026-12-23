@@ -74,12 +74,16 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${headingSerif.variable} ${playfair.variable} ${alexBrush.variable} ${bodySans.variable} ${mono.variable} h-full scroll-smooth`}
+      suppressHydrationWarning
+      className={`${headingSerif.variable} ${playfair.variable} ${alexBrush.variable} ${bodySans.variable} ${mono.variable} scroll-smooth`}
     >
       <head>
         <JsonLd data={sitewideSchema} />
       </head>
-      <body className="min-h-full bg-white text-text-main flex flex-col font-body antialiased selection:bg-[#087fc3] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-white text-text-main flex flex-col font-body antialiased selection:bg-[#087fc3] selection:text-white"
+      >
         {children}
         <Analytics />
         <GoogleAnalytics />

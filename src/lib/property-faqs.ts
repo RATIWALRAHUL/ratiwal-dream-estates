@@ -30,10 +30,10 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
           a: `Prices are available on request. Ask our team for current rates for your preferred plot size. Registration charges, stamp duty, Preferential Location Charges (PLC) and municipal fees are finalised at the time of legal agreement execution.`,
         },
     {
-      q: `Can I schedule a physical site visit or coordinate virtual due diligence?`,
+      q: `Can I schedule a physical site visit or virtual due diligence for ${property.name}?`,
       a: property.verified
-        ? `Yes. Our local land advisory team provides escorted site inspections with boundary demarcation confirmation, physical revenue map cross-referencing, and developer meetings. You can schedule a visit directly using the booking form or on WhatsApp.`
-        : `Yes. Our team can arrange a site visit. You can schedule a visit directly using the booking form or on WhatsApp.`,
+        ? `Yes. Our local land advisory team provides escorted site inspections at ${property.name} with boundary demarcation confirmation, physical revenue map cross-referencing, and developer meetings. You can schedule a visit directly using the booking form or on WhatsApp.`
+        : `Yes. Our team can arrange a site visit at ${property.name}. You can schedule a visit directly using the booking form or on WhatsApp.`,
     },
   ];
 }

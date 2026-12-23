@@ -39,29 +39,36 @@ export default function Header({ initialLocations }: { initialLocations?: Public
     }, 150);
   };
 
+  const normalizedPathname = pathname === "/" || pathname === "" ? "/" : pathname.replace(/\/+$/, "");
+
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 40);
 
     // A fresh visit to the home page opens at the top with the transparent header: undo any scroll the
-    // browser restored (a reload, or a position left over from an earlier visit) before and just after load.
+    // browser restored (a reload, bfcache restore, or client transition back home) before and just after load.
     const startAtTop = () => {
-      if (window.location.pathname === "/" && !window.location.hash && window.scrollY > 0) {
+      const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+      if (currentPath === "/" && !window.location.hash && window.scrollY > 0) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
       handleScroll();
     };
     startAtTop();
+    const frame = window.requestAnimationFrame(startAtTop);
     window.addEventListener("load", startAtTop, { once: true });
-
+    window.addEventListener("pageshow", startAtTop);
     window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("load", startAtTop);
+      window.removeEventListener("pageshow", startAtTop);
     };
-  }, []);
+  }, [normalizedPathname]);
 
   const whatsappUrl = generateWhatsAppUrl({ type: "general" });
-  const isHomePage = pathname === "/";
+  const isHomePage = normalizedPathname === "/";
   // On inner pages at all times, OR on homepage when scrolled, show dark logo and dark header theme
   const showDarkTheme = isScrolled || !isHomePage;
 
