@@ -13,12 +13,12 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
   return (
     <div className="pb-5 sm:pb-6 border-b border-[rgba(7,26,40,0.08)] mb-6 sm:mb-8">
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[#667d8f] mb-2.5 sm:mb-3" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-[#0784C8] transition-colors">Home</Link>
+      <nav className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#536574] mb-2.5 sm:mb-3" aria-label="Breadcrumb">
+        <Link href="/" className="py-1 hover:text-[#0784C8] transition-colors">Home</Link>
         <span>/</span>
-        <Link href="/properties" className="hover:text-[#0784C8] transition-colors">Properties</Link>
+        <Link href="/properties" className="py-1 hover:text-[#0784C8] transition-colors">Properties</Link>
         <span>/</span>
-        <span className="text-[#0784C8] truncate max-w-[160px] sm:max-w-none font-medium">{property.name}</span>
+        <span className="text-[#031C2B] truncate max-w-[160px] sm:max-w-none font-medium">{property.name}</span>
       </nav>
 
       {/* Badges & Meta Row */}
@@ -51,7 +51,7 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
 
         {/* Total Township Area & Readiness */}
         {property.totalTownshipArea && (
-          <span className="text-[11px] sm:text-xs text-[#667d8f] font-mono">
+          <span className="text-[11px] sm:text-xs text-[#536574] font-mono">
             Masterplan: {property.totalTownshipArea}
           </span>
         )}
@@ -72,11 +72,11 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
 
         {/* Pricing Display */}
         <div className="flex flex-col items-start lg:items-end flex-shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-[rgba(7,26,40,0.06)]">
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#667d8f] uppercase tracking-wider block mb-0.5">
+          <span className="text-[10px] sm:text-[11px] font-bold text-[#536574] uppercase tracking-wider block mb-0.5">
             Pricing Architecture
           </span>
           <div className="text-xl xs:text-2xl sm:text-3xl font-heading font-bold text-[#031C2B] leading-tight">
-            <ApproxPrice property={property} noteClassName="text-[11px] sm:text-xs font-normal leading-snug text-[#667d8f] max-w-md lg:text-right" />
+            <ApproxPrice property={property} noteClassName="text-[11px] sm:text-xs font-normal leading-snug text-[#536574] max-w-md lg:text-right" />
           </div>
           {property.verified && (
             <span className="text-[10.5px] sm:text-[11px] text-[#7a93a5] mt-0.5 font-medium">

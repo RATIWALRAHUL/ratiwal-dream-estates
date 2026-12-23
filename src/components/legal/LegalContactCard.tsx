@@ -80,8 +80,8 @@ export function LegalContactCard() {
       </div>
 
       {/* WhatsApp Action & Legal Review Disclaimer Note */}
-      <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-[11px] text-[var(--text-secondary)] leading-normal max-w-xl">
+      <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div className="text-[11px] text-[var(--text-secondary)] leading-normal lg:max-w-xl">
           <span className="font-bold text-[var(--midnight)]">Legal Professional Review Notice:</span> The policies and disclaimers on this website are established in accordance with applicable Indian real estate regulatory and electronic commerce guidelines. Final commercial agreements and statutory conveyances are executed under individual advocate supervision.
         </div>
         <a

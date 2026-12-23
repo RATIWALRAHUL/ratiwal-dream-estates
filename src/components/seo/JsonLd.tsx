@@ -43,7 +43,7 @@ export function getRealEstateAgentSchema() {
   );
   return {
     "@context": "https://schema.org",
-    "@type": ["RealEstateAgent", "Organization"],
+    "@type": "RealEstateAgent", // already a kind of Organization
     "@id": `${baseUrl}/#organization`,
     name: siteConfig.name,
     url: baseUrl,
@@ -76,14 +76,8 @@ export function getRealEstateAgentSchema() {
       ? { geo: { "@type": "GeoCoordinates", latitude: siteConfig.entity.geo.latitude, longitude: siteConfig.entity.geo.longitude } }
       : {}),
     areaServed: [
-      {
-        "@type": "AdministrativeArea",
-        name: "Jaipur, Rajasthan",
-      },
-      {
-        "@type": "AdministrativeArea",
-        name: "Rajasthan",
-      },
+      { "@type": "State", name: "Rajasthan" },
+      { "@type": "City", name: "Jaipur" },
       // Cities with real projects or advisory work (owner-confirmed 2026-12-09).
       { "@type": "City", name: "Ajmer" },
       { "@type": "City", name: "Kishangarh" },

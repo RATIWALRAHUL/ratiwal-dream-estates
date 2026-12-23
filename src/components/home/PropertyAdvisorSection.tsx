@@ -101,7 +101,7 @@ export function PropertyAdvisorSection() {
                   }`}
                 >
                   <dt className="text-[.86rem] text-[#566773]">{row.label}</dt>
-                  <dd className="text-[.92rem] font-semibold text-[#071a28] tabular-nums">{row.label === "Land transacted"
+                  <dd className="text-[.92rem] font-semibold text-[#071a28] tabular-nums sm:max-lg:text-right">{row.label === "Land transacted"
                     ? <CountUp end={Number(firmStats.sqYardsTransacted.replace(/[^0-9]/g, ""))} suffix="+ sq. yards" />
                     : row.value}</dd>
                 </div>
@@ -112,7 +112,7 @@ export function PropertyAdvisorSection() {
           {/* Contact strip: dark card, same navy as the hero and closing banner */}
           <div
             className="lg:col-span-12 relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9
-                       shadow-[0_30px_74px_rgba(7,26,40,0.18)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+                       shadow-[0_30px_74px_rgba(7,26,40,0.18)] flex flex-col md:flex-row md:items-center md:justify-between gap-6"
           >
             <div>
               <p className="text-[.82rem] font-semibold text-white/70">

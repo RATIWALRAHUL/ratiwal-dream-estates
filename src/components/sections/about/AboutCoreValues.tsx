@@ -21,7 +21,7 @@ export function AboutCoreValues() {
     },
     {
       icon: Eye,
-      title: "100% Price & Doc Visibility",
+      title: "Open Prices and Documents",
       description:
         "No hidden middleman markups, undisclosed registry charges, or obscure paperwork. Every document and rate is laid bare before commitment.",
     },
@@ -35,7 +35,7 @@ export function AboutCoreValues() {
       icon: FileText,
       title: "30-Year Revenue Title Scrutiny",
       description:
-        "Our legal diligence traces 3 decades of Jamabandi, Patta records, and registry entries to guarantee flawless ownership transfer.",
+        "We trace Jamabandi, Patta records and registry entries, so you can see the ownership history before you pay.",
     },
     {
       icon: HeartHandshake,

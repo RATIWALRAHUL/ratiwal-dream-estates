@@ -18,6 +18,8 @@ import { ArticleDisclaimer } from "@/components/insights/detail/ArticleDisclaime
 import { InsightFinalCTA } from "@/components/insights/InsightFinalCTA";
 import { ArrowLeft } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { getLocationBySlug } from "@/lib/data/locations";
+import { getPropertyBySlug } from "@/lib/data/properties";
 
 interface InsightDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -55,6 +57,8 @@ export async function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+// The related areas and projects come from the database.
+export const revalidate = 3600;
 
 export default async function InsightDetailPage({ params }: InsightDetailPageProps) {
   const { slug } = await params;
@@ -65,6 +69,15 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
   }
 
   const relatedArticles = getRelatedArticles(article.slug, 3);
+  // Unpublished records come back undefined and are dropped, so a guide never links to a 404.
+  const [places, projects] = await Promise.all([
+    Promise.all((article.relatedLocationSlugs ?? []).map((s) => getLocationBySlug(s))),
+    Promise.all((article.relatedPropertySlugs ?? []).map((s) => getPropertyBySlug(s))),
+  ]);
+  const relatedLinks = [
+    ...places.flatMap((l) => (l ? [{ href: `/locations/${l.slug}`, label: `${l.name} area guide` }] : [])),
+    ...projects.flatMap((p) => (p ? [{ href: `/properties/${p.slug}`, label: `${p.name}, ${p.city}` }] : [])),
+  ];
   const articleFaqs =
     article.faqs && article.faqs.length > 0
       ? article.faqs
@@ -98,6 +111,7 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
         },
         publisher: {
           "@type": "Organization",
+          "@id": `${siteConfig.url}/#organization`,
           name: siteConfig.name,
           url: siteConfig.url,
           logo: {
@@ -257,6 +271,27 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
                     </div>
                   </div>
                 </div>
+              )}
+
+              {/* Internal links to the areas and projects this guide covers */}
+              {relatedLinks.length > 0 && (
+                <nav aria-labelledby="guide-places-heading" className="mt-10 pt-6 border-t border-[var(--line)]">
+                  <h2 id="guide-places-heading" className="font-heading text-xl text-[var(--midnight)] mb-3">
+                    Areas and projects related to this guide
+                  </h2>
+                  <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                    {relatedLinks.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          className="inline-flex min-h-9 items-center text-sm font-medium text-[var(--ratiwal-blue)] underline underline-offset-4 hover:text-[var(--ratiwal-blue-deep)]"
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               )}
 
               {/* Contextual Downloadable Tool Box */}

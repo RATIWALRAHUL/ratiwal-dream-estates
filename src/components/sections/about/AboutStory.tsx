@@ -11,7 +11,7 @@ export function AboutStory() {
       icon: FileSearch,
       number: "01",
       title: "30-Year Title Search",
-      desc: "Every plot undergoes exhaustive revenue record verification across Jamabandi, Khasra, Patta history, and Sub-Registrar records to guarantee zero encumbrances.",
+      desc: "We check Jamabandi, Khasra, Patta history and Sub-Registrar records to find encumbrances or ownership gaps before you commit.",
     },
     {
       icon: ShieldCheck,
@@ -77,7 +77,7 @@ export function AboutStory() {
             <Reveal delay={150}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 p-4 sm:p-5 rounded-2xl bg-white border border-[rgba(7,26,40,0.08)] shadow-2xs">
                 {[
-                  "100% On-Ground Boundary Demarcation",
+                  "On-Ground Boundary Demarcation",
                   "Direct Transparent Seller Valuations",
                   "Zero Speculative Middleman Markups",
                   "Comprehensive Written Title Dossiers",

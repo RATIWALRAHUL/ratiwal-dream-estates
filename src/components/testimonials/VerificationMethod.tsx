@@ -60,7 +60,7 @@ export function VerificationMethod() {
               Our reputation is built on authentic advisory relationships. We hold client stories to the highest ethical and privacy standards, ensuring genuine transparency without compromising client confidentiality.
             </p>
             <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)] text-xs text-[#2c3e50] leading-relaxed">
-              <strong className="text-[#031C2B] block mb-1">Our Verification Guarantee:</strong>
+              <strong className="text-[#031C2B] block mb-1">What we mean by verified:</strong>
               “Verified means Ratiwal Dream Estates has confirmed the review is connected to a genuine client interaction, statutory masterplan consultation, or land acquisition record.”
             </div>
           </div>

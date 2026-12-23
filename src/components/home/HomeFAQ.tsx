@@ -98,9 +98,10 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
           {/* Contact card (dark): sits last on mobile */}
           <Reveal className="lg:col-span-5 flex order-4 lg:order-none" delay={80}>
             <div
-              className="w-full relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9 flex flex-col justify-center
+              className="w-full relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9 flex flex-col justify-center gap-5 md:max-lg:flex-row md:max-lg:items-center md:max-lg:justify-between
                          shadow-[0_30px_74px_rgba(7,26,40,0.18)]"
             >
+              <div>
               <p className="text-[.82rem] font-semibold text-white/70">Prefer to talk?</p>
               <a
                 href={`tel:${advisorData.phoneRaw}`}
@@ -109,7 +110,8 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                 <Phone className="w-6 h-6 text-[#42b7e8] flex-shrink-0" aria-hidden="true" />
                 {advisorData.phone}
               </a>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"

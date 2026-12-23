@@ -348,10 +348,10 @@ export function InvestmentCalculator() {
             <div className="pt-4 border-t border-white/10">
               <MagneticButton strength={6} className="w-full">
                 <Link
-                  href={`/contact?budget=${encodeURIComponent(formatCurrency(capital))}&location=${encodeURIComponent(currentCorridor.location.split(",")[0])}`}
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-[var(--ratiwal-blue)] to-[var(--ratiwal-blue-deep)] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg transition-all group whitespace-nowrap"
                 >
-                  <span>Explore Matching Plots</span>
+                  <span>Ask about matching plots</span>
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform flex-shrink-0 text-white" />
                 </Link>
               </MagneticButton>

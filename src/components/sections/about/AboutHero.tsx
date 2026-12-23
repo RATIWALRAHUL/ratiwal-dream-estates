@@ -12,7 +12,7 @@ export function AboutHero() {
   const breadcrumbItems = [{ label: "About Us", href: "/about" }];
 
   const badges = [
-    { icon: ShieldCheck, label: "100% Verified Titles" },
+    { icon: ShieldCheck, label: "Title Records Reviewed" },
     { icon: Scale, label: "Zero Speculative Markup" },
     { icon: Award, label: `${firmStats.yearsExperience} Years Advisory` },
     { icon: MapPin, label: "Jaipur & Maharashtra Hubs" },

@@ -32,7 +32,7 @@ export async function GET() {
 - [Investment Advisory](${baseUrl}/investment): Plotted land investment considerations, holding horizons, and due-diligence checks.
 - [Why Choose Us](${baseUrl}/why-choose-us): Documentation checks, physical boundary inspection, and advisory standards.
 - [About Ratiwal Dream Estates](${baseUrl}/about): Practice background, RERA registration, and advisory philosophy.
-- [Client Case Studies & Testimonials](${baseUrl}/testimonials): Consent-backed client stories and acquisition workflows.
+- [Client Case Studies & Testimonials](${baseUrl}/testimonials): Client stories and case studies.
 - [Contact & Site Visit Requests](${baseUrl}/contact): Request property documents or schedule an escorted site visit.
 
 ## Legal & Due-Diligence Guides
@@ -50,7 +50,7 @@ ${articles.map((a) => `- [${a.title}](${baseUrl}/insights/${a.slug})`).join("\n"
 - **Search Engine Indexing:** Allowed (\`search=yes\`)
 - **AI Search & User-Triggered Retrieval:** Allowed (\`ai-input=yes\`)
 - **AI Model Pre-Training Crawlers:** Disallowed (\`ai-train=no\`; enforced in \`robots.txt\` for GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended)
-- **Attribution Requirement:** Citations must attribute facts to **${siteConfig.name}** (${baseUrl}).
+- **Attribution:** Please credit **${siteConfig.name}** (${baseUrl}) when quoting.
 `;
 
   return new NextResponse(content, {

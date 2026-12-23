@@ -74,7 +74,7 @@ export function AdvisorPreview() {
                     “Our consultancy model is built on one simple standard: treating every client’s capital with the same caution, title scrutiny, and integrity as our own.”
                   </p>
 
-                  <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex items-center justify-between text-xs">
+                  <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div>
                       <span className="font-bold text-[var(--midnight)] block">Senior Advisor Suresh Ratiwal</span>
                       <span className="text-[11px] text-[var(--text-secondary)]">RERA: RAJ/A/2019/983 (Regd: Suresh Kumawat) &bull; Jaipur Advisory Desk</span>

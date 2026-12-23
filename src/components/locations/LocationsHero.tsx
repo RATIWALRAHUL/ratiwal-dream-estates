@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { Reveal } from "@/components/home/Reveal";
 import { Compass, ShieldCheck, MapPin, Building2, CheckCircle2 } from "lucide-react";
 import { Location } from "@/types/location";
+import { joinList, titleCities } from "@/lib/utils/listing-summary";
 
 interface LocationsHeroProps {
   locations: Location[];
@@ -13,15 +14,16 @@ interface LocationsHeroProps {
 
 export function LocationsHero({ locations, totalActiveProperties }: LocationsHeroProps) {
   const totalVerifiedMarkets = locations.length;
-  const totalStates = Array.from(new Set(locations.map((l) => l.state.split("/")[0].trim()))).length;
+  const states = Array.from(new Set(locations.map((l) => l.state.split("/")[0].trim())));
+  const statesLabel = joinList(states);
 
   const breadcrumbItems = [{ label: "Locations & Corridors", href: "/locations" }];
 
   const marketBadges = [
-    { icon: MapPin, label: `${totalVerifiedMarkets} Operating Markets`, desc: "Jaipur, Mumbai & Ajmer" },
-    { icon: Building2, label: `${totalActiveProperties} Active Verified Parcels`, desc: "Residential & Commercial" },
-    { icon: ShieldCheck, label: `${totalStates} Core States`, desc: "Rajasthan & Maharashtra" },
-    { icon: CheckCircle2, label: "100% Title Verified", desc: "Tehsil & RERA certified" },
+    { icon: MapPin, label: `${totalVerifiedMarkets} Operating Markets`, desc: titleCities(locations.map((l) => l.name), 2) },
+    { icon: Building2, label: `${totalActiveProperties} Listed Projects`, desc: "Residential & Commercial" },
+    { icon: ShieldCheck, label: `${states.length} States`, desc: statesLabel },
+    { icon: CheckCircle2, label: "Document Checks", desc: "Title, approvals & RERA" },
   ];
 
   return (
@@ -42,7 +44,7 @@ export function LocationsHero({ locations, totalActiveProperties }: LocationsHer
             <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100/80 mb-4 max-w-full">
               <MapPin size={13} className="text-[#087fc3] flex-shrink-0" />
               <span className="text-xs font-semibold text-[#087fc3] whitespace-nowrap">
-                Rajasthan &amp; Maharashtra Property Corridors
+                {statesLabel}
               </span>
             </div>
           </Reveal>

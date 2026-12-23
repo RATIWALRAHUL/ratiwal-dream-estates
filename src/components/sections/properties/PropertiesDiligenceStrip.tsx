@@ -9,7 +9,7 @@ export function PropertiesDiligenceStrip() {
     {
       icon: FileText,
       title: "Jamabandi & Khasra Milan Extracts",
-      desc: "Tehsil certified revenue records confirming title continuity and zero encumbrances.",
+      desc: "Tehsil revenue records used to check title continuity and encumbrances.",
     },
     {
       icon: Layers,
@@ -24,7 +24,7 @@ export function PropertiesDiligenceStrip() {
     {
       icon: ShieldCheck,
       title: "30-Year Non-Encumbrance Report",
-      desc: "Sub-Registrar record audit certifying zero pending mortgages, liens, or legal notices.",
+      desc: "Sub-Registrar records searched for pending mortgages, liens or legal notices.",
     },
   ];
 

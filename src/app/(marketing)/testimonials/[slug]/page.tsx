@@ -104,6 +104,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
         },
         publisher: {
           "@type": "Organization",
+          "@id": `${siteConfig.url}/#organization`,
           name: siteConfig.name,
           logo: {
             "@type": "ImageObject",
@@ -166,7 +167,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
             </span>
             <span className="px-3 py-1 rounded-full bg-[rgba(36,209,127,0.14)] border border-[rgba(36,209,127,0.3)] text-[#24D17F] text-xs font-bold flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Verified Advisory Case Study
+              Advisory Case Study
             </span>
           </div>
 
@@ -180,7 +181,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
           </p>
 
           {/* Metadata Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] text-xs">
             <div>
               <span className="text-[#7a93a5] block mb-1">Client Profile</span>
               <strong className="text-white block font-medium">{caseStudy.clientDisplayName}</strong>
@@ -193,12 +194,6 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
             <div>
               <span className="text-[#7a93a5] block mb-1">Advisory Timeline</span>
               <strong className="text-white block font-medium">{caseStudy.timeframe}</strong>
-            </div>
-            <div>
-              <span className="text-[#7a93a5] block mb-1">Verification Status</span>
-              <strong className="text-[#24D17F] block font-medium flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> Fully Verified
-              </strong>
             </div>
           </div>
         </div>

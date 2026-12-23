@@ -2,17 +2,24 @@
 
 import type { ImageLoaderProps } from "next/image";
 import { getImageKitUrl, isImageKitUrl } from "@/lib/imagekit/url";
+import siteImages from "@/lib/imagekit/site-images.json";
+
+const SITE_IMAGE_BASE = "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/site";
 
 /**
  * Custom Next.js image loader that routes ImageKit assets straight through
- * ImageKit's CDN (`tr:w-...,q-...,f-auto`) and serves local `/images/...`
- * static assets directly without invoking Vercel's `/_next/image` endpoint.
+ * ImageKit's CDN (`tr:w-...,q-...,f-auto`). Local `/images/...` photos listed in
+ * site-images.json use their ImageKit copy; run scripts/upload-site-images.ts after
+ * adding or replacing one. Anything else is served as is, at full size.
  */
 export default function nextImageLoader({ src, width, quality }: ImageLoaderProps): string {
   const resolvedQuality = quality ?? 80;
 
-  if (isImageKitUrl(src)) {
-    return getImageKitUrl(src, {
+  const uploaded = (siteImages as Record<string, string>)[src];
+  const url = uploaded ? `${SITE_IMAGE_BASE}${uploaded}` : src;
+
+  if (isImageKitUrl(url)) {
+    return getImageKitUrl(url, {
       width,
       quality: resolvedQuality,
       format: "auto",

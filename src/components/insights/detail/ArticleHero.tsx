@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { InsightArticle } from "@/types/insight";
+import { formatVerifiedDate } from "@/lib/utils/verified-date";
 
 interface ArticleHeroProps {
   article: InsightArticle;
@@ -49,7 +50,7 @@ export function ArticleHero({ article }: ArticleHeroProps) {
         </p>
 
         {/* Author & Reviewer Meta Rail */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-[var(--radius-md)] bg-white/6 border border-white/10 text-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-[var(--radius-md)] bg-white/6 border border-white/10 text-xs">
           {/* Author */}
           <div>
             <span className="text-[var(--advisor-muted)] block mb-1">Author</span>
@@ -85,9 +86,14 @@ export function ArticleHero({ article }: ArticleHeroProps) {
           {/* Last Updated */}
           <div>
             <span className="text-[var(--advisor-muted)] block mb-1">Published &amp; Updated</span>
-            <strong className="text-white block font-medium font-mono text-[11px]">
-              Pub: <time dateTime={article.publishedAt}>{article.publishedAt}</time> &bull; Upd: <time dateTime={article.updatedAt || article.publishedAt}>{article.updatedAt || article.publishedAt}</time>
+            <strong className="text-white block font-medium">
+              <time dateTime={article.publishedAt}>{formatVerifiedDate(article.publishedAt)}</time>
             </strong>
+            {article.updatedAt && article.updatedAt !== article.publishedAt && (
+              <span className="text-[11px] text-[var(--cyan-soft)]/80">
+                Updated <time dateTime={article.updatedAt}>{formatVerifiedDate(article.updatedAt)}</time>
+              </span>
+            )}
           </div>
         </div>
 

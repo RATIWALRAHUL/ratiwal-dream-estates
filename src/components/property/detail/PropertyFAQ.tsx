@@ -57,7 +57,7 @@ export function PropertyFAQ({ property }: PropertyFAQProps) {
                     className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                       isOpen
                         ? "bg-[rgba(7,132,200,0.12)] text-[#0784C8]"
-                        : "bg-[rgba(7,26,40,0.04)] text-[#667d8f]"
+                        : "bg-[rgba(7,26,40,0.04)] text-[#536574]"
                     }`}
                   >
                     <ChevronDown

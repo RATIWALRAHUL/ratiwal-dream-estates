@@ -39,7 +39,7 @@ export function PropertyConnectivityTimeline({ property }: PropertyConnectivityT
                 <strong className="text-xs sm:text-sm text-[#031C2B] leading-snug block">
                   {item}
                 </strong>
-                <span className="text-[11px] text-[#667d8f]">Direct Highway / Arterial Route</span>
+                <span className="text-[11px] text-[#536574]">Direct Highway / Arterial Route</span>
               </div>
             </div>
           ))}

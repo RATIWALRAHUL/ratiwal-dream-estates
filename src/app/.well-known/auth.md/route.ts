@@ -32,7 +32,7 @@ The internal operational portals of ${siteConfig.name} require authenticated ses
 
 ## 4. Security & Privacy Safeguards
 - **Zero Exposure of Internal Data:** Customer PII, internal lead notes, unpublished property drafts, and database object identifiers are strictly excluded from all public discovery documents.
-- **Bot Governance Header:** \`Content-Signal: search=yes, ai-input=yes, ai-train=no\` is enforced across all public responses.
+- **Bot Governance:** Search indexing and AI answers are allowed; model-training crawlers are blocked in \`${baseUrl}/robots.txt\`.
 
 ## 5. Developer & Integration Support
 For enterprise API access or data licensing inquiries, please contact:

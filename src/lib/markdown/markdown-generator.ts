@@ -277,7 +277,7 @@ ${article.sources?.length ? `## Sources\n${article.sources.map((s) => `- [${s.ti
     const quotes = getAllPublishedTestimonials();
 
     return `# ${siteConfig.name} — Client Stories & Case Studies
-> Documented, consent-backed buyer experiences and acquisition workflows.
+> Buyer experiences and case studies.
 
 ## Client Case Studies (${stories.length})
 ${stories

@@ -88,13 +88,13 @@ export function ContactOffices() {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone size={17} className="text-[var(--ratiwal-blue)] flex-shrink-0" />
-                      <a href={`tel:${office.phone.replace(/[^0-9+]/g, "")}`} className="hover:text-[var(--ratiwal-blue)] font-semibold">
+                      <a href={`tel:${office.phone.replace(/[^0-9+]/g, "")}`} className="inline-block py-1.5 hover:text-[var(--ratiwal-blue)] font-semibold">
                         {office.phone}
                       </a>
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail size={17} className="text-[var(--ratiwal-blue)] flex-shrink-0" />
-                      <a href={`mailto:${office.email}`} className="hover:text-[var(--ratiwal-blue)] font-medium">
+                      <a href={`mailto:${office.email}`} className="inline-block py-1.5 hover:text-[var(--ratiwal-blue)] font-medium">
                         {office.email}
                       </a>
                     </div>
@@ -126,7 +126,7 @@ export function ContactOffices() {
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--ratiwal-blue)] hover:text-[var(--ratiwal-blue-deep)] transition-colors group"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--ratiwal-blue)] hover:text-[var(--ratiwal-blue-deep)] transition-colors group"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

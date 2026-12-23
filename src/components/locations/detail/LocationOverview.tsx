@@ -25,7 +25,8 @@ export function LocationOverview({ location }: LocationOverviewProps) {
             </h2>
 
             <div className="prose text-base text-[#4a6171] leading-relaxed space-y-4">
-              <p>{location.longDescription}</p>
+              {/* Without its own long text the record repeats the hero's short description. */}
+              {location.longDescription !== location.shortDescription && <p>{location.longDescription}</p>}
               <p>
                 Whether purchasing for personal villa construction, generational land-banking, or institutional logistics deployment,
                 investing in {location.name} demands clear verification of sectoral masterplans, width of approach roads, and
@@ -60,7 +61,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
                   <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">NRI &amp; Remote Buyers</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
-                    Out-of-state buyers requiring 100% transparent documentation, video surveys, and complete legal liaison from token to registry.
+                    Out-of-state buyers who need clear documents, video surveys and help from token to registry.
                   </p>
                 </div>
               </div>
@@ -73,48 +74,54 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               {location.name} Fact Sheet
             </h3>
 
-            <div className="space-y-4 text-xs">
-              <div>
-                <span className="text-[#667d8f] uppercase font-semibold block mb-1">State &amp; Region</span>
-                <span className="text-sm font-bold text-[#031C2B]">{location.state} ({location.region})</span>
+            <div className="grid gap-4 sm:max-lg:grid-cols-2 text-xs">
+              <div className="max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-4">
+                <span className="text-[#536574] uppercase font-semibold block mb-1">State &amp; Region</span>
+                <span className="text-sm font-bold text-[#031C2B] max-sm:text-right">{location.state}{location.region ? ` (${location.region})` : ""}</span>
               </div>
 
-              <div>
-                <span className="text-[#667d8f] uppercase font-semibold block mb-1">Primary Statutory Authority</span>
-                <span className="text-sm font-bold text-[#0784C8]">
-                  {location.microMarkets[0]?.regulatoryAuthority || "Competent Development Authority"}
-                </span>
-              </div>
-
-              <div>
-                <span className="text-[#667d8f] uppercase font-semibold block mb-1">Strategic Micro-Markets</span>
-                <div className="flex flex-wrap gap-1.5 mt-1">
-                  {location.microMarkets.map((mm) => (
-                    <span key={mm.id} className="px-2.5 py-1 rounded bg-white text-[#031C2B] font-medium border border-[rgba(7,26,40,0.08)]">
-                      {mm.name}
-                    </span>
-                  ))}
+              {location.microMarkets[0]?.regulatoryAuthority && (
+                <div>
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Primary Statutory Authority</span>
+                  <span className="text-sm font-bold text-[#0784C8]">
+                    {location.microMarkets[0].regulatoryAuthority}
+                  </span>
                 </div>
-              </div>
+              )}
 
-              <div>
-                <span className="text-[#667d8f] uppercase font-semibold block mb-1">Primary Highway &amp; Freight Vectors</span>
-                <span className="text-sm text-[#2c3e50] font-medium block">
-                  {Array.from(new Set(location.connectivity.map((c) => c.route).filter(Boolean))).slice(0, 2).join(" • ")}
-                </span>
-              </div>
+              {location.microMarkets.length > 0 && (
+                <div>
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Strategic Micro-Markets</span>
+                  <div className="flex flex-wrap gap-1.5 mt-1">
+                    {location.microMarkets.map((mm) => (
+                      <span key={mm.id} className="px-2.5 py-1 rounded bg-white text-[#031C2B] font-medium border border-[rgba(7,26,40,0.08)]">
+                        {mm.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-              <div>
-                <span className="text-[#667d8f] uppercase font-semibold block mb-1">Documentation Standard</span>
-                <span className="text-sm text-[#2c3e50] font-medium block">
+              {location.connectivity.some((c) => c.route) && (
+                <div>
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Primary Highway &amp; Freight Vectors</span>
+                  <span className="text-sm text-[#2c3e50] font-medium block">
+                    {Array.from(new Set(location.connectivity.map((c) => c.route).filter(Boolean))).slice(0, 2).join(" • ")}
+                  </span>
+                </div>
+              )}
+
+              <div className="max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-4">
+                <span className="text-[#536574] uppercase font-semibold block mb-1">Documentation Standard</span>
+                <span className="text-sm text-[#2c3e50] font-medium block max-sm:text-right">
                   {location.marketData?.documentationStandard || "Clear Title Revenue Search"}
                 </span>
               </div>
 
               {location.coordinates && (
-                <div className="pt-4 border-t border-[rgba(7,26,40,0.08)]">
-                  <span className="text-[#667d8f] uppercase font-semibold block mb-1">Geographic Coordinates</span>
-                  <span className="text-xs font-mono text-[#0784C8]">
+                <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-4">
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Coordinates</span>
+                  <span className="text-xs font-mono text-[#0784C8] max-sm:text-right">
                     {location.coordinates.latitude.toFixed(4)}° N, {location.coordinates.longitude.toFixed(4)}° E
                   </span>
                 </div>

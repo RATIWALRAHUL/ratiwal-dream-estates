@@ -26,7 +26,7 @@ export function InvestmentProfiles() {
     {
       icon: Globe,
       title: "NRI & Outstation Investors",
-      focus: "100% remote fiduciary representation",
+      focus: "Remote buying support",
       desc: "Complete end-to-end digital due diligence briefs, high-definition drone site surveys, and seamless Power of Attorney (PoA) registry support.",
       typicalBudget: "₹30 Lakhs – ₹3 Crores",
       recommendation: "Corridors with clear mutation records",

@@ -47,7 +47,7 @@ export function ContactFormHub() {
             </h2>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-              Every request is reviewed directly by our senior land advisory team with guaranteed confidentiality.
+              Every request is read by our land advisory team and kept confidential.
             </p>
           </Reveal>
         </div>
@@ -157,7 +157,7 @@ export function ContactFormHub() {
                   </div>
                   <div className="flex items-center gap-2 font-bold text-[var(--midnight)]">
                     <CheckCircle2 size={15} className="text-[#25d366]" />
-                    Average response time: 10 - 15 minutes
+                    Reply within 2 hours, 10 AM to 7 PM
                   </div>
                 </div>
 
@@ -227,13 +227,13 @@ export function ContactFormHub() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone size={15} className="text-[var(--cyan)] flex-shrink-0" />
-                  <a href={`tel:${siteConfig.agent.phone.replace(/[^0-9+]/g, "")}`} className="hover:underline">
+                  <a href={`tel:${siteConfig.agent.phone.replace(/[^0-9+]/g, "")}`} className="py-1.5 hover:underline">
                     {siteConfig.agent.displayPhone}
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail size={15} className="text-[var(--cyan)] flex-shrink-0" />
-                  <a href={`mailto:${siteConfig.agent.email}`} className="hover:underline truncate">
+                  <a href={`mailto:${siteConfig.agent.email}`} className="py-1.5 hover:underline truncate">
                     {siteConfig.agent.email}
                   </a>
                 </div>
@@ -258,7 +258,7 @@ export function ContactFormHub() {
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-[var(--ratiwal-blue)] flex-shrink-0 mt-0.5" />
-                  <span><strong>100% Confidential:</strong> Your investment parameters and contact data are strictly protected.</span>
+                  <span><strong>Confidential:</strong> Your investment parameters and contact data are strictly protected.</span>
                 </div>
               </div>
 

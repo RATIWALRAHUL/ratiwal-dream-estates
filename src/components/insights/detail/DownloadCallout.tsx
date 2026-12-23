@@ -14,7 +14,7 @@ export function DownloadCallout({ resources }: DownloadCalloutProps) {
 
   return (
     <div className="my-10 p-6 rounded-2xl bg-gradient-to-br from-[#031C2B] to-[#072435] text-white shadow-md">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-6">
         <div>
           <span className="text-[11px] font-bold text-[#52BDE9] uppercase tracking-wider block mb-1">
             Complimentary Due Diligence Tool
@@ -22,7 +22,7 @@ export function DownloadCallout({ resources }: DownloadCalloutProps) {
           <h3 className="font-heading text-lg font-bold text-white mb-2">
             {primary.title}
           </h3>
-          <p className="text-xs text-[#c5d8e4] leading-relaxed max-w-xl">
+          <p className="text-xs text-[#c5d8e4] leading-relaxed lg:max-w-xl">
             {primary.description}
           </p>
         </div>

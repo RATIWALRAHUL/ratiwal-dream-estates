@@ -50,7 +50,7 @@ export function AboutVerificationProtocol() {
       details: [
         "Physical inspection with Total Station GPS coordinates matching the sanctioned scheme map.",
         "Verifying distinct corner boundary markers and road access widths (e.g. 40ft, 60ft, 100ft sectoral roads).",
-        "Strict on-ground verification ensuring zero illegal encroachments or disputed neighboring borders.",
+        "Checking on the ground for encroachments or disputed boundaries.",
       ],
       tag: "Physical Audit",
     },
@@ -110,12 +110,12 @@ export function AboutVerificationProtocol() {
               id="protocol-title"
               className="font-instrument text-[2.4rem] sm:text-[3.2rem] md:text-[3.8rem] text-[var(--midnight)] font-normal leading-[1.05] tracking-tight mb-4"
             >
-              How we verify every parcel before{" "}
+              How we check a parcel before{" "}
               <span className="italic text-[var(--ratiwal-blue)]">you invest.</span>
             </h2>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-              We reject over 65% of evaluated properties because they fail our rigorous 6-stage legal, physical, or masterplan due diligence.
+              We check the legal papers, the site and the masterplan in six stages, and we tell you when a property does not pass.
             </p>
           </Reveal>
         </div>

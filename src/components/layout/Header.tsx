@@ -258,9 +258,9 @@ export default function Header({ initialLocations }: { initialLocations?: Public
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold tracking-tight transition-transform duration-150 active:scale-[0.98]",
+                "inline-flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-bold tracking-tight transition-transform duration-150 active:scale-[0.98]",
                 showDarkTheme
-                  ? "bg-gradient-to-r from-[#0784C8] to-[#0284c7] text-white shadow-[0_2px_10px_rgba(7,132,200,0.3)] hover:brightness-105"
+                  ? "bg-[#087fc3] text-white shadow-sm hover:bg-[#0a6ba3]"
                   : "bg-white/95 hover:bg-white text-[#071a28] shadow-[0_2px_10px_rgba(0,0,0,0.18)]"
               )}
               aria-label="Enquire on WhatsApp (opens in a new tab)"

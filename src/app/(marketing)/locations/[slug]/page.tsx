@@ -14,6 +14,7 @@ import { BuyerConsiderations } from "@/components/locations/detail/BuyerConsider
 import { LocationFAQ } from "@/components/locations/detail/LocationFAQ";
 import { LocationFinalCTA } from "@/components/locations/detail/LocationFinalCTA";
 import { siteConfig } from "@/config/site";
+import { sanitizeJsonLd } from "@/lib/schema";
 import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 import { getRelatedGuides } from "@/lib/related-guides";
 import { RelatedGuides } from "@/components/shared/RelatedGuides";
@@ -39,7 +40,10 @@ export async function generateMetadata({ params }: LocationPageProps) {
   const withProperties = await getLocationIdsWithProperties();
 
   return getMetadata({
-    title: `Plots & Property in ${location.name}`,
+    // Cities with listings lead with the projects; the rest are buying guides, so they do not promise plots for sale.
+    title: withProperties.has(location.id)
+      ? `Plots in ${location.name}: Projects & Guide`
+      : `${location.name} Plot Buying Guide`,
     description: pickFittingText([
       `Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for ${location.name}${state ? `, ${state}` : ""}. Book a site visit.`,
       `Explore residential and commercial plots, micro-markets, infrastructure, connectivity and buyer guidance for ${location.name}${state ? `, ${state}` : ""} with ${siteConfig.name}.`,
@@ -142,51 +146,63 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
             },
           ]
         : []),
-      {
-        "@type": "ItemList",
-        "@id": `${siteConfig.url}/locations/${location.slug}#properties`,
-        name: `Properties in ${location.name}`,
-        itemListElement: regionalProperties.map((prop, idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          name: prop.name,
-          url: `${siteConfig.url}/properties/${prop.slug}`,
-        })),
-      },
+      ...(regionalProperties.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${siteConfig.url}/locations/${location.slug}#properties`,
+              name: `Properties in ${location.name}`,
+              itemListElement: regionalProperties.map((prop, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: prop.name,
+                url: `${siteConfig.url}/properties/${prop.slug}`,
+              })),
+            },
+          ]
+        : []),
     ],
   };
+
+  const propertyGrid = <LocationPropertyGrid properties={regionalProperties} locationName={location.name} />;
 
   return (
     <>
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLd) }}
       />
 
       {/* 1. Location Detail Hero */}
       <LocationDetailHero location={location} propertyCount={regionalProperties.length} />
 
-      {/* 2. Market Overview & Buyer Profiles */}
+      {/* 2. Listings come first when there are any; otherwise they follow the guide content */}
+      {regionalProperties.length > 0 && propertyGrid}
+
+      {/* 3. Market Overview & Buyer Profiles */}
       <LocationOverview location={location} />
 
-      {/* 3. Micro-Markets Section */}
-      <MicroMarketSection location={location} allLocationProperties={regionalProperties} />
+      {/* 4-6. Guide sections: skipped when the record has no data for them */}
+      {location.microMarkets.length > 0 && (
+        <MicroMarketSection location={location} allLocationProperties={regionalProperties} />
+      )}
+      {location.infrastructure.length > 0 && (
+        <InfrastructureTimeline infrastructure={location.infrastructure} locationName={location.name} showVerified={location.hasVerifiedDate} />
+      )}
+      {location.connectivity.length > 0 && (
+        <ConnectivityGrid connectivity={location.connectivity} locationName={location.name} showVerified={location.hasVerifiedDate} />
+      )}
 
-      {/* 4. Infrastructure Milestones Timeline */}
-      <InfrastructureTimeline infrastructure={location.infrastructure} locationName={location.name} showVerified={location.hasVerifiedDate} />
-
-      {/* 5. Arterial Connectivity & Distance Index */}
-      <ConnectivityGrid connectivity={location.connectivity} locationName={location.name} showVerified={location.hasVerifiedDate} />
-
-      {/* 6. Verified Market Benchmark Snapshot */}
+      {/* 7. Market benchmark snapshot (renders nothing without data) */}
       <MarketSnapshot marketData={location.marketData} locationName={location.name} />
 
-      {/* 7. Available Verified Properties */}
-      <LocationPropertyGrid properties={regionalProperties} locationName={location.name} />
+      {regionalProperties.length === 0 && propertyGrid}
 
       {/* 8. Buyer Due Diligence Considerations & Disclosures */}
-      <BuyerConsiderations considerations={location.buyerConsiderations} locationName={location.name} />
+      {location.buyerConsiderations.length > 0 && (
+        <BuyerConsiderations considerations={location.buyerConsiderations} locationName={location.name} />
+      )}
 
       {/* 9. Location-Specific FAQs */}
       <LocationFAQ faq={location.faq} locationName={location.name} />

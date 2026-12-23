@@ -81,7 +81,7 @@ export function VerificationTimeline() {
                     )}
                   >
                     <div className="flex items-start justify-between gap-4 mb-3">
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                         <span
                           className={cn(
                             "font-mono text-xs font-bold px-2.5 py-1 rounded-lg transition-colors",

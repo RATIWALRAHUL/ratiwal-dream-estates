@@ -226,7 +226,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
 
           <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-[var(--text-secondary)] font-medium">
             <ShieldCheck size={13} className="text-[var(--ratiwal-blue)]" />
-            <span>100% Verified Land Advisory</span>
+            <span>Document-checked land advisory</span>
           </div>
         </div>
       </div>

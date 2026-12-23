@@ -78,8 +78,8 @@ export function BuyerDeliverables() {
 
         {/* Lead Action: Request Information Pack Banner */}
         <Reveal delay={200}>
-          <div className="p-7 sm:p-10 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.12)] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="max-w-xl text-center md:text-left">
+          <div className="p-7 sm:p-10 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.12)] shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="text-center lg:max-w-xl lg:text-left">
               <h4 className="font-instrument text-2xl sm:text-3xl text-[var(--midnight)] font-normal mb-2">
                 Request a property information pack
               </h4>
@@ -88,7 +88,7 @@ export function BuyerDeliverables() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto flex-shrink-0">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full lg:w-auto flex-shrink-0">
               <a
                 href={whatsappUrl}
                 target="_blank"

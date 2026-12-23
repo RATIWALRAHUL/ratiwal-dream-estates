@@ -96,7 +96,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
       </div>
 
       {/* Card Footer: Client Identity */}
-      <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] mt-auto flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0784C8] to-[#52BDE9] text-white flex items-center justify-center font-bold text-xs shadow-sm flex-shrink-0">
             {testimonial.clientDisplayName.charAt(0)}

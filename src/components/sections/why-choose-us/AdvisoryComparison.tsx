@@ -70,7 +70,7 @@ export function AdvisoryComparison() {
               <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--cyan)]/10 blur-3xl pointer-events-none" />
 
               <div className="relative z-10">
-                <div className="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[var(--cyan)]" />
                     <h3 className="font-instrument text-2xl sm:text-3xl text-white font-normal">

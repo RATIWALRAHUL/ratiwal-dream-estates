@@ -26,7 +26,7 @@ export function MobilePropertyActionBar({
       <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
         {/* Left Price Display */}
         <div className="flex-1 min-w-0">
-          <span className="text-[10px] text-[#667d8f] uppercase tracking-wider block truncate">
+          <span className="text-[10px] text-[#536574] uppercase tracking-wider block truncate">
             {selectedOption ? selectedOption.label : "Starting Price"}
           </span>
           <div className="font-heading text-base xs:text-lg font-bold text-[#031C2B] truncate leading-tight">

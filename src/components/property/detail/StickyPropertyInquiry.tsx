@@ -42,7 +42,7 @@ export function StickyPropertyInquiry({
 
         {/* Price & Selected Plot */}
         <div className="mb-5">
-          <span className="text-[11px] font-medium text-[#667d8f] uppercase tracking-wider block mb-1">
+          <span className="text-[11px] font-medium text-[#536574] uppercase tracking-wider block mb-1">
             {selectedOption ? `Selected: ${selectedOption.label}` : "Indicative Investment"}
           </span>
           <div className="text-2xl sm:text-3xl font-heading font-bold text-[#071A28] leading-tight">
@@ -53,7 +53,7 @@ export function StickyPropertyInquiry({
               {selectedOption.areaSqYd} Sq. Yds{selectedOption.widthFt > 0 && selectedOption.lengthFt > 0 ? ` (${selectedOption.widthFt} x ${selectedOption.lengthFt} ft)` : " - Dimensions on request"}
             </span>
           ) : property.verified ? (
-            <span className="text-[11px] text-[#667d8f] font-mono block mt-1">
+            <span className="text-[11px] text-[#536574] font-mono block mt-1">
               Clear Freehold Title • Registry Ready
             </span>
           ) : null}
@@ -120,7 +120,7 @@ export function StickyPropertyInquiry({
           <span className="text-xs font-bold text-[#071A28] block mb-0.5">
             Dedicated Advisory Desk
           </span>
-          <p className="text-[11px] text-[#667d8f] leading-relaxed">
+          <p className="text-[11px] text-[#536574] leading-relaxed">
             Need customized dimensions, khatedari verification, or bank loan eligibility assistance? Speak directly with our advisory desk.
           </p>
         </div>

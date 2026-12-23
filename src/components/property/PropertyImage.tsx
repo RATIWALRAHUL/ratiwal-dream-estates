@@ -9,6 +9,8 @@ export function PropertyImage({ src, alt, onLoad, onError, ...props }: ImageProp
   const imgRef = useRef<HTMLImageElement | null>(null);
   const onErrorRef = useRef(onError);
   const blurDataURL = isImageKitUrl(src) ? getBlurPlaceholderUrl(src) : undefined;
+  // A preloaded image is the page's main photo: paint it straight away instead of waiting for JavaScript to fade it in.
+  const fadeIn = !props.preload;
 
   useEffect(() => {
     onErrorRef.current = onError;
@@ -34,7 +36,7 @@ export function PropertyImage({ src, alt, onLoad, onError, ...props }: ImageProp
         {...props}
         ref={imgRef}
         alt={alt}
-        className={`${props.className ?? ""} motion-image${settledSrc === src ? " is-loaded" : ""}`}
+        className={`${props.className ?? ""}${fadeIn ? ` motion-image${settledSrc === src ? " is-loaded" : ""}` : ""}`}
         src={src}
         placeholder={blurDataURL ? "blur" : "empty"}
         blurDataURL={blurDataURL}
@@ -47,7 +49,7 @@ export function PropertyImage({ src, alt, onLoad, onError, ...props }: ImageProp
           onError?.(event);
         }}
       />
-      {blurDataURL && (
+      {fadeIn && blurDataURL && (
         <span
           aria-hidden="true"
           className={`motion-image-placeholder ${settledSrc === src ? "is-loaded" : ""}`}

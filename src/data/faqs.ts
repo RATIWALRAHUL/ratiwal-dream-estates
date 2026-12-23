@@ -337,9 +337,9 @@ export const DEFAULT_FAQS: PublicFaqItem[] = [
     slug: "how-are-listed-properties-legally-verified",
     category: "BUYING_VERIFICATION",
     categoryLabel: "Buying & Verification",
-    question: "How does Ratiwal Dream Estates ensure all listed properties are legally verified?",
+    question: "How does Ratiwal Dream Estates check the documents of listed properties?",
     answer:
-      "Every plot and township on our roster undergoes rigorous legal due diligence. This includes a 30-year revenue record search (Jamabandi, Khasra, registry chain), JDA / ADA / CIDCO statutory approval verification, Rajasthan RERA compliance checks, and physical on-ground GPS demarcation before onboarding.",
+      "We look at the revenue record (Jamabandi, Khasra and earlier registries), the approval from the local authority, and RERA registration where it applies. What has been checked differs from project to project, so ask us for the papers of the plot you like, and have your own lawyer confirm them before you pay.",
     order: 10,
     published: true,
     showOnHome: true,

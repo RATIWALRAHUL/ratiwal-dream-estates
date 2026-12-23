@@ -90,13 +90,13 @@ export function InvestmentHero() {
               {highlights.map((h, idx) => (
                 <div
                   key={idx}
-                  className="p-4.5 sm:p-5 lg:p-6 rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(7,26,40,0.08)] shadow-[0_4px_20px_rgba(7,26,40,0.04)] transition-all duration-300 hover:border-[rgba(8,127,195,0.35)] hover:shadow-md text-left flex flex-col justify-between"
+                  className="p-4.5 sm:p-5 lg:p-6 rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(7,26,40,0.08)] shadow-[0_4px_20px_rgba(7,26,40,0.04)] transition-all duration-300 hover:border-[rgba(8,127,195,0.35)] hover:shadow-md text-left flex items-center gap-3.5 lg:flex-col lg:items-stretch lg:gap-0 lg:justify-between"
                 >
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--cyan-soft)] text-[var(--ratiwal-blue)] flex items-center justify-center mb-3 sm:mb-4 flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--cyan-soft)] text-[var(--ratiwal-blue)] flex items-center justify-center lg:mb-4 flex-shrink-0">
                     <h.icon size={20} strokeWidth={2.2} />
                   </div>
                   <div className="flex-1 flex flex-col justify-between">
-                    <div className="text-[14.5px] xs:text-[15px] sm:text-[16px] font-bold text-[var(--midnight)] leading-snug sm:min-h-[44px] flex items-center">
+                    <div className="text-[14.5px] xs:text-[15px] sm:text-[16px] font-bold text-[var(--midnight)] leading-snug lg:min-h-[44px] flex items-center">
                       {h.label}
                     </div>
                     <div className="text-[12px] sm:text-[12.5px] text-[var(--text-secondary)] mt-1.5 leading-relaxed font-normal">

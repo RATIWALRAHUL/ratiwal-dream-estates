@@ -62,7 +62,7 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
               id="location-detail-hero-heading"
               className="font-instrument text-[2.5rem] sm:text-[3.25rem] md:text-[3.75rem] text-[var(--midnight)] font-normal leading-[1.08] tracking-tight mb-4"
             >
-              Residential &amp; Commercial Plots in{" "}
+              {propertyCount > 0 ? "Residential & Commercial Plots in" : "A Plot Buyer’s Guide to"}{" "}
               <span className="italic text-[#087fc3]">{location.name}.</span>
             </h1>
 
@@ -76,7 +76,7 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
               {propertyCount > 0 && (
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[rgba(7,26,40,0.1)] text-xs text-[var(--midnight)] font-semibold shadow-xs">
                   <Building2 className="w-3.5 h-3.5 text-[var(--ratiwal-blue)]" />
-                  <span>{propertyCount} Verified Listings</span>
+                  <span>{propertyCount} {propertyCount === 1 ? "listed project" : "listed projects"}</span>
                 </div>
               )}
 

@@ -25,7 +25,7 @@ export function ContactHero() {
       icon: MessageSquare,
       title: "WhatsApp Priority Desk",
       value: siteConfig.contact.whatsapp,
-      subtext: "Average response: Under 15 mins",
+      subtext: "Reply within 2 hours, 10 AM – 7 PM",
       href: whatsappUrl,
       actionText: "Chat on WhatsApp",
       badge: "Fastest Response",

@@ -50,7 +50,7 @@ export function toRows(plotOptions: PlotOption[]): PlotRow[] {
 function PlotGroupNote({ row }: { row: PlotRow }) {
   if (row.count < 2) return null;
   return (
-    <details className="mt-1 text-[11px] text-[#667d8f]">
+    <details className="mt-1 text-[11px] text-[#536574]">
       <summary className="cursor-pointer">{row.count} plots · plot numbers</summary>
       <p className="mt-1 leading-relaxed break-words max-w-[260px]">{row.plotNumbers.join(", ")}</p>
     </details>
@@ -84,7 +84,7 @@ export function PlotOptionsTable({
               {propertyName ? `${propertyName} plot sizes & pricing.` : "Plot dimensions and pricing."}
             </h2>
           </div>
-          <span className="text-[11px] sm:text-xs text-[#667d8f] font-mono">
+          <span className="text-[11px] sm:text-xs text-[#536574] font-mono">
             Conversion: 1 Sq. Yd = 9 Sq. Ft
           </span>
         </div>
@@ -133,7 +133,7 @@ export function PlotOptionsTable({
                         {opt.label}
                       </span>
                       {opt.plotNumber && row.count === 1 && (
-                        <span className="text-[11px] font-normal text-[#667d8f] block mt-0.5">
+                        <span className="text-[11px] font-normal text-[#536574] block mt-0.5">
                           {opt.plotNumber}
                         </span>
                       )}
@@ -144,7 +144,7 @@ export function PlotOptionsTable({
                     </td>
                     <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs">
                       <span className="font-semibold text-[#071A28]">{opt.areaSqYd} Sq. Yds</span>
-                      <span className="text-[11px] text-[#667d8f] block font-mono">
+                      <span className="text-[11px] text-[#536574] block font-mono">
                         ({opt.areaSqFt.toLocaleString("en-IN")} Sq. Ft)
                       </span>
                     </td>
@@ -155,7 +155,7 @@ export function PlotOptionsTable({
                           <span>{opt.facing}</span>
                         </div>
                       ) : (
-                        <span className="text-[#667d8f]">Not specified</span>
+                        <span className="text-[#536574]">Not specified</span>
                       )}
                       {opt.isCorner && (
                         <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-[#edf5f9] text-[9.5px] font-semibold text-[#0784C8] uppercase tracking-wider">
@@ -220,7 +220,7 @@ export function PlotOptionsTable({
                       {opt.label}
                     </h3>
                     {opt.plotNumber && row.count === 1 && (
-                      <span className="text-[11px] text-[#667d8f]">{opt.plotNumber}</span>
+                      <span className="text-[11px] text-[#536574]">{opt.plotNumber}</span>
                     )}
                     <PlotGroupNote row={row} />
                   </div>
@@ -239,23 +239,23 @@ export function PlotOptionsTable({
 
                 <div className="grid grid-cols-2 gap-2 text-[11px] sm:text-xs mb-3.5">
                   <div>
-                    <span className="text-[#667d8f] block">Dimensions:</span>
+                    <span className="text-[#536574] block">Dimensions:</span>
                     <strong className="text-[#071A28] font-mono font-medium">
                       {formatDimensions(opt)}
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[#667d8f] block">Area:</span>
+                    <span className="text-[#536574] block">Area:</span>
                     <strong className="text-[#071A28] font-semibold">
                       {opt.areaSqYd} Sq. Yds ({opt.areaSqFt} Sq. Ft)
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[#667d8f] block">Facing:</span>
+                    <span className="text-[#536574] block">Facing:</span>
                     <strong className="text-[#071A28] font-medium">{opt.facing ?? "Not specified"}</strong>
                   </div>
                   <div>
-                    <span className="text-[#667d8f] block">Base Price:</span>
+                    <span className="text-[#536574] block">Base Price:</span>
                     <strong className="text-[#071A28] font-bold">{opt.basePriceLabel}</strong>
                   </div>
                 </div>

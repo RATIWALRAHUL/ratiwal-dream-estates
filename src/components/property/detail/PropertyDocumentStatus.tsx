@@ -46,7 +46,7 @@ export function PropertyDocumentStatus({
                   <FileCheck className="w-4 h-4 text-[#0784C8] flex-shrink-0" />
                   <strong className="text-sm text-[#031C2B]">{doc.name}</strong>
                 </div>
-                <p className="text-xs text-[#667d8f] sm:pl-6">{doc.description}</p>
+                <p className="text-xs text-[#536574] sm:pl-6">{doc.description}</p>
               </div>
 
               <span

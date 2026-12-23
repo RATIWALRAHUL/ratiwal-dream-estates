@@ -29,19 +29,21 @@ export function LocationPropertyGrid({ properties, locationName }: LocationPrope
               id="available-properties-heading"
               className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-tight tracking-tight mb-2"
             >
-              Plots for sale in {locationName}.
+              {properties.length > 0 ? "Plots for sale in" : "Looking for a plot in"} {locationName}{properties.length > 0 ? "." : "?"}
             </h2>
             <p className="text-sm sm:text-base text-[#4a6171]">
-              Every parcel in {locationName} carries complete revenue documentation, title verification, and statutory approvals.
+              {properties.length > 0
+                ? "Compare the listed projects, then ask us for the title, approval and RERA documents of the one you like."
+                : "We have no public listing here right now. Tell us what you need and we will check what is available."}
             </p>
           </div>
 
           {properties.length > 0 && (
             <Link
-              href={`/properties?city=${encodeURIComponent(locationName)}`}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0784C8] hover:text-[#031C2B] transition-colors self-start"
+              href="/properties"
+              className="inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0784C8] hover:text-[#031C2B] transition-colors self-start"
             >
-              <span>Explore All {locationName} Listings</span>
+              <span>See all listed properties</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           )}
@@ -62,7 +64,7 @@ export function LocationPropertyGrid({ properties, locationName }: LocationPrope
               New opportunities are being evaluated.
             </h3>
             <p className="text-sm text-[#4a6171] leading-relaxed max-w-[520px] mx-auto mb-8">
-              Speak with our advisors about upcoming or privately available plotted and commercial options in {locationName}. We review every parcel for clear legal title before public listing.
+              Speak with our advisors about upcoming or privately available plotted and commercial options in {locationName}. We check the title documents before we list a property.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">

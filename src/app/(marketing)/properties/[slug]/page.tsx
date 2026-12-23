@@ -10,6 +10,7 @@ import { siteConfig } from "@/config/site";
 import { buildPropertyFaqs } from "@/lib/property-faqs";
 import { getRelatedGuides } from "@/lib/related-guides";
 import { buildPropertyPageHeading } from "@/lib/property-title";
+import { sanitizeJsonLd } from "@/lib/schema";
 
 export const revalidate = 120;
 // dynamicParams = true so a property published AFTER the build is reachable without a redeploy.
@@ -122,7 +123,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
         "@type": "Place",
         "@id": `${siteConfig.url}/properties/${property.slug}#place`,
         name: property.name,
-        description: property.description,
+        description: property.shortDescription,
         address: {
           "@type": "PostalAddress",
           streetAddress: property.location,
@@ -143,6 +144,11 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
         datePosted: property.createdAt,
         dateModified: property.updatedAt,
         category: property.propertyType,
+        ...(property.images.length > 0
+          ? { image: property.images.map((src) => (src.startsWith("http") ? src : `${siteConfig.url}${src}`)) }
+          : {}),
+        about: { "@id": `${siteConfig.url}/properties/${property.slug}#place` },
+        provider: { "@id": `${siteConfig.url}/#organization` },
         // Offer only when a price is publicly shown (all current properties are "Price on Request").
         ...(property.publicPriceInr
           ? {
@@ -196,7 +202,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLd) }}
       />
 
       {/* Main Luxury Property Detail Client Experience */}

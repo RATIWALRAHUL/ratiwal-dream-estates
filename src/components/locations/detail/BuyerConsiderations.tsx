@@ -58,7 +58,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
         </div>
 
         {/* Statutory Legal Disclaimer Notice */}
-        <div className="p-6 sm:p-7 rounded-2xl bg-[#FFFDF8] border-2 border-[rgba(7,132,200,0.25)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="p-6 sm:p-7 rounded-2xl bg-[#FFFDF8] border-2 border-[rgba(7,132,200,0.25)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 lg:gap-6">
           <div className="flex items-start gap-3 max-w-[850px]">
             <AlertCircle className="w-5 h-5 text-[#0784C8] flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs text-[#4a6171] leading-relaxed">

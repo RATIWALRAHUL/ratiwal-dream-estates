@@ -79,7 +79,7 @@ export function AboutCTA() {
               <span className="hidden sm:inline text-white/30">&bull;</span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={16} className="text-[var(--cyan)]" />
-                100% Confidential Fiduciary Review
+                Confidential Review
               </span>
               <span className="hidden sm:inline text-white/30">&bull;</span>
               <span className="flex items-center gap-1.5">

@@ -117,7 +117,7 @@ export function LocationCard({ location, properties }: LocationCardProps) {
 
           <Link
             href={`/locations/${location.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0784C8] group-hover:text-[#031C2B] group-hover:translate-x-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0784C8] rounded-sm"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs font-bold text-[#0784C8] group-hover:text-[#031C2B] group-hover:translate-x-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0784C8] rounded-sm"
             aria-label={`Explore ${location.name} market guide and available properties`}
           >
             <span>Explore Market</span>

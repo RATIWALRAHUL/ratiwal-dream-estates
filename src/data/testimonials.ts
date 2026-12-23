@@ -166,7 +166,7 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/jaipur.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "August 2026",
+    lastReviewedAt: "2026-08-01",
   },
   {
     slug: "remote-nri-due-diligence-panvel-naina-node",
@@ -205,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/panvel.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "August 2026",
+    lastReviewedAt: "2026-08-01",
   },
   {
     slug: "commercial-logistics-land-banking-jaipur-ring-road",
@@ -244,7 +244,7 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/bhiwadi.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "August 2026",
+    lastReviewedAt: "2026-08-01",
   },
   {
     slug: "scenic-retreat-villa-plot-ajmer-pushkar",
@@ -283,7 +283,7 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/ajmer.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "August 2026",
+    lastReviewedAt: "2026-08-01",
   },
 ];
 

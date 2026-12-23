@@ -50,7 +50,7 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
           </h2>
 
           <p className="text-sm sm:text-base text-[#52657A] leading-relaxed max-w-2xl mx-auto">
-            Clear, verified answers regarding statutory approvals, micro-markets, and documentation in {locationName}.
+            Answers about approvals, micro-markets and documents in {locationName}.
           </p>
         </div>
 

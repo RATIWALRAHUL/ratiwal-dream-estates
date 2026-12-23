@@ -87,7 +87,7 @@ export function MicroMarketSection({ location, allLocationProperties }: MicroMar
                 </div>
 
                 {/* Micro-market Footer: Matched Properties Link */}
-                <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                   <div className="flex flex-wrap gap-1.5">
                     {mm.propertyTypes.map((pt, idx) => (
                       <span key={idx} className="text-xs px-2.5 py-1 rounded bg-[#edf5f9] text-[#076fa7] font-semibold">
@@ -99,7 +99,7 @@ export function MicroMarketSection({ location, allLocationProperties }: MicroMar
                   {matchedProps.length > 0 ? (
                     <a
                       href="#properties"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0784C8] hover:text-[#031C2B] transition-colors whitespace-nowrap"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-[#0784C8] hover:text-[#031C2B] transition-colors whitespace-nowrap"
                     >
                       <span>{matchedProps.length} Available {matchedProps.length === 1 ? "Parcel" : "Parcels"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

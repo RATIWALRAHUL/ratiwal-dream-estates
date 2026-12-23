@@ -4,11 +4,12 @@ import React from "react";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ShieldCheck, MapPin, FileCheck2, Scale } from "lucide-react";
 
-export function PropertiesHero() {
+/** `statesLabel`: states that have listed projects, e.g. "Rajasthan & Gujarat". */
+export function PropertiesHero({ statesLabel }: { statesLabel: string }) {
   const breadcrumbItems = [{ label: "Properties Portfolio", href: "/properties" }];
 
   const trustBadges = [
-    { icon: ShieldCheck, label: "100% Verified Titles", desc: "30-year Tehsil search" },
+    { icon: ShieldCheck, label: "Title Records Reviewed", desc: "Tehsil & registry records" },
     { icon: FileCheck2, label: "Statutory Approvals", desc: "JDA / CIDCO / RERA checked" },
     { icon: MapPin, label: "Prime Growth Corridors", desc: "Expressways & ring roads" },
     { icon: Scale, label: "Direct Owner Pricing", desc: "Zero speculative markups" },
@@ -47,7 +48,7 @@ export function PropertiesHero() {
 
           <div>
             <p className="text-xs xs:text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto font-normal sm:font-medium px-1 sm:px-0">
-              Explore our vetted collection of development-ready residential and commercial plots across Rajasthan and Maharashtra.
+              Explore our vetted collection of development-ready residential and commercial plots across {statesLabel}.
             </p>
           </div>
 

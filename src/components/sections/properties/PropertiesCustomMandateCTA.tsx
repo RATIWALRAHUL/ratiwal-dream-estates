@@ -61,7 +61,7 @@ export function PropertiesCustomMandateCTA() {
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-white/60">
             <span className="flex items-center gap-1.5">
               <ShieldCheck size={15} className="text-[var(--cyan)]" />
-              100% Confidential Mandate
+              Confidential Mandate
             </span>
             <span>&bull;</span>
             <span className="flex items-center gap-1.5">

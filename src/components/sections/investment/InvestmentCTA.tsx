@@ -73,7 +73,7 @@ export function InvestmentCTA() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-white/70">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={16} className="text-[var(--cyan)]" />
-                30-Year Clear Revenue Title
+                30-Year Title Search
               </span>
               <span className="hidden sm:inline text-white/30">&bull;</span>
               <span className="flex items-center gap-1.5">
@@ -83,7 +83,7 @@ export function InvestmentCTA() {
               <span className="hidden sm:inline text-white/30">&bull;</span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={16} className="text-[var(--cyan)]" />
-                100% Conflict-Free Fiduciary Review
+                Documents Before You Pay
               </span>
             </div>
           </Reveal>

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
 import { Button } from "@/components/ui/Button";
+import { getMetadata } from "@/lib/seo";
+
+export const metadata = getMetadata({ title: "Property not found", omitCanonical: true, omitRobots: true });
 
 export default function PropertyNotFound() {
   return (

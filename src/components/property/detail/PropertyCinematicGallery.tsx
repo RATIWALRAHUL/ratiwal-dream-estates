@@ -53,6 +53,7 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
                 alt={imageAlts?.[0] || `${propertyName} primary photograph`}
                 fill
                 preload
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 65vw"
                 className="object-cover motion-gallery-image"
               />
@@ -72,7 +73,7 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
 
         {/* Supporting Secondary Images */}
         {sideImages.length > 0 && (
-          <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-3.5">
+          <div className={`md:col-span-4 grid ${sideImages.length > 1 ? "grid-cols-2" : "grid-cols-1"} md:grid-cols-1 gap-3.5`}>
             {sideImages.map((img, idx) => (
               <div
                 key={idx}

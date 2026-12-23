@@ -8,17 +8,7 @@ interface MarketSnapshotProps {
 }
 
 export function MarketSnapshot({ marketData, locationName }: MarketSnapshotProps) {
-  if (!marketData) {
-    return (
-      <section className="py-12 bg-white border-b border-[rgba(7,26,40,0.08)]">
-        <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto text-center">
-          <p className="text-sm text-[#667d8f] italic">
-            Verified transactional market benchmarks for {locationName} are currently under annual statutory audit.
-          </p>
-        </div>
-      </section>
-    );
-  }
+  if (!marketData) return null;
 
   return (
     <section className="py-16 md:py-24 bg-white border-b border-[rgba(7,26,40,0.08)]" aria-labelledby="market-snapshot-heading">
@@ -107,7 +97,7 @@ export function MarketSnapshot({ marketData, locationName }: MarketSnapshotProps
             </div>
             <span className="text-xs text-[#24D17F] font-semibold mt-4 pt-3 border-t border-[rgba(7,26,40,0.06)] flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              100% Search Report Required
+              Search report required
             </span>
           </div>
         </div>

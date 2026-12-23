@@ -52,13 +52,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 2. Published properties (database only)
   await connectToDatabase();
   const latestFaqDate = await getLatestPublishedFaqDate();
+  const latestInsightDate = new Date(
+    Math.max(...getAllApprovedArticles().map((a) => new Date(a.updatedAt || a.publishedAt).getTime()))
+  );
 
   const staticUrls: Entry[] = staticRoutes.map((r) => {
     const baseStaticDate = staticPageDate(r.path);
-    const lastModified =
-      r.path === "/faq" && latestFaqDate && latestFaqDate > baseStaticDate
-        ? latestFaqDate
-        : baseStaticDate;
+    // Hub pages also change when their own content does.
+    const contentDate = r.path === "/faq" ? latestFaqDate : r.path === "/insights" ? latestInsightDate : null;
+    const lastModified = contentDate && contentDate > baseStaticDate ? contentDate : baseStaticDate;
 
     return {
       url: `${baseUrl}${r.path}`,

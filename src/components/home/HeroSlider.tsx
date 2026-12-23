@@ -59,7 +59,19 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   const [currentIndex, setCurrentIndex] = useState(INITIAL_SLIDE_INDEX);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [pageLoaded, setPageLoaded] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // The other slides overlap the first, so loading="lazy" would still fetch them all up front.
+  useEffect(() => {
+    const markLoaded = () => setPageLoaded(true);
+    if (document.readyState === "complete") {
+      const frame = requestAnimationFrame(markLoaded);
+      return () => cancelAnimationFrame(frame);
+    }
+    window.addEventListener("load", markLoaded, { once: true });
+    return () => window.removeEventListener("load", markLoaded);
+  }, []);
 
   const changeSlide = useCallback((newIndex: number) => {
     setCurrentIndex((current) => {
@@ -151,14 +163,18 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
               }`}
             >
               <div className="hero-drone-zoom-layer">
-                <Image
-                  src={slide.image}
-                  alt={slide.alt}
-                  fill
-                  preload={index === INITIAL_SLIDE_INDEX}
-                  sizes="100vw"
-                  className="hero-slide-image"
-                />
+                {(index === INITIAL_SLIDE_INDEX || isActive || pageLoaded) && (
+                  <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    fill
+                    preload={index === INITIAL_SLIDE_INDEX}
+                    fetchPriority={index === INITIAL_SLIDE_INDEX ? "high" : undefined}
+                    // Phones crop this wide photo to a tall frame, so it needs more than the screen width.
+                    sizes="(max-width: 767px) 140vw, 100vw"
+                    className="hero-slide-image"
+                  />
+                )}
               </div>
             </div>
           );

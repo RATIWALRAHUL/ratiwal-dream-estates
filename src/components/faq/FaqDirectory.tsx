@@ -167,7 +167,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/80">
             <span className="inline-flex items-center gap-1.5">
               <HelpCircle size={14} className="text-[var(--cyan)]" aria-hidden="true" />
-              <strong className="font-semibold text-white">{faqs.length}</strong> Verified Answers
+              <strong className="font-semibold text-white">{faqs.length}</strong> Answers
             </span>
             <span className="inline-flex items-center gap-1.5">
               <FileCheck2 size={14} className="text-[var(--cyan)]" aria-hidden="true" />
@@ -569,8 +569,8 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
               })}
 
               {/* 4. Bottom WhatsApp & Contact Banner */}
-              <div className="p-6 sm:p-9 rounded-[26px] bg-[linear-gradient(135deg,var(--midnight)_0%,var(--midnight-2)_60%,var(--navy)_100%)] text-white shadow-[0_24px_60px_rgba(7,26,40,0.16)] flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="max-w-xl">
+              <div className="p-6 sm:p-9 rounded-[26px] bg-[linear-gradient(135deg,var(--midnight)_0%,var(--midnight-2)_60%,var(--navy)_100%)] text-white shadow-[0_24px_60px_rgba(7,26,40,0.16)] flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+                <div className="xl:max-w-xl">
                   <p className="eyebrow">Need Project-Specific Clarity?</p>
                   <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-normal text-white leading-tight">
                     Speak directly with a land advisor before booking a plot.

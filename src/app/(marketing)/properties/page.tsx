@@ -7,7 +7,7 @@ import {
 } from "@/components/sections/properties";
 import { getAllProperties } from "@/lib/data/properties";
 import { getAllLocations } from "@/lib/data/locations";
-import { summarizeLocations } from "@/lib/utils/listing-summary";
+import { joinList, summarizeLocations } from "@/lib/utils/listing-summary";
 import { catalogCopy } from "@/lib/seo-copy";
 import { buildBreadcrumbSchema, buildWebPageSchema, sanitizeJsonLd } from "@/lib/schema";
 import { siteConfig } from "@/config/site";
@@ -39,7 +39,7 @@ export default async function PropertiesPage() {
       ]),
       {
         "@type": "ItemList",
-        name: "Verified Properties Portfolio",
+        name: "Listed Properties",
         numberOfItems: properties.length,
         itemListElement: properties.map((prop, idx) => ({
           "@type": "ListItem",
@@ -58,7 +58,7 @@ export default async function PropertiesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(jsonLd) }}
       />
-      <PropertiesHero />
+      <PropertiesHero statesLabel={joinList(Array.from(new Set(properties.map((p) => p.state))))} />
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <PropertiesFilterSection properties={properties} />
       </div>
