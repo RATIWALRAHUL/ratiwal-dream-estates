@@ -75,6 +75,7 @@ export function getRealEstateAgentSchema() {
     ...(siteConfig.entity.geo
       ? { geo: { "@type": "GeoCoordinates", latitude: siteConfig.entity.geo.latitude, longitude: siteConfig.entity.geo.longitude } }
       : {}),
+    hasMap: siteConfig.entity.googleMapsUrl,
     areaServed: [
       { "@type": "State", name: "Rajasthan" },
       { "@type": "City", name: "Jaipur" },

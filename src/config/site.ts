@@ -53,13 +53,15 @@ export const siteConfig = {
   // TODO_OWNER: fill these with VERIFIED values only. Empty values are omitted from
   // the rendered JSON-LD (never output as "" or []). Do not guess.
   entity: {
-    // Owner-confirmed profiles (2026-11-29). Add the Google Business Profile, LinkedIn, X and the
+    // Owner-confirmed profiles (2026-11-29; Google Business Profile 2026-12-23). Add LinkedIn, X and the
     // RERA registration page here once they exist and are verified.
     sameAs: [
       "https://facebook.com/ratiwaldreamestates",
       "https://instagram.com/ratiwaldreamestates",
       "https://youtube.com/@ratiwaldreamestates",
+      "https://www.google.com/maps?cid=5076499295147033203",
     ] as string[],
+    googleMapsUrl: "https://www.google.com/maps?cid=5076499295147033203", // Google Business Profile
     streetAddress: "Plot No. 6, Shree Vinayak Plaza, Dharam Nagar, Badarwas (Near Mansarovar Metro Station)", // owner-confirmed 2026-12-09
     postalCode: "302020", // owner-confirmed 2026-12-09
     geo: null as { latitude: number; longitude: number } | null, // optional office coordinates
