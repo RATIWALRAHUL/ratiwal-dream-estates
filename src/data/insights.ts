@@ -730,7 +730,7 @@ export const insights: InsightArticle[] = [
     },
     heroImage: "/images/locations/jaipur.jpg",
     publishedAt: "2026-09-10",
-    updatedAt: "2026-12-08",
+    updatedAt: "2026-12-23",
     lastReviewedAt: "2026-12-08",
     seo: { title: "JDA Patta: Types, Meaning & How to Verify in Jaipur" },
     reviewStatus: "approved",
@@ -842,11 +842,17 @@ export const insights: InsightArticle[] = [
         id: "bank-loan-on-a-society-patta",
         heading: "8. Can I get a bank loan on a society patta?",
         paragraphs: [
-          "That depends on each lender's policy, and we have no official source that fixes it. Many lenders ask for an approved layout and a registered title. Ask your bank in writing before you pay anything, and have an advocate review the society papers and the regularisation position.",
+          "RBI tells banks and housing finance companies not to lend on a property in an unauthorised colony until the colony is regularised and the development and other charges are paid. The rule does not mention society pattas by name, so ask whether your colony has been regularised, and get the bank's answer in writing before you pay anything. Our [plot loan guide](/insights/plot-loan-jda-approved-plots) covers the loan limits, papers and build deadline.",
         ],
       },
     ],
     sources: [
+      {
+        title: "RBI (Commercial Banks – Credit Facilities) Directions, 2025, updated 1 October 2026 (paragraph 92)",
+        publisher: "Reserve Bank of India",
+        url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+        accessedAt: "2026-12-23",
+      },
       {
         title: "Rajasthan Urban Areas (Use of Agricultural Land for Non-agricultural Purposes and Allotment) Rules, 2026, Rajasthan Gazette Extraordinary, No. F.17(2) UDH/Rules/2026 (Rules 10, 13, 15, 19, 22)",
         publisher: "Urban Development & Housing Department, Government of Rajasthan (copy on a third-party gazette mirror; confirm against the official gazette)",
@@ -1281,6 +1287,265 @@ export const insights: InsightArticle[] = [
         publisher: "Rajasthan Real Estate Regulatory Authority",
         url: "https://rera.rajasthan.gov.in",
         accessedAt: "2026-12-22",
+      },
+    ],
+  },
+  {
+    slug: "plot-loan-jda-approved-plots",
+    title: "Plot Loan on a JDA Approved Plot: What Banks Lend, the Papers and the Build Deadline",
+    focusKeyword: "plot loan on JDA approved plot",
+    seo: { title: "Plot Loan on JDA Approved Plots: Rules & Papers (2026)" },
+    metaDescription:
+      "Plot loans in Rajasthan: how much banks lend, the 3 to 4 year build deadline, the papers needed, and why an unapproved colony can stop the loan.",
+    excerpt:
+      "How much banks lend for a plot, how soon you must build, which papers they ask for, and why an unauthorised colony can stop the loan.",
+    category: "Property Buying Guides",
+    tags: ["Plot Loan", "Land Loan", "JDA Approved Plots", "Loan Documents", "RBI Rules", "Jaipur"],
+    author: {
+      name: "Ratiwal Dream Estates Editorial Team",
+      role: "Land Advisory & Due Diligence Desk",
+      bio: "Senior research analysts and statutory planning specialists focusing on plotted land corridors across Rajasthan and Maharashtra.",
+    },
+    heroImage: "/images/locations/jaipur.jpg",
+    heroImageAlt: "Residential plot corridor and urban expansion routes in Jaipur, Rajasthan",
+    ogImage: "/images/brand/og-image.jpg",
+    leadParagraphs: [
+      "Yes, you can get a bank loan to buy a residential plot. A plot loan is meant for people who will build a house on the land, so the lender sets a deadline for building. You also need more of your own money than many buyers expect. And if the colony is unauthorised, RBI rules stop the bank from lending until it is regularised.",
+      "JDA approval helps, but it does not guarantee a loan. The bank still checks your income, the title and the plot itself.",
+      "**Bank and RBI pages read on 23 December 2026.** Terms change, so confirm them with the lender.",
+    ],
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    lastReviewedAt: "2026-12-23",
+    reviewStatus: "approved",
+    featured: false,
+    readingTimeMinutes: 8,
+    relatedLocationSlugs: ["jaipur"],
+    relatedArticleSlugs: ["types-of-jda-patta-jaipur-verification", "section-90a-land-conversion-rajasthan", "essential-guide-plot-buying"],
+    downloadableResourceSlugs: ["property-document-request-sheet"],
+    keyTakeaways: [
+      "You must declare that you will build a house on the plot. SBI and ICICI Bank publish deadlines of 3 and 4 years.",
+      "HDFC Bank lends up to 75% or 80% of the plot's cost, and may stop at 70% if the plot is outside city limits.",
+      "Keep money aside for stamp duty and registration. Lenders generally cannot count them in the property's cost.",
+      "No loan on a plot in an unauthorised colony until it is regularised and the charges are paid.",
+      "Get the bank's answer on that exact plot, in writing, before you pay a large advance.",
+    ],
+    sections: [
+      {
+        id: "plot-loan-vs-home-loan",
+        heading: "How is a plot loan different from a home loan?",
+        paragraphs: [],
+        table: {
+          headers: ["Point", "Plot loan", "Home loan"],
+          rows: [
+            ["What it pays for", "The land only", "A built house or flat, or construction"],
+            ["Condition", "You declare that you will build a house within a fixed time", "No separate promise to build when you buy a finished home"],
+            ["Building the house", "Not included. SBI, for example, lets you take another home loan for construction", "Construction loans need a sanctioned building plan in your name"],
+            ["Tax benefit", "ICICI Bank says there is none on a land loan", "Interest deduction is available, with conditions"],
+          ],
+        },
+      },
+      {
+        id: "how-soon-do-you-have-to-build",
+        heading: "How soon do you have to build?",
+        paragraphs: [
+          "RBI lets banks finance a plot only after the borrower declares that they intend to build a house on it. Each bank sets its own time limit. For housing finance companies, RBI's definition of a plot loan uses three years from the date of the loan.",
+        ],
+        table: {
+          headers: ["Lender", "Build deadline", "Longest repayment", "Published limit"],
+          rows: [
+            ["SBI (SBI Realty)", "House completed within 3 years of the loan being sanctioned or disbursed", "15 years", "Up to ₹15 crore"],
+            ["ICICI Bank (Land Loan)", "House completed within 4 years of disbursement", "20 years", "Not stated on the page"],
+            ["HDFC Bank (Plot Loan)", "Not stated on the page; ask the bank", "15 years", "See the next section"],
+          ],
+          caption: "From each bank's own page, read on 23 December 2026",
+        },
+        postTableParagraphs: [
+          "Many websites still say SBI allows five years. SBI's own page says three.",
+          "If you are buying only to hold the land and sell it later, tell the lender so. Do not sign a declaration you do not plan to keep. Ask what happens if you miss the deadline, and get the answer in writing.",
+        ],
+      },
+      {
+        id: "how-much-will-the-bank-lend",
+        heading: "How much will the bank lend?",
+        paragraphs: ["HDFC Bank publishes these limits for plots allotted directly:"],
+        table: {
+          headers: ["Loan amount", "Maximum share of the plot's cost"],
+          rows: [
+            ["Up to ₹30 lakh", "80%"],
+            ["₹30.01 lakh to ₹75 lakh", "80%"],
+            ["Above ₹75 lakh", "75%"],
+          ],
+          caption: "HDFC Bank plot loan page, read on 23 December 2026",
+        },
+        postTableParagraphs: [
+          "If the plot is outside city limits, HDFC Bank says it may restrict the loan to 70%. Many townships around Jaipur are outside the main city, so ask which limit applies to your plot. For a resale plot, ask separately, because these limits are published for direct allotment only.",
+        ],
+        subsections: [
+          {
+            heading: "An example",
+            paragraphs: [
+              "For a ₹20 lakh plot at 80%, the loan is ₹16 lakh and you pay ₹4 lakh. At 70%, the loan is ₹14 lakh and you pay ₹6 lakh.",
+              "Stamp duty and registration come on top. RBI tells lenders not to include them in the property's cost when they work out the loan, except for low-cost homes up to ₹10 lakh. The bank also uses its own valuation, which can be lower than the price you agreed.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "society-patta-or-unapproved-colony",
+        heading: "Can you get a loan on a society patta or in an unapproved colony?",
+        paragraphs: [
+          "RBI's rule is direct: no loan should be given for a property in an unauthorised colony until the colony is regularised and the development and other charges are paid. The same rule applies to housing finance companies.",
+          "The rule does not mention society pattas by name. So ask two questions about the plot:",
+        ],
+        checklist: [
+          "Has the colony been regularised, and can the seller show the order?",
+          "Have the development charges been paid, and is there a receipt?",
+        ],
+        numberedChecklist: true,
+        hideChecklistLabel: true,
+        closingParagraphs: [
+          "If either answer is no, do not count on a loan. Our [JDA patta guide](/insights/types-of-jda-patta-jaipur-verification) explains how a JDA patta differs from a society patta.",
+          "Agricultural land that has not been converted has a similar problem. A plot loan is for building a house, and you cannot build before conversion and layout approval. See our [90-A guide](/insights/section-90a-land-conversion-rajasthan).",
+        ],
+      },
+      {
+        id: "papers-the-bank-will-ask-for",
+        heading: "Which papers will the bank ask for?",
+        paragraphs: ["These come from the SBI and HDFC Bank lists. HDFC Bank says its list is indicative and that it can ask for more."],
+        bullets: [
+          "**Everyone:** PAN, plus identity and address proof, and statements for any loan you are already repaying.",
+          "**Salaried:** salary slips or salary certificate, bank statements, Form 16 and tax returns.",
+          "**Self-employed:** income tax returns, usually for three years.",
+          "**New plot from a developer or authority:** allotment letter or buyer agreement, and payment receipts.",
+          "**Resale plot:** title deeds with the earlier chain of documents, and the agreement to sell if you have signed one.",
+          "**If you also borrow to build:** title deeds of the plot, proof that there is no existing loan or charge on it, the approved building plan and a cost estimate.",
+        ],
+        subsections: [
+          {
+            heading: "Also keep ready for a plot in Rajasthan",
+            paragraphs: [
+              "This is our suggestion, so ask your lender what it needs: the JDA or other authority patta or lease deed, the 90-A conversion order, the approved layout plan showing your plot number, and the RERA registration number where the project needs one.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "before-you-pay-an-advance",
+        heading: "What should you do before you pay an advance?",
+        paragraphs: [],
+        checklist: [
+          "Ask the seller for copies of the patta, the 90-A order and the approved layout.",
+          "Take those copies to the bank. Ask whether it will lend on that plot, not only whether you are eligible.",
+          "Ask for four things in writing: the loan share, the build deadline, the interest rate and the fees.",
+          "Have your own lawyer check the title. The bank's check protects the bank.",
+          "If you must pay a token, add a written condition that it is refunded if the bank refuses the plot.",
+          "Keep your own share, stamp duty and registration money ready before the registry date.",
+        ],
+        numberedChecklist: true,
+        hideChecklistLabel: true,
+        closingParagraphs: [
+          "A loan sanction in your name is not approval of the plot. HDFC Bank also says that processing fees are not refunded, whatever the result.",
+        ],
+      },
+      {
+        id: "tax-benefit-on-a-plot-loan",
+        heading: "Is there a tax benefit on a plot loan?",
+        paragraphs: [
+          "Not while it is only a plot. ICICI Bank says there is no income tax benefit on a land loan.",
+          "Things can change once you build. Under Section 22 of the Income-tax Act, 2025, interest on money borrowed to buy or build a home you live in can be deducted up to ₹2 lakh a year. The house must be completed within five years from the end of the tax year in which you borrowed, and you need a certificate from the lender. Otherwise the limit is ₹30,000.",
+          "How this applies to a loan first taken for the land depends on your papers and the tax regime you choose. Ask a chartered accountant before you count on it.",
+        ],
+      },
+      {
+        id: "repaying-early",
+        heading: "Can you repay early without a penalty?",
+        paragraphs: [
+          "For a floating-rate loan taken by an individual for a non-business purpose, yes. RBI does not allow pre-payment charges on such loans if they were sanctioned or renewed on or after 1 January 2026. This covers part or full payment from any source of money, with no minimum lock-in. Fixed-rate loans can be different, so check your sanction letter.",
+        ],
+      },
+      {
+        id: "frequently-asked-questions",
+        heading: "Questions buyers ask",
+        paragraphs: [],
+        useArticleFaqs: true,
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get a loan for a plot without a building plan?",
+        answer: "ICICI Bank says yes for the land purchase. You arrange the building plan and approvals afterwards. For a construction loan, the bank must have the sanctioned plan.",
+      },
+      {
+        question: "Does JDA approval mean the loan is certain?",
+        answer: "No. The bank still checks your income and credit record, the title and the value of the plot.",
+      },
+      {
+        question: "Can I use a plot loan for a shop or commercial plot?",
+        answer: "Not a residential plot loan. ICICI Bank says it has a separate product for commercial plots.",
+      },
+      {
+        question: "Which bank is best for a plot loan?",
+        answer: "It depends on the plot as well as on you. Compare at least two lenders on the loan share, build deadline, rate and fees for the same plot.",
+      },
+    ],
+    bottomBanner: {
+      title: "Need the plot papers for your bank?",
+      body: "Ratiwal Dream Estates does not give loans and cannot promise that a bank will approve one. We can help you collect the plot papers your bank asks for.",
+      primaryCta: { label: "Ask us about a plot", href: "/contact" },
+      exploreLink: { label: "Explore Jaipur plots", href: "/locations/jaipur" },
+    },
+    disclaimer:
+      "This guide is general information, not financial, legal or tax advice. Bank terms change. Confirm them with the lender before you decide.",
+    sources: [
+      {
+        title: "RBI (Commercial Banks – Credit Facilities) Directions, 2025, updated 1 October 2026 (paragraphs 90, 92 and 113)",
+        publisher: "Reserve Bank of India",
+        url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "RBI (Housing Finance Companies) Directions, 2025, updated 1 October 2026 (definition of housing finance, paragraphs 58 and 181)",
+        publisher: "Reserve Bank of India",
+        url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12939",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "RBI (Pre-payment Charges on Loans) Directions, 2025",
+        publisher: "Reserve Bank of India",
+        url: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878",
+        publishedAt: "2025-07-02",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "SBI Realty: loan for plot purchase",
+        publisher: "State Bank of India",
+        url: "https://homeloans.sbi.bank.in/products/view/realty-home-loan",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "Plot Loans",
+        publisher: "HDFC Bank",
+        url: "https://homeloans.hdfc.bank.in/housing-loans/plot-loans",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "Home loan documents and charges",
+        publisher: "HDFC Bank",
+        url: "https://homeloans.hdfc.bank.in/checklist/documents-charges",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "Land Loan",
+        publisher: "ICICI Bank",
+        url: "https://www.icici.bank.in/personal-banking/loans/home-loan/land-loan",
+        accessedAt: "2026-12-23",
+      },
+      {
+        title: "Section 22 of the Income-tax Act, 2025: deductions from income from house property",
+        publisher: "Income Tax Department, Government of India",
+        url: "https://wm.incometaxindia.gov.in/web/guest/w/section-22-211",
+        accessedAt: "2026-12-23",
       },
     ],
   },
