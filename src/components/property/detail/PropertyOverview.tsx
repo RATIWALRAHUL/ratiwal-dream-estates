@@ -43,7 +43,7 @@ export function PropertyOverview({ property }: PropertyOverviewProps) {
         {/* Key Highlights Grid */}
         <div>
           <h3 className="font-heading text-sm sm:text-base md:text-lg font-bold text-[#031C2B] mb-3 sm:mb-4">
-            Masterplan Highlights &amp; Statutory Approvals
+            Key points
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
             {property.highlights.map((highlight, idx) => (

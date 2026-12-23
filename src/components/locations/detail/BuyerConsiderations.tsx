@@ -15,7 +15,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
         <div className="max-w-[720px] mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Due Diligence Protocol</span>
+            <span>Before you pay</span>
           </div>
           <h2
             id="considerations-heading"
@@ -24,7 +24,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
             What should you review before buying in {locationName}?
           </h2>
           <p className="text-sm sm:text-base text-[#4a6171] leading-relaxed">
-            Essential legal, revenue, and masterplan checkpoints specific to {locationName} to ensure your investment is protected from title encumbrances and boundary disputes.
+            Checks that help you avoid title and boundary disputes in {locationName}.
           </p>
         </div>
 

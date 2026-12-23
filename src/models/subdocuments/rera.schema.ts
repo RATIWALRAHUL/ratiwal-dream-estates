@@ -39,6 +39,17 @@ export const ReraSchema = new Schema<IReraInfo>(
       type: String,
       trim: true,
     },
+    promoterName: {
+      type: String,
+      trim: true,
+    },
+    projectStatus: {
+      type: String,
+      enum: ["IN_PROGRESS", "COMPLETED"],
+    },
+    completionDate: {
+      type: Date,
+    },
   },
   { _id: false }
 );

@@ -80,7 +80,7 @@ export function PropertyDetailHero({ property, onOpenSiteVisit }: PropertyDetail
           </div>
           {property.verified && (
             <span className="text-[10.5px] sm:text-[11px] text-[#7a93a5] mt-0.5 font-medium">
-              Clear Freehold Title • Registry Ready
+              Ask us for the title and approval papers
             </span>
           )}
         </div>

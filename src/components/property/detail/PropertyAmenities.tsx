@@ -41,7 +41,7 @@ export function PropertyAmenities({ amenities, propertyName }: PropertyAmenities
             {propertyName} infrastructure and features.
           </h2>
           <p className="text-xs sm:text-sm text-[#4a6171]">
-            Verified utilities, access roads, and civil infrastructure at {propertyName}.
+            As listed by the developer. Check on your site visit what is ready today at {propertyName}.
           </p>
         </div>
 

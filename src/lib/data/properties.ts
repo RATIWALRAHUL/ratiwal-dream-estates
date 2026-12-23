@@ -56,6 +56,10 @@ interface PopulatedPropertyDoc {
     registrationNumber?: string;
     authorityName?: string;
     status: string;
+    promoterName?: string;
+    projectStatus?: "IN_PROGRESS" | "COMPLETED";
+    completionDate?: Date | string;
+    lastVerifiedAt?: Date | string;
   };
   media: { type?: "IMAGE" | "VIDEO"; url: string; posterUrl?: string; altText?: string; caption?: string; width?: number; height?: number; sortOrder: number; isPrimary: boolean; publicationStatus: "ACTIVE" | "ARCHIVED" }[];
   documents?: { type: keyof typeof DOCUMENT_TYPE_LABELS; title: string; fileUrl?: string; verificationStatus: keyof typeof DOCUMENT_VERIFICATION_STATUS_LABELS }[];
@@ -91,6 +95,8 @@ const RERA_STATUS_LABELS: Record<string, string> = {
   EXPIRED: "Registration in Progress",
   REJECTED: "Registration in Progress",
 };
+
+const toIso = (d?: Date | string): string | undefined => (d ? new Date(d).toISOString() : undefined);
 
 /** High-speed plain object serializer avoiding JSON.parse(JSON.stringify) memory overhead */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- lean() documents are loosely typed
@@ -271,6 +277,10 @@ function mapProperty(doc: PopulatedPropertyDoc, plotOptions: PopulatedPlotOption
           authorityName: doc.rera.authorityName || "",
           registrationStatus: RERA_STATUS_LABELS[doc.rera.status] || "Registration in Progress",
           portalUrl: "",
+          promoterName: doc.rera.promoterName,
+          projectStatus: doc.rera.projectStatus,
+          completionDate: toIso(doc.rera.completionDate),
+          checkedAt: toIso(doc.rera.lastVerifiedAt),
         }
       : undefined,
     possessionTimeline: doc.possessionOrDevelopmentStatus,
@@ -299,6 +309,7 @@ export const PROPERTY_CARD_PROJECTION = {
   createdAt: 1,
   updatedAt: 1,
   locationId: 1,
+  rera: 1,
 };
 
 import { fastCache } from "@/lib/cache/data-cache";

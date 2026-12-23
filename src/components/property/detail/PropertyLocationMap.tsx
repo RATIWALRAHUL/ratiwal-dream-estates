@@ -89,9 +89,7 @@ export function PropertyLocationMap({ property }: PropertyLocationMapProps) {
         <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)] text-xs text-[#536574] leading-relaxed">
           <strong className="text-[#031C2B] block mb-1">On-Ground Access &amp; Infrastructure Route:</strong>
           <span>
-            {property.verified
-              ? `Accessible via primary sectoral corridor off ${property.location}. Direct connectivity to ${property.city} arterial expressway network, international airport, and major healthcare hubs. For verified on-site field visits and GPS coordinates, consult our advisory desk.`
-              : "For the exact site location and the access route, consult our advisory desk."}
+            For the exact site location and the access route, consult our advisory desk.
           </span>
           {property.locationSlug && (
             <Link href={`/locations/${property.locationSlug}`} className="block mt-2 font-semibold text-[#0784C8] hover:underline">

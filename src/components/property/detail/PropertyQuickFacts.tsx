@@ -1,24 +1,26 @@
-import { Building, ShieldCheck, Ruler, Calendar, Clock } from "lucide-react";
+import { Building, ShieldCheck, Ruler, User, Clock } from "lucide-react";
 import { Property } from "@/types/property";
 import { summarizePlotSizes } from "@/lib/utils/plot-sizes";
+import { formatReraDate, reraStatusText } from "@/lib/utils/rera";
 
 interface PropertyQuickFactsProps {
   property: Property;
 }
 
 export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
+  const rera = property.reraInfo;
   const facts = [
     {
       icon: Building,
       label: "Property Classification",
       value: property.propertyType,
-      subtext: property.verified ? "Freehold Ownership" : undefined,
+      subtext: undefined,
     },
     {
       icon: Ruler,
       label: "Available Plot Dimensions",
       value: summarizePlotSizes(property.plotSizes),
-      subtext: property.verified ? "Standard & Corner Plots" : undefined,
+      subtext: undefined,
     },
     // Always shown. With no number on record it reads "RERA No.: —" and makes no approval claim.
     {
@@ -27,24 +29,18 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
       value: property.reraInfo?.reraNumber || "—",
       subtext: property.reraInfo?.reraNumber ? "Check it on the RERA portal" : undefined,
     },
-    // Stored possession text always; the generic "Immediate Registry" fallback and the audit row only for verified listings.
-    ...(property.verified || property.possessionTimeline
-      ? [{
-          icon: Clock,
-          label: "Possession & Registry",
-          value: property.possessionTimeline || "Immediate Registry",
-          subtext: property.verified ? "Dakhil-Kharij Support" : undefined,
-        }]
+    // The RERA record wins over the stored possession text, which can be out of date.
+    ...(rera?.projectStatus
+      ? [{ icon: Clock, label: "Status on RERA", value: reraStatusText(rera), subtext: undefined }]
+      : property.possessionTimeline
+      ? [{ icon: Clock, label: "Possession", value: property.possessionTimeline, subtext: undefined }]
       : []),
-    ...(property.verified
+    ...(rera?.promoterName
       ? [{
-          icon: Calendar,
-          label: "Last Audit Review",
-          value: new Date(property.updatedAt).toLocaleDateString("en-IN", {
-            month: "short",
-            year: "numeric",
-          }),
-          subtext: "Ratiwal Advisory Verified",
+          icon: User,
+          label: "RERA promoter",
+          value: rera.promoterName,
+          subtext: rera.checkedAt ? `Record checked ${formatReraDate(rera.checkedAt)}` : undefined,
         }]
       : []),
   ];

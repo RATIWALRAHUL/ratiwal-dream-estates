@@ -356,6 +356,12 @@ export async function updatePropertyAction(
       status: mappedReraStatus,
       lastVerifiedAt: mappedReraStatus === "VERIFIED" ? new Date() : undefined,
       notes: d.rera.internalNotes,
+      // Read from the RERA record, not part of this form. Dropped if the number changes.
+      ...(current.rera?.registrationNumber === d.rera.registrationNumber && {
+        promoterName: current.rera?.promoterName,
+        projectStatus: current.rera?.projectStatus,
+        completionDate: current.rera?.completionDate,
+      }),
     } as any;
 
     current.verificationStatus = d.verificationStatus;

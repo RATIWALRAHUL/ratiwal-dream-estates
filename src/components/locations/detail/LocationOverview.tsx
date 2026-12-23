@@ -14,7 +14,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Market Fundamentals</span>
+              <span>Overview</span>
             </div>
 
             <h2
@@ -28,9 +28,8 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               {/* Without its own long text the record repeats the hero's short description. */}
               {location.longDescription !== location.shortDescription && <p>{location.longDescription}</p>}
               <p>
-                Whether purchasing for personal villa construction, generational land-banking, or institutional logistics deployment,
-                investing in {location.name} demands clear verification of sectoral masterplans, width of approach roads, and
-                sub-registrar registry mutation records.
+                Before you buy in {location.name}, check the approved layout plan, the width of the approach road and the
+                registered papers for your own plot number.
               </p>
             </div>
 
@@ -43,13 +42,13 @@ export function LocationOverview({ location }: LocationOverviewProps) {
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
                   <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">Residential &amp; Villa End-Users</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
-                    Buyers looking for master-planned township plots with underground utilities, gated security, and immediate construction readiness.
+                    Buyers who want a plot in a planned township to build a home on, now or later.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
                   <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">Commercial &amp; Logistics Enterprises</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
-                    Corporate users requiring high-visibility highway frontage, wide container turning radius, and industrial 3-phase power infrastructure.
+                    Businesses that need a shop, showroom or office plot with easy road access.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
@@ -82,7 +81,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
 
               {location.microMarkets[0]?.regulatoryAuthority && (
                 <div>
-                  <span className="text-[#536574] uppercase font-semibold block mb-1">Primary Statutory Authority</span>
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Layout approval authority</span>
                   <span className="text-sm font-bold text-[#0784C8]">
                     {location.microMarkets[0].regulatoryAuthority}
                   </span>
@@ -91,7 +90,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
 
               {location.microMarkets.length > 0 && (
                 <div>
-                  <span className="text-[#536574] uppercase font-semibold block mb-1">Strategic Micro-Markets</span>
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Areas covered</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {location.microMarkets.map((mm) => (
                       <span key={mm.id} className="px-2.5 py-1 rounded bg-white text-[#031C2B] font-medium border border-[rgba(7,26,40,0.08)]">
@@ -104,7 +103,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
 
               {location.connectivity.some((c) => c.route) && (
                 <div>
-                  <span className="text-[#536574] uppercase font-semibold block mb-1">Primary Highway &amp; Freight Vectors</span>
+                  <span className="text-[#536574] uppercase font-semibold block mb-1">Main routes</span>
                   <span className="text-sm text-[#2c3e50] font-medium block">
                     {Array.from(new Set(location.connectivity.map((c) => c.route).filter(Boolean))).slice(0, 2).join(" • ")}
                   </span>
@@ -112,9 +111,9 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               )}
 
               <div className="max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-4">
-                <span className="text-[#536574] uppercase font-semibold block mb-1">Documentation Standard</span>
+                <span className="text-[#536574] uppercase font-semibold block mb-1">Papers to ask for</span>
                 <span className="text-sm text-[#2c3e50] font-medium block max-sm:text-right">
-                  {location.marketData?.documentationStandard || "Clear Title Revenue Search"}
+                  {location.marketData?.documentationStandard || "RERA record, approved layout, title papers"}
                 </span>
               </div>
 

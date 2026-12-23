@@ -251,6 +251,11 @@ export interface IReraInfo {
   status: ReraStatus;
   lastVerifiedAt?: Date;
   notes?: string; // Internal non-public notes
+  // Copied from the public RERA project record; lastVerifiedAt is the date it was read.
+  promoterName?: string;
+  projectStatus?: "IN_PROGRESS" | "COMPLETED";
+  /** Registered completion date, or the completion certificate date once COMPLETED. */
+  completionDate?: Date;
 }
 
 export interface IInfrastructureMilestone {

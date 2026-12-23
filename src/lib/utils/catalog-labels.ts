@@ -64,7 +64,7 @@ export const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
 };
 
 export const DOCUMENT_VERIFICATION_STATUS_LABELS: Record<VerificationStatus, PropertyDocumentItem["status"]> = {
-  UNVERIFIED: "Requested",
+  UNVERIFIED: "On request",
   UNDER_REVIEW: "Verification in Progress",
   VERIFIED: "Reviewed",
   REJECTED: "Not Applicable",

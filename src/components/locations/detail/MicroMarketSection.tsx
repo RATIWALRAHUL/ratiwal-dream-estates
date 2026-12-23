@@ -21,16 +21,16 @@ export function MicroMarketSection({ location, allLocationProperties }: MicroMar
         <div className="max-w-[720px] mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Growth Vectors</span>
+            <span>Areas</span>
           </div>
           <h2
             id="micromarkets-section-heading"
             className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] text-[#031C2B] font-normal leading-tight tracking-tight mb-3"
           >
-            Micro-markets to understand in {location.name}.
+            Areas to know in {location.name}.
           </h2>
           <p className="text-sm sm:text-base text-[#4a6171] leading-relaxed">
-            Detailed breakdown of key development belts, statutory zoning boundaries, and infrastructure anchors across {location.name}.
+            What each area offers, who approves layouts there, and what to check before you buy.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export function MicroMarketSection({ location, allLocationProperties }: MicroMar
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#0784C8] flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" />
-                      {location.name} Strategic Vector
+                      {location.name} area
                     </span>
                     <span className="text-xs px-2.5 py-1 rounded bg-[#F5F1E9] text-[#031C2B] font-mono font-semibold">
                       {mm.regulatoryAuthority}
@@ -75,7 +75,7 @@ export function MicroMarketSection({ location, allLocationProperties }: MicroMar
                   {/* Highlights Bullet List */}
                   <div className="space-y-2.5 mb-6 p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
                     <span className="text-[11px] font-bold text-[#031C2B] uppercase tracking-wider block mb-1">
-                      Key Corridors &amp; Infrastructure Context:
+                      Good to know:
                     </span>
                     {mm.highlights.map((hl, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs text-[#2c3e50]">
@@ -101,11 +101,11 @@ export function MicroMarketSection({ location, allLocationProperties }: MicroMar
                       href="#properties"
                       className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-[#0784C8] hover:text-[#031C2B] transition-colors whitespace-nowrap"
                     >
-                      <span>{matchedProps.length} Available {matchedProps.length === 1 ? "Parcel" : "Parcels"}</span>
+                      <span>{matchedProps.length} listed {matchedProps.length === 1 ? "project" : "projects"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   ) : (
-                    <span className="text-xs text-[#7a93a5]">Upcoming Allocations</span>
+                    <span className="text-xs text-[#7a93a5]">No listing here right now</span>
                   )}
                 </div>
               </div>

@@ -43,7 +43,7 @@ export interface PropertyAmenity {
 export interface PropertyDocumentItem {
   name: string;
   type: string;
-  status: "Available" | "Reviewed" | "Requested" | "Verification in Progress" | "Not Applicable";
+  status: "Available" | "Reviewed" | "On request" | "Verification in Progress" | "Not Applicable";
   publicFileUrl?: string;
   description: string;
 }
@@ -70,6 +70,10 @@ export interface ReraInfo {
   authorityName: string;
   registrationStatus: "Registered & Verified" | "Exempted / Pre-RERA" | "Registration in Progress" | string;
   portalUrl: string;
+  promoterName?: string;
+  projectStatus?: "IN_PROGRESS" | "COMPLETED";
+  completionDate?: string;
+  checkedAt?: string;
 }
 
 export interface PropertyCoordinates {

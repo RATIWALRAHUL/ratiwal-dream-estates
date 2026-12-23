@@ -54,7 +54,7 @@ export function StickyPropertyInquiry({
             </span>
           ) : property.verified ? (
             <span className="text-[11px] text-[#536574] font-mono block mt-1">
-              Clear Freehold Title • Registry Ready
+              Ask us for the title and approval papers
             </span>
           ) : null}
         </div>

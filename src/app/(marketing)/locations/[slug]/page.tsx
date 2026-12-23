@@ -10,6 +10,7 @@ import { InfrastructureTimeline } from "@/components/locations/detail/Infrastruc
 import { ConnectivityGrid } from "@/components/locations/detail/ConnectivityGrid";
 import { MarketSnapshot } from "@/components/locations/detail/MarketSnapshot";
 import { LocationPropertyGrid } from "@/components/locations/detail/LocationPropertyGrid";
+import { LocationProjectTable } from "@/components/locations/detail/LocationProjectTable";
 import { BuyerConsiderations } from "@/components/locations/detail/BuyerConsiderations";
 import { LocationFAQ } from "@/components/locations/detail/LocationFAQ";
 import { LocationFinalCTA } from "@/components/locations/detail/LocationFinalCTA";
@@ -179,6 +180,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
 
       {/* 2. Listings come first when there are any; otherwise they follow the guide content */}
       {regionalProperties.length > 0 && propertyGrid}
+      <LocationProjectTable properties={regionalProperties} locationName={location.name} />
 
       {/* 3. Market Overview & Buyer Profiles */}
       <LocationOverview location={location} />
@@ -191,7 +193,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         <InfrastructureTimeline infrastructure={location.infrastructure} locationName={location.name} showVerified={location.hasVerifiedDate} />
       )}
       {location.connectivity.length > 0 && (
-        <ConnectivityGrid connectivity={location.connectivity} locationName={location.name} showVerified={location.hasVerifiedDate} />
+        <ConnectivityGrid connectivity={location.connectivity} locationName={location.name} />
       )}
 
       {/* 7. Market benchmark snapshot (renders nothing without data) */}

@@ -73,7 +73,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
         <div className="max-w-[720px] mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Infrastructure Milestones</span>
+            <span>Infrastructure</span>
           </div>
           <h2
             id="infrastructure-heading"
@@ -82,7 +82,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
             Infrastructure shaping {locationName}.
           </h2>
           <p className="text-sm sm:text-base text-[#4a6171] leading-relaxed">
-            Statutory tracking of completed, ongoing, and sanctioned public infrastructure projects with authoritative source references.
+            Public projects that matter for {locationName}, with the source and the date we checked it.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
                     )}
                   </span>
 
-                  {showVerified && <span className="text-[11px] text-[#7a93a5]">Verified: {formatVerifiedDate(item.lastVerifiedAt)}</span>}
+                  {showVerified && <span className="text-[11px] text-[#7a93a5]">Checked: {formatVerifiedDate(item.lastVerifiedAt)}</span>}
                 </div>
               </article>
             );

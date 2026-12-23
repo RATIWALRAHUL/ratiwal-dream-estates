@@ -1,5 +1,6 @@
 import type { Property } from "@/types/property";
 import { summarizePlotSizes } from "@/lib/utils/plot-sizes";
+import { reraStatusText } from "@/lib/utils/rera";
 
 /**
  * Single source for the property FAQ. Used by the visible <PropertyFAQ /> and by the
@@ -9,14 +10,14 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
   return [
     {
       q: `What plot dimensions and configurations are available at ${property.name}?`,
-      a: `This development features plot dimensions ranging across ${summarizePlotSizes(property.plotSizes)}.${
-        property.verified ? " Both regular rectilinear plots and dual-frontage corner plots are planned with wide sector road access." : ""
-      }`,
+      a: `This development features plot dimensions ranging across ${summarizePlotSizes(property.plotSizes)}.`,
     },
     {
       q: `Is ${property.name} RERA registered?`,
       a: property.reraInfo?.reraNumber
-        ? `The RERA registration number shown for ${property.name} is ${property.reraInfo.reraNumber}. You can check it on the RERA portal. Ask our team for the layout plan and approval documents available for this project.`
+        ? `The RERA registration number shown for ${property.name} is ${property.reraInfo.reraNumber}.${
+            property.reraInfo.projectStatus ? ` Status on the RERA record: ${reraStatusText(property.reraInfo)}.` : ""
+          } You can check it on the RERA portal. Ask our team for the layout plan and approval documents available for this project.`
         : `A RERA number is not listed for ${property.name} yet. Ask our team which documents are available for this project.`,
     },
     // A property without a public price must not answer as if a rate were displayed ("Price on Request").
@@ -31,9 +32,7 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
         },
     {
       q: `Can I schedule a physical site visit or virtual due diligence for ${property.name}?`,
-      a: property.verified
-        ? `Yes. Our local land advisory team provides escorted site inspections at ${property.name} with boundary demarcation confirmation, physical revenue map cross-referencing, and developer meetings. You can schedule a visit directly using the booking form or on WhatsApp.`
-        : `Yes. Our team can arrange a site visit at ${property.name}. You can schedule a visit directly using the booking form or on WhatsApp.`,
+      a: `Yes. Our team can arrange a site visit at ${property.name}. You can schedule a visit directly using the booking form or on WhatsApp.`,
     },
   ];
 }

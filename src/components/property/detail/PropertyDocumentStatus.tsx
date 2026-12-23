@@ -21,7 +21,7 @@ export function PropertyDocumentStatus({
         <div className="max-w-[720px] mb-5 sm:mb-6">
           <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(36,209,127,0.1)] border border-[rgba(36,209,127,0.25)] text-[#10854d] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Title &amp; Sanction Audit</span>
+            <span>Documents</span>
           </div>
           <h2
             id="doc-status-heading"
@@ -30,7 +30,7 @@ export function PropertyDocumentStatus({
             Approvals and documents for {propertyName}.
           </h2>
           <p className="text-xs sm:text-sm text-[#4a6171]">
-            Document availability status across statutory conversion orders, masterplans, and revenue registers for {propertyName}.
+            What we have checked and what you should ask us for before you pay for a plot in {propertyName}.
           </p>
         </div>
 

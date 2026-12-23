@@ -17,3 +17,12 @@ export function summarizePlotSizes(sizes: string[], max = MAX_LISTED_PLOT_SIZES)
   const values = parsed.map((m) => parseFloat(m![1].replace(/,/g, "")));
   return `${fmt(Math.min(...values))} – ${fmt(Math.max(...values))} ${unit}`;
 }
+
+/** Smallest to largest size in both units: "88 – 200 Sq. Yds (792 – 1,800 Sq. Ft)". Sizes in Sq. Ft stay as they are. */
+export function plotSizeRange(sizes: string[]): string {
+  const ft = (yd: string) => Math.round(parseFloat(yd) * 9).toLocaleString("en-IN");
+  return summarizePlotSizes(sizes, 1).replace(
+    /^([\d.]+)(?: – ([\d.]+))? Sq\. Yds$/,
+    (range, min, max) => `${range} (${ft(min)}${max ? ` – ${ft(max)}` : ""} Sq. Ft)`
+  );
+}
