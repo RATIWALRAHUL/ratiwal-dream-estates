@@ -89,8 +89,7 @@ export const FAQ_CATEGORIES: FaqCategoryMeta[] = [
     slug: "trending-buyer-questions",
     label: "Trending buyer questions",
     description:
-      "Daily updated answers to active plot-buyer search trends covering JDA rules, Section 90-A checks, RERA disclosures, Dholera SIR, Ajmer, and registration charges.",
-    statusNote: "Updated daily from buyer search trends",
+      "Answers to common plot-buyer questions covering JDA rules, Section 90-A checks, RERA disclosures, Dholera SIR, Ajmer, and registration charges.",
   },
 ];
 

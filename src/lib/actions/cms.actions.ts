@@ -302,6 +302,7 @@ export async function saveFaqAction(formData: FormData): Promise<ActionResult> {
     revalidatePath("/dashboard/content/faqs");
     revalidatePath("/faq");
     revalidatePath("/");
+    revalidatePath("/sitemap.xml");
     return { success: true, message: "FAQ saved." };
   } catch (error) {
     return { success: false, code: "SAVE_ERROR", message: getErrorMessage(error, "Failed to save FAQ.") };
@@ -337,18 +338,17 @@ export async function deleteFaqAction(id: string): Promise<ActionResult> {
 }
 
 /**
- * Manually triggers generation and auto-publication of 2 trending informative FAQs.
+ * Manually triggers generation of 2 trending FAQ drafts for review.
  */
 export async function generateTrendingFaqsAction(): Promise<
   ActionResult<TrendingFaqGenerationResult>
 > {
   try {
-    const session = await requireSession();
+    await requireSession();
     const result = await TrendingFaqService.generateDailyTrendingFaqs({
       count: 2,
       force: true,
       trigger: "dashboard",
-      triggeredBy: session.user.name || session.user.email || "dashboard-admin",
     });
 
     return {
@@ -356,7 +356,7 @@ export async function generateTrendingFaqsAction(): Promise<
       data: result,
       message:
         result.created.length > 0
-          ? `Published ${result.created.length} trending informative FAQ(s) to /faq.`
+          ? `Saved ${result.created.length} FAQ draft(s) for review. Nothing is public until you publish it.`
           : result.reason || "No new trending FAQs generated.",
     };
   } catch (error) {

@@ -6,8 +6,8 @@ import { logger } from "@/lib/logger";
 export const dynamic = "force-dynamic";
 
 /**
- * Daily automated worker endpoint that generates and publishes
- * 2 informative FAQs from trending buyer topics / Google Search Console queries.
+ * Daily automated worker endpoint that generates 2 draft
+ * FAQs for review from trending buyer topics / Google Search Console queries.
  * Protected by CRON_SECRET Bearer token (Vercel Cron standard).
  */
 export async function GET(request: NextRequest) {
@@ -38,7 +38,6 @@ async function handleGenerateTrendingFaqs(request: NextRequest) {
       count,
       force,
       trigger: "cron",
-      triggeredBy: "vercel-daily-cron",
     });
 
     return NextResponse.json({
