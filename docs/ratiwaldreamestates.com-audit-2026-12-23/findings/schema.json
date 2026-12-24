@@ -1,0 +1,92 @@
+{
+ "category": "Schema / Structured Data",
+ "score": 78,
+ "previous_score": 74,
+ "audit_date": "2026-12-23",
+ "pages_checked": 44,
+ "findings": [
+  {
+   "id": "S1",
+   "severity": "High",
+   "status": "open",
+   "title": "Property RealEstateListing has no image, provider or link to its Place (all 10 pages); Place.description is a full marketing paragraph with literal newlines"
+  },
+  {
+   "id": "S2",
+   "severity": "High",
+   "status": "new",
+   "title": "Official email conflict: Organization/contactPoint use sureshkumawat6917@gmail.com, founder Person and CLAUDE.md use ratiwaldreamrealty@gmail.com"
+  },
+  {
+   "id": "S3",
+   "severity": "High",
+   "status": "new",
+   "title": "Riyasat Paradise II primary image (hero.jpg, used on cards and og:image) is a temple render, not the main entrance gate required by CLAUDE.md"
+  },
+  {
+   "id": "S4",
+   "severity": "Medium",
+   "status": "open",
+   "title": "Founder node publishes unverified RERA number (identifier) and \"8+ years\" claim sitewide"
+  },
+  {
+   "id": "S5",
+   "severity": "Medium",
+   "status": "open",
+   "title": "datePosted/dateModified on listings look like seed timestamps (7 of 10 share dateModified 2026-12-08T10:26:47.770Z)"
+  },
+  {
+   "id": "S6",
+   "severity": "Medium",
+   "status": "new",
+   "title": "Empty ItemList (zero itemListElement) on /locations/bhiwadi, /navi-mumbai, /panvel; omit the node when there are no properties"
+  },
+  {
+   "id": "S7",
+   "severity": "Low",
+   "status": "new",
+   "title": "No BreadcrumbList on /locations, /insights, /testimonials"
+  },
+  {
+   "id": "S8",
+   "severity": "Low",
+   "status": "open",
+   "title": "Article: Organization \"Editorial Team\" author, generic or location stock-path images, inline publisher instead of @id"
+  },
+  {
+   "id": "S9",
+   "severity": "Low",
+   "status": "open",
+   "title": "Organization @type redundantly lists Organization; areaServed mixes \"Jaipur, Rajasthan\" and \"Rajasthan\" with cities"
+  },
+  {
+   "id": "S10",
+   "severity": "Low",
+   "status": "open",
+   "title": "Location Place/ItemList not attached to a WebPage node"
+  },
+  {
+   "id": "S11",
+   "severity": "Info",
+   "status": "open",
+   "title": "FAQPage on 21 pages (was 18): no Google rich result since 2026-05-07; do not add more"
+  }
+ ],
+ "unconfirmed_facts": [
+  "Which business email is official: live Organization JSON-LD and footer use sureshkumawat6917@gmail.com; CLAUDE.md requires ratiwaldreamrealty@gmail.com (drafts use the latter)",
+  "RERA agent number RAJ/A/2019/983 (CLAUDE.md format is RAJ/A/2026/...) and the \"8+ years\" claim; omitted from drafts",
+  "Project RERA numbers on the 9 listings that show one; check each on the Rajasthan RERA portal; omitted from drafts",
+  "JDA/RERA approval wording for Riyasat Paradise II; omitted from draft description",
+  "Riyasat Paradise II listing image: live hero.jpg is a temple render; riyasat-paradise-ii-main-gate.jpg exists on ImageKit but is not on the page. Add as image once the page uses it",
+  "Real datePosted/dateModified per listing (current values look like seed timestamps); omitted",
+  "Office geo coordinates, foundingDate; omitted",
+  "Client consent and authenticity of testimonial case studies"
+ ],
+ "fix_files": [
+  "fixes/01-organization-schema.jsonld",
+  "fixes/02-property-riyasat-paradise-ii-schema.jsonld",
+  "fixes/03-breadcrumb-locations.jsonld",
+  "fixes/04-breadcrumb-insights.jsonld",
+  "fixes/05-breadcrumb-testimonials.jsonld"
+ ]
+}

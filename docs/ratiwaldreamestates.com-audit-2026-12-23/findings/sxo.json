@@ -1,0 +1,12 @@
+{"supplementary":{"sxo":{
+"score_label":"SXO Gap Score","score":58,"scored_url":"https://www.ratiwaldreamestates.com/",
+"dimensions":{"page_type":6,"content_depth":9,"ux":10,"schema":12,"media":9,"authority":8,"freshness":4},
+"serp_intent":[
+{"query":"plots for sale in Jaipur","dominant":"listing","share":"9/9 (first set)","target":"/locations/jaipur","mismatch":"HIGH"},
+{"query":"JDA approved plots Jaipur","dominant":"listing","share":"6/9","target":null,"mismatch":"HIGH"},
+{"query":"plots in Kishangarh","dominant":"listing","share":"8/9","target":"/locations/kishangarh","mismatch":"HIGH"},
+{"query":"Dholera plots","dominant":"informational (mixed)","share":"5/9","target":"/locations/dholera","mismatch":"MEDIUM"}],
+"question_signals":{"source":"Question-mining fallback (live Google PAA box hidden in WebSearch)","questions":["How do I check JDA approval?","JDA vs RERA?","Is a Dholera plot safe or a scam?","Is the parcel inside the Dholera SIR boundary?","What is the price per sq yd in this TP scheme?"]},
+"personas":[{"name":"Kishangarh buyer","score":43},{"name":"Dholera sceptic","score":45},{"name":"Budget buyer","score":49},{"name":"Remote/NRI","score":57},{"name":"Approval checker","score":62}],
+"priority_actions":["Fill or hide empty Kishangarh sections","Show owner-verified prices or bands","Listings first on city pages; add JDA section to Jaipur","Show approval/RERA identifiers per project","Resolve footer email and region-copy inconsistencies"],
+"limitations":["SERP features, positions and ads not assessable","competitor pages not fetched","no volume/GSC data","no visual/mobile check"]}}}

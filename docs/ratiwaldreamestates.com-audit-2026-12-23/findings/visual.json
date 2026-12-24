@@ -1,0 +1,174 @@
+{
+ "supplementary": {
+  "visual_mobile": {
+   "viewports": {
+    "mobile": "390x844",
+    "desktop": "1920x1080"
+   },
+   "pages": {
+    "home_mobile": {
+     "status": 200,
+     "scrollWidth": 390,
+     "images": 14,
+     "broken": [],
+     "tapTargetsUnder44": 68,
+     "textUnder12px": 21,
+     "dialogs": []
+    },
+    "properties_mobile": {
+     "status": 200,
+     "scrollWidth": 390,
+     "images": 14,
+     "broken": [],
+     "tapTargetsUnder44": 104,
+     "textUnder12px": 16,
+     "dialogs": []
+    },
+    "faq_mobile": {
+     "status": 200,
+     "scrollWidth": 390,
+     "images": 4,
+     "broken": [],
+     "tapTargetsUnder44": 108,
+     "textUnder12px": 20,
+     "dialogs": []
+    },
+    "jaipur_mobile": {
+     "status": 200,
+     "scrollWidth": 390,
+     "images": 9,
+     "broken": [],
+     "tapTargetsUnder44": 73,
+     "textUnder12px": 27,
+     "dialogs": []
+    },
+    "contact_mobile": {
+     "status": 200,
+     "scrollWidth": 390,
+     "images": 5,
+     "broken": [],
+     "tapTargetsUnder44": 54,
+     "textUnder12px": 22,
+     "dialogs": []
+    },
+    "home_desktop": {
+     "status": 200,
+     "scrollWidth": 1920,
+     "images": 14,
+     "broken": [],
+     "tapTargetsUnder44": 58,
+     "textUnder12px": 7,
+     "dialogs": []
+    },
+    "properties_desktop": {
+     "status": 200,
+     "scrollWidth": 1920,
+     "images": 14,
+     "broken": [],
+     "tapTargetsUnder44": 71,
+     "textUnder12px": 9,
+     "dialogs": []
+    },
+    "faq_desktop": {
+     "status": 200,
+     "scrollWidth": 1920,
+     "images": 4,
+     "broken": [],
+     "tapTargetsUnder44": 120,
+     "textUnder12px": 21,
+     "dialogs": []
+    },
+    "jaipur_desktop": {
+     "status": 200,
+     "scrollWidth": 1920,
+     "images": 9,
+     "broken": [],
+     "tapTargetsUnder44": 60,
+     "textUnder12px": 25,
+     "dialogs": []
+    },
+    "contact_desktop": {
+     "status": 200,
+     "scrollWidth": 1920,
+     "images": 5,
+     "broken": [],
+     "tapTargetsUnder44": 60,
+     "textUnder12px": 19,
+     "dialogs": []
+    }
+   },
+   "passes": [
+    "All 10 page/viewport loads returned 200; no broken images, HTTP errors or page errors seen; no img missing alt attribute.",
+    "No horizontal scroll (scrollWidth 390 on all mobile pages).",
+    "No navbar collision with breadcrumbs or H1 at top of any page.",
+    "No lead modal or dialog appeared during about 20s plus scroll (exit intent not tested).",
+    "Mobile menu opens and is usable; home primary CTAs are above the fold."
+   ]
+  }
+ },
+ "findings": [
+  {
+   "severity": "high",
+   "issue": "Cookie banner covers 145px of 844 (17%) on mobile until dismissed: hides home price filter and Search, /properties filter tabs, and the floating WhatsApp button (also hidden on desktop). At the end of home scroll the footer legal row stays behind it (no bottom padding).",
+   "location": "all pages; home_mobile-atf.png, home_mobile-end-banner.png",
+   "fix": "Make it shorter on mobile, lift the WhatsApp button above it, add body bottom padding equal to banner height while visible.",
+   "category": "visual"
+  },
+  {
+   "severity": "medium",
+   "issue": "Hero slide dots are 8x8px (active 24x8), below the WCAG 2.5.8 24px size (dot spacing about 16px, so the spacing exception likely does not apply).",
+   "location": "home hero",
+   "fix": "Give each dot a 24px or larger hit area.",
+   "category": "visual"
+  },
+  {
+   "severity": "medium",
+   "issue": "Text links 16px tall: phone, email and Google Maps links on /contact; inline section links on /locations/jaipur. Footer links are 20px tall; card titles 22px. Menu toggle and save hearts are 38px, header Enquire 86x30. The 24px minimum may be met by spacing for some; all are under the 44-48px guideline.",
+   "location": "contact, jaipur, footer",
+   "fix": "Add vertical padding to these links; enlarge toggle and Enquire to 44px.",
+   "category": "visual"
+  },
+  {
+   "severity": "medium",
+   "issue": "Home H1 is a typewriter over city names: captures show it truncated ('Ajme.', 'Kisha...'). Server HTML H1 says Jaipur. Visitors and renderers can see a partial or differing city.",
+   "location": "/",
+   "fix": "Consider a static H1; animate a non-heading line if wanted.",
+   "category": "visual"
+  },
+  {
+   "severity": "medium",
+   "issue": "Two different emails are published: ratiwaldreamrealty@gmail.com (contact) and sureshkumawat6917@gmail.com (footer and contact office blocks). Project rule requires the former only.",
+   "location": "footer, /contact",
+   "fix": "Use one email everywhere after owner confirmation.",
+   "category": "visual"
+  },
+  {
+   "severity": "medium",
+   "issue": "Hero slides and the Jaipur city image look like synthetic renders (visual judgement only, not verified). Project policy forbids AI imagery.",
+   "location": "/ hero, /locations/jaipur hero",
+   "fix": "Owner to confirm the source of each image.",
+   "category": "visual"
+  },
+  {
+   "severity": "low",
+   "issue": "On mobile first screen: /properties shows no listing and /contact shows only the phone card (no WhatsApp/form action besides header Enquire); large headings push content down.",
+   "location": "/properties, /contact",
+   "fix": "Tighten hero spacing; move trust tiles below the listings.",
+   "category": "visual"
+  },
+  {
+   "severity": "low",
+   "issue": "Many text elements under 12px on mobile (16-27 per page).",
+   "location": "all pages",
+   "fix": "Raise meaningful text to 12px or more.",
+   "category": "visual"
+  },
+  {
+   "severity": "low",
+   "issue": "/faq is not in the desktop nav or mobile menu (footer and in-page links only).",
+   "location": "navigation",
+   "fix": "Add if FAQ is meant to be a main page.",
+   "category": "visual"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /partner/
+Disallow: /partner$
+Disallow: /kyc
+Disallow: /payments
+Disallow: /preview
+Disallow: /api
+Disallow: /internal
+
+User-Agent: GPTBot
+Disallow: /
+
+User-Agent: ClaudeBot
+Disallow: /
+
+User-Agent: Google-Extended
+Disallow: /
+
+User-Agent: CCBot
+Disallow: /
+
+User-Agent: Applebot-Extended
+Disallow: /
+
+Host: https://www.ratiwaldreamestates.com
+Sitemap: https://www.ratiwaldreamestates.com/sitemap.xml

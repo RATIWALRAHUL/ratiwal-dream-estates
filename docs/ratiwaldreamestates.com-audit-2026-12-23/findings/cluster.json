@@ -1,0 +1,640 @@
+{
+ "meta": {
+  "target": "https://www.ratiwaldreamestates.com",
+  "date": "2026-12-23",
+  "mode": "audit",
+  "web_searches": 11,
+  "data_source": "unmeasured: WebSearch (US-only, not a Google SERP) plus crawl; difficulty and opportunity are qualitative judgements; volumes, positions and scores are null"
+ },
+ "keyword_opportunities": [
+  {
+   "keyword": "plots for sale in Jaipur",
+   "cluster": "Jaipur commercial",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal listing pages",
+   "recommended_action": "Keep /properties as the one listing target; do not build another page",
+   "target_url": "https://www.ratiwaldreamestates.com/properties"
+  },
+  {
+   "keyword": "JDA approved plots in Jaipur",
+   "cluster": "Jaipur commercial",
+   "intent": "Commercial",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal listing pages with prices",
+   "recommended_action": "Add a JDA-approved section with approval and RERA numbers per project (verified only)",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/jaipur"
+  },
+  {
+   "keyword": "plots on Ajmer Road Jaipur",
+   "cluster": "Jaipur corridors",
+   "intent": "Commercial",
+   "est_difficulty": "High",
+   "opportunity": "Low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal and broker pages",
+   "recommended_action": "Keep as section of Jaipur page; no new page",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/jaipur"
+  },
+  {
+   "keyword": "plots in Vatika Tonk Road",
+   "cluster": "Jaipur corridors",
+   "intent": "Commercial",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal listings",
+   "recommended_action": "Strengthen existing project page",
+   "target_url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii"
+  },
+  {
+   "keyword": "plots in Chaksu Jaipur",
+   "cluster": "Jaipur corridors",
+   "intent": "Commercial",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal listings",
+   "recommended_action": "Add dimensions, verified price status and distance to the project page",
+   "target_url": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar"
+  },
+  {
+   "keyword": "Ajmer Road vs Tonk Road plot investment",
+   "cluster": "Jaipur corridors",
+   "intent": "Commercial",
+   "est_difficulty": "Low",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Blogspot and developer blogs",
+   "recommended_action": "One sourced comparison article",
+   "target_url": "new: /insights/ajmer-road-vs-tonk-road-plots"
+  },
+  {
+   "keyword": "plots in Ajmer",
+   "cluster": "Ajmer commercial",
+   "intent": "Transactional",
+   "est_difficulty": "Medium",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal resale listings",
+   "recommended_action": "Improve existing city page with per-project sizes and ADA status",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/ajmer"
+  },
+  {
+   "keyword": "ADA approved plots in Ajmer",
+   "cluster": "Ajmer commercial",
+   "intent": "Commercial",
+   "est_difficulty": "Low",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Single-listing portal pages",
+   "recommended_action": "Add ADA approval facts and verification steps (verified only)",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/ajmer"
+  },
+  {
+   "keyword": "plots in Kishangarh",
+   "cluster": "Kishangarh commercial",
+   "intent": "Transactional",
+   "est_difficulty": "Low",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Thin listings, RERA directory pages",
+   "recommended_action": "Deepen city page with real inventory and map",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/kishangarh"
+  },
+  {
+   "keyword": "plots near Kishangarh airport",
+   "cluster": "Kishangarh commercial",
+   "intent": "Commercial",
+   "est_difficulty": "Low",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Seller claims, mixed Jaipur airport results",
+   "recommended_action": "Add measured distances from each project; no separate page",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/kishangarh"
+  },
+  {
+   "keyword": "Aero Crystal Kishangarh",
+   "cluster": "Kishangarh projects",
+   "intent": "Commercial",
+   "est_difficulty": "Low",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "1acre.in and Squareyards project pages",
+   "recommended_action": "Show RERA number, plot sizes, layout PDF, map",
+   "target_url": "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+  },
+  {
+   "keyword": "Dholera residential plot price",
+   "cluster": "Dholera",
+   "intent": "Commercial",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portal listings, price guides",
+   "recommended_action": "Publish price status for Happy Greenova City (owner-confirmed only)",
+   "target_url": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city"
+  },
+  {
+   "keyword": "is it safe to invest in Dholera",
+   "cluster": "Dholera",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Sales blogs, lender blogs",
+   "recommended_action": "Extend existing checklist with risk section; no new page",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/dholera-plots-2026-buyer-checklist"
+  },
+  {
+   "keyword": "JDA patta vs society patta",
+   "cluster": "Approvals and documents",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Court pages, law and consultancy pages",
+   "recommended_action": "Add comparison table to existing patta guide",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification"
+  },
+  {
+   "keyword": "how to verify JDA patta online",
+   "cluster": "Approvals and documents",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Law and consultancy pages",
+   "recommended_action": "Keep on patta guide; FAQ answer links to it",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification"
+  },
+  {
+   "keyword": "90A land conversion Rajasthan",
+   "cluster": "Approvals and documents",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Not queried alone (inferred)",
+   "recommended_action": "Keep as sole 90-A target; consolidate internal links to it",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan"
+  },
+  {
+   "keyword": "stamp duty on plot in Jaipur 2026",
+   "cluster": "Cost and finance",
+   "intent": "Informational",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Portals, lender blogs, rate tables",
+   "recommended_action": "Add rate table and worked example to pricing article after checking IGRS",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges"
+  },
+  {
+   "keyword": "plot loan on JDA approved plot",
+   "cluster": "Cost and finance",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Lender and portal pages",
+   "recommended_action": "New article on plot loan eligibility and documents",
+   "target_url": "new: /insights/plot-loan-jda-approved-plots"
+  },
+  {
+   "keyword": "plot buying checklist Rajasthan",
+   "cluster": "Buyer guides",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Not queried alone (inferred)",
+   "recommended_action": "Keep existing guide as the sole checklist",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying"
+  },
+  {
+   "keyword": "property consultant for plots in Jaipur",
+   "cluster": "Brand and local",
+   "intent": "Commercial",
+   "est_difficulty": "High",
+   "opportunity": "Low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "IndiaMART and RealEstateIndia directories",
+   "recommended_action": "Claim directory profiles and Google Business Profile",
+   "target_url": "https://www.ratiwaldreamestates.com/about"
+  },
+  {
+   "keyword": "Ratiwal Dream Estates",
+   "cluster": "Brand and local",
+   "intent": "Navigational",
+   "est_difficulty": "Low",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": "Own domain absent from the tool's results; similarly named firms shown",
+   "recommended_action": "Verify indexing in GSC; build consistent citations",
+   "target_url": "https://www.ratiwaldreamestates.com/"
+  }
+ ],
+ "paa_and_questions": [
+  {
+   "question": "Is a society patta the same as a JDA patta?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Consideration",
+   "answered_on_site": "partial",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+   "serp_format": "Comparison table",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "How do I verify a JDA patta and Khasra record online?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Decision",
+   "answered_on_site": "yes",
+   "target_url": "https://www.ratiwaldreamestates.com/faq",
+   "serp_format": "Numbered steps",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "Is a 90-A order the same as JDA approval?",
+   "source_type": "inferred_question",
+   "intent": "Informational",
+   "funnel_stage": "Consideration",
+   "answered_on_site": "yes",
+   "target_url": "https://www.ratiwaldreamestates.com/faq",
+   "serp_format": "Short answer",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "What is the stamp duty and registration cost on a plot in Jaipur?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Decision",
+   "answered_on_site": "partial",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+   "serp_format": "Rate table and example",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "Is stamp duty lower for women buyers in Rajasthan?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Decision",
+   "answered_on_site": "unverified",
+   "target_url": "https://www.ratiwaldreamestates.com/faq",
+   "serp_format": "Short answer",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "What is the DLC rate and how does it change registry cost?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Decision",
+   "answered_on_site": "yes",
+   "target_url": "https://www.ratiwaldreamestates.com/faq",
+   "serp_format": "Short answer and example",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "Can I get a home loan on a JDA-approved plot?",
+   "source_type": "inferred_question",
+   "intent": "Informational",
+   "funnel_stage": "Decision",
+   "answered_on_site": "no",
+   "target_url": "new: /insights/plot-loan-jda-approved-plots",
+   "serp_format": "Short answer and checklist",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "How is a plot loan different from a home loan?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Consideration",
+   "answered_on_site": "no",
+   "target_url": "new: /insights/plot-loan-jda-approved-plots",
+   "serp_format": "Comparison table",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "Is it safe to invest in a Dholera plot?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "Consideration",
+   "answered_on_site": "partial",
+   "target_url": "https://www.ratiwaldreamestates.com/insights/dholera-plots-2026-buyer-checklist",
+   "serp_format": "Direct answer and risk list",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "What is the Dholera plot rate per square yard?",
+   "source_type": "inferred_question",
+   "intent": "Commercial",
+   "funnel_stage": "Consideration",
+   "answered_on_site": "unverified",
+   "target_url": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+   "serp_format": "Dated price statement",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "Which is better for a plot, Ajmer Road or Tonk Road?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Commercial",
+   "funnel_stage": "Consideration",
+   "answered_on_site": "no",
+   "target_url": "new: /insights/ajmer-road-vs-tonk-road-plots",
+   "serp_format": "Comparison table",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "How far are the Kishangarh projects from Kishangarh airport?",
+   "source_type": "inferred_question",
+   "intent": "Commercial",
+   "funnel_stage": "Decision",
+   "answered_on_site": "unverified",
+   "target_url": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+   "serp_format": "Distance table with method",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  },
+  {
+   "question": "How do I check RERA registration of a plotted project?",
+   "source_type": "inferred_question",
+   "intent": "Informational",
+   "funnel_stage": "Decision",
+   "answered_on_site": "yes",
+   "target_url": "https://www.ratiwaldreamestates.com/faq",
+   "serp_format": "Numbered steps",
+   "data_source": "question-mining fallback (no live Google PAA boxes available)"
+  }
+ ],
+ "competitor_comparison": {
+  "selection_method": "Recurring organic results across the capped searches, one per query family (Jaipur listings, Kishangarh project, Rajasthan cost guides); pages fetched 2026-12-23. These are portals and content sites, not confirmed like-for-like brokerages.",
+  "competitors": [
+   "realestateindia.com",
+   "1acre.in",
+   "2bigha.ai"
+  ],
+  "dimensions": [
+   {
+    "dimension": "Landing pages",
+    "target": "City pages plus 10 project pages",
+    "realestateindia": "Jaipur and locality pages (8,090 listings claimed)",
+    "one_acre": "One page per RERA layout",
+    "twobigha": "Blog articles"
+   },
+   {
+    "dimension": "Depth",
+    "target": "City pages about 690-1,740 words; projects 1,800-4,400",
+    "realestateindia": "Listing cards with area and price",
+    "one_acre": "RERA facts, survey numbers, location, 3 FAQs",
+    "twobigha": "Long guide, about 24 sections"
+   },
+   {
+    "dimension": "Proof",
+    "target": "RERA mentioned; per-project number not checked",
+    "realestateindia": "Self-reported listings; some inconsistent prices",
+    "one_acre": "RERA number and record link, layout PDF",
+    "twobigha": "Author team and date"
+   },
+   {
+    "dimension": "Schema",
+    "target": "See crawl-summary schema_types (not assessed here)",
+    "realestateindia": "Not assessed",
+    "one_acre": "Not determinable from fetch",
+    "twobigha": "Not assessed"
+   },
+   {
+    "dimension": "Tools and assets",
+    "target": "WhatsApp, site visit booking",
+    "realestateindia": "Budget, size and locality filters",
+    "one_acre": "Satellite map, directions, PDF",
+    "twobigha": "Links to official calculator; rate table"
+   },
+   {
+    "dimension": "Pricing clarity",
+    "target": "Not assessed per project",
+    "realestateindia": "Prices on most visible cards",
+    "one_acre": "Price on request",
+    "twobigha": "Worked examples (rates conflict with other sources)"
+   }
+  ]
+ },
+ "content_gaps": [
+  {
+   "topic": "Per-project fact block: RERA number, plot sizes, approval, price status, layout map, distances",
+   "gap_type": "Proof/depth",
+   "funnel_stage": "Decision",
+   "why_it_matters": "Directory pages show these facts; buyers compare on them",
+   "recommended_format": "Table on each existing project page",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Ajmer and Kishangarh pages: real inventory detail and ADA/RERA proof",
+   "gap_type": "Depth",
+   "funnel_stage": "Decision",
+   "why_it_matters": "Weakest competition seen; Kishangarh page is the thinnest city page (688 words)",
+   "recommended_format": "Expand existing pages",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Plot loan eligibility",
+   "gap_type": "Missing topic",
+   "funnel_stage": "Decision",
+   "why_it_matters": "No loan mention found on the FAQ or city pages checked",
+   "recommended_format": "New article plus FAQ link",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "Stamp duty and registration worked example",
+   "gap_type": "Freshness/format",
+   "funnel_stage": "Decision",
+   "why_it_matters": "Public sources disagree on surcharge; a dated, IGRS-verified table adds value",
+   "recommended_format": "Table in existing pricing article",
+   "priority": "Medium",
+   "effort": "Low"
+  },
+  {
+   "topic": "JDA patta vs society patta",
+   "gap_type": "Format",
+   "funnel_stage": "Consideration",
+   "why_it_matters": "Results are court and consultancy pages, no clear buyer table seen",
+   "recommended_format": "Table in existing patta guide",
+   "priority": "Medium",
+   "effort": "Low"
+  },
+  {
+   "topic": "Ajmer Road vs Tonk Road",
+   "gap_type": "Missing comparison",
+   "funnel_stage": "Consideration",
+   "why_it_matters": "Current results are blogspot and developer blogs",
+   "recommended_format": "One sourced article",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Brand entity footprint",
+   "gap_type": "Visibility",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Brand query returned no page from the site",
+   "recommended_format": "GSC check, Business Profile, directory citations",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "Location pages with no inventory (Panvel confirmed; check Bhiwadi, Navi Mumbai)",
+   "gap_type": "Thin risk",
+   "funnel_stage": "Awareness",
+   "why_it_matters": "Titles sell plots where no listing exists",
+   "recommended_format": "Retitle as area guides or noindex until inventory exists; create no more",
+   "priority": "Medium",
+   "effort": "Low"
+  }
+ ],
+ "cannibalization": [
+  {
+   "severity": "High",
+   "issue": "Four pages lead on 'plots/property in Jaipur': /, /properties, /locations/jaipur, /locations",
+   "fix": "Give each one job: / = brand and consultant; /properties = 'plots for sale' inventory (all cities); /locations/jaipur = 'plots in Jaipur' guide and listings; /locations = city index. Adjust titles/H1s; no new pages."
+  },
+  {
+   "severity": "Medium",
+   "issue": "All city pages share the H1 pattern 'Residential & Commercial Plots in {City}' and largely shared buyer-profile copy",
+   "fix": "Vary with city-specific facts; claim 'commercial' only where commercial inventory exists."
+  },
+  {
+   "severity": "Medium",
+   "issue": "/locations/ajmer carries a Kishangarh Airport micro-market that overlaps /locations/kishangarh",
+   "fix": "Shorten on Ajmer and link to the Kishangarh page."
+  },
+  {
+   "severity": "Medium",
+   "issue": "Documentation topic spread over 90-A guide, patta guide, land-titles article, due-diligence guide and FAQ",
+   "fix": "One owner per query: 90-A guide, patta guide, checklist guide. Others summarise and link."
+  },
+  {
+   "severity": "Low",
+   "issue": "Dholera city page, checklist article and Greenova page overlap",
+   "fix": "Keep intents separate: area status, due diligence, project facts."
+  },
+  {
+   "severity": "Low",
+   "issue": "/properties?city= variants render the same 10 listings server-side but canonicalise to /properties",
+   "fix": "Canonical handles it; link to /locations/{city} rather than ?city= URLs."
+  }
+ ],
+ "findings": [
+  {
+   "category": "content_cluster",
+   "severity": "High",
+   "title": "Four pages lead on 'plots/property in Jaipur': /, /properties, /locations/jaipur, /locations",
+   "recommendation": "Give each one job: / = brand and consultant; /properties = 'plots for sale' inventory (all cities); /locations/jaipur = 'plots in Jaipur' guide and listings; /locations = city index. Adjust titles/H1s; no new pages."
+  },
+  {
+   "category": "content_cluster",
+   "severity": "Medium",
+   "title": "All city pages share the H1 pattern 'Residential & Commercial Plots in {City}' and largely shared buyer-profile copy",
+   "recommendation": "Vary with city-specific facts; claim 'commercial' only where commercial inventory exists."
+  },
+  {
+   "category": "content_cluster",
+   "severity": "Medium",
+   "title": "/locations/ajmer carries a Kishangarh Airport micro-market that overlaps /locations/kishangarh",
+   "recommendation": "Shorten on Ajmer and link to the Kishangarh page."
+  },
+  {
+   "category": "content_cluster",
+   "severity": "Medium",
+   "title": "Documentation topic spread over 90-A guide, patta guide, land-titles article, due-diligence guide and FAQ",
+   "recommendation": "One owner per query: 90-A guide, patta guide, checklist guide. Others summarise and link."
+  },
+  {
+   "category": "content_cluster",
+   "severity": "Low",
+   "title": "Dholera city page, checklist article and Greenova page overlap",
+   "recommendation": "Keep intents separate: area status, due diligence, project facts."
+  },
+  {
+   "category": "content_cluster",
+   "severity": "Low",
+   "title": "/properties?city= variants render the same 10 listings server-side but canonicalise to /properties",
+   "recommendation": "Canonical handles it; link to /locations/{city} rather than ?city= URLs."
+  }
+ ],
+ "limitations": [
+  "Positions unknown: GSC not connected.",
+  "No live PAA boxes; questions are mined/inferred.",
+  "The brand query miss is not proof the site is unindexed.",
+  "Bhiwadi and Navi Mumbai inventory not opened.",
+  "Verify any rate or price with IGRS or the owner before publishing."
+ ]
+}

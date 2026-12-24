@@ -1,0 +1,27 @@
+{
+ "domain": "ratiwaldreamestates.com",
+ "date": "2026-12-23",
+ "tier": 0,
+ "health_score": null,
+ "health_status": "INSUFFICIENT DATA",
+ "sources": {
+  "commoncrawl": {"confidence": 0.50, "release": "cc-main-2026-oct-nov-dec", "in_crawl": false, "in_rankings": false, "pagerank": null, "harmonic_centrality": null},
+  "verify_crawler": {"confidence": 0.95, "note": "Checked the brand's own social URLs found in project source; no third-party backlink list was provided"},
+  "moz": "no data (no API key)",
+  "bing": "no data (no API key)",
+  "dataforseo": "no data"
+ },
+ "verification": [
+  {"source_url": "https://facebook.com/ratiwaldreamestates", "status": "error", "http_status": 400},
+  {"source_url": "https://instagram.com/ratiwaldreamestates", "status": "unverifiable_js", "http_status": 200},
+  {"source_url": "https://linkedin.com/company/ratiwal-dream-estates", "status": "lost", "http_status": 404},
+  {"source_url": "https://youtube.com/@ratiwaldreamestates", "status": "unverifiable_js", "http_status": 200}
+ ],
+ "factors_scored": [],
+ "factors_no_data": ["referring domains", "domain quality", "anchor text", "toxic ratio", "link velocity", "follow ratio", "geographic relevance"],
+ "findings": [
+  {"priority": "Medium", "title": "LinkedIn company URL used in the site source returned HTTP 404 to an anonymous request", "action": "Open it in a browser; if the page does not exist, fix or remove the link in src"},
+  {"priority": "Low", "title": "Domain not found in Common Crawl web graph cc-main-2026-oct-nov-dec", "action": "Recheck on the next release; this does not show that the domain has no backlinks"},
+  {"priority": "Low", "title": "No backlink source with referring-domain data", "action": "Connect a free Bing Webmaster or Moz key, or export the Links report from Search Console"}
+ ]
+}

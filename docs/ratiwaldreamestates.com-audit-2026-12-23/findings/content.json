@@ -1,0 +1,145 @@
+{
+ "scores": {
+  "content": 56,
+  "on_page": 79,
+  "images": 38
+ },
+ "eeat": {
+  "experience": 50,
+  "expertise": 66,
+  "authoritativeness": 40,
+  "trustworthiness": 48,
+  "total": 51
+ },
+ "ai_citation_readiness": 62,
+ "content_quality_py": {
+  "pages": 44,
+  "overall_range": "90-99",
+  "filler": 0,
+  "ai_pattern": 0,
+  "repetition_range": "5-22"
+ },
+ "metadata_template": {
+  "pages_checked": 44,
+  "templated_ratio": 0.0,
+  "site_risk": "low",
+  "shared_cta_phrases": {},
+  "brand_suffix_pages": 8
+ },
+ "findings": [
+  {
+   "id": 1,
+   "severity": "critical",
+   "category": "images",
+   "issue": "Apparently synthetic images incl. burned-in project names; Dholera photos and boundary map questionable",
+   "urls": [
+    "/locations/panvel",
+    "/locations/bhiwadi",
+    "/insights/dholera-plots-2026-buyer-checklist"
+   ],
+   "status": "new/unverified provenance"
+  },
+  {
+   "id": 2,
+   "severity": "high",
+   "category": "content",
+   "issue": "Trending-FAQ cron auto-publishes unreviewed AI answers without cap; unsupported daily/verified labels; FAQPage 11 of 20",
+   "urls": [
+    "/faq"
+   ],
+   "status": "new"
+  },
+  {
+   "id": 3,
+   "severity": "high",
+   "category": "content",
+   "issue": "Unverified absolute claims and benchmark placeholder",
+   "urls": [
+    "/",
+    "/about",
+    "/faq",
+    "/locations/panvel",
+    "/locations/bhiwadi"
+   ],
+   "status": "open"
+  },
+  {
+   "id": 4,
+   "severity": "high",
+   "category": "trust",
+   "issue": "Ratiwal/Kumawat, RERA agent year, unverifiable testimonials and Panvel case study",
+   "urls": [
+    "/about",
+    "/testimonials/remote-nri-due-diligence-panvel-naina-node"
+   ],
+   "status": "open"
+  },
+  {
+   "id": 5,
+   "severity": "medium",
+   "category": "content",
+   "issue": "Dholera citations point to homepages; no named author/reviewer",
+   "urls": [
+    "/insights/dholera-plots-2026-buyer-checklist"
+   ],
+   "status": "new"
+  },
+  {
+   "id": 6,
+   "severity": "medium",
+   "category": "consistency",
+   "issue": "See fact_contradictions",
+   "urls": [
+    "/",
+    "/properties/riyasat-heritage-extension"
+   ],
+   "status": "open"
+  },
+  {
+   "id": 7,
+   "severity": "medium",
+   "category": "content",
+   "issue": "Six short legal guides",
+   "urls": [
+    "/insights/site-visit-inspection-framework"
+   ],
+   "status": "open"
+  },
+  {
+   "id": 8,
+   "severity": "low",
+   "category": "on_page",
+   "issue": "Templated location descriptions, brand suffix, One Kishangarh 'Plots' for sq ft units, Happy Greenova bloat",
+   "urls": [
+    "/properties/one-kishangarh"
+   ],
+   "status": "open"
+  }
+ ],
+ "fact_contradictions": [
+  {
+   "field": "person name",
+   "values": [
+    "Suresh Ratiwal",
+    "Suresh Kumawat"
+   ],
+   "severity": "high"
+  },
+  {
+   "field": "agent RERA",
+   "values": [
+    "RAJ/A/2019/983 (site)",
+    "RAJ/A/2026/... (CLAUDE.md)"
+   ],
+   "severity": "high"
+  },
+  {
+   "field": "Riyasat Heritage Extension locality",
+   "values": [
+    "Salagrampura-Dahar (meta)",
+    "Chaksu (image alt)"
+   ],
+   "severity": "medium"
+  }
+ ]
+}

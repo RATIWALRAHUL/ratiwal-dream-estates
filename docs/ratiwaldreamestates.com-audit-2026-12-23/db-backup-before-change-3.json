@@ -1,0 +1,2805 @@
+{
+ "properties": [
+  {
+   "_id": "6ac702091a734c5b62ce1234",
+   "title": "Neelkanth Nagar",
+   "slug": "neelkanth-nagar",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3466d6579f23ab438bc4",
+   "sourceType": "DEVELOPER",
+   "featured": true,
+   "sortOrder": 1,
+   "highlights": [
+    "Nagar Palika Approved & RERA Registered (RAJ/P/2026/5056)",
+    "Immediate Registry & Fast Patta Transfer Available",
+    "Wide 30 ft & 40 ft Interlocking Damar Roads",
+    "Gated Community with Grand Entrance Gate & 24x7 Security",
+    "Underground Water Pipelines & Dedicated Electricity Network",
+    "Landscaped Theme Garden, Temple & Children's Play Park",
+    "Located on Main Chaksu–Phagi Highway with Superb Connectivity",
+    "Bank Loan Available from Leading Nationalized Banks"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Neelkanth Nagar",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-layout.jpg",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-layout.jpg",
+    "approvalAuthority": "Nagar Palika Chaksu & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Grand Entrance Arch",
+     "category": "Security",
+     "status": "Available",
+     "description": "Architectural gateway with dedicated security cabin and boom barrier.",
+     "_id": "6acd1c162ef524de9a9ae755"
+    },
+    {
+     "name": "Landscaped Theme Gardens",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Lush green community park featuring seasonal flowering plants and walking paths.",
+     "_id": "6acd1c162ef524de9a9ae756"
+    },
+    {
+     "name": "Children's Play Zone",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Safe, equipment-fitted play court for outdoor recreation.",
+     "_id": "6acd1c162ef524de9a9ae757"
+    },
+    {
+     "name": "Community Temple",
+     "category": "Community",
+     "status": "Available",
+     "description": "Serene sacred place within the township for daily prayers.",
+     "_id": "6acd1c162ef524de9a9ae758"
+    },
+    {
+     "name": "Underground Water Supply",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Reliable overhead storage tank connected to every individual plot.",
+     "_id": "6acd1c162ef524de9a9ae759"
+    },
+    {
+     "name": "LED Street Lighting",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Energy-efficient illumination across all internal avenues.",
+     "_id": "6acd1c162ef524de9a9ae75a"
+    },
+    {
+     "name": "Perimeter Boundary Wall",
+     "category": "Security",
+     "status": "Available",
+     "description": "Secured boundary ensuring privacy and controlled access.",
+     "_id": "6acd1c162ef524de9a9ae75b"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Jaipur Ring Road Phase 2 Development",
+     "category": "Highway",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Upcoming expansion linking Tonk Road seamlessly to Delhi-Mumbai Expressway.",
+     "expectedCompletionDate": "2027",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:46.547Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c162ef524de9a9ae761"
+    },
+    {
+     "name": "Chaksu Urban Expansion Masterplan",
+     "category": "Civic",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Zonal development bringing commercial logistics and institutional growth to Chaksu.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:46.547Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c162ef524de9a9ae762"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "Chaksu Bus Terminal & Main Market",
+     "destinationCategory": "Transit",
+     "distanceKm": 2,
+     "approxTravelTime": "3 mins",
+     "travelMode": "Drive",
+     "route": "State Highway",
+     "supportingNote": "Daily retail, banking, and transit.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:46.543Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c162ef524de9a9ae75c"
+    },
+    {
+     "destination": "NH-52 (Jaipur–Kota Highway)",
+     "destinationCategory": "Transit",
+     "distanceKm": 3.5,
+     "approxTravelTime": "5 mins",
+     "travelMode": "Drive",
+     "route": "Chaksu Link Road",
+     "supportingNote": "Primary 6-lane national artery.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:46.543Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c162ef524de9a9ae75d"
+    },
+    {
+     "destination": "Jaipur Ring Road Interchange",
+     "destinationCategory": "Transit",
+     "distanceKm": 22,
+     "approxTravelTime": "20 mins",
+     "travelMode": "Drive",
+     "route": "NH-52 Corridor",
+     "supportingNote": "Fast bypass connectivity to Ajmer and Agra roads.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:46.543Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c162ef524de9a9ae75e"
+    },
+    {
+     "destination": "Sitapura Industrial Area & JECRC",
+     "destinationCategory": "Transit",
+     "distanceKm": 28,
+     "approxTravelTime": "25 mins",
+     "travelMode": "Drive",
+     "route": "Tonk Road / NH-52",
+     "supportingNote": "Major employment and educational hub.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:46.543Z",
+     "isPublic": true,
+     "sortOrder": 3,
+     "_id": "6acd1c162ef524de9a9ae75f"
+    },
+    {
+     "destination": "Jaipur International Airport",
+     "destinationCategory": "Transit",
+     "distanceKm": 34,
+     "approxTravelTime": "35 mins",
+     "travelMode": "Drive",
+     "route": "Tonk Road Expressway",
+     "supportingNote": "International terminal access.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:46.543Z",
+     "isPublic": true,
+     "sortOrder": 4,
+     "_id": "6acd1c162ef524de9a9ae760"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-hero.jpg",
+     "storagePublicId": "6ac7020cead997d09a6b2b4b",
+     "provider": "imagekit",
+     "altText": "Neelkanth Nagar Grand Entrance and Main Boulevard in Chaksu Jaipur",
+     "caption": "Main entrance avenue and welcome arch at Neelkanth Nagar, Chaksu",
+     "width": 1920,
+     "height": 1081,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c162ef524de9a9ae766"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-layout.jpg",
+     "storagePublicId": "6ac7020fead997d09a6b803b",
+     "provider": "imagekit",
+     "altText": "Approved Master Layout Plan of Neelkanth Nagar Chaksu Jaipur",
+     "caption": "Detailed Nagar Palika and RERA approved plot layout map",
+     "width": 1500,
+     "height": 2123,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c162ef524de9a9ae767"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-overview.jpg",
+     "storagePublicId": "6ac70211ead997d09a6bb880",
+     "provider": "imagekit",
+     "altText": "Panoramic Site Overview and Landscaped Grounds at Neelkanth Nagar",
+     "caption": "Wide paved roads and landscaped open spaces within the township",
+     "width": 950,
+     "height": 1080,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c162ef524de9a9ae768"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/5056)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-hero.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:46.550Z",
+     "uploadedAt": "2026-10-12T17:42:46.550Z",
+     "_id": "6acd1c162ef524de9a9ae763"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "Nagar Palika Chaksu & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-layout.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:46.550Z",
+     "uploadedAt": "2026-10-12T17:42:46.550Z",
+     "_id": "6acd1c162ef524de9a9ae764"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-hero.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:46.550Z",
+     "uploadedAt": "2026-10-12T17:42:46.550Z",
+     "_id": "6acd1c162ef524de9a9ae765"
+    }
+   ],
+   "shortDescription": "Nagar Palika and RERA-approved premium plotted township in Chaksu, Jaipur on Phagi State Highway, offering immediate registry, 40-foot wide roads, and ready infrastructure.",
+   "fullDescription": "Neelkanth Nagar is a prestigious residential plotted development by Riyasat Infra Developers, located in Chaksu, Jaipur, on the Chaksu–Phagi Highway. Approved by the Nagar Palika and registered under Rajasthan RERA (RAJ/P/2026/5056), this is a gated community of residential plots.\n\nThe township features meticulously planned residential plot sizes ranging from 100 Sq. Yds to 250 Sq. Yds, accessed via 30-foot and 40-foot wide interlocking paver roads. Complete with underground water connection lines, dedicated electricity transformers, designer street lighting, a modern temple, and landscaped family parks with children's play areas, Neelkanth Nagar offers immediate registry and hassle-free possession for home builders and discerning investors alike.",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "locality": "Chaksu",
+   "address": "Chaksu–Phagi Highway, Near NH-52, Chaksu, Jaipur, Rajasthan 303901",
+   "developerOrOwnerName": "Riyasat Infra Developers",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 2250,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/5056",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:42:46.549Z",
+    "notes": "Nagar Palika Chaksu & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Neelkanth Nagar | Residential Plots in Chaksu, Jaipur",
+    "metaDescription": "Nagar Palika and RERA-approved premium plotted township in Chaksu, Jaipur on Phagi State Highway, offering immediate registry, 40-foot wide roads, and ready infrastructure.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/neelkanth-nagar/neelkanth-nagar-hero.jpg",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:42:46.553Z",
+   "publishedAt": "2026-10-08T02:38:14.175Z",
+   "createdAt": "2026-10-08T02:38:14.186Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 3
+  },
+  {
+   "_id": "6ac702191a734c5b62ce124c",
+   "title": "Riyasat Paradise II",
+   "slug": "riyasat-paradise-ii",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3466d6579f23ab438bc4",
+   "sourceType": "DEVELOPER",
+   "featured": true,
+   "sortOrder": 2,
+   "highlights": [
+    "JDA Approved & RERA Registered (RAJ/P/2026/5205)",
+    "Prime Growth Belt in Vatika Near Jaipur Ring Road",
+    "Wide 30 ft, 40 ft & 60 ft Sector Roads",
+    "100% Underground Electrification & LED Illumination",
+    "Central Park with Meditation Pavilion & Jogging Track",
+    "Immediate Demarcation with Fast Bank Loan Approval"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Riyasat Paradise II",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-layout.jpg",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-layout.jpg",
+    "approvalAuthority": "JDA (Jaipur Development Authority) & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Gated Security Entrance",
+     "category": "Security",
+     "status": "Available",
+     "description": "Designer security arch with biometric visitor monitoring.",
+     "_id": "6acd1c182ef524de9a9ae776"
+    },
+    {
+     "name": "Central Green Park",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Expansive landscape park with flowering hedges and jogging track.",
+     "_id": "6acd1c182ef524de9a9ae777"
+    },
+    {
+     "name": "Underground Electrification",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Zero overhead wires with modern feeder pillars.",
+     "_id": "6acd1c182ef524de9a9ae778"
+    },
+    {
+     "name": "Overhead Water Tank",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Continuous pressurised domestic water distribution.",
+     "_id": "6acd1c182ef524de9a9ae779"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Jaipur Metro Phase 2 Extension Corridor",
+     "category": "Transit",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Proposed metro line along Tonk Road corridor.",
+     "expectedCompletionDate": "2028",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:48.614Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c182ef524de9a9ae77d"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "Jaipur Ring Road (Vatika Interchange)",
+     "destinationCategory": "Transit",
+     "distanceKm": 4.5,
+     "approxTravelTime": "6 mins",
+     "travelMode": "Drive",
+     "route": "Ring Road Link",
+     "supportingNote": "Access to Ajmer Road and Agra Road.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:48.613Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c182ef524de9a9ae77a"
+    },
+    {
+     "destination": "Tonk Road (NH-52)",
+     "destinationCategory": "Transit",
+     "distanceKm": 8,
+     "approxTravelTime": "10 mins",
+     "travelMode": "Drive",
+     "route": "Vatika Main Road",
+     "supportingNote": "Prime southern transit corridor.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:48.613Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c182ef524de9a9ae77b"
+    },
+    {
+     "destination": "Jaipur International Airport",
+     "destinationCategory": "Transit",
+     "distanceKm": 21,
+     "approxTravelTime": "25 mins",
+     "travelMode": "Drive",
+     "route": "Airport Expressway via Sanganer",
+     "supportingNote": "Rapid terminal connectivity.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:48.613Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c182ef524de9a9ae77c"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-main-gate.jpg",
+     "storagePublicId": "6ac717c0ead997d09acde377",
+     "provider": "imagekit",
+     "altText": "Riyasat Paradise II main entrance gate, Vatika, Jaipur",
+     "caption": "Main entrance gate at Riyasat Paradise II (developer render)",
+     "width": 1920,
+     "height": 1080,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6b2b75864ce385fd96eaf6d0"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-hero.jpg",
+     "storagePublicId": "6ac7021eead997d09a6d6d38",
+     "provider": "imagekit",
+     "altText": "Temple and fountain at Riyasat Paradise II, Vatika, Jaipur",
+     "caption": "Temple and fountain at Riyasat Paradise II (developer render)",
+     "width": 994,
+     "height": 1155,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c182ef524de9a9ae781"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-layout.jpg",
+     "storagePublicId": "6ac70221ead997d09a6dc02e",
+     "provider": "imagekit",
+     "altText": "JDA Approved Layout Plan of Riyasat Paradise II Vatika Jaipur",
+     "caption": "Approved layout demarcation map with designated road widths and open parks",
+     "width": 765,
+     "height": 1080,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c182ef524de9a9ae782"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/5205)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-hero.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:48.615Z",
+     "uploadedAt": "2026-10-12T17:42:48.615Z",
+     "_id": "6acd1c182ef524de9a9ae77e"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "JDA (Jaipur Development Authority) & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-layout.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:48.615Z",
+     "uploadedAt": "2026-10-12T17:42:48.615Z",
+     "_id": "6acd1c182ef524de9a9ae77f"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-hero.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:48.615Z",
+     "uploadedAt": "2026-10-12T17:42:48.615Z",
+     "_id": "6acd1c182ef524de9a9ae780"
+    }
+   ],
+   "shortDescription": "JDA and RERA-approved gated luxury township in Vatika, Jaipur with wide avenues, underground electrification, and landscaped recreational zones.",
+   "fullDescription": "Riyasat Paradise II represents the benchmark of plotted residential developments in the Vatika area of South Jaipur. Approved by the Jaipur Development Authority (JDA) and registered under Rajasthan RERA (RAJ/P/2026/5205), this gated township is engineered for modern lifestyle living.\n\nFeaturing verified plot sizes from 100 Sq. Yds up to 250 Sq. Yds, the enclave is surrounded by blooming green avenues, underground electricity lines, and 24x7 security surveillance. Located minutes from the Jaipur Ring Road and Tonk Road, it ensures seamless commuting to industrial employment zones and top educational universities.",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "locality": "Vatika",
+   "address": "Vatika–Sanganer Road, Near Ring Road Corridor, Vatika, Jaipur, Rajasthan 303905",
+   "developerOrOwnerName": "Riyasat Infra Developers",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 2250,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/5205",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:42:48.615Z",
+    "notes": "JDA (Jaipur Development Authority) & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Riyasat Paradise II | Residential Plots in Vatika, Jaipur",
+    "metaDescription": "JDA and RERA-approved gated luxury township in Vatika, Jaipur with wide avenues, underground electrification, and landscaped recreational zones.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-main-gate.jpg",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:42:48.617Z",
+   "publishedAt": "2026-10-08T02:38:32.817Z",
+   "createdAt": "2026-10-08T02:38:32.938Z",
+   "updatedAt": "2026-12-23T07:17:26.819Z",
+   "__v": 5
+  },
+  {
+   "_id": "6ac7022a1a734c5b62ce1262",
+   "title": "Bhumija Green Block A",
+   "slug": "bhumija-green-block-a",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3466d6579f23ab438bc4",
+   "sourceType": "DEVELOPER",
+   "featured": true,
+   "sortOrder": 3,
+   "highlights": [
+    "JDA Approved & RERA Registered (RAJ/P/2025/4362)",
+    "Strategic North Jaipur Corridor on Main Sikar Road Belt",
+    "Wide Internal Roads with Tree-Lined Walkways",
+    "Eco-Friendly Development with Rainwater Harvesting",
+    "Instant Registry & Transparent JDA Demarcation",
+    "Direct Highway Access to VKIA and Jaipur City Center"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Bhumija Green Block A",
+    "fileUrl": "/images/properties/bhumija-green-block-a-layout.webp",
+    "imageUrl": "/images/properties/bhumija-green-block-a-layout.webp",
+    "approvalAuthority": "JDA (Jaipur Development Authority) & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Community Green Gardens",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Lush lawns with indigenous shade trees and walking tracks.",
+     "_id": "6acd1c1b2ef524de9a9ae78f"
+    },
+    {
+     "name": "Rainwater Harvesting",
+     "category": "Eco-Friendly",
+     "status": "Available",
+     "description": "Recharge wells across the township maintaining groundwater balance.",
+     "_id": "6acd1c1b2ef524de9a9ae790"
+    },
+    {
+     "name": "Dedicated Water Sump & Tank",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Continuous domestic water network.",
+     "_id": "6acd1c1b2ef524de9a9ae791"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Jaipur Metro North Line Feeder",
+     "category": "Transit",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Feeder transport connectivity to Ambabari and VKIA.",
+     "expectedCompletionDate": "2027",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:51.599Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c1b2ef524de9a9ae795"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "Sikar Road (NH-52)",
+     "destinationCategory": "Transit",
+     "distanceKm": 1.5,
+     "approxTravelTime": "3 mins",
+     "travelMode": "Drive",
+     "route": "Highway Link",
+     "supportingNote": "Primary 6-lane national artery.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:51.597Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c1b2ef524de9a9ae792"
+    },
+    {
+     "destination": "VKIA (Vishwakarma Industrial Area)",
+     "destinationCategory": "Transit",
+     "distanceKm": 8,
+     "approxTravelTime": "12 mins",
+     "travelMode": "Drive",
+     "route": "Sikar Road",
+     "supportingNote": "Top manufacturing and commercial zone.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:51.597Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c1b2ef524de9a9ae793"
+    },
+    {
+     "destination": "Jaipur Junction Railway Station",
+     "destinationCategory": "Transit",
+     "distanceKm": 16,
+     "approxTravelTime": "25 mins",
+     "travelMode": "Drive",
+     "route": "Station Road Corridor",
+     "supportingNote": "Main central railway junction.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:51.597Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c1b2ef524de9a9ae794"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/bhumija-green-block-a-hero.jpg",
+     "altText": "Bhumija Green Dubai Inspired Monumental Entry Gate on Sikar Road Jaipur",
+     "caption": "Monumental architectural entrance gate at Bhumija Green Block A",
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/bhumija-green-block-a-layout.webp",
+     "altText": "Official JDA Approved Layout Plan of Bhumija Green Block A Nindar Sikar Road",
+     "caption": "JDA and RERA verified master layout map of Bhumija Green",
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/bhumija-green-block-a-park.jpg",
+     "altText": "Green Land Themed Parks and Open Spaces at Bhumija Green Jaipur",
+     "caption": "Landscaped thematic gardens and community walking tracks",
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/bhumija-green-block-a-fountain.jpg",
+     "altText": "Illuminated Musical Water Fountain at Bhumija Green Block A",
+     "caption": "Dubai-inspired central musical fountain illuminated at night",
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2025/4362)",
+     "fileUrl": "https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a1168966d8984fcaaa74a81_banner.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:51.600Z",
+     "uploadedAt": "2026-10-12T17:42:51.600Z",
+     "_id": "6acd1c1b2ef524de9a9ae796"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "JDA (Jaipur Development Authority) & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a116960ab1112b07709b114_layout.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:51.600Z",
+     "uploadedAt": "2026-10-12T17:42:51.600Z",
+     "_id": "6acd1c1b2ef524de9a9ae797"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a1168966d8984fcaaa74a81_banner.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:51.600Z",
+     "uploadedAt": "2026-10-12T17:42:51.600Z",
+     "_id": "6acd1c1b2ef524de9a9ae798"
+    }
+   ],
+   "shortDescription": "JDA approved green township on North Jaipur's Sikar Road highway corridor, providing ready-to-construct plots with landscaped parks and clean title registry.",
+   "fullDescription": "Bhumija Green Block A brings modern community living to Sikar Road (NH-52) in North Jaipur. Fully approved by the Jaipur Development Authority and certified by Rajasthan RERA (RAJ/P/2025/4362), this project offers residential plots with an approved layout.\n\nThe development accommodates verified plot sizes from 100 Sq. Yds (900 Sq. Ft) up to 523 Sq. Yds (4,709 Sq. Ft, preserving the source range of 1,000–4,709 Sq. Ft). Built with eco-friendly infrastructure including rainwater harvesting, organic green parks, and durable asphalt internal roads, Bhumija Green is primed for immediate residential construction.",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "locality": "Sikar Road",
+   "address": "Near Sikar National Highway, Nindar, Jaipur, Rajasthan 302013",
+   "developerOrOwnerName": "Bhumija Developers",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 4709,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2025/4362",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:42:51.600Z",
+    "notes": "JDA (Jaipur Development Authority) & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Bhumija Green Block A | Residential Plots in Sikar Road, Jaipur",
+    "metaDescription": "JDA approved green township on North Jaipur's Sikar Road highway corridor, providing ready-to-construct plots with landscaped parks and clean title registry.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+    "ogImageUrl": "/images/properties/bhumija-green-block-a-hero.jpg",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:42:51.601Z",
+   "publishedAt": "2026-10-08T02:38:49.770Z",
+   "createdAt": "2026-10-08T02:38:49.780Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 3
+  },
+  {
+   "_id": "6ac7023a1a734c5b62ce1279",
+   "title": "Riyasat Heritage Extension",
+   "slug": "riyasat-heritage-extension",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3466d6579f23ab438bc4",
+   "sourceType": "DEVELOPER",
+   "featured": true,
+   "sortOrder": 4,
+   "highlights": [
+    "JDA Approved & RERA Certified (RAJ/P/2026/5264)",
+    "Exclusive Low-Density Plotted Community",
+    "Features Large Estate Plots (450 Sq. Yds & 500 Sq. Yds)",
+    "Wide 40 ft & 60 ft Masterplan Boulevards",
+    "Location: Salagrampura–Dahar, Chaksu, South Jaipur",
+    "Immediate Demarcation and Registry"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Riyasat Heritage Extension",
+    "fileUrl": "/images/properties/riyasat-heritage-extension-layout.jpg",
+    "imageUrl": "/images/properties/riyasat-heritage-extension-layout.jpg",
+    "approvalAuthority": "JDA (Jaipur Development Authority) & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Grand Heritage Welcome Gateway",
+     "category": "Security",
+     "status": "Available",
+     "description": "Majestic arched gateway with round-the-clock guards.",
+     "_id": "6acd1c1f2ef524de9a9ae7a7"
+    },
+    {
+     "name": "Estate Boulevard Avenues",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Paved broad avenues with decorative lighting.",
+     "_id": "6acd1c1f2ef524de9a9ae7a8"
+    },
+    {
+     "name": "Theme Green Gardens",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Landscaped walking grounds and gazebos.",
+     "_id": "6acd1c1f2ef524de9a9ae7a9"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Chaksu Industrial Expansion Hub",
+     "category": "Commercial",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "RIICO industrial and logistics expansion.",
+     "expectedCompletionDate": "2027",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:55.287Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c1f2ef524de9a9ae7ad"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "NH-52 (Jaipur–Kota Highway)",
+     "destinationCategory": "Transit",
+     "distanceKm": 4,
+     "approxTravelTime": "6 mins",
+     "travelMode": "Drive",
+     "route": "Highway Feeder",
+     "supportingNote": "Direct connection to Jaipur.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:55.286Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c1f2ef524de9a9ae7aa"
+    },
+    {
+     "destination": "Chaksu Railway Station",
+     "destinationCategory": "Transit",
+     "distanceKm": 6,
+     "approxTravelTime": "9 mins",
+     "travelMode": "Drive",
+     "route": "Chaksu Link",
+     "supportingNote": "Regional rail connectivity.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:55.286Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c1f2ef524de9a9ae7ab"
+    },
+    {
+     "destination": "Jaipur Ring Road",
+     "destinationCategory": "Transit",
+     "distanceKm": 24,
+     "approxTravelTime": "22 mins",
+     "travelMode": "Drive",
+     "route": "NH-52 Expressway",
+     "supportingNote": "Seamless bypass to Delhi & Ajmer.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:55.286Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c1f2ef524de9a9ae7ac"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/riyasat-heritage-extension-hero.jpg",
+     "altText": "Riyasat Heritage Extension Grand Entrance and Boulevard in Chaksu Jaipur",
+     "caption": "Royal heritage entrance and main avenue at Riyasat Heritage Extension",
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/riyasat-heritage-extension-layout.jpg",
+     "altText": "Official JDA and RERA Approved Marketing Map of Riyasat Heritage Extension",
+     "caption": "Complete master plan and plot numbering map",
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/riyasat-heritage-extension-overview.jpg",
+     "altText": "Panoramic Green Landscape Overview of Riyasat Heritage Extension Chaksu",
+     "caption": "Vast landscaped township with paved avenues and manicured gardens",
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/riyasat-heritage-extension-park.jpg",
+     "altText": "Central Green Park and Gazebo at Riyasat Heritage Extension",
+     "caption": "Community botanical park with shaded gazebos and paved trails",
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/5264)",
+     "fileUrl": "https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a1169f46d8984fcaaa793ba_banner.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:55.288Z",
+     "uploadedAt": "2026-10-12T17:42:55.288Z",
+     "_id": "6acd1c1f2ef524de9a9ae7ae"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "JDA (Jaipur Development Authority) & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a116a8dab1112b0770a09e0_layout.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:55.288Z",
+     "uploadedAt": "2026-10-12T17:42:55.288Z",
+     "_id": "6acd1c1f2ef524de9a9ae7af"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://cdn.prod.website-files.com/67b6bb5106e0b321737746fb/6a1169f46d8984fcaaa793ba_banner.jpg",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:55.288Z",
+     "uploadedAt": "2026-10-12T17:42:55.288Z",
+     "_id": "6acd1c1f2ef524de9a9ae7b0"
+    }
+   ],
+   "shortDescription": "JDA approved upscale heritage plotted development in South Jaipur featuring expansive estate plots, boulevard avenues, and landscaped gardens.",
+   "fullDescription": "Riyasat Heritage Extension is an exclusive plotted estate in Salagrampura–Dahar, Chaksu, engineered for homebuyers who desire larger living dimensions and grander surroundings. Approved by the Jaipur Development Authority and registered under Rajasthan RERA (RAJ/P/2026/5264), the development represents the pinnacle of luxury country living.\n\nThe development offers verified plot sizes from 100 Sq. Yds up to estate parcels of 450 Sq. Yds and 500 Sq. Yds. Wide 40-ft and 60-ft internal boulevards, ornate entrance structures, manicured perimeter green belts, and robust utilities make this township an outstanding residential and investment asset.",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "locality": "Salagrampura–Dahar",
+   "address": "Salagrampura–Dahar Corridor, Chaksu Urban Belt, Jaipur, Rajasthan 303901",
+   "developerOrOwnerName": "Riyasat Infra Developers",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 4500,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/5264",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:42:55.288Z",
+    "notes": "JDA (Jaipur Development Authority) & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Riyasat Heritage Extension | Residential Plots in Salagrampura–Dahar, Jaipur",
+    "metaDescription": "JDA approved upscale heritage plotted development in South Jaipur featuring expansive estate plots, boulevard avenues, and landscaped gardens.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+    "ogImageUrl": "/images/properties/riyasat-heritage-extension-hero.jpg",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:42:55.290Z",
+   "publishedAt": "2026-10-08T02:39:03.373Z",
+   "createdAt": "2026-10-08T02:39:03.477Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 3
+  },
+  {
+   "_id": "6acd1b4e1165e95b28fa508a",
+   "title": "Happy Business Park",
+   "slug": "happy-business-park",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3467d6579f23ab438be9",
+   "sourceType": "DEVELOPER",
+   "featured": false,
+   "sortOrder": 0,
+   "highlights": [
+    "ADA Approved & RERA Registered Commercial Park (RAJ/P/2026/5282)",
+    "Direct NH-8 Highway Frontage with Massive Visibility",
+    "Sprawling 4.32 Acre Commercial Masterplan",
+    "Wide 60 ft, 40 ft & 30 ft Heavy-Duty Damar Roads",
+    "Verified Commercial Plots from 106 to 200 Sq. Yards",
+    "Dedicated Commercial Parking Zones & Transformer Yard",
+    "Ideal for Showrooms, Corporate Offices, Warehouses & Retail",
+    "Immediate Registry & Fast Commercial Loan Sanction"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Happy Business Park",
+    "fileUrl": "/images/properties/happy-business-park-layout.webp",
+    "imageUrl": "/images/properties/happy-business-park-layout.webp",
+    "approvalAuthority": "ADA (Ajmer Development Authority) & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Grand Commercial Entrance Gate",
+     "category": "Security",
+     "status": "Available",
+     "description": "Heavy-duty commercial arch with security checkpoint.",
+     "_id": "6acd1c212ef524de9a9ae7c7"
+    },
+    {
+     "name": "Heavy-Duty Internal Roads",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "60-ft, 40-ft, and 30-ft wide roads engineered for commercial transit.",
+     "_id": "6acd1c212ef524de9a9ae7c8"
+    },
+    {
+     "name": "Commercial Parking Bay",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Spacious customer and logistics vehicle parking zones.",
+     "_id": "6acd1c212ef524de9a9ae7c9"
+    },
+    {
+     "name": "Dedicated Electricity Transformer",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "High-capacity commercial power feeder network.",
+     "_id": "6acd1c212ef524de9a9ae7ca"
+    },
+    {
+     "name": "Underground Water Pipelines",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Continuous water supply with overhead distribution reservoir.",
+     "_id": "6acd1c212ef524de9a9ae7cb"
+    },
+    {
+     "name": "LED High-Mast Street Lighting",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Energy-efficient illumination across highway frontage and internal lanes.",
+     "_id": "6acd1c212ef524de9a9ae7cc"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Delhi–Mumbai Industrial Corridor (DMIC) Ajmer Node",
+     "category": "Industrial",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Upcoming freight and logistics corridor boosting Ajmer commercial value.",
+     "expectedCompletionDate": "2027",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:57.119Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c212ef524de9a9ae7d2"
+    },
+    {
+     "name": "ADA Gagwana Commercial Expansion Zone",
+     "category": "Civic",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Master planned highway commercial zone with specialized retail nodes.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:57.119Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c212ef524de9a9ae7d3"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "NH-8 (Jaipur–Ajmer Highway)",
+     "destinationCategory": "Transit",
+     "distanceKm": 0.1,
+     "approxTravelTime": "1 min",
+     "travelMode": "Drive",
+     "route": "Direct Frontage",
+     "supportingNote": "Prime national highway corridor.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:57.117Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c212ef524de9a9ae7cd"
+    },
+    {
+     "destination": "Ajmer Junction Railway Station",
+     "destinationCategory": "Transit",
+     "distanceKm": 14,
+     "approxTravelTime": "18 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Corridor",
+     "supportingNote": "Major rail hub connecting western India.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:57.117Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c212ef524de9a9ae7ce"
+    },
+    {
+     "destination": "Dargah Sharif Ajmer",
+     "destinationCategory": "Transit",
+     "distanceKm": 16,
+     "approxTravelTime": "22 mins",
+     "travelMode": "Drive",
+     "route": "Ajmer City Arterial",
+     "supportingNote": "Historic cultural landmark.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:57.117Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c212ef524de9a9ae7cf"
+    },
+    {
+     "destination": "Kishangarh Airport",
+     "destinationCategory": "Transit",
+     "distanceKm": 18,
+     "approxTravelTime": "20 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Expressway",
+     "supportingNote": "Regional flight hub.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:57.117Z",
+     "isPublic": true,
+     "sortOrder": 3,
+     "_id": "6acd1c212ef524de9a9ae7d0"
+    },
+    {
+     "destination": "Jaipur (200 Ft Bypass)",
+     "destinationCategory": "Transit",
+     "distanceKm": 110,
+     "approxTravelTime": "1 hr 30 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Expressway",
+     "supportingNote": "Direct 6-lane access to state capital.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:57.117Z",
+     "isPublic": true,
+     "sortOrder": 4,
+     "_id": "6acd1c212ef524de9a9ae7d1"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/happy-business-park-hero.webp",
+     "altText": "Happy Business Park Commercial Highway Entrance Gagwana Ajmer",
+     "caption": "Main commercial entrance and boulevard of Happy Business Park on NH-8 Ajmer",
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/happy-business-park-layout.webp",
+     "altText": "Approved ADA Commercial Master Layout Plan of Happy Business Park Ajmer",
+     "caption": "Detailed ADA and RERA approved commercial plot layout with 60ft roads",
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/happy-business-park-overview.webp",
+     "altText": "Wide Concrete Road Network and Highway Frontage at Happy Business Park",
+     "caption": "Internal 60-ft and 40-ft commercial roads with underground infrastructure",
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    },
+    {
+     "type": "IMAGE",
+     "url": "/images/properties/happy-business-park-site.webp",
+     "altText": "Panoramic Site Development at Happy Business Park Gagwana Ajmer",
+     "caption": "Ground demarcation and ongoing commercial infrastructure development",
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/5282)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/happy-business-park/happy-business-park-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:57.121Z",
+     "uploadedAt": "2026-10-12T17:42:57.121Z",
+     "_id": "6acd1c212ef524de9a9ae7d4"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "ADA (Ajmer Development Authority) & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/happy-business-park/happy-business-park-layout.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:57.121Z",
+     "uploadedAt": "2026-10-12T17:42:57.121Z",
+     "_id": "6acd1c212ef524de9a9ae7d5"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/happy-business-park/happy-business-park-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:57.121Z",
+     "uploadedAt": "2026-10-12T17:42:57.121Z",
+     "_id": "6acd1c212ef524de9a9ae7d6"
+    }
+   ],
+   "locality": "Gagwana",
+   "address": "National Highway 8 (Jaipur–Ajmer Expressway), Gagwana, Ajmer, Rajasthan 305023",
+   "propertyType": "COMMERCIAL_PLOT",
+   "developerOrOwnerName": "Happy Real Earth",
+   "shortDescription": "ADA and RERA-approved prime commercial plotted park on NH-8 highway in Gagwana, Ajmer with 106–200 Sq. Yd plots, 60-ft wide roads, and high retail visibility.",
+   "fullDescription": "Happy Business Park is an ADA-approved and RERA-registered (RAJ/P/2026/5282) commercial plotted development spanning 4.32 acres (approx 20,910.60 Sq. Metres) directly on the busy National Highway 8 (Jaipur–Ajmer Expressway) in Gagwana, Ajmer. Developed by Happy Real Earth, this landmark commercial enclave is crafted specifically for businesses, showrooms, retail outlets, corporate offices, and logistics hubs.\n\nThe project offers commercial plot sizes ranging between 106 Sq. Yards and 200 Sq. Yards with verified options including 106, 125, 150, 175, and 200 Sq. Yards. Benefiting from 60-ft, 40-ft, and 30-ft wide internal roads, heavy vehicle access, underground electrical infrastructure, commercial boundary walls, and direct highway visibility, Happy Business Park suits retail and commercial use.",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 954,
+    "maximumAreaSqFt": 1800,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Under Development / Early Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/5282",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:42:57.120Z",
+    "notes": "ADA (Ajmer Development Authority) & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Happy Business Park | Commercial Development in Gagwana, Ajmer",
+    "metaDescription": "ADA and RERA-approved prime commercial plotted park on NH-8 highway in Gagwana, Ajmer with 106–200 Sq. Yd plots, 60-ft wide roads, and high retail visibility.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+    "ogImageUrl": "/images/properties/happy-business-park-hero.webp",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:42:57.123Z",
+   "publishedAt": "2026-10-12T17:40:06.832Z",
+   "createdAt": "2026-10-12T17:40:06.834Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 1
+  },
+  {
+   "_id": "6acd1b791165e95b28fa509f",
+   "title": "Balaji Puram",
+   "slug": "balaji-puram",
+   "inventoryMode": "MIXED_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3467d6579f23ab438be9",
+   "sourceType": "DEVELOPER",
+   "featured": false,
+   "sortOrder": 0,
+   "highlights": [
+    "ADA Approved & RERA Registered Mega Township (RAJ/P/2026/5204)",
+    "Massive 25.8-Acre (104,462 sq. m.) Integrated Masterplan",
+    "Versatile Sizes Starting from 88 Sq. Yards Onwards",
+    "Wide 24m (80 ft), 12m (40 ft) & 9m (30 ft) Wide Paved Roads",
+    "Dedicated Commercial Sector Fronting 24m Master Road",
+    "Central Theme Park, Temple, Outdoor Gym & Kids Play Arena",
+    "Reliable Water Tank, Underground Drainage & Solar Street Lights",
+    "Clean Title, Immediate Patta Transfer & Pre-Approved Bank Loans"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Balaji Puram",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-layout.webp",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-layout.webp",
+    "approvalAuthority": "ADA (Ajmer Development Authority) & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Grand Entrance Arch & Security Post",
+     "category": "Security",
+     "status": "Available",
+     "description": "Impressive entrance gate with 24x7 security personnel.",
+     "_id": "6acd1c232ef524de9a9ae7ee"
+    },
+    {
+     "name": "Central Theme Park & Lawns",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Lush landscaped park with jogging tracks and shaded benches.",
+     "_id": "6acd1c232ef524de9a9ae7ef"
+    },
+    {
+     "name": "Community Temple",
+     "category": "Community",
+     "status": "Available",
+     "description": "Sacred space within the township for community worship.",
+     "_id": "6acd1c232ef524de9a9ae7f0"
+    },
+    {
+     "name": "Outdoor Fitness & Open Gym",
+     "category": "Health",
+     "status": "Available",
+     "description": "Weatherproof exercise equipment for health and wellness.",
+     "_id": "6acd1c232ef524de9a9ae7f1"
+    },
+    {
+     "name": "Children's Play Arena",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Equipped playground with swings and slides.",
+     "_id": "6acd1c232ef524de9a9ae7f2"
+    },
+    {
+     "name": "Underground Water & Drainage",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Comprehensive underground pipelines for water distribution and drainage.",
+     "_id": "6acd1c232ef524de9a9ae7f3"
+    },
+    {
+     "name": "Solar LED Street Lighting",
+     "category": "Eco-Friendly",
+     "status": "Available",
+     "description": "Eco-friendly illumination along all internal master avenues.",
+     "_id": "6acd1c232ef524de9a9ae7f4"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Ajmer Urban Master Plan 2031",
+     "category": "Civic",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Zonal development designating Chandiyawas as a prime residential growth cluster.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:42:59.978Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c232ef524de9a9ae7f9"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "NH-8 (Jaipur–Ajmer Expressway)",
+     "destinationCategory": "Transit",
+     "distanceKm": 1.5,
+     "approxTravelTime": "3 mins",
+     "travelMode": "Drive",
+     "route": "Township Approach Road",
+     "supportingNote": "Direct 6-lane national highway artery.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:59.975Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c232ef524de9a9ae7f5"
+    },
+    {
+     "destination": "Ajmer Central Railway Station",
+     "destinationCategory": "Transit",
+     "distanceKm": 12,
+     "approxTravelTime": "15 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Corridor",
+     "supportingNote": "Primary rail gateway.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:59.975Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c232ef524de9a9ae7f6"
+    },
+    {
+     "destination": "Kishangarh Airport",
+     "destinationCategory": "Transit",
+     "distanceKm": 20,
+     "approxTravelTime": "22 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Expressway",
+     "supportingNote": "Commercial domestic terminal.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:59.975Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c232ef524de9a9ae7f7"
+    },
+    {
+     "destination": "Mayo College & Educational Hub",
+     "destinationCategory": "Transit",
+     "distanceKm": 15,
+     "approxTravelTime": "20 mins",
+     "travelMode": "Drive",
+     "route": "Ajmer City Ring",
+     "supportingNote": "Prestigious educational district.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:42:59.975Z",
+     "isPublic": true,
+     "sortOrder": 3,
+     "_id": "6acd1c232ef524de9a9ae7f8"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-hero.webp",
+     "storagePublicId": "6acd1b8aead997d09a268975",
+     "provider": "imagekit",
+     "altText": "Balaji Puram Grand Master Township Entrance Chandiyawas Ajmer",
+     "caption": "Main entrance gate and 80-ft master avenue at Balaji Puram, Ajmer",
+     "width": 1920,
+     "height": 1080,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c232ef524de9a9ae7fd"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-layout.webp",
+     "storagePublicId": "6acd1b9bead997d09a26e206",
+     "provider": "imagekit",
+     "altText": "ADA Approved Master Layout Plan of Balaji Puram Ajmer",
+     "caption": "Official ADA and RERA approved masterplan layout of Balaji Puram",
+     "width": 1920,
+     "height": 1080,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c232ef524de9a9ae7fe"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-park.webp",
+     "storagePublicId": "6acd1b9fead997d09a26fee9",
+     "provider": "imagekit",
+     "altText": "Theme Park and Wide Boulevard Roads at Balaji Puram Ajmer",
+     "caption": "Landscaped gardens and wide tree-lined internal roads within the township",
+     "width": 1920,
+     "height": 1080,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c232ef524de9a9ae7ff"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-site.webp",
+     "storagePublicId": "6acd1badead997d09a273eec",
+     "provider": "imagekit",
+     "altText": "Demarcated Plots and Infrastructure Development at Balaji Puram",
+     "caption": "Boundary demarcation and underground infrastructure ready on site",
+     "width": 1920,
+     "height": 1080,
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c232ef524de9a9ae800"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/5204)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:59.981Z",
+     "uploadedAt": "2026-10-12T17:42:59.981Z",
+     "_id": "6acd1c232ef524de9a9ae7fa"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "ADA (Ajmer Development Authority) & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-layout.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:59.981Z",
+     "uploadedAt": "2026-10-12T17:42:59.981Z",
+     "_id": "6acd1c232ef524de9a9ae7fb"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:42:59.981Z",
+     "uploadedAt": "2026-10-12T17:42:59.981Z",
+     "_id": "6acd1c232ef524de9a9ae7fc"
+    }
+   ],
+   "locality": "Chandiyawas",
+   "address": "NH-8 Corridor, Chandiyawas, Ajmer, Rajasthan 305023",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "developerOrOwnerName": "Happy Real Earth",
+   "shortDescription": "Sprawling 25.8-acre ADA approved integrated residential & commercial township in Chandiyawas, Ajmer with plots from 88 Sq. Yds onwards, 80-ft master roads, and modern club amenities.",
+   "fullDescription": "Balaji Puram is an expansive 25.8-acre (104,462 Sq. Metres) integrated plotted township in Chandiyawas, Ajmer on the NH-8 corridor. Approved by the Ajmer Development Authority (ADA) and registered under Rajasthan RERA (RAJ/P/2026/5204), this mega-township combines serene residential enclaves with a vibrant commercial market zone.\n\nThe township features a versatile plot catalogue starting from 88 Sq. Yards onwards (verified options: 88, 100, 125, 150, and 200 Sq. Yards, plus commercial sector units). With 9m, 12m, and 24m (80 ft) wide masterplan avenues, lush theme gardens, an open-air gym, children's park, overhead water reservoir, and temple, Balaji Puram offers these amenities in Chandiyawas, Ajmer district.",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 792,
+    "maximumAreaSqFt": 1800,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession / Under Development",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/5204",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:42:59.980Z",
+    "notes": "ADA (Ajmer Development Authority) & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Balaji Puram | Residential Plots in Chandiyawas, Ajmer",
+    "metaDescription": "Sprawling 25.8-acre ADA approved integrated residential & commercial township in Chandiyawas, Ajmer with plots from 88 Sq. Yds onwards, 80-ft master roads, and modern club amenities.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/balaji-puram/balaji-puram-hero.webp",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:42:59.984Z",
+   "publishedAt": "2026-10-12T17:41:01.584Z",
+   "createdAt": "2026-10-12T17:41:01.587Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 1
+  },
+  {
+   "_id": "6acd1bae1165e95b28fa50b3",
+   "title": "Vrindavan Viihaar",
+   "slug": "vrindavan-viihaar",
+   "inventoryMode": "MIXED_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6a8d3467d6579f23ab438be9",
+   "sourceType": "DEVELOPER",
+   "featured": false,
+   "sortOrder": 0,
+   "highlights": [
+    "ADA Approved & RERA Registered Township (RAJ/P/2026/5179)",
+    "Sprawling 14.9-Acre (60,370 sq. m.) Development on Khoda Ganesh Road",
+    "Wide 30m, 12m & 9m Paved Damar Roads",
+    "Verified Plot Sizes from 100 to 200 Sq. Yards",
+    "Serene Natural Atmosphere with Beautiful Theme Gardens",
+    "Complete Underground Water, Drainage & Electricity Setup",
+    "Immediate Demarcation with Hassle-Free Registry and Patta",
+    "Approved for Loans with Leading Nationalized Banks"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Vrindavan Viihaar",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-layout.webp",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-layout.webp",
+    "approvalAuthority": "ADA (Ajmer Development Authority) & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Grand Entrance Portal",
+     "category": "Security",
+     "status": "Available",
+     "description": "Secured architectural gateway with 24x7 monitoring.",
+     "_id": "6acd1c262ef524de9a9ae813"
+    },
+    {
+     "name": "Landscaped Theme Parks",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Lush gardens with native flowering plants and paved walking trails.",
+     "_id": "6acd1c262ef524de9a9ae814"
+    },
+    {
+     "name": "Children's Play Zone",
+     "category": "Recreation",
+     "status": "Available",
+     "description": "Dedicated secure area for children's outdoor activities.",
+     "_id": "6acd1c262ef524de9a9ae815"
+    },
+    {
+     "name": "Continuous Water Supply",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Overhead water reservoir connected to individual plots.",
+     "_id": "6acd1c262ef524de9a9ae816"
+    },
+    {
+     "name": "Underground Drainage Network",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Fully integrated stormwater and wastewater disposal system.",
+     "_id": "6acd1c262ef524de9a9ae817"
+    },
+    {
+     "name": "LED Street Illumination",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Bright, energy-efficient fixtures along all roads.",
+     "_id": "6acd1c262ef524de9a9ae818"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Khoda Ganesh Corridor Road Widening",
+     "category": "Highway",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Upgradation to 4-lane link easing Ajmer bypass traffic.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:43:02.129Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c262ef524de9a9ae81d"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "NH-8 (Jaipur–Ajmer Expressway)",
+     "destinationCategory": "Transit",
+     "distanceKm": 2,
+     "approxTravelTime": "4 mins",
+     "travelMode": "Drive",
+     "route": "Khoda Ganesh Road",
+     "supportingNote": "Quick arterial access to highway.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:02.127Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c262ef524de9a9ae819"
+    },
+    {
+     "destination": "Khoda Ganesh Ji Mandir",
+     "destinationCategory": "Transit",
+     "distanceKm": 3,
+     "approxTravelTime": "5 mins",
+     "travelMode": "Drive",
+     "route": "Temple Road",
+     "supportingNote": "Historic sacred temple.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:02.127Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c262ef524de9a9ae81a"
+    },
+    {
+     "destination": "Ajmer City Center",
+     "destinationCategory": "Transit",
+     "distanceKm": 15,
+     "approxTravelTime": "18 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Corridor",
+     "supportingNote": "Main commercial markets.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:02.127Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c262ef524de9a9ae81b"
+    },
+    {
+     "destination": "Kishangarh Airport",
+     "destinationCategory": "Transit",
+     "distanceKm": 16,
+     "approxTravelTime": "18 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Expressway",
+     "supportingNote": "Regional airport.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:02.127Z",
+     "isPublic": true,
+     "sortOrder": 3,
+     "_id": "6acd1c262ef524de9a9ae81c"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-hero.webp",
+     "storagePublicId": "6acd1bb5ead997d09a276721",
+     "provider": "imagekit",
+     "altText": "Vrindavan Viihaar Grand Entrance Avenue Gagwana Ajmer",
+     "caption": "Main entrance and wide central avenue at Vrindavan Viihaar on Khoda Ganesh Road",
+     "width": 3840,
+     "height": 2160,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c262ef524de9a9ae821"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-layout.webp",
+     "storagePublicId": "6acd1bb9ead997d09a277739",
+     "provider": "imagekit",
+     "altText": "ADA Approved Layout Map of Vrindavan Viihaar Gagwana Ajmer",
+     "caption": "Official ADA approved layout plan showing demarcated plots and open parks",
+     "width": 3840,
+     "height": 2160,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c262ef524de9a9ae822"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-park.webp",
+     "storagePublicId": "6acd1bc0ead997d09a2793d6",
+     "provider": "imagekit",
+     "altText": "Lush Green Parks and Paved Roads at Vrindavan Viihaar",
+     "caption": "Theme landscaped garden and wide paver roads across the township",
+     "width": 3840,
+     "height": 2160,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c262ef524de9a9ae823"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-site.webp",
+     "storagePublicId": "6acd1bc5ead997d09a27a8ff",
+     "provider": "imagekit",
+     "altText": "Panoramic Site Development at Vrindavan Viihaar Ajmer",
+     "caption": "Site overview demonstrating demarcated plots and infrastructure installation",
+     "width": 3840,
+     "height": 2160,
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c262ef524de9a9ae824"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/5179)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:02.130Z",
+     "uploadedAt": "2026-10-12T17:43:02.130Z",
+     "_id": "6acd1c262ef524de9a9ae81e"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "ADA (Ajmer Development Authority) & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-layout.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:02.130Z",
+     "uploadedAt": "2026-10-12T17:43:02.130Z",
+     "_id": "6acd1c262ef524de9a9ae81f"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:02.130Z",
+     "uploadedAt": "2026-10-12T17:43:02.130Z",
+     "_id": "6acd1c262ef524de9a9ae820"
+    }
+   ],
+   "locality": "Gagwana",
+   "address": "Khoda Ganesh Road, Gagwana, Ajmer, Rajasthan 305023",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "developerOrOwnerName": "Happy Real Earth",
+   "shortDescription": "Serene 14.9-acre ADA and RERA-approved plotted enclave on Khoda Ganesh Road, Gagwana, Ajmer featuring 100–200 Sq. Yd plots, 30m wide roads, and community parks.",
+   "fullDescription": "Vrindavan Viihaar is an ADA-approved and RERA-registered (RAJ/P/2026/5179) premium plotted community spanning 14.9 acres (60,370 Sq. Metres) located along Khoda Ganesh Road in Gagwana, Ajmer. Conceived by Happy Real Earth to offer peaceful, nature-infused living within easy reach of Ajmer's urban conveniences, this development is a prime destination for residential construction.\n\nThe project provides a verified plot inventory from 100 Sq. Yards to 200 Sq. Yards (including 100, 120, 150, 175, and 200 Sq. Yards). Connected by 9m, 12m, and 30m wide master sector avenues, the township boasts lush green open parks, an underground water network, overhead storage reservoir, and energy-efficient LED street lighting.",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 1800,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/5179",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:43:02.130Z",
+    "notes": "ADA (Ajmer Development Authority) & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Vrindavan Viihaar | Residential Plots in Gagwana, Ajmer",
+    "metaDescription": "Serene 14.9-acre ADA and RERA-approved plotted enclave on Khoda Ganesh Road, Gagwana, Ajmer featuring 100–200 Sq. Yd plots, 30m wide roads, and community parks.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/ajmer/vrindavan-viihaar/vrindavan-viihaar-hero.webp",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:43:02.133Z",
+   "publishedAt": "2026-10-12T17:41:25.824Z",
+   "createdAt": "2026-10-12T17:41:25.826Z",
+   "updatedAt": "2026-10-12T17:43:02.139Z",
+   "__v": 1
+  },
+  {
+   "_id": "6acd1bc71165e95b28fa50c6",
+   "title": "Aero Crystal",
+   "slug": "aero-crystal",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6acd1b2c44e533f78fb5d3ab",
+   "sourceType": "DEVELOPER",
+   "featured": false,
+   "sortOrder": 0,
+   "highlights": [
+    "Kishangarh Nagar Parishad Approved & RERA Registered (RAJ/P/2026/4620)",
+    "Exclusive Boutique Township of Exactly 77 Demarcated Plots",
+    "Ultra-Prime Location Just 1 km from Kishangarh Airport",
+    "Direct NH-8 Highway Access with 30-ft Wide Internal Damar Roads",
+    "Verified Plot Sizes from 100 to 200 Sq. Yards",
+    "Gated Community with Grand Entrance Gate & 24x7 Security",
+    "Complete Underground Water Network & Transformer Electricity",
+    "5 Mins from Asia's Largest Marble Market & Kishangarh City Center"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — Aero Crystal",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-layout.webp",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-layout.webp",
+    "approvalAuthority": "Kishangarh Nagar Parishad Approved & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Grand Gated Welcome Portal",
+     "category": "Security",
+     "status": "Available",
+     "description": "Architectural security gateway with boom barriers.",
+     "_id": "6acd1c272ef524de9a9ae839"
+    },
+    {
+     "name": "30-Foot Interlocking Roads",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Smooth internal asphalt and paver roads with storm drainage.",
+     "_id": "6acd1c272ef524de9a9ae83a"
+    },
+    {
+     "name": "Underground Water Supply",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Overhead water reservoir connected to individual plot boundary points.",
+     "_id": "6acd1c272ef524de9a9ae83b"
+    },
+    {
+     "name": "Dedicated Electricity Transformer",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Reliable power grid with street-level feeder boxes.",
+     "_id": "6acd1c272ef524de9a9ae83c"
+    },
+    {
+     "name": "Designer LED Street Lights",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "High-efficiency street fixtures along all internal avenues.",
+     "_id": "6acd1c272ef524de9a9ae83d"
+    },
+    {
+     "name": "Township Temple",
+     "category": "Community",
+     "status": "Available",
+     "description": "Peaceful sacred temple within the enclave for daily devotion.",
+     "_id": "6acd1c272ef524de9a9ae83e"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Kishangarh Airport Runway Expansion",
+     "category": "Aviation",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Expansion to handle larger commercial aircraft and night landings.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:43:03.739Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c272ef524de9a9ae844"
+    },
+    {
+     "name": "NH-8 Kishangarh Flyover Upgrades",
+     "category": "Highway",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Express elevated corridor reducing inter-city transit times.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:43:03.739Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c272ef524de9a9ae845"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "Kishangarh Airport Terminal",
+     "destinationCategory": "Transit",
+     "distanceKm": 1,
+     "approxTravelTime": "2 mins",
+     "travelMode": "Drive",
+     "route": "Airport Approach Road",
+     "supportingNote": "Direct proximity to flight transit.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:03.737Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c272ef524de9a9ae83f"
+    },
+    {
+     "destination": "NH-8 (Jaipur–Ajmer Expressway)",
+     "destinationCategory": "Transit",
+     "distanceKm": 0.2,
+     "approxTravelTime": "1 min",
+     "travelMode": "Drive",
+     "route": "NH-8 Link",
+     "supportingNote": "Direct highway artery.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:03.737Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c272ef524de9a9ae840"
+    },
+    {
+     "destination": "Kishangarh Marble Market",
+     "destinationCategory": "Transit",
+     "distanceKm": 4,
+     "approxTravelTime": "5 mins",
+     "travelMode": "Drive",
+     "route": "Marble Association Road",
+     "supportingNote": "Asia's largest marble trading hub.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:03.737Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c272ef524de9a9ae841"
+    },
+    {
+     "destination": "Kishangarh Railway Station",
+     "destinationCategory": "Transit",
+     "distanceKm": 6,
+     "approxTravelTime": "8 mins",
+     "travelMode": "Drive",
+     "route": "City Arterial",
+     "supportingNote": "Main regional railway terminal.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:03.737Z",
+     "isPublic": true,
+     "sortOrder": 3,
+     "_id": "6acd1c272ef524de9a9ae842"
+    },
+    {
+     "destination": "Ajmer City Center",
+     "destinationCategory": "Transit",
+     "distanceKm": 22,
+     "approxTravelTime": "20 mins",
+     "travelMode": "Drive",
+     "route": "NH-8 Expressway",
+     "supportingNote": "District capital access.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:03.737Z",
+     "isPublic": true,
+     "sortOrder": 4,
+     "_id": "6acd1c272ef524de9a9ae843"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-hero.webp",
+     "storagePublicId": "6acd1bcbead997d09a27bd2e",
+     "provider": "imagekit",
+     "altText": "Aero Crystal Airport Facing Gated Plotted Township Kishangarh",
+     "caption": "Grand entrance gateway and main 30ft avenue at Aero Crystal, Kishangarh",
+     "width": 2560,
+     "height": 1440,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c272ef524de9a9ae849"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-layout.webp",
+     "storagePublicId": "6acd1bcfead997d09a27d27f",
+     "provider": "imagekit",
+     "altText": "Nagar Parishad Approved Master Layout Plan of Aero Crystal Kishangarh",
+     "caption": "Official layout map of 77 demarcated plots approved by Kishangarh Nagar Parishad",
+     "width": 2560,
+     "height": 1440,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c272ef524de9a9ae84a"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-avenue.webp",
+     "storagePublicId": "6acd1bd2ead997d09a27dedf",
+     "provider": "imagekit",
+     "altText": "30-Ft Wide Internal Roads and Street Lighting at Aero Crystal",
+     "caption": "Interlocking paver roads and ready infrastructure on site at Aero Crystal",
+     "width": 2560,
+     "height": 1440,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c272ef524de9a9ae84b"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-site.webp",
+     "storagePublicId": "6acd1bd9ead997d09a28006f",
+     "provider": "imagekit",
+     "altText": "Plot Demarcation and Airport Vicinity Overview of Aero Crystal",
+     "caption": "Panoramic site view showing demarcated residential plots just 1 km from the airport",
+     "width": 2560,
+     "height": 1440,
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c272ef524de9a9ae84c"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2026/4620)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:03.741Z",
+     "uploadedAt": "2026-10-12T17:43:03.741Z",
+     "_id": "6acd1c272ef524de9a9ae846"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "Kishangarh Nagar Parishad Approved & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-layout.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:03.741Z",
+     "uploadedAt": "2026-10-12T17:43:03.741Z",
+     "_id": "6acd1c272ef524de9a9ae847"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:03.741Z",
+     "uploadedAt": "2026-10-12T17:43:03.741Z",
+     "_id": "6acd1c272ef524de9a9ae848"
+    }
+   ],
+   "locality": "Kishangarh B",
+   "address": "Opposite Airport Corridor, NH-8, Kishangarh B, Ajmer District, Rajasthan 305801",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "developerOrOwnerName": "Happy Real Earth",
+   "shortDescription": "Nagar Parishad and RERA-approved boutique plotted enclave of 77 plots just 1 km from Kishangarh Airport on NH-8, with 30-ft wide roads and ready demarcation.",
+   "fullDescription": "Aero Crystal is a prestigious residential plotted development spanning 19,425 Sq. Metres (approx 4.8 Acres) located strategically on NH-8 in Kishangarh B, just 1 kilometre from the Kishangarh Airport. Fully approved by Kishangarh Nagar Parishad and certified under Rajasthan RERA (RAJ/P/2026/4620), Aero Crystal consists of an exclusive collection of exactly 77 demarcated residential plots.\n\nThe development offers verified plot sizes ranging from 100 Sq. Yards to 200 Sq. Yards (verified inventory: 100, 111, 125, 150, and 200 Sq. Yards). Built with 30-foot wide interlocking damar roads, underground water pipelines, dedicated transformer electrification, LED street lighting, and a gated security entrance, Aero Crystal provides an elite residential address right at the gateway of India's marble capital.",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 1800,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Possession",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2026/4620",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:43:03.740Z",
+    "notes": "Kishangarh Nagar Parishad Approved & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "Aero Crystal | Residential Plots in Kishangarh B, Kishangarh",
+    "metaDescription": "Nagar Parishad and RERA-approved boutique plotted enclave of 77 plots just 1 km from Kishangarh Airport on NH-8, with 30-ft wide roads and ready demarcation.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/aero-crystal/aero-crystal-hero.webp",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:43:03.742Z",
+   "publishedAt": "2026-10-12T17:41:45.843Z",
+   "createdAt": "2026-10-12T17:41:45.845Z",
+   "updatedAt": "2026-10-12T17:43:03.749Z",
+   "__v": 1
+  },
+  {
+   "_id": "6acd1bdb1165e95b28fa50db",
+   "title": "One Kishangarh",
+   "slug": "one-kishangarh",
+   "inventoryMode": "COMMERCIAL_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "VERIFIED",
+   "locationId": "6acd1b2c44e533f78fb5d3ab",
+   "sourceType": "DEVELOPER",
+   "featured": false,
+   "sortOrder": 0,
+   "highlights": [
+    "Nagar Parishad Kishangarh & RERA Approved Commercial Landmark (RAJ/P/2022/2205)",
+    "Prime City Center Commercial Mall in High-Footfall Madanganj Market",
+    "Dedicated High-Street Retail Shops & Corporate Office Suites",
+    "Retail Shop Sizes: 150, 250 & 500 Sq. Ft (Ground & First Floors)",
+    "Corporate Office Sizes: 350, 500 & 750 Sq. Ft (Second & Third Floors)",
+    "Multi-Level Double Basement Dedicated Parking for 150+ Vehicles",
+    "High-Speed Passenger Elevators & Capsule Lift",
+    "100% Automatic DG Power Backup & Central HVAC Climate Control",
+    "Retail and office space in Madanganj, Kishangarh"
+   ],
+   "masterplan": {
+    "title": "Approved Master Layout Plan — One Kishangarh",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-layout.webp",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-layout.webp",
+    "approvalAuthority": "Nagar Parishad Kishangarh & Rajasthan RERA",
+    "version": "1.0"
+   },
+   "amenities": [
+    {
+     "name": "Central Air Conditioning",
+     "category": "HVAC",
+     "status": "Available",
+     "description": "Energy-efficient centralized climate control across retail corridors.",
+     "_id": "6acd1c292ef524de9a9ae860"
+    },
+    {
+     "name": "High-Speed Elevators & Capsule Lift",
+     "category": "Transit",
+     "status": "Available",
+     "description": "Rapid vertical transit between basement parking and commercial floors.",
+     "_id": "6acd1c292ef524de9a9ae861"
+    },
+    {
+     "name": "Double-Basement Parking",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Two full underground levels for reserved customer and tenant parking.",
+     "_id": "6acd1c292ef524de9a9ae862"
+    },
+    {
+     "name": "100% DG Power Backup",
+     "category": "Infrastructure",
+     "status": "Available",
+     "description": "Silent generator sets ensuring uninterrupted business operations.",
+     "_id": "6acd1c292ef524de9a9ae863"
+    },
+    {
+     "name": "Fire Safety & Suppression System",
+     "category": "Safety",
+     "status": "Available",
+     "description": "Modern fire hydrants, smoke detectors, and automated sprinklers.",
+     "_id": "6acd1c292ef524de9a9ae864"
+    },
+    {
+     "name": "24x7 CCTV & Security Management",
+     "category": "Security",
+     "status": "Available",
+     "description": "Comprehensive electronic surveillance and trained security guards.",
+     "_id": "6acd1c292ef524de9a9ae865"
+    }
+   ],
+   "infrastructureMilestones": [
+    {
+     "name": "Madanganj Smart Commercial Infrastructure Upgrade",
+     "category": "Civic",
+     "status": "UNDER_CONSTRUCTION",
+     "description": "Municipal pedestrian plaza and parking redevelopment.",
+     "expectedCompletionDate": "2026",
+     "source": "Official Development Authority Masterplan",
+     "lastVerifiedAt": "2026-10-12T17:43:05.719Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c292ef524de9a9ae86b"
+    }
+   ],
+   "connectivityMilestones": [
+    {
+     "destination": "Madanganj Main Bazaar & Gold Market",
+     "destinationCategory": "Transit",
+     "distanceKm": 0.1,
+     "approxTravelTime": "1 min",
+     "travelMode": "Drive",
+     "route": "Direct Frontage",
+     "supportingNote": "Heart of Kishangarh retail trade.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:05.716Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6acd1c292ef524de9a9ae866"
+    },
+    {
+     "destination": "Kishangarh Railway Station",
+     "destinationCategory": "Transit",
+     "distanceKm": 1.5,
+     "approxTravelTime": "3 mins",
+     "travelMode": "Drive",
+     "route": "Station Road",
+     "supportingNote": "Prime intercity train connection.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:05.716Z",
+     "isPublic": true,
+     "sortOrder": 1,
+     "_id": "6acd1c292ef524de9a9ae867"
+    },
+    {
+     "destination": "Kishangarh Marble Association & Market",
+     "destinationCategory": "Transit",
+     "distanceKm": 3.5,
+     "approxTravelTime": "5 mins",
+     "travelMode": "Drive",
+     "route": "Marble Link Road",
+     "supportingNote": "Asia's premier marble trading exchange.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:05.716Z",
+     "isPublic": true,
+     "sortOrder": 2,
+     "_id": "6acd1c292ef524de9a9ae868"
+    },
+    {
+     "destination": "NH-8 Highway Junction",
+     "destinationCategory": "Transit",
+     "distanceKm": 2,
+     "approxTravelTime": "4 mins",
+     "travelMode": "Drive",
+     "route": "Madanganj Bypass",
+     "supportingNote": "Direct link to Jaipur-Ajmer Expressway.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:05.716Z",
+     "isPublic": true,
+     "sortOrder": 3,
+     "_id": "6acd1c292ef524de9a9ae869"
+    },
+    {
+     "destination": "Kishangarh Airport",
+     "destinationCategory": "Transit",
+     "distanceKm": 8,
+     "approxTravelTime": "10 mins",
+     "travelMode": "Drive",
+     "route": "Airport Expressway",
+     "supportingNote": "Domestic airport access.",
+     "source": "Official Directory & Google Maps",
+     "lastVerifiedAt": "2026-10-12T17:43:05.716Z",
+     "isPublic": true,
+     "sortOrder": 4,
+     "_id": "6acd1c292ef524de9a9ae86a"
+    }
+   ],
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-hero.webp",
+     "storagePublicId": "6acd1bdfead997d09a2818ba",
+     "provider": "imagekit",
+     "altText": "One Kishangarh Premier Commercial Mall Elevation Madanganj",
+     "caption": "Modern glass curtain elevation of One Kishangarh commercial mall",
+     "width": 1300,
+     "height": 1300,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c292ef524de9a9ae86f"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-layout.webp",
+     "storagePublicId": "6acd1be1ead997d09a282311",
+     "provider": "imagekit",
+     "altText": "Approved Architectural Floor Layout Plan of One Kishangarh",
+     "caption": "Commercial floor layout detailing retail shops and office suites",
+     "width": 1300,
+     "height": 1300,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c292ef524de9a9ae870"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-interior.webp",
+     "storagePublicId": "6acd1be4ead997d09a282c06",
+     "provider": "imagekit",
+     "altText": "Commercial Mall Atrium and Retail Corridors at One Kishangarh",
+     "caption": "Central retail corridor and elevator lobby at One Kishangarh",
+     "width": 1920,
+     "height": 1080,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c292ef524de9a9ae871"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-elevation.png",
+     "storagePublicId": "6acd1be6ead997d09a283239",
+     "provider": "imagekit",
+     "altText": "Architectural 3D Render Elevation of One Kishangarh Commercial Center",
+     "caption": "Front elevation rendering demonstrating multi-level retail shops and corporate offices",
+     "width": 1600,
+     "height": 1600,
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6acd1c292ef524de9a9ae872"
+    }
+   ],
+   "documents": [
+    {
+     "type": "RERA_CERTIFICATE",
+     "title": "RERA Registration Certificate (RAJ/P/2022/2205)",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:05.719Z",
+     "uploadedAt": "2026-10-12T17:43:05.719Z",
+     "_id": "6acd1c292ef524de9a9ae86c"
+    },
+    {
+     "type": "APPROVAL",
+     "title": "Nagar Parishad Kishangarh & Rajasthan RERA Layout Plan Approval",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-layout.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:05.719Z",
+     "uploadedAt": "2026-10-12T17:43:05.719Z",
+     "_id": "6acd1c292ef524de9a9ae86d"
+    },
+    {
+     "type": "TITLE_DOCUMENT",
+     "title": "Clear Title & Ownership Due Diligence Report",
+     "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-hero.webp",
+     "version": "1.0",
+     "visibility": "PUBLIC",
+     "verificationStatus": "VERIFIED",
+     "lastVerifiedAt": "2026-10-12T17:43:05.719Z",
+     "uploadedAt": "2026-10-12T17:43:05.719Z",
+     "_id": "6acd1c292ef524de9a9ae86e"
+    }
+   ],
+   "locality": "Madanganj",
+   "address": "Main Commercial Market Thoroughfare, Madanganj, Kishangarh, Ajmer District, Rajasthan 305801",
+   "propertyType": "COMMERCIAL_PLOT",
+   "developerOrOwnerName": "Happy Real Earth",
+   "shortDescription": "Premier commercial mall and business destination in Madanganj, Kishangarh offering high-street retail shops and corporate office suites with central AC and multi-level parking.",
+   "fullDescription": "One Kishangarh is the flagship commercial landmark and multi-level retail mall in Madanganj, Kishangarh. Approved by Nagar Parishad Kishangarh and registered under Rajasthan RERA (RAJ/P/2022/2205), the development covers 2,173.20 Sq. Yards of high-density commercial real estate in Kishangarh's most lucrative retail epicenter.\n\nEngineered to cater to premium retail brands, diamond/jewelry merchants, marble corporate headquarters, and professional business offices, One Kishangarh provides dedicated unit types including:\n- High-Street Retail Commercial Shops: 150 Sq. Ft, 250 Sq. Ft, and 500 Sq. Ft\n- Corporate Executive Office Spaces: 350 Sq. Ft, 500 Sq. Ft, and 750 Sq. Ft\n\nThe mall features glass curtain facade architecture, high-speed passenger and service elevators, central air-conditioning, double-basement parking for cars and two-wheelers, 100% DG power backup, advanced fire safety systems, and 24x7 security surveillance.",
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST",
+    "additionalPricingNotes": "Competitive market rates with verified title registry. Pre-approved loans from leading banks."
+   },
+   "area": {
+    "minimumAreaSqFt": 150,
+    "maximumAreaSqFt": 750,
+    "displayUnitPreference": "SQ_FT"
+   },
+   "possessionOrDevelopmentStatus": "Ready for Fit-outs / Nearing Completion",
+   "rera": {
+    "applicable": true,
+    "registrationNumber": "RAJ/P/2022/2205",
+    "authorityName": "Rajasthan Real Estate Regulatory Authority (RERA)",
+    "authorityUrl": "https://rera.rajasthan.gov.in",
+    "status": "VERIFIED",
+    "lastVerifiedAt": "2026-10-12T17:43:05.719Z",
+    "notes": "Nagar Parishad Kishangarh & Rajasthan RERA compliant development."
+   },
+   "seo": {
+    "metaTitle": "One Kishangarh | Commercial Development in Madanganj, Kishangarh",
+    "metaDescription": "Premier commercial mall and business destination in Madanganj, Kishangarh offering high-street retail shops and corporate office suites with central AC and multi-level parking.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/kishangarh/one-kishangarh/one-kishangarh-hero.webp",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "lastVerifiedAt": "2026-10-12T17:43:05.721Z",
+   "publishedAt": "2026-10-12T17:41:57.998Z",
+   "createdAt": "2026-10-12T17:41:58.000Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 1
+  },
+  {
+   "_id": "6b156e7da82e12f48d8cd8be",
+   "title": "Happy Greenova City",
+   "slug": "happy-greenova-city",
+   "shortDescription": "Plotted township by Happy Group at Village Pipli, Dholera, Gujarat. The developer's marketing layout shows plots P-1 to P-215 from 100 to 271.92 Sq. Yds. Price on request.",
+   "fullDescription": "Happy Greenova City is a plotted township by Happy Group at Village Pipli, Taluka Dholera, District Ahmedabad, Gujarat. It is our first listing in Gujarat. The developer's marketing layout numbers its plots P-1 to P-215. Most plots follow four standard sizes (20 × 50 ft, 20 × 45 ft, 25 × 50 ft and 25 × 55 ft); the rest have individual sizes between about 138 and 272 Sq. Yds, listed in the plot table.\n\nThe layout shows internal roads of 9 m and 18 m width (7.5 m at one location), garden areas, and a river along one edge of the site. The layout and the plot sizes are as supplied by the developer. Ask our team for the approved layout and the title documents for the plots that interest you, and visit the site before you decide.\n\nThe layout plan sheet supplied by the developer lists the land as C.S. Nos. NA1340, NA1339, NA1335, NA1334, NA1342 and NA1341 and Resurvey No. 1345 of Village Pipli. Match these numbers with the title documents before you buy.",
+   "propertyType": "RESIDENTIAL_PLOT",
+   "inventoryMode": "PLOT_INVENTORY",
+   "listingStatus": "AVAILABLE",
+   "publicationStatus": "PUBLISHED",
+   "verificationStatus": "UNVERIFIED",
+   "locationId": "6b156e7ea82e12f48d8cd8bf",
+   "locality": "Pipli",
+   "address": "Village Pipli, Ta. Dholera, Dist. Ahmedabad, Gujarat",
+   "sourceType": "DEVELOPER",
+   "developerOrOwnerName": "Happy Group",
+   "featured": false,
+   "sortOrder": 50,
+   "pricing": {
+    "currency": "INR",
+    "priceVisibility": "ON_REQUEST"
+   },
+   "area": {
+    "minimumAreaSqFt": 900,
+    "maximumAreaSqFt": 2447.28,
+    "displayUnitPreference": "SQ_YD"
+   },
+   "highlights": [
+    "Plot sizes from 100 to 271.92 Sq. Yds on the developer's marketing layout",
+    "Internal roads of 9 m and 18 m width as shown on the layout",
+    "Village Pipli, Taluka Dholera, District Ahmedabad"
+   ],
+   "masterplan": {
+    "title": "Marketing Layout Plan: Happy Greenova City",
+    "fileUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-greenova-city-layout-map-2000.webp?updatedAt=1796564949202",
+    "imageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-greenova-city-layout-map-2000.webp?updatedAt=1796564949202"
+   },
+   "rera": {
+    "applicable": true,
+    "status": "PENDING_VERIFICATION",
+    "notes": "Gujarat RERA registration number not yet supplied. Nothing is claimed publicly until it is."
+   },
+   "media": [
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-greenova-city-main-gate-1843.webp?updatedAt=1796564945865",
+     "storagePublicId": "6b1567d1ead997d09a0ca056",
+     "provider": "imagekit",
+     "altText": "Architectural render of the Happy Greenova City entrance gate: three tapering golden pylons joined by a ring arch carrying the project name",
+     "caption": "Entrance gate of Happy Greenova City, Dholera, as rendered in the developer's marketing layout.",
+     "width": 1843,
+     "height": 999,
+     "sortOrder": 0,
+     "isPrimary": true,
+     "publicationStatus": "ACTIVE",
+     "_id": "6b156e7fa82e12f48d8cd9bf"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-greenova-city-layout-map-2000.webp?updatedAt=1796564949202",
+     "storagePublicId": "6b1567d4ead997d09a0cac20",
+     "provider": "imagekit",
+     "altText": "Marketing layout plan of Happy Greenova City, Dholera, showing plots P-1 to P-215, internal roads and the river along the left edge",
+     "caption": "Marketing layout plan of Happy Greenova City as supplied by the developer. Plot numbers P-1 to P-215 and the plot-size table are as printed on the plan.",
+     "width": 2000,
+     "height": 1415,
+     "sortOrder": 1,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6b156e7fa82e12f48d8cd9c0"
+    },
+    {
+     "type": "IMAGE",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-greenova-city-site-map-crop.webp",
+     "storagePublicId": "6b157619ead997d09a6068b7",
+     "provider": "imagekit",
+     "altText": "Satellite map extract with a green marker for the Happy Greenova City site beside Pipali village, yellow road lines including the Ahmedabad–Dholera Expressway, and the Dholera zone in purple at the bottom",
+     "caption": "Map extract supplied by the developer (Google My Maps imagery). It marks the project site only; the distance and travel-time claims on the original map are not reproduced.",
+     "width": 828,
+     "height": 1065,
+     "sortOrder": 2,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6b15765ec0b81a44291a5219"
+    },
+    {
+     "type": "VIDEO",
+     "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-group-company-profile-480p.mp4?updatedAt=1796564963077",
+     "storagePublicId": "6b1567e2ead997d09a0cdcfd",
+     "provider": "imagekit",
+     "posterUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-group-company-profile-poster.webp?updatedAt=1796564952535",
+     "altText": "Happy Group Company Profile video",
+     "caption": "Happy Group Company Profile (supplied by Happy Group). Figures in the video are Happy Group's own statements.",
+     "width": 848,
+     "height": 478,
+     "sortOrder": 3,
+     "isPrimary": false,
+     "publicationStatus": "ACTIVE",
+     "_id": "6b15765ec0b81a44291a521a"
+    }
+   ],
+   "documents": [],
+   "seo": {
+    "metaTitle": "Happy Greenova City | Plots in Dholera, Gujarat",
+    "metaDescription": "Happy Greenova City, Dholera, Gujarat: plots from 100 to 271.92 Sq. Yds. Price on request. View the layout and book a free site visit.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/dholera/happy-greenova-city/happy-greenova-city-main-gate-1843.webp?updatedAt=1796564945865",
+    "noIndex": false,
+    "noFollow": false,
+    "metaTitleExact": true
+   },
+   "amenities": [],
+   "infrastructureMilestones": [],
+   "connectivityMilestones": [],
+   "createdAt": "2026-12-06T14:17:35.648Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 1,
+   "lastVerifiedAt": "2026-12-06T15:33:54.189Z",
+   "publishedAt": "2026-12-06T15:33:54.189Z"
+  }
+ ],
+ "locations": [
+  {
+   "_id": "6a8d3467d6579f23ab438be9",
+   "name": "Ajmer",
+   "slug": "ajmer",
+   "city": "Ajmer",
+   "state": "Rajasthan",
+   "country": "India",
+   "region": "Central Rajasthan Tourism & Heritage Hub",
+   "tagline": "Heritage tourism corridor and scenic Aravalli plotted retreats",
+   "shortDescription": "Central Rajasthan's prominent cultural and tourism destination, offering scenic plotted developments along the Pushkar Bypass, ADA-approved layouts, and clean mountain environments.",
+   "longDescription": "Ajmer is a historic cultural, spiritual, and educational landmark in Rajasthan, located at the crossroads of NH-48 (Delhi-Mumbai highway) and NH-58. With the operationalization of Kishangarh Airport and the widening of the scenic Pushkar Bypass corridor, Ajmer has emerged as a preferred destination for holiday retreats, eco-villas, boutique homestays, and long-term plotted land investments backed by the Ajmer Development Authority (ADA).",
+   "heroImage": {
+    "url": "/images/locations/ajmer.jpg",
+    "altText": "Ajmer masterplanned investment corridor"
+   },
+   "coordinates": {
+    "latitude": 26.4499,
+    "longitude": 74.6399
+   },
+   "microMarkets": [
+    {
+     "name": "Pushkar Bypass Scenic Highway",
+     "tagline": "Aravalli mountain foothill corridor for resorts and holiday homes",
+     "description": "A picturesque 4-lane bypass connecting Ajmer city to the heritage town of Pushkar, surrounded by lush Aravalli ranges and clear natural surroundings.",
+     "propertyTypes": [
+      "Residential Plots",
+      "Eco-Resort Land"
+     ],
+     "connectivityContext": "10 minutes to Pushkar town and 12 minutes to Ajmer Central Station.",
+     "highlights": [
+      "Panoramic Aravalli mountain views with unpolluted air quality",
+      "Strong holiday home rental demand driven by year-round tourism",
+      "ADA (Ajmer Development Authority) compliant zoning"
+     ],
+     "regulatoryAuthority": "Ajmer Development Authority (ADA)",
+     "relevantPropertySlugs": [
+      "aravalli-greens-retreat-plots-ajmer"
+     ],
+     "marketType": "RESIDENTIAL_CORRIDOR",
+     "featured": false,
+     "sortOrder": 0,
+     "isPublic": true,
+     "sourceReferences": [],
+     "_id": "6aacfb966125f69471dbce00"
+    },
+    {
+     "name": "Kishangarh Airport & Marble Industrial Belt",
+     "tagline": "Air connectivity hub and commercial trade corridor",
+     "description": "The northern growth artery anchored by Kishangarh Regional Airport and Asia's largest marble processing market on the NH-48 highway.",
+     "propertyTypes": [
+      "Commercial Plots",
+      "Industrial Logistics Land"
+     ],
+     "connectivityContext": "Direct on NH-48 highway with commercial flight connections.",
+     "highlights": [
+      "Operational regional airport with daily scheduled passenger flights",
+      "Heavy commercial liquidity and industrial trade infrastructure",
+      "Strategic transit node between Jaipur and Ajmer"
+     ],
+     "regulatoryAuthority": "ADA / RIICO",
+     "relevantPropertySlugs": [
+      "aravalli-greens-retreat-plots-ajmer"
+     ],
+     "marketType": "RESIDENTIAL_CORRIDOR",
+     "featured": false,
+     "sortOrder": 0,
+     "isPublic": true,
+     "sourceReferences": [],
+     "_id": "6aacfb966125f69471dbce01"
+    }
+   ],
+   "infrastructureHighlights": [
+    {
+     "name": "Kishangarh Regional Airport (KQH)",
+     "category": "Airport & Aviation",
+     "status": "Operational",
+     "description": "Operational airport catering to Ajmer, Pushkar, and Kishangarh with direct flight connectivity to Delhi, Mumbai, and regional commercial capitals.",
+     "source": "Airports Authority of India (AAI)",
+     "sourceUrl": "https://aai.aero",
+     "lastVerifiedAt": "2026-07-25T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdfd"
+    },
+    {
+     "name": "Ajmer-Pushkar 4-Lane Bypass Upgradation",
+     "category": "Highway & Expressways",
+     "status": "Operational",
+     "description": "Upgraded scenic highway providing seamless transit between Ajmer city and Pushkar town while bypassing congested urban cores.",
+     "source": "Rajasthan Public Works Department (PWD)",
+     "lastVerifiedAt": "2026-08-01T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdfe"
+    },
+    {
+     "name": "Ajmer Smart City Urban Promenade & Drainage Project",
+     "category": "Urban Master Planning",
+     "status": "Operational",
+     "description": "Comprehensive municipal infrastructure upgrades including Anasagar Lakefront promenade revitalization and civic sewerage network.",
+     "source": "Ajmer Smart City Mission Ltd",
+     "lastVerifiedAt": "2026-06-30T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdff"
+    }
+   ],
+   "connectivityHighlights": [
+    {
+     "destination": "Pushkar Holy Town & Heritage Center",
+     "distanceKm": 9,
+     "approxTravelTime": "12 mins",
+     "travelMode": "Drive / Highway",
+     "route": "Via Pushkar Bypass Highway",
+     "lastVerifiedAt": "2026-08-01T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdf9"
+    },
+    {
+     "destination": "Ajmer Junction Railway Station",
+     "distanceKm": 7.5,
+     "approxTravelTime": "15 mins",
+     "travelMode": "Drive / Highway",
+     "route": "Via Jaipur Road / Station Road",
+     "lastVerifiedAt": "2026-08-01T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdfa"
+    },
+    {
+     "destination": "Kishangarh Airport (KQH)",
+     "distanceKm": 28,
+     "approxTravelTime": "35 mins",
+     "travelMode": "Drive / Highway",
+     "route": "Via NH-48 Expressway",
+     "lastVerifiedAt": "2026-08-01T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdfb"
+    },
+    {
+     "destination": "Jaipur City Center",
+     "distanceKm": 130,
+     "approxTravelTime": "2 hrs",
+     "travelMode": "Drive / Highway",
+     "route": "Via 6-lane NH-48 Highway",
+     "lastVerifiedAt": "2026-08-01T00:00:00.000Z",
+     "isPublic": true,
+     "sortOrder": 0,
+     "_id": "6aacfb966125f69471dbcdfc"
+    }
+   ],
+   "buyerConsiderations": [
+    {
+     "title": "ADA Layout Compliance & Zonal Clearances",
+     "category": "Statutory Approvals",
+     "description": "Confirm that plotted schemes fall strictly within the ADA sanctioned master layout and carry valid approval reference numbers.",
+     "importance": "Mandatory Due Diligence",
+     "_id": "6aacfb966125f69471dbcdf5"
+    },
+    {
+     "title": "Revenue Jamabandi & Parcha Khatauni Verification",
+     "category": "Title & Documentation",
+     "description": "Inspect current year computerized Jamabandi revenue records to verify legal khatedari rights and absence of family litigation.",
+     "importance": "Mandatory Due Diligence",
+     "_id": "6aacfb966125f69471dbcdf6"
+    },
+    {
+     "title": "Eco-Sensitive & Forest Buffer Compliance",
+     "category": "Zoning & Land Use",
+     "description": "For properties in the Aravalli foothill zone, verify that the land is outside demarcated forest conservation boundaries.",
+     "importance": "Regulatory Verification",
+     "_id": "6aacfb966125f69471dbcdf7"
+    },
+    {
+     "title": "Water Table & Borewell Permissions",
+     "category": "Access & Infrastructure",
+     "description": "Ensure legal access to municipal water connections or groundwater sanction for villa/resort developments.",
+     "importance": "Strategic Advantage",
+     "_id": "6aacfb966125f69471dbcdf8"
+    }
+   ],
+   "faq": [
+    {
+     "question": "Why is the Pushkar Bypass corridor popular for holiday villas?",
+     "answer": "The corridor offers clean mountain air, panoramic Aravalli valley views, and close proximity to Pushkar's tourism footfall, making it ideal for self-use vacation homes and boutique rental homestays.",
+     "_id": "6aacfb966125f69471dbcdf3"
+    },
+    {
+     "question": "Are plots in Ajmer suitable for long-term investment?",
+     "answer": "Yes. With operational airport infrastructure at Kishangarh, smart city investments, and direct 6-lane highway links to Jaipur and Delhi, Ajmer has these connections, but land prices can rise or fall, so compare current rates and check documents before buying.",
+     "_id": "6aacfb966125f69471dbcdf4"
+    }
+   ],
+   "supportedPropertyTypes": [
+    "RESIDENTIAL_PLOT",
+    "OTHER",
+    "FARM_LAND"
+   ],
+   "publicationStatus": "PUBLISHED",
+   "featured": true,
+   "sortOrder": 0,
+   "publishedAt": "2026-09-18T08:51:34.441Z",
+   "lastVerifiedAt": "2026-08-15T00:00:00.000Z",
+   "seo": {
+    "metaTitle": "Ajmer Plotted Real Estate & Land Parcels | Ratiwal Dream Estates",
+    "metaDescription": "Central Rajasthan's prominent cultural and tourism destination, offering scenic plotted developments along the Pushkar Bypass, ADA-approved layouts, and clean mountain environments.",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "createdAt": "2026-08-25T06:21:27.119Z",
+   "updatedAt": "2026-12-08T10:26:47.770Z",
+   "__v": 0
+  },
+  {
+   "_id": "6acd1b2c44e533f78fb5d3ab",
+   "name": "Kishangarh",
+   "slug": "kishangarh",
+   "city": "Kishangarh",
+   "state": "Rajasthan",
+   "country": "India",
+   "region": "Ajmer District",
+   "shortDescription": "India's premier marble capital and rapidly growing airport and commercial hub in Ajmer district, Rajasthan.",
+   "coordinates": {
+    "latitude": 26.5746,
+    "longitude": 74.8647,
+    "isVerified": false,
+    "geoJson": {
+     "type": "Point",
+     "coordinates": [
+      74.8647,
+      26.5746
+     ]
+    }
+   },
+   "supportedPropertyTypes": [
+    "RESIDENTIAL_PLOT",
+    "COMMERCIAL_PLOT"
+   ],
+   "publicationStatus": "PUBLISHED",
+   "featured": false,
+   "sortOrder": 0,
+   "version": 0,
+   "verificationStatus": "UNVERIFIED",
+   "microMarkets": [],
+   "infrastructureHighlights": [],
+   "connectivityHighlights": [],
+   "marketObservations": [],
+   "buyerConsiderations": [],
+   "faq": [],
+   "seo": {
+    "metaTitle": "Kishangarh | Ratiwal Dream Estates",
+    "metaDescription": "India's premier marble capital and rapidly growing airport and commercial hub in Ajmer district, Rajasthan.",
+    "noIndex": false,
+    "noFollow": false
+   },
+   "publishedAt": "2026-10-12T17:38:52.174Z",
+   "createdAt": "2026-10-12T17:38:52.178Z",
+   "updatedAt": "2026-10-12T17:38:52.178Z",
+   "__v": 0
+  }
+ ]
+}

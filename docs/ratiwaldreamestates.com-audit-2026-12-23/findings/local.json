@@ -1,0 +1,116 @@
+{
+  "category": "Local SEO",
+  "audit_date": "2026-12-23",
+  "url": "https://www.ratiwaldreamestates.com/",
+  "score": 52,
+  "previous_score": 40,
+  "dimensions": {
+    "gbp_signals": {
+      "weight": 25,
+      "score": 9
+    },
+    "reviews_reputation": {
+      "weight": 20,
+      "score": 6
+    },
+    "local_on_page": {
+      "weight": 20,
+      "score": 16
+    },
+    "nap_citations": {
+      "weight": 15,
+      "score": 10
+    },
+    "local_schema": {
+      "weight": 10,
+      "score": 8
+    },
+    "local_links_authority": {
+      "weight": 10,
+      "score": 3
+    }
+  },
+  "business_type": "hybrid",
+  "vertical": "real_estate",
+  "nap": {
+    "name": "Ratiwal Dream Estates",
+    "address": "Plot No. 6, Shree Vinayak Plaza, Dharam Nagar, Badarwas (Near Mansarovar Metro Station), Jaipur, Rajasthan 302020",
+    "phone": "+91-9929533436",
+    "hours": "Mon-Sun 10:00-19:00",
+    "discrepancies": [
+      "Email: sureshkumawat6917@gmail.com vs ratiwaldreamrealty@gmail.com"
+    ]
+  },
+  "findings": [
+    {
+      "id": "L1",
+      "severity": "high",
+      "area": "nap",
+      "issue": "Two public emails; NEXT_PUBLIC_BUSINESS_EMAIL evidently overrides the official address (src/config/site.ts:32)",
+      "status": "verified"
+    },
+    {
+      "id": "L2",
+      "severity": "high",
+      "area": "gbp",
+      "issue": "GBP exists per owner; URL, verification, category unknown",
+      "status": "unverified"
+    },
+    {
+      "id": "L3",
+      "severity": "high",
+      "area": "gbp",
+      "issue": "No GBP place link, hasMap or place embed",
+      "status": "verified"
+    },
+    {
+      "id": "L4",
+      "severity": "high",
+      "area": "reviews",
+      "issue": "No review link or third-party rating on site",
+      "status": "verified"
+    },
+    {
+      "id": "L5",
+      "severity": "medium",
+      "area": "schema",
+      "issue": "Organization lacks geo and hasMap",
+      "status": "verified"
+    },
+    {
+      "id": "L6",
+      "severity": "medium",
+      "area": "location_pages",
+      "issue": "Kishangarh thin, blank fact fields, no FAQPage",
+      "status": "verified"
+    },
+    {
+      "id": "L7",
+      "severity": "medium",
+      "area": "location_pages",
+      "issue": "Bhiwadi, Navi Mumbai, Panvel have zero listings and no local proof",
+      "status": "verified"
+    },
+    {
+      "id": "L8",
+      "severity": "medium",
+      "area": "trust",
+      "issue": "Royal Palms case study and unconfirmed claims; two response-time promises",
+      "status": "verified"
+    },
+    {
+      "id": "L9",
+      "severity": "medium",
+      "area": "citations",
+      "issue": "India directory citations not verified",
+      "status": "unverified"
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "area": "schema",
+      "issue": "Dholera Place has no geo",
+      "status": "verified"
+    }
+  ]
+}

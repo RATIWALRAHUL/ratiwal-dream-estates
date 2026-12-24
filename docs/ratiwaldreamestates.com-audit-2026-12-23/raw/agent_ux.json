@@ -1,0 +1,29 @@
+{
+  "url": "https://www.ratiwaldreamestates.com/",
+  "status_code": 200,
+  "render_error": null,
+  "html_findings": {
+    "real_buttons": 31,
+    "real_anchors": 86,
+    "div_onclick_widgets": 0,
+    "semantic_landmarks": 16,
+    "inputs_without_aria": 2,
+    "inputs_without_label": 1
+  },
+  "a11y_findings": {
+    "tree_present": true,
+    "total_nodes": 1035,
+    "interactive_nodes": 94,
+    "role_button": 24,
+    "role_link": 65,
+    "role_generic": 45,
+    "unnamed_interactive": 0
+  },
+  "score": 96,
+  "score_status": "complete",
+  "partial": false,
+  "partial_reasons": [],
+  "issues": [
+    "1 input(s) without an accessible label (-4)"
+  ]
+}

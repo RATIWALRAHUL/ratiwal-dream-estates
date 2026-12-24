@@ -1,0 +1,103 @@
+{
+ "url": "https://www.ratiwaldreamestates.com/",
+ "date": "2026-12-23",
+ "scores": {
+  "technical": 85,
+  "crawlability": 94,
+  "indexability": 87,
+  "security": 90,
+  "urls": 93,
+  "mobile": 85,
+  "cwv_potential": 60,
+  "structured_data": 92,
+  "rendering": 96
+ },
+ "findings": [
+  {
+   "id": "local-images-unresized",
+   "category": "Technical SEO",
+   "severity": "High",
+   "status": "new",
+   "title": "Local /images are served full size at every srcset width",
+   "evidence": "hero-heritage-park.jpg?w=750 returns 913408 bytes",
+   "recommendation": "Move to ImageKit or ship pre-sized WebP/AVIF"
+  },
+  {
+   "id": "param-duplicates",
+   "category": "On-Page SEO",
+   "severity": "Medium",
+   "status": "open",
+   "title": "Linked parameter URLs duplicate title, description, H1",
+   "evidence": "/properties?city=*, /contact?budget=...; canonical correct",
+   "recommendation": "Link to /locations/<city> instead"
+  },
+  {
+   "id": "404-property-title",
+   "category": "On-Page SEO",
+   "severity": "Low",
+   "status": "partly-fixed",
+   "title": "Property 404 keeps brand tagline title",
+   "evidence": "/properties/x1",
+   "recommendation": "Set not-found title in property generateMetadata"
+  },
+  {
+   "id": "csp-missing",
+   "category": "Technical SEO",
+   "severity": "Low",
+   "status": "open",
+   "title": "No Content-Security-Policy",
+   "evidence": "transport_check",
+   "recommendation": "Add CSP, report-only first"
+  },
+  {
+   "id": "mixed-case-slug",
+   "category": "Technical SEO",
+   "severity": "Low",
+   "status": "open",
+   "title": "Mixed-case slug returns 200",
+   "evidence": "/properties/Neelkanth-Nagar",
+   "recommendation": "Optional 308 to lowercase"
+  },
+  {
+   "id": "thin-testimonials",
+   "category": "On-Page SEO",
+   "severity": "Low",
+   "status": "open",
+   "title": "Short testimonial pages",
+   "evidence": "361-430 words",
+   "recommendation": "Expand or leave"
+  },
+  {
+   "id": "apex-http-two-hops",
+   "category": "Technical SEO",
+   "severity": "Low",
+   "status": "new",
+   "title": "http apex takes 2 hops",
+   "evidence": "http://ratiwaldreamestates.com/about",
+   "recommendation": "No action"
+  },
+  {
+   "id": "indexnow",
+   "category": "Technical SEO",
+   "severity": "Low",
+   "status": "open",
+   "title": "IndexNow not detected",
+   "evidence": "no reference in src/ or scripts/",
+   "recommendation": "Optional"
+  },
+  {
+   "id": "sitemap-lastmod",
+   "category": "Technical SEO",
+   "severity": "Low",
+   "status": "open",
+   "title": "11 of 44 lastmod identical",
+   "evidence": "2026-12-08T10:26:47.770Z",
+   "recommendation": "Use real content dates"
+  }
+ ],
+ "not_measured": [
+  "LCP/INP/CLS (PSI 429, no field data)",
+  "mobile layout and touch targets",
+  "Search Console indexing"
+ ]
+}

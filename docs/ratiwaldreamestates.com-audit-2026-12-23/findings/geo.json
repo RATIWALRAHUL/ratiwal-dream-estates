@@ -1,0 +1,46 @@
+{
+ "category": "AI Search Readiness",
+ "audit_date": "2026-12-23",
+ "score": 71,
+ "previous_score": 67,
+ "score_type": "heuristic checklist",
+ "dimensions": {"citability": "19/25", "structural_readability": "17/20", "multi_modal": "7/15", "authority_brand": "10/20", "technical_accessibility": "18/20"},
+ "findings": [
+  {"severity": "high", "title": "Brand and domain absent from 6/6 proxy queries", "surface": "Off-Site Accounts"},
+  {"severity": "medium", "title": "No independent corroboration; GBP URL and RERA record not linked or verified", "surface": "Off-Site Accounts"},
+  {"severity": "medium", "title": "Entity conflicts: Instagram handle, 'Ratiwal Dream Plots', two official emails, Gujarat omitted", "surface": "Codebase/CMS + Off-Site Accounts"},
+  {"severity": "medium", "title": "417-video YouTube channel not embedded on guides", "surface": "Codebase/CMS"},
+  {"severity": "medium", "title": "Guides lack named author; absolute claims and anonymised testimonials", "surface": "Codebase/CMS"},
+  {"severity": "low", "title": "Six August guides are thin; llms.txt attribution phrased as directive; no RSL", "surface": "Codebase/CMS"}
+ ],
+ "assistant_visibility": {
+  "label": "Search & Entity Grounding Check (WebSearch Proxy)",
+  "tested_date": "2026-12-23",
+  "recheck_date": "2027-01-22",
+  "disclaimer": "Point-in-time; answers vary by model, session and location.",
+  "queries": [
+   {"query": "Ratiwal Dream Estates", "query_type": "Brand", "appeared": false, "domain_cited": false, "sources_cited": ["haryanarera.gov.in", "dream-estate-group.odoo.com", "devrachnalok.odoo.com", "housiey.com", "housing.com", "realestateindia.com"], "factual_errors": "None observed"},
+   {"query": "Ratiwal Dream Estates Jaipur RERA registration Suresh Kumawat", "query_type": "Brand", "appeared": false, "domain_cited": false, "sources_cited": ["bankbazaar.com", "pinkcitypost.com", "ashianahousing.com", "ipleaders.in", "indiafilings.com", "godrejcapital.com", "1acre.in", "housing.com"], "factual_errors": "None observed"},
+   {"query": "JDA approved plots in Jaipur", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["cake.me", "housing.com", "indiamart.com", "squareyards.com"], "factual_errors": "None observed"},
+   {"query": "property advisor plots for sale Jaipur Ajmer Kishangarh", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["indiamart.com", "realestateindia.com", "housing.com", "1acre.in", "squareyards.com"], "factual_errors": "None observed"},
+   {"query": "types of JDA patta Jaipur how to verify", "query_type": "Use-Case", "appeared": false, "domain_cited": false, "sources_cited": ["nobroker.in", "ipleaders.in", "supremetoday.ai", "housing.com", "bajajfinserv.in", "landeed.com", "cabkgoyal.com", "pinkcitypost.com"], "factual_errors": "None observed"},
+   {"query": "Rajasthan Section 90-A land conversion rules 2026 plot buyer", "query_type": "Use-Case", "appeared": false, "domain_cited": false, "sources_cited": ["gktoday.in", "1acre.in", "latestlaws.com", "livelaw.in", "indiankanoon.org", "teamleaseregtech.com", "indiafilings.com", "egovtschemes.com", "nobroker.in"], "factual_errors": "None observed"}
+  ]
+ },
+ "offsite_entity": {
+  "matrix": [
+   {"platform": "YouTube", "url": "https://youtube.com/@ratiwaldreamestates", "links_to_site": true, "name_match": "partial", "facts_status": "handle conflict", "notes": "209 subscribers, 417 videos"},
+   {"platform": "Facebook", "url": "https://facebook.com/ratiwaldreamestates", "links_to_site": null, "name_match": true, "facts_status": "consistent", "notes": "about 1477 followers; bio states RAJ/A/2019/983"},
+   {"platform": "Instagram", "url": "https://instagram.com/ratiwaldreamestates", "links_to_site": null, "name_match": null, "facts_status": "not verifiable", "notes": "YouTube names @ratiwal_dream_estates"},
+   {"platform": "Google Business Profile", "url": null, "links_to_site": null, "name_match": null, "facts_status": "unknown", "notes": "owner says it exists; not declared"},
+   {"platform": "LinkedIn/Wikidata/Wikipedia/directories", "url": null, "links_to_site": null, "name_match": null, "facts_status": "absent", "notes": "not surfaced"}
+  ],
+  "fact_contradictions": [
+   "Instagram handle: YouTube @ratiwal_dream_estates vs site ratiwaldreamestates",
+   "YouTube uses 'Ratiwal Dream Plots'",
+   "Two emails: sureshkumawat6917@gmail.com vs ratiwaldreamrealty@gmail.com",
+   "Homepage and About coverage text omits Gujarat",
+   "One Kishangarh typed Commercial Plot but described as mall shops and offices"
+  ]
+ }
+}

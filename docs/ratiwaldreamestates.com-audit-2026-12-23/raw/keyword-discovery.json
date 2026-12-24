@@ -1,0 +1,2633 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC, DataForSEO, or Ahrefs for measured metrics.",
+  "autocomplete_status": "ok",
+  "keywords": [
+    {
+      "keyword": "plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 25,
+      "doc_frequency": 15,
+      "relevance_score": 273.13,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 24,
+      "doc_frequency": 21,
+      "relevance_score": 256.25,
+      "cluster": "site",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "commercial plots",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 26,
+      "doc_frequency": 14,
+      "relevance_score": 229.5,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "book site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 19,
+      "doc_frequency": 19,
+      "relevance_score": 208.29,
+      "cluster": "site",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "book site",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 19,
+      "doc_frequency": 19,
+      "relevance_score": 181.12,
+      "cluster": "site",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "residential commercial plots",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 12,
+      "doc_frequency": 12,
+      "relevance_score": 138.0,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "residential commercial",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 12,
+      "doc_frequency": 12,
+      "relevance_score": 120.0,
+      "cluster": "residential",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "residential and commercial",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 12,
+      "doc_frequency": 12,
+      "relevance_score": 82.8,
+      "cluster": "residential",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "price on request",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 10,
+      "doc_frequency": 10,
+      "relevance_score": 60.38,
+      "cluster": "price",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "sale in jaipur",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 10,
+      "doc_frequency": 5,
+      "relevance_score": 58.22,
+      "cluster": "jaipur",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "plots property",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 7,
+      "relevance_score": 57.75,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel"
+      ]
+    },
+    {
+      "keyword": "ratiwal dream estates",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 9,
+      "doc_frequency": 9,
+      "relevance_score": 50.46,
+      "cluster": "ratiwal",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/about",
+        "https://www.ratiwaldreamestates.com/disclaimer",
+        "https://www.ratiwaldreamestates.com/insights",
+        "https://www.ratiwaldreamestates.com/investment",
+        "https://www.ratiwaldreamestates.com/privacy-policy",
+        "https://www.ratiwaldreamestates.com/terms-of-service",
+        "https://www.ratiwaldreamestates.com/testimonials",
+        "https://www.ratiwaldreamestates.com/why-choose-us"
+      ]
+    },
+    {
+      "keyword": "dream estates",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 9,
+      "doc_frequency": 9,
+      "relevance_score": 43.88,
+      "cluster": "estates",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/about",
+        "https://www.ratiwaldreamestates.com/disclaimer",
+        "https://www.ratiwaldreamestates.com/insights",
+        "https://www.ratiwaldreamestates.com/investment",
+        "https://www.ratiwaldreamestates.com/privacy-policy",
+        "https://www.ratiwaldreamestates.com/terms-of-service",
+        "https://www.ratiwaldreamestates.com/testimonials",
+        "https://www.ratiwaldreamestates.com/why-choose-us"
+      ]
+    },
+    {
+      "keyword": "ratiwal dream",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 9,
+      "doc_frequency": 9,
+      "relevance_score": 43.88,
+      "cluster": "ratiwal",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/about",
+        "https://www.ratiwaldreamestates.com/disclaimer",
+        "https://www.ratiwaldreamestates.com/insights",
+        "https://www.ratiwaldreamestates.com/investment",
+        "https://www.ratiwaldreamestates.com/privacy-policy",
+        "https://www.ratiwaldreamestates.com/terms-of-service",
+        "https://www.ratiwaldreamestates.com/testimonials",
+        "https://www.ratiwaldreamestates.com/why-choose-us"
+      ]
+    },
+    {
+      "keyword": "view documents",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 9,
+      "doc_frequency": 9,
+      "relevance_score": 43.88,
+      "cluster": "documents",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "connectivity and buyer",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 8,
+      "doc_frequency": 8,
+      "relevance_score": 41.4,
+      "cluster": "connectivity",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel"
+      ]
+    },
+    {
+      "keyword": "buyer guidance",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 8,
+      "doc_frequency": 8,
+      "relevance_score": 36.0,
+      "cluster": "buyer",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel"
+      ]
+    },
+    {
+      "keyword": "micro markets",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 8,
+      "doc_frequency": 8,
+      "relevance_score": 36.0,
+      "cluster": "micro",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel"
+      ]
+    },
+    {
+      "keyword": "residential plots",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 8,
+      "doc_frequency": 8,
+      "relevance_score": 36.0,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "due diligence",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 8,
+      "doc_frequency": 4,
+      "relevance_score": 34.0,
+      "cluster": "diligence",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+        "https://www.ratiwaldreamestates.com/testimonials",
+        "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+        "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node"
+      ]
+    },
+    {
+      "keyword": "sale from 100",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 7,
+      "relevance_score": 33.21,
+      "cluster": "sale",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "verified with legal",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 32.34,
+      "cluster": "verified",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "explore residential",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 7,
+      "relevance_score": 28.88,
+      "cluster": "residential",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel"
+      ]
+    },
+    {
+      "keyword": "plot buyers",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 5,
+      "relevance_score": 28.12,
+      "cluster": "plot",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/about",
+        "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+        "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+        "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+        "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur"
+      ]
+    },
+    {
+      "keyword": "legal clarity",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 28.12,
+      "cluster": "clarity",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "connectivity and book",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "book",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "plots in jaipur",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 3,
+      "relevance_score": 22.14,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/faq",
+        "https://www.ratiwaldreamestates.com/locations/jaipur"
+      ]
+    },
+    {
+      "keyword": "case study",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 3,
+      "relevance_score": 21.0,
+      "cluster": "case",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+        "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+        "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar"
+      ]
+    },
+    {
+      "keyword": "plot buying",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 3,
+      "relevance_score": 21.0,
+      "cluster": "plot",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/faq",
+        "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+        "https://www.ratiwaldreamestates.com/testimonials"
+      ]
+    },
+    {
+      "keyword": "compare plot sizes",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 19.41,
+      "cluster": "plot",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "sizes in sq",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 19.41,
+      "cluster": "sq",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "status and documents",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 19.41,
+      "cluster": "documents",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "yds and sq",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 19.41,
+      "cluster": "sq",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "plots in gagwana",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 18.97,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "compare plot",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 16.88,
+      "cluster": "plot",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "plot sizes",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 16.88,
+      "cluster": "plot",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "price status",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 16.88,
+      "cluster": "price",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "keyword": "land investment",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 3,
+      "relevance_score": 16.62,
+      "cluster": "land",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/investment"
+      ]
+    },
+    {
+      "keyword": "jda patta",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 16.5,
+      "cluster": "jda",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+        "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur"
+      ]
+    },
+    {
+      "keyword": "navi mumbai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 15.75,
+      "cluster": "mumbai",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/investment",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai"
+      ]
+    },
+    {
+      "keyword": "plots in dholera",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 13.8,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city"
+      ]
+    },
+    {
+      "keyword": "plots in kishangarh",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 13.8,
+      "cluster": "plots",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+      ]
+    },
+    {
+      "keyword": "land conversion",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 13.5,
+      "cluster": "land",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+        "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur"
+      ]
+    },
+    {
+      "keyword": "bhumija green block",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "green",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a"
+      ]
+    },
+    {
+      "keyword": "happy business park",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "happy",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park"
+      ]
+    },
+    {
+      "keyword": "happy greenova city",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "happy",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city"
+      ]
+    },
+    {
+      "keyword": "riyasat heritage extension",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "riyasat",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension"
+      ]
+    },
+    {
+      "keyword": "riyasat paradise ii",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "riyasat",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii"
+      ]
+    },
+    {
+      "keyword": "200 sq",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 12.0,
+      "cluster": "sq",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "keyword": "aero crystal",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 11.25,
+      "cluster": "crystal",
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+      ]
+    },
+    {
+      "keyword": "bda plots for sale in bangalore",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best land for sale websites",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in bangalore",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in bhiwadi",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in chennai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in hyderabad",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in noida",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in rewari",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale in sonipat",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best plots for sale near me",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best way to organize for an acgme site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book a site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book a waste site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites for free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites india",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites like goodreads",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites online free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites reddit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites to buy books",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites to download",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "book sites to read for free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "buy plots of land",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "cheap plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "clicks vs site visits",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots for sale in hyderabad",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots for sale near me",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots in dholera",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots in jaipur",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots in lucknow",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots in mahindra sez jaipur",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots meaning",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "commercial plots near me",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "daikin book a site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "field trip vs site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "field visit vs site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "havering council book a site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "himuda plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "house plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how much does plots cost",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to buy plots",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to prepare for a site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to sell plot",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "hrsa osv site visit protocol",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "hrsa site visit protocol",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "importance of site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "land plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "land plots for sale near highway",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "ocular vs site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plot for sale dha phase 8 v block lahore",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plot for sale images",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plot for sale in v block gulberg islamabad",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plot for sale online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots available for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale delhi",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale in bangalore",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale in chennai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale in dehradun",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale in goa",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale in hyderabad",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale in lucknow",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale jaipur",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale near me",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots for sale uk",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "plots of land for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "rightmove plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "selling a plot of land",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site member vs site visitor",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site members vs site visitors sharepoint",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site recce vs site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site survey vs site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit checklist",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit form",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit log book",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit protocol",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit report",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit report format",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit tracker",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit vs site inspection",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visit vs site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visitor log book",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visitors",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visitors book",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "site visitors book purpose",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "tnhb plots for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "villa plots for sale in bangalore",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "what is plot for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "what is site initiation visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "what land for sale",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "what land is for sale near me",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "which face plot is best",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "why site visit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does site visit work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "question": "What is site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "question": "How does book site visit work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "question": "How does book site work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "question": "What is book site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "question": "What is book site?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ]
+    },
+    {
+      "question": "How does plots for sale work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "What is plots for sale?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+        "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+        "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "How does commercial plots work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "What is commercial plots?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "How does residential and commercial work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "How does residential commercial plots work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "How does residential commercial work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "What is residential and commercial?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "What is residential commercial plots?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "What is residential commercial?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ]
+    },
+    {
+      "question": "Why Choose Us \u2014 Verified Advisory | Ratiwal Dream Estates?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.ratiwaldreamestates.com/why-choose-us"
+      ]
+    },
+    {
+      "question": "clicks vs site visits?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "field trip vs site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "field visit vs site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how much does plots cost?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to buy plots?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to prepare for a site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to sell plot?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "ocular vs site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "site member vs site visitor?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "site members vs site visitors sharepoint?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "site recce vs site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "site survey vs site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "site visit vs site inspection?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "site visit vs site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "what is plot for sale?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "what is site initiation visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "what land for sale?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "what land is for sale near me?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "which face plot is best?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "why site visit?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "commercial plots",
+      "page_count": 12,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "residential commercial",
+      "page_count": 12,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "residential commercial plots",
+      "page_count": 12,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel",
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "plots property",
+      "page_count": 7,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/ajmer",
+        "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "https://www.ratiwaldreamestates.com/locations/panvel"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "legal clarity",
+      "page_count": 5,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "plots for sale",
+      "page_count": 5,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "sale in jaipur",
+      "page_count": 5,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "verified with legal",
+      "page_count": 5,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties",
+        "https://www.ratiwaldreamestates.com/properties?city=Ajmer",
+        "https://www.ratiwaldreamestates.com/properties?city=Dholera",
+        "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+        "https://www.ratiwaldreamestates.com/properties?city=Kishangarh"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "case study",
+      "page_count": 3,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+        "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+        "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "due diligence",
+      "page_count": 3,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+        "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+        "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "land investment",
+      "page_count": 3,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/investment"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "site visit",
+      "page_count": 3,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur",
+        "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "90a sanctions",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+        "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "book site",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "book site visit",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "complete clarity",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "discuss your land",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "growth corridors",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+        "https://www.ratiwaldreamestates.com/investment"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "investment with complete",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "let discuss",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "plot buying",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/faq",
+        "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "plots in dholera",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/dholera",
+        "https://www.ratiwaldreamestates.com/properties/happy-greenova-city"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "plots in gagwana",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "plots in jaipur",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/",
+        "https://www.ratiwaldreamestates.com/locations/jaipur"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "plots in kishangarh",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "visit in jaipur",
+      "page_count": 2,
+      "urls": [
+        "https://www.ratiwaldreamestates.com/contact",
+        "https://www.ratiwaldreamestates.com/contact?budget=%E2%82%B925+Lakhs&location=Jaipur"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    }
+  ]
+}

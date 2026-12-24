@@ -1,0 +1,111 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://www.ratiwaldreamestates.com/#organization",
+      "name": "Ratiwal Dream Estates",
+      "url": "https://www.ratiwaldreamestates.com",
+      "logo": "https://www.ratiwaldreamestates.com/images/brand/ratiwal-logo-square.png",
+      "image": "https://www.ratiwaldreamestates.com/images/brand/og-image.jpg",
+      "description": "Lifelong Property Consultancy, Built on Trust & Transparency.",
+      "telephone": "+91-9929533436",
+      "email": "ratiwaldreamrealty@gmail.com",
+      "founder": {
+        "@id": "https://www.ratiwaldreamestates.com/#advisor"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Plot No. 6, Shree Vinayak Plaza, Dharam Nagar, Badarwas (Near Mansarovar Metro Station)",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "postalCode": "302020",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Jaipur"
+        },
+        {
+          "@type": "City",
+          "name": "Ajmer"
+        },
+        {
+          "@type": "City",
+          "name": "Kishangarh"
+        },
+        {
+          "@type": "City",
+          "name": "Bhiwadi"
+        },
+        {
+          "@type": "City",
+          "name": "Dholera"
+        },
+        {
+          "@type": "City",
+          "name": "Navi Mumbai"
+        },
+        {
+          "@type": "City",
+          "name": "Panvel"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+91-9929533436",
+        "email": "ratiwaldreamrealty@gmail.com",
+        "areaServed": "IN",
+        "availableLanguage": [
+          "en",
+          "hi"
+        ]
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "19:00"
+        }
+      ],
+      "sameAs": [
+        "https://facebook.com/ratiwaldreamestates",
+        "https://instagram.com/ratiwaldreamestates",
+        "https://youtube.com/@ratiwaldreamestates"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.ratiwaldreamestates.com/#advisor",
+      "name": "Suresh Kumawat",
+      "alternateName": "Suresh Ratiwal",
+      "jobTitle": "Senior Property Advisor",
+      "telephone": "+91-9929533436",
+      "email": "ratiwaldreamrealty@gmail.com",
+      "worksFor": {
+        "@id": "https://www.ratiwaldreamestates.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ratiwaldreamestates.com/#website",
+      "url": "https://www.ratiwaldreamestates.com",
+      "name": "Ratiwal Dream Estates",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://www.ratiwaldreamestates.com/#organization"
+      }
+    }
+  ]
+}

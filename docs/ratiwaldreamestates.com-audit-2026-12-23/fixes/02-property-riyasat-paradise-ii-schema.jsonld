@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateListing",
+      "@id": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii#listing",
+      "name": "Riyasat Paradise II",
+      "url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+      "description": "Plotted development in Vatika, Sanganer, Jaipur, with plot sizes from 100 to 250 Sq. Yds. Price on request.",
+      "inLanguage": "en-IN",
+      "about": {
+        "@id": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii#place"
+      },
+      "provider": {
+        "@id": "https://www.ratiwaldreamestates.com/#organization"
+      }
+    },
+    {
+      "@type": "Place",
+      "@id": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii#place",
+      "name": "Riyasat Paradise II",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Vatika, Sanganer",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "containedInPlace": {
+        "@id": "https://www.ratiwaldreamestates.com/locations/jaipur#place"
+      }
+    }
+  ]
+}

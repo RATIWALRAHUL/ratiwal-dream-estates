@@ -1,0 +1,14 @@
+{
+  "category": "AI Search Readiness",
+  "checked_at": "2026-12-23",
+  "lighthouse_agentic": {"measured": false, "error": "PSI HTTP 429 daily quota (mobile and desktop)"},
+  "agent_ux_score": {"score": 96, "status": "complete"},
+  "findings": [
+    {"title": "Claimed Content-Signal is not sent", "severity": "P1", "description": "auth.md and api-catalog state search=yes, ai-input=yes, ai-train=no; robots.txt has no line and no header was seen.", "recommendation": "Remove the claim or publish the signal in each robots.txt group."},
+    {"title": "Second business email in agent-facing files and pages", "severity": "P1", "description": "sureshkumawat6917@gmail.com appears in llms.txt, llms-full.txt, auth.md, mcp.json, api-catalog, /about, /contact; CLAUDE.md requires ratiwaldreamrealty@gmail.com.", "recommendation": "Confirm with owner, correct NEXT_PUBLIC_BUSINESS_EMAIL in production (likely cause) and redeploy."},
+    {"title": "api-catalog is not an RFC 9727 linkset", "severity": "P2", "description": "Custom JSON served as application/json.", "recommendation": "Use the linkset body with application/linkset+json, if anything consumes it."},
+    {"title": "Advertised enquiry API is disallowed in robots.txt", "severity": "P2", "description": "POST /api/enquiries is advertised while /api is disallowed.", "recommendation": "Decide the intent and align the two."},
+    {"title": "No WebMCP tools (opportunity)", "severity": "P2", "description": "2 forms, no registerTool call sites. Draft standard.", "recommendation": "Optional: bind an imperative tool to the property search."},
+    {"title": "llms.txt format hygiene", "severity": "P3", "description": "Passes Lighthouse rules; community-proposal format notes only.", "recommendation": "Optional: move plain notes above the first H2."}
+  ]
+}

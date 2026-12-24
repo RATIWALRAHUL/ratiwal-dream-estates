@@ -1,0 +1,68 @@
+{
+  "propertyId": "6ac702191a734c5b62ce124c",
+  "media": [
+    {
+      "type": "IMAGE",
+      "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-hero.jpg",
+      "storagePublicId": "6ac7021eead997d09a6d6d38",
+      "provider": "imagekit",
+      "altText": "Riyasat Paradise II Grand Gated Entrance Avenue Vatika Jaipur",
+      "caption": "Main entrance and lush landscaped boulevard at Riyasat Paradise II",
+      "width": 994,
+      "height": 1155,
+      "sortOrder": 0,
+      "isPrimary": true,
+      "publicationStatus": "ACTIVE",
+      "_id": "6acd1c182ef524de9a9ae781"
+    },
+    {
+      "type": "IMAGE",
+      "url": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-layout.jpg",
+      "storagePublicId": "6ac70221ead997d09a6dc02e",
+      "provider": "imagekit",
+      "altText": "JDA Approved Layout Plan of Riyasat Paradise II Vatika Jaipur",
+      "caption": "Approved layout demarcation map with designated road widths and open parks",
+      "width": 765,
+      "height": 1080,
+      "sortOrder": 1,
+      "isPrimary": false,
+      "publicationStatus": "ACTIVE",
+      "_id": "6acd1c182ef524de9a9ae782"
+    }
+  ],
+  "seo": {
+    "metaTitle": "Riyasat Paradise II | Residential Plots in Vatika, Jaipur",
+    "metaDescription": "JDA and RERA-approved gated luxury township in Vatika, Jaipur with wide avenues, underground electrification, and landscaped recreational zones.",
+    "canonicalUrl": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+    "ogImageUrl": "https://ik.imagekit.io/ratiwaldreamestate/dreamestate/projects/jaipur/riyasat-paradise-ii/riyasat-paradise-ii-hero.jpg",
+    "noIndex": false,
+    "noFollow": false
+  },
+  "faq": {
+    "_id": "6b2a551b5b9f54480de0a6a9",
+    "slug": "how-are-listed-properties-legally-verified",
+    "__v": 0,
+    "answerHtml": "Every plot and township on our roster undergoes rigorous legal due diligence. This includes a 30-year revenue record search (Jamabandi, Khasra, registry chain), JDA / ADA / CIDCO statutory approval verification, Rajasthan RERA compliance checks, and physical on-ground GPS demarcation before onboarding.",
+    "category": "BUYING_VERIFICATION",
+    "createdAt": "2026-12-22T10:46:49.626Z",
+    "displayOrder": 10,
+    "plainTextAnswer": "Every plot and township on our roster undergoes rigorous legal due diligence. This includes a 30-year revenue record search (Jamabandi, Khasra, registry chain), JDA / ADA / CIDCO statutory approval verification, Rajasthan RERA compliance checks, and physical on-ground GPS demarcation before onboarding.",
+    "question": "How does Ratiwal Dream Estates ensure all listed properties are legally verified?",
+    "relatedLinks": [
+      {
+        "label": "Plot Buying Due Diligence Guide",
+        "href": "/insights/essential-guide-plot-buying"
+      },
+      {
+        "label": "Dholera 2026 Buyer Checklist",
+        "href": "/insights/dholera-plots-2026-buyer-checklist"
+      }
+    ],
+    "reviewedAt": "2026-12-22T00:00:00.000Z",
+    "reviewedBy": "System Seed",
+    "schemaOwner": "home",
+    "showOnHome": true,
+    "status": "PUBLISHED",
+    "updatedAt": "2026-12-22T10:54:52.039Z"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "domain": "ratiwaldreamestates.com",
+    "url": "https://www.ratiwaldreamestates.com/",
+    "audit_date": "2026-12-23",
+    "pages_crawled": 49,
+    "sitemap_urls": 44,
+    "data_sources": [
+      "crawl_site",
+      "sitemap_discovery",
+      "local Lighthouse 13.5",
+      "WebSearch",
+      "Common Crawl web graph",
+      "Playwright screenshots",
+      "Google Search Console"
+    ],
+    "unavailable": [
+      "GA4",
+      "CrUX",
+      "PSI (quota)",
+      "Moz",
+      "Bing Webmaster",
+      "DataForSEO",
+      "Google Business Profile"
+    ]
+  },
+  "summary": {
+    "health_score": 70,
+    "business_type": "Real estate: plotted land (Jaipur-led)",
+    "top_findings": [
+      "FAQ answers are AI-written and published without review",
+      "Several images appear synthetic (unproven)",
+      "Local images served full size; homepage lab LCP 17.7s",
+      "Personal email published beside the official one",
+      "Riyasat Paradise II card shows a temple, not the gate"
+    ],
+    "quick_wins": [
+      "Save FAQ entries as drafts",
+      "Serve local images through ImageKit",
+      "Set the official public email"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 85,
+      "weight": 22,
+      "findings": [
+        {
+          "title": "Local images never resized",
+          "severity": "High",
+          "description": "next-loader adds a width that static files ignore.",
+          "recommendation": "Serve them from ImageKit.",
+          "verify_check": "Resized request is much smaller."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 56,
+      "weight": 23,
+      "findings": [
+        {
+          "title": "Unreviewed AI FAQ publishing",
+          "severity": "Critical",
+          "description": "Generator saves entries as PUBLISHED.",
+          "recommendation": "Save as draft for approval.",
+          "verify_check": "No public entry without approval."
+        },
+        {
+          "title": "Unverified absolute claims",
+          "severity": "High",
+          "description": "Verification guarantees without records shown.",
+          "recommendation": "Remove or evidence them.",
+          "verify_check": "Each claim traces to a record."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 79,
+      "weight": 20,
+      "findings": [
+        {
+          "title": "Jaipur pages overlap",
+          "severity": "Medium",
+          "description": "Four pages target the same query.",
+          "recommendation": "Give each one job.",
+          "verify_check": "Titles and headings differ in purpose."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 78,
+      "weight": 10,
+      "findings": [
+        {
+          "title": "Thin property schema",
+          "severity": "Medium",
+          "description": "No image, provider or place link.",
+          "recommendation": "Add them.",
+          "verify_check": "Rich Results Test clean."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV, lab)",
+      "score": 62,
+      "weight": 10,
+      "findings": [
+        {
+          "title": "Homepage LCP regression",
+          "severity": "High",
+          "description": "Lab LCP 17.7s, was 4.9s.",
+          "recommendation": "Resize images and prioritise the first hero.",
+          "verify_check": "Re-run Lighthouse."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 71,
+      "weight": 10,
+      "findings": [
+        {
+          "title": "No independent corroboration",
+          "severity": "Medium",
+          "description": "Brand absent in 0 of 6 proxy queries.",
+          "recommendation": "Link the business profile and genuine citations.",
+          "verify_check": "Repeat queries on 2027-01-22."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 38,
+      "weight": 5,
+      "findings": [
+        {
+          "title": "Images appear synthetic",
+          "severity": "Critical",
+          "description": "Visual judgement; Panvel image carries a project label.",
+          "recommendation": "Owner confirms source; replace others.",
+          "verify_check": "Every image traces to the developer."
+        }
+      ]
+    }
+  ]
+}

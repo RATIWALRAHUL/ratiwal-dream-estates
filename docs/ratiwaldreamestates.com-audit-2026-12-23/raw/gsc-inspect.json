@@ -1,0 +1,1715 @@
+{
+  "property": "sc-domain:ratiwaldreamestates.com",
+  "requested_total": 44,
+  "total": 44,
+  "results": [
+    {
+      "url": "https://www.ratiwaldreamestates.com",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-18T18:07:38Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com",
+        "user_canonical": "https://www.ratiwaldreamestates.com/",
+        "match": false
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-10T20:34:54Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties?city=Jaipur",
+          "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-10T13:09:17Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/locations",
+        "user_canonical": "https://www.ratiwaldreamestates.com/locations",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/investment",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-04T03:21:57Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/investment",
+        "user_canonical": "https://www.ratiwaldreamestates.com/investment",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/about",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-17T22:01:55Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+          "https://www.ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/about",
+        "user_canonical": "https://www.ratiwaldreamestates.com/about",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/why-choose-us",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-17T22:19:01Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/why-choose-us",
+        "user_canonical": "https://www.ratiwaldreamestates.com/why-choose-us",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://ratiwaldreamestates.com/",
+          "https://www.ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-06T04:48:02Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+          "https://www.ratiwaldreamestates.com/disclaimer"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/faq",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "URL is unknown to Google",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": null,
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/contact",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-05T22:24:49Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/contact",
+        "user_canonical": "https://www.ratiwaldreamestates.com/contact",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/privacy-policy",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-15T20:16:44Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/privacy-policy",
+        "user_canonical": "https://www.ratiwaldreamestates.com/privacy-policy",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/terms-of-service",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-04T07:12:01Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+          "https://www.ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/terms-of-service",
+        "user_canonical": "https://www.ratiwaldreamestates.com/terms-of-service",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/disclaimer",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-10T05:47:45Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/disclaimer",
+        "user_canonical": "https://www.ratiwaldreamestates.com/disclaimer",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-10T15:34:42Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-15T22:41:15Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-22T05:25:34Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-22T02:38:58Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-20T01:31:01Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-19T14:49:50Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-22T02:33:15Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/happy-business-park"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "user_canonical": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "URL is unknown to Google",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": null,
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/jaipur",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-10T04:09:37Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/aero-crystal"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "user_canonical": "https://www.ratiwaldreamestates.com/locations/jaipur",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-06T05:58:56Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "user_canonical": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/ajmer",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "URL is unknown to Google",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": null,
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/panvel",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-10T22:05:28Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://ratiwaldreamestates.com/"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/locations/panvel",
+        "user_canonical": "https://www.ratiwaldreamestates.com/locations/panvel",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T13:54:00Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "user_canonical": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T16:39:05Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "user_canonical": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/locations/dholera",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "URL is unknown to Google",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": null,
+        "referring_urls": []
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/sitemap.xml"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/sitemap.xml"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/sitemap.xml"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/sitemap.xml"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T08:37:49Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T07:30:17Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T10:06:48Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T13:32:32Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T09:38:01Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-11-12T14:01:13Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-18T14:25:16Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "PASS",
+        "coverage_state": "Submitted and indexed",
+        "robots_txt_state": "ALLOWED",
+        "indexing_state": "INDEXING_ALLOWED",
+        "page_fetch_state": "SUCCESSFUL",
+        "last_crawl_time": "2026-12-19T15:45:30Z",
+        "crawled_as": "MOBILE",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/insights"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+        "user_canonical": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+        "match": true
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": {
+        "verdict": "PASS",
+        "detected_items": [
+          {
+            "type": "Breadcrumbs",
+            "items": [
+              {
+                "name": "Unnamed item",
+                "issues": []
+              }
+            ]
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/dholera-plots-2026-buyer-checklist",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/sitemap.xml"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    },
+    {
+      "url": "https://www.ratiwaldreamestates.com/insights/jda-new-plot-scheme-2026-bhojpur-manpura-tilawala",
+      "property": "sc-domain:ratiwaldreamestates.com",
+      "index_status": {
+        "verdict": "NEUTRAL",
+        "coverage_state": "Discovered - currently not indexed",
+        "robots_txt_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+        "page_fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "last_crawl_time": null,
+        "crawled_as": "CRAWLING_USER_AGENT_UNSPECIFIED",
+        "referring_urls": [
+          "https://www.ratiwaldreamestates.com/sitemap.xml"
+        ]
+      },
+      "crawl_info": null,
+      "canonical": {
+        "google_canonical": null,
+        "user_canonical": null,
+        "match": null
+      },
+      "mobile_usability": {
+        "deprecated": true,
+        "verdict": "VERDICT_UNSPECIFIED",
+        "issues": []
+      },
+      "rich_results": null,
+      "verdict": "NEUTRAL",
+      "error": null
+    }
+  ],
+  "summary": {
+    "pass": 31,
+    "fail": 0,
+    "neutral": 13,
+    "error": 0
+  },
+  "error": null
+}

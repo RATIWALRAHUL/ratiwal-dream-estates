@@ -1,0 +1,43 @@
+{
+  "locationId": "6a8d3466d6579f23ab438bc4",
+  "locationFaq": [
+    {
+      "question": "What is Section 90A approval in Jaipur and why is it essential?",
+      "answer": "Under the Rajasthan Land Revenue Act, Section 90A is the statutory government order that converts agricultural land into non-agricultural use (residential or commercial). It ensures the parcel has clear ownership, is free from agricultural ceilings, and is legally permitted for plotting and construction.",
+      "_id": "6aacfb966125f69471dbcdb0"
+    },
+    {
+      "question": "Which Jaipur micro-markets have notable infrastructure?",
+      "answer": "The Ajmer Road corridor (near Mahindra World City SEZ and NH-48) and the Southern Ring Road corridor (access between major highways) are two areas with infrastructure to check. Compare utilities, approvals and road access project by project.",
+      "_id": "6aacfb966125f69471dbcdb1"
+    },
+    {
+      "question": "How does Ratiwal Dream Estates verify Jaipur property listings?",
+      "answer": "Every listed plot undergoes a rigorous 4-step due diligence: 30-year revenue search, JDA/ADA sanction map verification, Khasra-to-layout superimposition, and on-ground Total Station boundary verification before recommendation.",
+      "_id": "6aacfb966125f69471dbcdb2"
+    }
+  ],
+  "faq": {
+    "_id": "6b2a551b5b9f54480de0a6ac",
+    "slug": "additional-charges-beyond-base-plot-price",
+    "__v": 0,
+    "answerHtml": "Standard statutory expenses include Rajasthan State Stamp Duty (typically 6% for males, 5% for females), Registration Fee (1%), and nominal revenue mutation / documentation charges. All charges are outlined clearly in your pre-purchase advisory breakdown with 100% transparency.",
+    "category": "BUYING_VERIFICATION",
+    "createdAt": "2026-12-22T10:46:49.727Z",
+    "displayOrder": 13,
+    "plainTextAnswer": "Standard statutory expenses include Rajasthan State Stamp Duty (typically 6% for males, 5% for females), Registration Fee (1%), and nominal revenue mutation / documentation charges. All charges are outlined clearly in your pre-purchase advisory breakdown with 100% transparency.",
+    "question": "What additional charges should I anticipate beyond the base plot price?",
+    "relatedLinks": [
+      {
+        "label": "DLC Rates & Registry Charges",
+        "href": "/insights/jda-new-plot-scheme-2026-bhojpur-manpura-tilawala"
+      }
+    ],
+    "reviewedAt": "2026-12-22T00:00:00.000Z",
+    "reviewedBy": "System Seed",
+    "schemaOwner": "home",
+    "showOnHome": true,
+    "status": "PUBLISHED",
+    "updatedAt": "2026-12-22T10:54:52.145Z"
+  }
+}

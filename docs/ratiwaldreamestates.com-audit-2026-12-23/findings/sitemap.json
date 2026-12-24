@@ -1,0 +1,613 @@
+{
+ "category": "Sitemap",
+ "url": "https://www.ratiwaldreamestates.com/sitemap.xml",
+ "date": "2026-12-23",
+ "totals": {
+  "urls": 44,
+  "non_200": 0,
+  "redirects": 0,
+  "noindex": 0,
+  "canonical_mismatch": 0,
+  "images": 43,
+  "broken_images": 0,
+  "missing_from_sitemap": 0,
+  "location_pages": 7
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "low",
+   "title": "Static-page lastmod older than later content commits (/, /properties, /investment)",
+   "recommendation": "Update src/lib/page-dates.ts"
+  },
+  {
+   "id": "F2",
+   "severity": "low",
+   "title": "11 URLs share one bulk-write updatedAt",
+   "recommendation": "Do not bump updatedAt on no-op script writes"
+  },
+  {
+   "id": "F3",
+   "severity": "low",
+   "title": "Case-study lastmod is month-only and disagrees with JSON-LD",
+   "recommendation": "Store ISO dates"
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "title": "Kishangarh location page thin (~511 words, ~24% distinct); 3 location pages have no listings",
+   "recommendation": "Add location-specific content"
+  },
+  {
+   "id": "F5",
+   "severity": "info",
+   "title": "Kishangarh has no sitemap image",
+   "recommendation": "Add authentic heroImage"
+  },
+  {
+   "id": "F6",
+   "severity": "info",
+   "title": "priority/changefreq ignored by Google",
+   "recommendation": "Remove"
+  }
+ ],
+ "urls": [
+  {
+   "url": "https://www.ratiwaldreamestates.com",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-29T00:00:00.000Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-10T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-10T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/investment",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/investment",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-10T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/about",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/about",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-29T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/why-choose-us",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/why-choose-us",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-10T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/testimonials",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/testimonials",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-29T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-10T00:00:00.000Z",
+   "dates": [
+    "2026-08-01",
+    "2026-08-05",
+    "2026-08-08",
+    "2026-08-10",
+    "2026-08-12",
+    "2026-08-14",
+    "2026-08-18",
+    "2026-09-01",
+    "2026-09-10",
+    "2026-12-08",
+    "2026-12-15",
+    "2026-12-22"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/faq",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/faq",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-22T11:09:14.892Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/contact",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/contact",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-10T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/privacy-policy",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/privacy-policy",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-29T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/terms-of-service",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/terms-of-service",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-29T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/disclaimer",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/disclaimer",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-11-29T00:00:00.000Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/neelkanth-nagar",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 3
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-paradise-ii",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 2
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/bhumija-green-block-a",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/riyasat-heritage-extension",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/happy-business-park",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/balaji-puram",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/vrindavan-viihaar",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-10-12T17:43:02.139Z",
+   "dates": [
+    "2026-10-12T17:43:02.139Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/aero-crystal",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-10-12T17:43:03.749Z",
+   "dates": [
+    "2026-10-12T17:43:03.749Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/one-kishangarh",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 4
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/properties/happy-greenova-city",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [
+    "2026-12-08T10:26:47.770Z"
+   ],
+   "images": 3
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/jaipur",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/jaipur",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T11:05:13.228Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/navi-mumbai",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/ajmer",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/ajmer",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/panvel",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/panvel",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T10:26:47.770Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/bhiwadi",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-09-18T08:51:34.620Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/kishangarh",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-10-12T17:38:52.178Z",
+   "dates": [],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/locations/dholera",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/locations/dholera",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-13T13:56:39.101Z",
+   "dates": [],
+   "images": 1
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/testimonials/clarity-in-jda-patta-and-plot-shortlisting-jaipur",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-01T00:00:00.000Z",
+   "dates": [
+    "2026-08-01",
+    "2026-08-19"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/testimonials/remote-nri-due-diligence-panvel-naina-node",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-01T00:00:00.000Z",
+   "dates": [
+    "2026-08-01",
+    "2026-08-19"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/testimonials/commercial-logistics-land-banking-jaipur-ring-road",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-01T00:00:00.000Z",
+   "dates": [
+    "2026-08-01",
+    "2026-08-19"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/testimonials/scenic-retreat-villa-plot-ajmer-pushkar",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-01T00:00:00.000Z",
+   "dates": [
+    "2026-08-01",
+    "2026-08-19"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/essential-guide-plot-buying",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-18T00:00:00.000Z",
+   "dates": [
+    "2026-08-01",
+    "2026-08-18"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/understanding-property-documentation",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-18T00:00:00.000Z",
+   "dates": [
+    "2026-08-05",
+    "2026-08-18"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/rera-fundamentals-for-plot-buyers",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-18T00:00:00.000Z",
+   "dates": [
+    "2026-08-08",
+    "2026-08-18"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/site-visit-inspection-framework",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-18T00:00:00.000Z",
+   "dates": [
+    "2026-08-10",
+    "2026-08-18"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/evaluating-corridor-infrastructure-claims",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-18T00:00:00.000Z",
+   "dates": [
+    "2026-08-12",
+    "2026-08-18"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/demystifying-land-pricing-additional-charges",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-08-18T00:00:00.000Z",
+   "dates": [
+    "2026-08-14",
+    "2026-08-18"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/section-90a-land-conversion-rajasthan",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T00:00:00.000Z",
+   "dates": [
+    "2026-09-01",
+    "2026-12-08"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/types-of-jda-patta-jaipur-verification",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-08T00:00:00.000Z",
+   "dates": [
+    "2026-09-10",
+    "2026-12-08"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/dholera-plots-2026-buyer-checklist",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/dholera-plots-2026-buyer-checklist",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-15T00:00:00.000Z",
+   "dates": [
+    "2026-12-15"
+   ],
+   "images": 0
+  },
+  {
+   "url": "https://www.ratiwaldreamestates.com/insights/jda-new-plot-scheme-2026-bhojpur-manpura-tilawala",
+   "status": 200,
+   "location": null,
+   "canonical": "https://www.ratiwaldreamestates.com/insights/jda-new-plot-scheme-2026-bhojpur-manpura-tilawala",
+   "robots": "index, follow",
+   "xrobots": null,
+   "lastmod": "2026-12-22T00:00:00.000Z",
+   "dates": [
+    "2026-12-22"
+   ],
+   "images": 0
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{"category":"Performance","date":"2026-12-23","data_type":"lab","tool":"Lighthouse 13.5.0 mobile, median of 3","score":62,"field_data":null,"inp":"not measurable in lab",
+"pages":{"/":{"score":66,"fcp_s":1.6,"lcp_s":17.7,"tbt_ms":233,"cls":0.009,"kib":4610},"/properties":{"score":67,"fcp_s":1.3,"lcp_s":6.0,"tbt_ms":411,"cls":0,"kib":1602},"/properties/riyasat-paradise-ii":{"score":52,"fcp_s":1.7,"lcp_s":4.8,"tbt_ms":2125,"cls":0,"kib":878}},
+"cwv_lab":{"lcp":"poor","cls":"good","inp":"unknown"},
+"issues":[{"priority":"critical","title":"Custom image loader serves local /images at full size"},{"priority":"high","title":"Three hero slides load initially; no fetchpriority on LCP image"},{"priority":"high","title":"Property LCP image opacity:0 until hydration"},{"priority":"medium","title":"Hydration and main-thread cost, ~1690 DOM nodes on property page"},{"priority":"low","title":"Render-blocking CSS and font weight"}]}
