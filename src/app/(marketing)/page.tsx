@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Quote, Star } from "lucide-react";
+import { ArrowRight, Quote, Star } from "lucide-react";
 import { getMetadata } from "@/lib/seo";
 import { firmStats } from "@/config/site";
 import { getAllProperties } from "@/lib/data/properties";
@@ -10,6 +10,7 @@ import { summarizeLocations } from "@/lib/utils/listing-summary";
 import { homeCopy } from "@/lib/seo-copy";
 import { testimonials } from "@/data/testimonials";
 import { PropertyDeck } from "@/components/home/PropertyDeck";
+import { ServiceDeck } from "@/components/home/ServiceDeck";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { PropertyAdvisorSection } from "@/components/home/PropertyAdvisorSection";
@@ -108,6 +109,16 @@ export default async function HomePage() {
           </div>
         </Reveal>
       </section>
+      <section className="section-wrap" aria-labelledby="services-title">
+        <Reveal>
+          <div className="section-heading-row">
+            <WordHeading id="services-title" lines={["From shortlist", "to registry."]} />
+          </div>
+        </Reveal>
+        <Reveal>
+          <ServiceDeck />
+        </Reveal>
+      </section>
       <Reveal>
         <section className="about-section" aria-labelledby="about-title">
           <div className="about-copy">
@@ -116,12 +127,6 @@ export default async function HomePage() {
             <p>
               We help buyers and investors discover verified land opportunities across Rajasthan and Maharashtra. Every recommendation is guided by transparency, documentation, and a long-term view.
             </p>
-            <ul className="trust-list">
-              <li><Check /><span>Clear, honest consultation</span></li>
-              <li><Check /><span>Carefully evaluated opportunities</span></li>
-              <li><Check /><span>Support from discovery to documentation</span></li>
-              <li><Check /><span>End-to-end assistance and legal support</span></li>
-            </ul>
             <MagneticButton>
               <Link href="/about" className="button-primary">
                 Learn more about us <ArrowRight size={17} />

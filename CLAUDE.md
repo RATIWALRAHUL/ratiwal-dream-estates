@@ -55,7 +55,7 @@
   - Neutrals: Tailwind's `slate-*` scale is redefined in `globals.css` to grays tinted toward the brand navy `#071A28`. Do not hard-code exact Tailwind slate/gray/zinc hex values.
   - Type: headings in **Source Serif 4**, text in **Public Sans** (mono only for reference numbers). Do not reintroduce Fraunces, Instrument Serif, Plus Jakarta Sans, Inter, Space Grotesk, DM Sans, Manrope, Outfit or Sora.
   - Headings: one style per heading. No italic or colored accent words, no gradient text (a global rule in `globals.css` neutralises accent spans).
-  - No announcement pill above the headline; no `01 / 02 / 03` labels unless the items are real ordered steps (exception: the home page property stack); no tinted rounded squares behind icons; icons only where they carry meaning.
+  - No announcement pill above the headline; no `01 / 02 / 03` labels unless the items are real ordered steps (exception: the home page property stack); no tinted rounded squares behind icons (exception: the solid blue badge on the home page `ServiceDeck` cards); icons only where they carry meaning.
   - At most one icon-card grid per page. Do not use placeholder images: use the project's real photo or render.
 - **Home page scale (2026-12-24):** text sizes, corners and section gaps come from the `--fs-*`, `--corner-*` and `--section-y` variables in `globals.css`. Do not add one-off values. Hero photos are set in `src/config/hero.ts`.
 - **Navbar Clearance:**
@@ -63,6 +63,7 @@
 - **Home Page Properties Grid:**
   - Display strictly maximum 4 featured properties on the home page, as large cards that stack while scrolling (`PropertyDeck`). They show no WhatsApp button and the price as plain text. *(Was 3 grid cards, changed 2026-12-24.)*
   - Follow immediately with a centered "View All Properties" CTA button linking to `/properties`.
+- **Home Page Service Cards ("From shortlist to registry."):** `ServiceDeck`, same scroll stack. Photos must be real; until one is set the card says "Photo to be added".
 
 ---
 
