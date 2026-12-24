@@ -9,6 +9,8 @@ import {
 } from "@/lib/actions/payment.actions";
 import { MoneyUtils } from "@/lib/utils/money";
 import { RefundReasonCode, REFUND_REASON_CODES } from "@/types/payment";
+import { withToast } from "@/lib/sweetalert";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface RefundsManagementViewProps {
   refundRequests: any[];
@@ -34,7 +36,7 @@ export function RefundsManagementView({
     setActionError(null);
     setActionSuccess(null);
     startTransition(async () => {
-      const res = await approveAndExecuteRefundAction(requestId);
+      const res = await withToast(approveAndExecuteRefundAction(requestId), "Refund approved");
       if (!res.success) {
         setActionError(res.message);
       } else {
@@ -51,12 +53,12 @@ export function RefundsManagementView({
     setActionSuccess(null);
 
     startTransition(async () => {
-      const res = await createRefundRequestAction({
+      const res = await withToast(createRefundRequestAction({
         paymentId: selectedPaymentId,
         requestedAmountPaise: Math.round(refundAmountRupees * 100),
         reasonCode,
         explanation: explanation.trim(),
-      });
+      }), "Refund request created");
 
       if (!res.success) {
         setActionError(res.message);
@@ -134,67 +136,71 @@ export function RefundsManagementView({
           </div>
         ) : (
           <div className="overflow-x-auto text-xs">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-100 bg-[#fbfaf8] text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  <th className="py-3.5 px-6">Request Number</th>
-                  <th className="py-3.5 px-6">Booking / Customer</th>
-                  <th className="py-3.5 px-6">Reason Code</th>
-                  <th className="py-3.5 px-6">Amount</th>
-                  <th className="py-3.5 px-6">Status</th>
-                  <th className="py-3.5 px-6 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
-                {refundRequests.map((req) => (
-                  <tr key={req._id} className="hover:bg-[#fbfaf8]/80 transition-colors">
-                    <td className="py-4 px-6 font-mono font-bold text-[#071a28]">
-                      {req.requestNumber}
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-bold text-[#071a28]">
-                        Booking: {req.bookingId?.bookingNumber || "—"}
-                      </div>
-                      <div className="text-[11px] text-slate-500">
-                        {req.partyId?.displayName || "Purchaser"}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-semibold text-slate-700">
-                        {req.reasonCode.replace(/_/g, " ")}
-                      </div>
-                      <div className="text-[10px] text-slate-400 truncate max-w-xs">
-                        {req.explanation}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6 font-bold text-[#071a28]">
-                      {MoneyUtils.format(req.requestedAmountPaise, req.currency)}
-                    </td>
-                    <td className="py-4 px-6">
-                      <span
-                        className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
-                          statusColors[req.status] || "bg-slate-100 text-slate-700"
-                        }`}
-                      >
-                        {req.status}
-                      </span>
-                    </td>
-                    <td className="py-4 px-6 text-right">
-                      {req.status === "SUBMITTED" && (
-                        <button
-                          type="button"
-                          disabled={isPending}
-                          onClick={() => handleApprove(req._id.toString())}
-                          className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-bold text-xs transition-colors shadow-xs"
-                        >
-                          Approve & Execute
-                        </button>
-                      )}
-                    </td>
+            <BulkSelect kind="refund" ids={refundRequests.map((x) => x._id)}>
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-[#fbfaf8] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <SelectAll />
+                    <th className="py-3.5 px-6">Request Number</th>
+                    <th className="py-3.5 px-6">Booking / Customer</th>
+                    <th className="py-3.5 px-6">Reason Code</th>
+                    <th className="py-3.5 px-6">Amount</th>
+                    <th className="py-3.5 px-6">Status</th>
+                    <th className="py-3.5 px-6 text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium">
+                  {refundRequests.map((req) => (
+                    <tr key={req._id} className="hover:bg-[#fbfaf8]/80 transition-colors">
+                      <SelectRow id={req._id} label={req.requestNumber} />
+                      <td className="py-4 px-6 font-mono font-bold text-[#071a28]">
+                        {req.requestNumber}
+                      </td>
+                      <td className="py-4 px-6">
+                        <div className="font-bold text-[#071a28]">
+                          Booking: {req.bookingId?.bookingNumber || "—"}
+                        </div>
+                        <div className="text-[11px] text-slate-500">
+                          {req.partyId?.displayName || "Purchaser"}
+                        </div>
+                      </td>
+                      <td className="py-4 px-6">
+                        <div className="font-semibold text-slate-700">
+                          {req.reasonCode.replace(/_/g, " ")}
+                        </div>
+                        <div className="text-[10px] text-slate-400 truncate max-w-xs">
+                          {req.explanation}
+                        </div>
+                      </td>
+                      <td className="py-4 px-6 font-bold text-[#071a28]">
+                        {MoneyUtils.format(req.requestedAmountPaise, req.currency)}
+                      </td>
+                      <td className="py-4 px-6">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            statusColors[req.status] || "bg-slate-100 text-slate-700"
+                          }`}
+                        >
+                          {req.status}
+                        </span>
+                      </td>
+                      <td className="py-4 px-6 text-right">
+                        {req.status === "SUBMITTED" && (
+                          <button
+                            type="button"
+                            disabled={isPending}
+                            onClick={() => handleApprove(req._id.toString())}
+                            className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-bold text-xs transition-colors shadow-xs"
+                          >
+                            Approve & Execute
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </BulkSelect>
           </div>
         )}
       </div>

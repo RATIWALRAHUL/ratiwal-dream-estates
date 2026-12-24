@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { UserCheck, Loader2 } from "lucide-react";
 import { assignSiteVisitAction } from "@/lib/actions/site-visit.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface SiteVisitAssignmentPanelProps {
   visitId: string;
@@ -34,7 +35,7 @@ export function SiteVisitAssignmentPanel({
     }
     setError(null);
     startTransition(async () => {
-      const result = await assignSiteVisitAction(visitId, form.id, form.name, form.email, version);
+      const result = await withToast(assignSiteVisitAction(visitId, form.id, form.name, form.email, version), "Site visit assigned");
       if (result.success) {
         setShowForm(false);
       } else {

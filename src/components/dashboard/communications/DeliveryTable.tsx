@@ -14,6 +14,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { NotificationDeliveryItem, DeliveryStatus } from "@/types/communication";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface DeliveryTableProps {
   items: NotificationDeliveryItem[];
@@ -49,85 +50,89 @@ export function DeliveryTable({
     <>
       <div className="bg-white rounded-2xl border border-[rgba(7,26,40,0.08)] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="bg-[#f8f7f4] border-b border-[rgba(7,26,40,0.06)] text-[10px] font-mono uppercase tracking-wider text-[#647581]">
-                <th className="py-3 px-4">Event</th>
-                <th className="py-3 px-4">Channel</th>
-                <th className="py-3 px-4">Masked Recipient</th>
-                <th className="py-3 px-4">Provider & ID</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Attempt</th>
-                <th className="py-3 px-4">Timestamp</th>
-                <th className="py-3 px-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[rgba(7,26,40,0.04)]">
-              {items.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-12 text-center text-[#647581] italic">
-                    No communication delivery records found matching criteria.
-                  </td>
+          <BulkSelect kind="delivery" ids={items.map((x) => x.id)}>
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-[#f8f7f4] border-b border-[rgba(7,26,40,0.06)] text-[10px] font-mono uppercase tracking-wider text-[#647581]">
+                  <SelectAll />
+                  <th className="py-3 px-4">Event</th>
+                  <th className="py-3 px-4">Channel</th>
+                  <th className="py-3 px-4">Masked Recipient</th>
+                  <th className="py-3 px-4">Provider & ID</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4">Attempt</th>
+                  <th className="py-3 px-4">Timestamp</th>
+                  <th className="py-3 px-4 text-right">Action</th>
                 </tr>
-              ) : (
-                items.map((item) => {
-                  const badge = STATUS_BADGES[item.status] || STATUS_BADGES.QUEUED;
-                  return (
-                    <tr key={item.id} className="hover:bg-[#f8f7f4]/60 transition-colors">
-                      <td className="py-3.5 px-4 font-semibold text-[#071a28]">
-                        <span className="font-mono text-[11px] block">{item.eventType}</span>
-                        <span className="text-[10px] text-[#647581] font-normal">{item.templateKey}</span>
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1 font-bold text-[10px] text-[#071a28]">
-                          {item.channel === "EMAIL" ? (
-                            <Mail className="w-3 h-3 text-[#087fc3]" />
-                          ) : (
-                            <MessageSquare className="w-3 h-3 text-[#24D17F]" />
-                          )}
-                          <span>{item.channel}</span>
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-[#071a28]">
-                        {item.maskedRecipient}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className="text-[10px] font-bold text-[#071a28] block">{item.provider}</span>
-                        <span className="text-[9px] font-mono text-[#647581] truncate max-w-[120px] block">
-                          {item.providerMessageId || "Pending"}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold font-mono border ${badge.bg} ${badge.text} ${badge.border}`}>
-                          {badge.label}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 font-mono text-[11px] text-[#647581]">
-                        #{item.attempt}
-                      </td>
-                      <td className="py-3.5 px-4 text-[11px] text-[#647581]">
-                        {new Date(item.createdAt).toLocaleString("en-IN", {
-                          dateStyle: "short",
-                          timeStyle: "short",
-                          timeZone: "Asia/Kolkata",
-                        })}
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedItem(item)}
-                          className="inline-flex items-center gap-1 p-1.5 rounded-lg text-[#087fc3] hover:bg-[#087fc3]/10 font-bold transition-colors"
-                          title="View Delivery Details"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[rgba(7,26,40,0.04)]">
+                {items.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="py-12 text-center text-[#647581] italic">
+                      No communication delivery records found matching criteria.
+                    </td>
+                  </tr>
+                ) : (
+                  items.map((item) => {
+                    const badge = STATUS_BADGES[item.status] || STATUS_BADGES.QUEUED;
+                    return (
+                      <tr key={item.id} className="hover:bg-[#f8f7f4]/60 transition-colors">
+                        <SelectRow id={item.id} label={item.eventType} />
+                        <td className="py-3.5 px-4 font-semibold text-[#071a28]">
+                          <span className="font-mono text-[11px] block">{item.eventType}</span>
+                          <span className="text-[10px] text-[#647581] font-normal">{item.templateKey}</span>
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className="inline-flex items-center gap-1 font-bold text-[10px] text-[#071a28]">
+                            {item.channel === "EMAIL" ? (
+                              <Mail className="w-3 h-3 text-[#087fc3]" />
+                            ) : (
+                              <MessageSquare className="w-3 h-3 text-[#24D17F]" />
+                            )}
+                            <span>{item.channel}</span>
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 font-mono text-[11px] text-[#071a28]">
+                          {item.maskedRecipient}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className="text-[10px] font-bold text-[#071a28] block">{item.provider}</span>
+                          <span className="text-[9px] font-mono text-[#647581] truncate max-w-[120px] block">
+                            {item.providerMessageId || "Pending"}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold font-mono border ${badge.bg} ${badge.text} ${badge.border}`}>
+                            {badge.label}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 font-mono text-[11px] text-[#647581]">
+                          #{item.attempt}
+                        </td>
+                        <td className="py-3.5 px-4 text-[11px] text-[#647581]">
+                          {new Date(item.createdAt).toLocaleString("en-IN", {
+                            dateStyle: "short",
+                            timeStyle: "short",
+                            timeZone: "Asia/Kolkata",
+                          })}
+                        </td>
+                        <td className="py-3.5 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedItem(item)}
+                            className="inline-flex items-center gap-1 p-1.5 rounded-lg text-[#087fc3] hover:bg-[#087fc3]/10 font-bold transition-colors"
+                            title="View Delivery Details"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </BulkSelect>
         </div>
 
         {/* Pagination bar */}

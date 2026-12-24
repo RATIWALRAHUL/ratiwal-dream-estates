@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { createLegalDocumentShareAction } from "@/lib/actions/legal-vault.actions";
 import { X, Loader2, Copy, Check, AlertCircle } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface LegalShareModalProps {
   documentId: string;
@@ -33,14 +34,14 @@ export function LegalShareModal({
   const handleGenerate = () => {
     setError(null);
     startTransition(async () => {
-      const res = await createLegalDocumentShareAction({
+      const res = await withToast(createLegalDocumentShareAction({
         legalDocumentId: documentId,
         intendedPurpose,
         intendedRecipientEmail: intendedRecipientEmail || undefined,
         maxDownloads,
         durationHours,
         passcode: passcode || undefined,
-      });
+      }), "Share link created");
 
       if (!res.success) {
         setError(res.message);

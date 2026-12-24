@@ -28,7 +28,9 @@ import {
   ListTodo,
   Globe,
   TrendingUp,
+  Trash2,
 } from "lucide-react";
+import { HIDDEN_NAV } from "./hidden-nav";
 import type { AdminUser } from "@/lib/auth/session";
 import {
   getDashboardSidebarBadgesAction,
@@ -273,6 +275,13 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
       badgeCount: 0,
     },
     {
+      label: "Trash",
+      href: "/dashboard/trash",
+      icon: Trash2,
+      active: pathname.startsWith("/dashboard/trash"),
+      badgeCount: 0,
+    },
+    {
       label: "System Settings",
       href: "/dashboard/settings",
       icon: Settings,
@@ -281,7 +290,6 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
     },
   ];
 
-  const upcomingNavItems: { label: string; icon: any; badge: string }[] = [];
 
   return (
     <aside className="w-64 bg-[#071a28] text-white flex flex-col shrink-0 border-r border-[#0d2c42] h-screen sticky top-0 select-none">
@@ -307,7 +315,7 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
               Core Modules
             </div>
 
-            {coreNavItems.map((item) => {
+            {coreNavItems.filter((item) => !HIDDEN_NAV.has(item.href)).map((item) => {
               const Icon = item.icon;
               const hasBadge = Boolean(item.badgeCount && item.badgeCount > 0);
 
@@ -347,32 +355,6 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
             })}
           </div>
 
-          {/* Next Phase / Upcoming Modules */}
-          <div className="space-y-1.5 pt-2 border-t border-[#0d2c42]/60">
-            <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#647581] font-bold">
-              Upcoming Modules
-            </div>
-
-            {upcomingNavItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs text-[#647581] cursor-not-allowed opacity-60 hover:opacity-75 transition-opacity"
-                  title="Coming in a future release"
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{item.label}</span>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#0d2c42] text-[#647581] border border-[#0d2c42]">
-                    <Lock className="w-2.5 h-2.5" />
-                    <span>{item.badge}</span>
-                  </span>
-                </div>
-              );
-            })}
-          </div>
         </nav>
 
       {/* Footer / Account / External Links */}

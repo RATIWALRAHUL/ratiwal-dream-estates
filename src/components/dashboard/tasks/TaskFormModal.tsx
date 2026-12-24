@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { TASK_TYPES, TASK_PRIORITIES, TaskType, TaskPriority } from "@/types/task";
 import { createTaskAction } from "@/lib/actions/task.actions";
 import { PlusCircle, X } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface TeamMemberOption {
   id: string;
@@ -55,7 +56,7 @@ export function TaskFormModal({
     formData.append("dueAt", dueAt);
     if (reviewerUserId) formData.append("reviewerUserId", reviewerUserId);
 
-    const res = await createTaskAction(formData);
+    const res = await withToast(createTaskAction(formData), "Task created");
     setIsSubmitting(false);
 
     if (res.success) {

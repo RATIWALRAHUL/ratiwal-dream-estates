@@ -21,6 +21,7 @@ import { OfferBuilderModal } from "./OfferBuilderModal";
 import { HoldActionModal } from "./HoldActionModal";
 import { BookingConfirmModal } from "./BookingConfirmModal";
 import { ArrowLeft, Check, CheckCircle2, Lock, Tag } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface DealWorkspaceProps {
   dealData: any;
@@ -64,13 +65,13 @@ export function DealWorkspace({ dealData, userRole = "SUPER_ADMIN" }: DealWorksp
     setActionError(null);
 
     startTransition(async () => {
-      const res = await updateDealStageAction({
+      const res = await withToast(updateDealStageAction({
         dealId: deal._id.toString(),
         newStage: targetStage as DealStage,
         currentVersion: deal.version,
         comment: stageComment.trim() || undefined,
         lostReason: targetStage === "LOST" ? lostReason : undefined,
-      });
+      }), "Deal stage updated");
 
       if (!res.success) {
         setActionError(res.message);
@@ -84,7 +85,7 @@ export function DealWorkspace({ dealData, userRole = "SUPER_ADMIN" }: DealWorksp
   const handleApproveOffer = (offerId: string) => {
     setActionError(null);
     startTransition(async () => {
-      const res = await approveOfferAction(offerId);
+      const res = await withToast(approveOfferAction(offerId), "Offer approved");
       if (!res.success) setActionError(res.message);
     });
   };
@@ -94,7 +95,7 @@ export function DealWorkspace({ dealData, userRole = "SUPER_ADMIN" }: DealWorksp
     if (!reason?.trim()) return;
     setActionError(null);
     startTransition(async () => {
-      const res = await rejectOfferAction({ offerId, reason: reason.trim() });
+      const res = await withToast(rejectOfferAction({ offerId, reason: reason.trim() }), "Offer rejected");
       if (!res.success) setActionError(res.message);
     });
   };
@@ -102,7 +103,7 @@ export function DealWorkspace({ dealData, userRole = "SUPER_ADMIN" }: DealWorksp
   const handleAcceptOffer = (offerId: string) => {
     setActionError(null);
     startTransition(async () => {
-      const res = await acceptOfferAction(offerId);
+      const res = await withToast(acceptOfferAction(offerId), "Offer accepted");
       if (!res.success) setActionError(res.message);
     });
   };
@@ -110,11 +111,11 @@ export function DealWorkspace({ dealData, userRole = "SUPER_ADMIN" }: DealWorksp
   const handleConvertToReservation = () => {
     setActionError(null);
     startTransition(async () => {
-      const res = await convertHoldToReservationAction({
+      const res = await withToast(convertHoldToReservationAction({
         dealId: deal._id.toString(),
         holdId: activeHold?._id?.toString(),
         offerId: currentOffer?._id?.toString(),
-      });
+      }), "Reservation created");
       if (!res.success) setActionError(res.message);
     });
   };
@@ -124,7 +125,7 @@ export function DealWorkspace({ dealData, userRole = "SUPER_ADMIN" }: DealWorksp
     if (!reason?.trim()) return;
     setActionError(null);
     startTransition(async () => {
-      const res = await cancelReservationAction({ reservationId, reason: reason.trim() });
+      const res = await withToast(cancelReservationAction({ reservationId, reason: reason.trim() }), "Reservation cancelled");
       if (!res.success) setActionError(res.message);
     });
   };

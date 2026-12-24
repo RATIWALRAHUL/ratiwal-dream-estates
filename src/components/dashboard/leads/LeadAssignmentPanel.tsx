@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { UserCheck, Loader2 } from "lucide-react";
 import { assignLeadAction } from "@/lib/actions/lead.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface LeadAssignmentPanelProps {
   leadId: string;
@@ -31,7 +32,7 @@ export function LeadAssignmentPanel({
     if (!form.id || !form.email || !form.name) { setError("All advisor fields are required."); return; }
     setError(null);
     startTransition(async () => {
-      const result = await assignLeadAction(leadId, form.id, form.email, form.name, version);
+      const result = await withToast(assignLeadAction(leadId, form.id, form.email, form.name, version), "Lead assigned");
       if (result.success) { setShowForm(false); } else { setError(result.message); }
     });
   };

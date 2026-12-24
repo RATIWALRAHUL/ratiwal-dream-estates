@@ -159,12 +159,12 @@ export function LeadTable({
     <div className="space-y-3">
       {/* Floating Selection Bar */}
       {someSelected && (
-        <div className="sticky top-4 z-20 bg-[#071a28] text-white rounded-2xl p-3 px-4 shadow-xl border border-white/10 flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="sticky top-4 z-20 bg-white text-[#071a28] border border-[rgba(7,26,40,0.12)] rounded-2xl p-3 px-4 shadow-lg flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-1 rounded-lg bg-[#087fc3] text-white text-[11px] font-mono font-bold">
               {selectedIds.length} Selected
             </span>
-            <span className="text-xs text-slate-300 hidden sm:inline">
+            <span className="text-xs text-[#647581] hidden sm:inline">
               Manage inquiry records across the advisory pipeline
             </span>
           </div>
@@ -173,7 +173,7 @@ export function LeadTable({
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#647581] hover:text-[#071a28] hover:bg-slate-100 transition-colors"
             >
               Deselect All
             </button>

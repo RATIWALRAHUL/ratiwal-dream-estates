@@ -6,6 +6,7 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { MapPin, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { LocationActionMenu } from "./LocationActionMenu";
 import type { PaginatedLocationsResult } from "@/lib/services/dashboard.service";
+import { BulkSelect, SelectAll, SelectBox, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface LocationTableProps {
   data: PaginatedLocationsResult;
@@ -57,96 +58,102 @@ export function LocationTable({ data }: LocationTableProps) {
           <>
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-[rgba(7,26,40,0.08)] bg-[#f7f5ef]/60 text-[#647581] font-mono uppercase tracking-wider text-[10px]">
-                    <th className="py-3.5 px-4 font-semibold">Corridor Hub</th>
-                    <th className="py-3.5 px-4 font-semibold">City &amp; State</th>
-                    <th className="py-3.5 px-4 font-semibold">Townships</th>
-                    <th className="py-3.5 px-4 font-semibold">Available Plots</th>
-                    <th className="py-3.5 px-4 font-semibold">Status</th>
-                    <th className="py-3.5 px-4 font-semibold">Audited Date</th>
-                    <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[rgba(7,26,40,0.04)]">
-                  {items.map((loc) => {
-                    const pubStyle = statusBadges[loc.publicationStatus] || statusBadges.DRAFT;
-                    const imageSrc = loc.heroImageUrl || `/images/locations/${loc.slug}.jpg`;
+              <BulkSelect kind="location" ids={items.map((x) => x.id)}>
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-[rgba(7,26,40,0.08)] bg-[#f7f5ef]/60 text-[#647581] font-mono uppercase tracking-wider text-[10px]">
+                      <SelectAll />
+                      <th className="py-3.5 px-4 font-semibold">Corridor Hub</th>
+                      <th className="py-3.5 px-4 font-semibold">City &amp; State</th>
+                      <th className="py-3.5 px-4 font-semibold">Townships</th>
+                      <th className="py-3.5 px-4 font-semibold">Available Plots</th>
+                      <th className="py-3.5 px-4 font-semibold">Status</th>
+                      <th className="py-3.5 px-4 font-semibold">Audited Date</th>
+                      <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[rgba(7,26,40,0.04)]">
+                    {items.map((loc) => {
+                      const pubStyle = statusBadges[loc.publicationStatus] || statusBadges.DRAFT;
+                      const imageSrc = loc.heroImageUrl || `/images/locations/${loc.slug}.jpg`;
 
-                    return (
-                      <tr key={loc.id} className="hover:bg-[#f7f5ef]/40 transition-colors">
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center gap-3">
-                            <div className="relative w-12 h-9 rounded-lg overflow-hidden shrink-0 bg-[#072435] border border-[rgba(7,26,40,0.1)]">
-                              <Image
-                                src={imageSrc}
-                                alt={loc.name}
-                                fill
-                                sizes="48px"
-                                className="object-cover"
-                              />
-                            </div>
-                            <div>
-                              <div className="flex items-center gap-1.5">
-                                <p className="font-heading font-semibold text-sm text-[#071a28]">{loc.name}</p>
-                                {loc.featured && (
-                                  <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
-                                    <Sparkles className="w-2.5 h-2.5" />
-                                    Featured
-                                  </span>
-                                )}
+                      return (
+                        <tr key={loc.id} className="hover:bg-[#f7f5ef]/40 transition-colors">
+                          <SelectRow id={loc.id} label={loc.name} />
+                          <td className="py-3.5 px-4">
+                            <div className="flex items-center gap-3">
+                              <div className="relative w-12 h-9 rounded-lg overflow-hidden shrink-0 bg-[#072435] border border-[rgba(7,26,40,0.1)]">
+                                <Image
+                                  src={imageSrc}
+                                  alt={loc.name}
+                                  fill
+                                  sizes="48px"
+                                  className="object-cover"
+                                />
                               </div>
-                              <p className="text-[10px] font-mono text-[#647581]">
-                                /{loc.slug}
-                              </p>
+                              <div>
+                                <div className="flex items-center gap-1.5">
+                                  <p className="font-heading font-semibold text-sm text-[#071a28]">{loc.name}</p>
+                                  {loc.featured && (
+                                    <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
+                                      <Sparkles className="w-2.5 h-2.5" />
+                                      Featured
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-[10px] font-mono text-[#647581]">
+                                  /{loc.slug}
+                                </p>
+                              </div>
                             </div>
-                          </div>
-                        </td>
+                          </td>
 
-                        <td className="py-3.5 px-4 text-[#071a28] font-medium font-body">
-                          {loc.city}, {loc.state}
-                        </td>
+                          <td className="py-3.5 px-4 text-[#071a28] font-medium font-body">
+                            {loc.city}, {loc.state}
+                          </td>
 
-                        <td className="py-3.5 px-4 font-mono font-semibold text-[#071a28]">
-                          {loc.propertyCount} Parcels
-                        </td>
+                          <td className="py-3.5 px-4 font-mono font-semibold text-[#071a28]">
+                            {loc.propertyCount} Parcels
+                          </td>
 
-                        <td className="py-3.5 px-4 font-mono font-semibold text-[#087fc3]">
-                          {loc.activePlotCount} Plots
-                        </td>
+                          <td className="py-3.5 px-4 font-mono font-semibold text-[#087fc3]">
+                            {loc.activePlotCount} Plots
+                          </td>
 
-                        <td className="py-3.5 px-4">
-                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${pubStyle.bg} ${pubStyle.text} ${pubStyle.border}`}>
-                            {loc.publicationStatus}
-                          </span>
-                        </td>
+                          <td className="py-3.5 px-4">
+                            <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${pubStyle.bg} ${pubStyle.text} ${pubStyle.border}`}>
+                              {loc.publicationStatus}
+                            </span>
+                          </td>
 
-                        <td className="py-3.5 px-4 text-[11px] font-mono text-[#647581]">
-                          {loc.lastVerifiedAt ? new Date(loc.lastVerifiedAt).toLocaleDateString() : "Verified"}
-                        </td>
+                          <td className="py-3.5 px-4 text-[11px] font-mono text-[#647581]">
+                            {loc.lastVerifiedAt ? new Date(loc.lastVerifiedAt).toLocaleDateString() : "Verified"}
+                          </td>
 
-                        <td className="py-3.5 px-4 text-right">
-                          <div className="flex items-center justify-end gap-2">
-                            <Link
-                              href={`/dashboard/locations/${loc.id}/edit`}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#eaf5fa] text-[#087fc3] hover:bg-[#087fc3] hover:text-white text-[11px] font-semibold transition-colors"
-                            >
-                              Edit
-                            </Link>
+                          <td className="py-3.5 px-4 text-right">
+                            <div className="flex items-center justify-end gap-2">
+                              <Link
+                                href={`/dashboard/locations/${loc.id}/edit`}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#eaf5fa] text-[#087fc3] hover:bg-[#087fc3] hover:text-white text-[11px] font-semibold transition-colors"
+                              >
+                                Edit
+                              </Link>
 
-                            <LocationActionMenu location={loc} />
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                              <LocationActionMenu location={loc} />
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </BulkSelect>
             </div>
 
             {/* Mobile Cards */}
-            <div className="md:hidden divide-y divide-[rgba(7,26,40,0.06)] p-3 space-y-3">
+            <div className="md:hidden">
+            <BulkSelect cards kind="location" ids={items.map((x) => x.id)}>
+            <div className="divide-y divide-[rgba(7,26,40,0.06)] p-3 space-y-3">
               {items.map((loc) => {
                 const pubStyle = statusBadges[loc.publicationStatus] || statusBadges.DRAFT;
                 const imageSrc = loc.heroImageUrl || `/images/locations/${loc.slug}.jpg`;
@@ -154,6 +161,7 @@ export function LocationTable({ data }: LocationTableProps) {
                 return (
                   <div key={loc.id} className="p-4 rounded-xl bg-[#f7f5ef]/40 border border-[rgba(7,26,40,0.06)] space-y-3">
                     <div className="flex items-start gap-3">
+                      <SelectBox id={loc.id} label={loc.name} />
                       <div className="relative w-14 h-11 rounded-lg overflow-hidden shrink-0 bg-[#072435]">
                         <Image
                           src={imageSrc}
@@ -198,6 +206,8 @@ export function LocationTable({ data }: LocationTableProps) {
                   </div>
                 );
               })}
+            </div>
+            </BulkSelect>
             </div>
           </>
         )}

@@ -32,6 +32,8 @@ import {
   unpublishPropertyToDraftAction,
   deletePropertyAction,
 } from "@/lib/actions/property.actions";
+import { withToast } from "@/lib/sweetalert";
+import { BulkSelect, SelectAll, SelectBox, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface PropertyTableProps {
   data: PaginatedPropertiesResult;
@@ -80,7 +82,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
     setActionError(null);
     setActionSuccess(null);
     startTransition(async () => {
-      const res = await submitPropertyForReviewAction(id, version);
+      const res = await withToast(submitPropertyForReviewAction(id, version), "Property sent for review");
       if (res.success) {
         setActionSuccess(res.message);
         router.refresh();
@@ -94,7 +96,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
     setActionError(null);
     setActionSuccess(null);
     startTransition(async () => {
-      const res = await publishPropertyAction(id, version);
+      const res = await withToast(publishPropertyAction(id, version), "Property published");
       if (res.success) {
         setActionSuccess(res.message);
         router.refresh();
@@ -108,7 +110,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
     setActionError(null);
     setActionSuccess(null);
     startTransition(async () => {
-      const res = await unpublishPropertyToDraftAction(id);
+      const res = await withToast(unpublishPropertyToDraftAction(id), "Property hidden from website");
       if (res.success) {
         setActionSuccess(res.message);
         router.refresh();
@@ -123,7 +125,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
     setActionError(null);
     setActionSuccess(null);
     startTransition(async () => {
-      const res = await deletePropertyAction(deleteModal.id);
+      const res = await withToast(deletePropertyAction(deleteModal.id), "Property moved to Trash");
       if (res.success) {
         setActionSuccess(res.message);
         setDeleteModal(null);
@@ -142,7 +144,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
     }
 
     startTransition(async () => {
-      const res = await archivePropertyAction(archiveModal.id, archiveReason, archiveModal.version);
+      const res = await withToast(archivePropertyAction(archiveModal.id, archiveReason, archiveModal.version), "Property archived");
       if (res.success) {
         setActionSuccess(res.message);
         setArchiveModal(null);
@@ -158,7 +160,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
     setActionError(null);
     setActionSuccess(null);
     startTransition(async () => {
-      const res = await restorePropertyToDraftAction(id, version);
+      const res = await withToast(restorePropertyToDraftAction(id, version), "Property restored to draft");
       if (res.success) {
         setActionSuccess(res.message);
         router.refresh();
@@ -236,218 +238,224 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
           <>
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-[rgba(7,26,40,0.08)] bg-[#f7f5ef]/40 text-[#647581] font-mono uppercase tracking-wider text-[10px]">
-                    <th className="py-3.5 px-4 font-semibold">Property & Corridor</th>
-                    <th className="py-3.5 px-4 font-semibold">Classification</th>
-                    <th className="py-3.5 px-4 font-semibold">Publication</th>
-                    <th className="py-3.5 px-4 font-semibold">Inventory</th>
-                    <th className="py-3.5 px-4 font-semibold">Diligence</th>
-                    <th className="py-3.5 px-4 font-semibold">Updated</th>
-                    <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[rgba(7,26,40,0.04)]">
-                  {items.map((item) => {
-                    const pubStyle = statusBadges[item.publicationStatus] || statusBadges.DRAFT;
-                    const listStyle = listingBadges[item.listingStatus] || listingBadges.AVAILABLE;
+              <BulkSelect kind="property" ids={items.map((x) => x.id)}>
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-[rgba(7,26,40,0.08)] bg-[#f7f5ef]/40 text-[#647581] font-mono uppercase tracking-wider text-[10px]">
+                      <SelectAll />
+                      <th className="py-3.5 px-4 font-semibold">Property & Corridor</th>
+                      <th className="py-3.5 px-4 font-semibold">Classification</th>
+                      <th className="py-3.5 px-4 font-semibold">Publication</th>
+                      <th className="py-3.5 px-4 font-semibold">Inventory</th>
+                      <th className="py-3.5 px-4 font-semibold">Diligence</th>
+                      <th className="py-3.5 px-4 font-semibold">Updated</th>
+                      <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[rgba(7,26,40,0.04)]">
+                    {items.map((item) => {
+                      const pubStyle = statusBadges[item.publicationStatus] || statusBadges.DRAFT;
+                      const listStyle = listingBadges[item.listingStatus] || listingBadges.AVAILABLE;
 
-                    return (
-                      <tr key={item.id} className="hover:bg-[#f7f5ef]/40 transition-colors group">
-                        {/* Title & Corridor */}
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center gap-3">
-                            {item.primaryImageUrl ? (
-                              <img
-                                src={item.primaryImageUrl}
-                                alt={item.title}
-                                className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100"
-                              />
-                            ) : (
-                              <div className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
-                                <Building className="w-5 h-5" />
-                              </div>
-                            )}
-                            <div>
-                              <p className="font-semibold text-[#071a28] line-clamp-1">{item.title}</p>
-                              <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-[#647581] font-mono">
-                                <span>{item.locationName}</span>
-                                <span>•</span>
-                                <span className="text-[#087fc3]">/{item.slug}</span>
+                      return (
+                        <tr key={item.id} className="hover:bg-[#f7f5ef]/40 transition-colors group">
+                          <SelectRow id={item.id} label={item.title} />
+                          {/* Title & Corridor */}
+                          <td className="py-3.5 px-4">
+                            <div className="flex items-center gap-3">
+                              {item.primaryImageUrl ? (
+                                <img
+                                  src={item.primaryImageUrl}
+                                  alt={item.title}
+                                  className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100"
+                                />
+                              ) : (
+                                <div className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                                  <Building className="w-5 h-5" />
+                                </div>
+                              )}
+                              <div>
+                                <p className="font-semibold text-[#071a28] line-clamp-1">{item.title}</p>
+                                <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-[#647581] font-mono">
+                                  <span>{item.locationName}</span>
+                                  <span>•</span>
+                                  <span className="text-[#087fc3]">/{item.slug}</span>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </td>
+                          </td>
 
-                        {/* Classification */}
-                        <td className="py-3.5 px-4">
-                          <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-slate-100 text-[#071a28]">
-                            {item.propertyType.replace("_", " ")}
-                          </span>
-                        </td>
+                          {/* Classification */}
+                          <td className="py-3.5 px-4">
+                            <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-slate-100 text-[#071a28]">
+                              {item.propertyType.replace("_", " ")}
+                            </span>
+                          </td>
 
-                        {/* Publication Status */}
-                        <td className="py-3.5 px-4">
-                          <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${pubStyle.bg} ${pubStyle.text} ${pubStyle.border}`}
-                          >
-                            {item.publicationStatus}
-                          </span>
-                        </td>
-
-                        {/* Listing Status */}
-                        <td className="py-3.5 px-4">
-                          <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-semibold ${listStyle.bg}`}>
-                            {listStyle.text}
-                          </span>
-                        </td>
-
-                        {/* Diligence */}
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center gap-1">
-                            {item.verificationStatus === "VERIFIED" ? (
-                              <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px]">
-                                <ShieldCheck className="w-3.5 h-3.5" />
-                                <span>Verified</span>
-                              </span>
-                            ) : (
-                              <span className="text-amber-600 font-medium text-[11px] font-mono">
-                                {item.verificationStatus}
-                              </span>
-                            )}
-                          </div>
-                        </td>
-
-                        {/* Updated Date */}
-                        <td className="py-3.5 px-4 text-[11px] font-mono text-[#647581]">
-                          {new Date(item.updatedAt).toLocaleDateString()}
-                        </td>
-
-                        {/* Actions Toolbar */}
-                        <td className="py-3.5 px-4 text-right">
-                          <div className="inline-flex items-center gap-1 justify-end">
-                            {/* 1. Edit */}
-                            <Link
-                              href={`/dashboard/properties/${item.id}/edit`}
-                              title="Edit Property"
-                              className="p-1.5 rounded-lg text-[#071a28] hover:bg-[#071a28] hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
+                          {/* Publication Status */}
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${pubStyle.bg} ${pubStyle.text} ${pubStyle.border}`}
                             >
-                              <Edit className="w-3.5 h-3.5" />
-                            </Link>
+                              {item.publicationStatus}
+                            </span>
+                          </td>
 
-                            {/* 2. Inventory */}
-                            <Link
-                              href={`/dashboard/properties/${item.id}/inventory`}
-                              title="Manage Plot Inventory"
-                              className="p-1.5 rounded-lg text-[#087fc3] hover:bg-[#087fc3] hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
-                            >
-                              <Layers className="w-3.5 h-3.5" />
-                            </Link>
+                          {/* Listing Status */}
+                          <td className="py-3.5 px-4">
+                            <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-semibold ${listStyle.bg}`}>
+                              {listStyle.text}
+                            </span>
+                          </td>
 
-                            {/* 3. Preview */}
-                            <Link
-                              href={`/dashboard/properties/${item.id}/preview`}
-                              target="_blank"
-                              title="Protected Preview"
-                              className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
-                            >
-                              <Eye className="w-3.5 h-3.5" />
-                            </Link>
+                          {/* Diligence */}
+                          <td className="py-3.5 px-4">
+                            <div className="flex items-center gap-1">
+                              {item.verificationStatus === "VERIFIED" ? (
+                                <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px]">
+                                  <ShieldCheck className="w-3.5 h-3.5" />
+                                  <span>Verified</span>
+                                </span>
+                              ) : (
+                                <span className="text-amber-600 font-medium text-[11px] font-mono">
+                                  {item.verificationStatus}
+                                </span>
+                              )}
+                            </div>
+                          </td>
 
-                            {/* 4. Public URL if published */}
-                            {item.publicationStatus === "PUBLISHED" && (
+                          {/* Updated Date */}
+                          <td className="py-3.5 px-4 text-[11px] font-mono text-[#647581]">
+                            {new Date(item.updatedAt).toLocaleDateString()}
+                          </td>
+
+                          {/* Actions Toolbar */}
+                          <td className="py-3.5 px-4 text-right">
+                            <div className="inline-flex items-center gap-1 justify-end">
+                              {/* 1. Edit */}
                               <Link
-                                href={`/properties/${item.slug}`}
-                                target="_blank"
-                                title="Public Landing Page"
-                                className="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
+                                href={`/dashboard/properties/${item.id}/edit`}
+                                title="Edit Property"
+                                className="p-1.5 rounded-lg text-[#071a28] hover:bg-[#071a28] hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
                               >
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <Edit className="w-3.5 h-3.5" />
                               </Link>
-                            )}
 
-                            {/* 5. Show / Publish on Website */}
-                            {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
-                              item.publicationStatus !== "PUBLISHED" && (
-                                <button
-                                  type="button"
-                                  onClick={() => handlePublish(item.id, 0)}
-                                  disabled={isPending}
-                                  title="Show on Website (Publish Live)"
-                                  className="p-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-2xs cursor-pointer"
-                                >
-                                  <CheckCircle2 className="w-3.5 h-3.5" />
-                                </button>
-                              )}
-
-                            {/* 6. Hide from Website / Move to Draft */}
-                            {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
-                              item.publicationStatus === "PUBLISHED" && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleUnpublish(item.id)}
-                                  disabled={isPending}
-                                  title="Hide from Website (Revert to Draft)"
-                                  className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
-                                >
-                                  <EyeOff className="w-3.5 h-3.5" />
-                                </button>
-                              )}
-
-                            {/* 7. Archive */}
-                            {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
-                              item.publicationStatus === "PUBLISHED" && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setArchiveModal({ id: item.id, title: item.title, version: 0 })
-                                  }
-                                  disabled={isPending}
-                                  title="Archive Property"
-                                  className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
-                                >
-                                  <Archive className="w-3.5 h-3.5" />
-                                </button>
-                              )}
-
-                            {/* 8. Restore from Archive */}
-                            {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
-                              item.publicationStatus === "ARCHIVED" && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleRestore(item.id, 0)}
-                                  disabled={isPending}
-                                  title="Restore to Draft"
-                                  className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
-                                >
-                                  <RotateCcw className="w-3.5 h-3.5" />
-                                </button>
-                              )}
-
-                            {/* 9. Delete Property */}
-                            {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") && (
-                              <button
-                                type="button"
-                                onClick={() => setDeleteModal({ id: item.id, title: item.title })}
-                                disabled={isPending}
-                                title="Delete Property Permanently"
-                                className="p-1.5 rounded-lg text-red-600 hover:bg-red-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                              {/* 2. Inventory */}
+                              <Link
+                                href={`/dashboard/properties/${item.id}/inventory`}
+                                title="Manage Plot Inventory"
+                                className="p-1.5 rounded-lg text-[#087fc3] hover:bg-[#087fc3] hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                                <Layers className="w-3.5 h-3.5" />
+                              </Link>
+
+                              {/* 3. Preview */}
+                              <Link
+                                href={`/dashboard/properties/${item.id}/preview`}
+                                target="_blank"
+                                title="Protected Preview"
+                                className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                              </Link>
+
+                              {/* 4. Public URL if published */}
+                              {item.publicationStatus === "PUBLISHED" && (
+                                <Link
+                                  href={`/properties/${item.slug}`}
+                                  target="_blank"
+                                  title="Public Landing Page"
+                                  className="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)]"
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                </Link>
+                              )}
+
+                              {/* 5. Show / Publish on Website */}
+                              {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
+                                item.publicationStatus !== "PUBLISHED" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handlePublish(item.id, 0)}
+                                    disabled={isPending}
+                                    title="Show on Website (Publish Live)"
+                                    className="p-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-2xs cursor-pointer"
+                                  >
+                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+
+                              {/* 6. Hide from Website / Move to Draft */}
+                              {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
+                                item.publicationStatus === "PUBLISHED" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleUnpublish(item.id)}
+                                    disabled={isPending}
+                                    title="Hide from Website (Revert to Draft)"
+                                    className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                                  >
+                                    <EyeOff className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+
+                              {/* 7. Archive */}
+                              {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
+                                item.publicationStatus === "PUBLISHED" && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setArchiveModal({ id: item.id, title: item.title, version: 0 })
+                                    }
+                                    disabled={isPending}
+                                    title="Archive Property"
+                                    className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                                  >
+                                    <Archive className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+
+                              {/* 8. Restore from Archive */}
+                              {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") &&
+                                item.publicationStatus === "ARCHIVED" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRestore(item.id, 0)}
+                                    disabled={isPending}
+                                    title="Restore to Draft"
+                                    className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                                  >
+                                    <RotateCcw className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+
+                              {/* 9. Delete Property */}
+                              {(userRole === "ADMIN" || userRole === "SUPER_ADMIN") && (
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteModal({ id: item.id, title: item.title })}
+                                  disabled={isPending}
+                                  title="Move property to Trash"
+                                  className="p-1.5 rounded-lg text-red-600 hover:bg-red-600 hover:text-white transition-colors border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </BulkSelect>
             </div>
 
             {/* Mobile Cards */}
-            <div className="md:hidden divide-y divide-[rgba(7,26,40,0.06)] p-3 space-y-3">
+            <div className="md:hidden">
+            <BulkSelect cards kind="property" ids={items.map((x) => x.id)}>
+            <div className="divide-y divide-[rgba(7,26,40,0.06)] p-3 space-y-3">
               {items.map((item) => {
                 const pubStyle = statusBadges[item.publicationStatus] || statusBadges.DRAFT;
 
@@ -457,6 +465,7 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
                     className="p-4 rounded-xl bg-[#f7f5ef]/40 border border-[rgba(7,26,40,0.06)] space-y-3"
                   >
                     <div className="flex items-start gap-3">
+                      <SelectBox id={item.id} label={item.title} />
                       {item.primaryImageUrl ? (
                         <img
                           src={item.primaryImageUrl}
@@ -509,6 +518,8 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
                   </div>
                 );
               })}
+            </div>
+            </BulkSelect>
             </div>
           </>
         )}
@@ -605,13 +616,13 @@ export function PropertyTable({ data, userRole = "ADMIN" }: PropertyTableProps) 
                 <Trash2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#071a28]">Delete Property Permanently</h3>
+                <h3 className="text-sm font-bold text-[#071a28]">Move property to Trash</h3>
                 <p className="text-xs text-[#647581]">{deleteModal.title}</p>
               </div>
             </div>
 
             <p className="text-xs text-[#647581]">
-              Are you sure you want to permanently delete this property? This will delete the property record, its associated plot inventory options, and media relationships. This action cannot be undone.
+              The property leaves the website and moves to Trash with its plots and photos. You can restore it for 30 days.
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-2">

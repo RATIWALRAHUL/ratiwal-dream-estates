@@ -84,7 +84,7 @@ export function InventoryStatusBar({ inventory, totalPlots }: InventoryStatusBar
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#071a28] text-white text-xs font-mono font-bold self-start sm:self-center shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#eaf5fa] text-[#0a6ba3] text-xs font-mono font-bold self-start sm:self-center shadow-xs">
           <span>{totalPlots} Total Registered Units</span>
         </div>
       </div>

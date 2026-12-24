@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { getSeoAccess } from "@/lib/seo-analytics/access";
 import { SeoGscQueryService } from "@/lib/services/seo-gsc-query.service";
@@ -124,7 +125,7 @@ export default async function SeoPagesPage({
           </section>
 
           <SeoCard>
-            <form method="get" action={BASE} className="flex flex-wrap items-end gap-2 mb-4">
+            <Form action={BASE} scroll={false} key={`${q}|${category}`} className="flex flex-wrap items-end gap-2 mb-4">
               {Object.entries(rangeParams(result.range)).map(([k, v]) => (
                 <input key={k} type="hidden" name={k} value={v} />
               ))}
@@ -160,7 +161,7 @@ export default async function SeoPagesPage({
                   Clear
                 </Link>
               )}
-            </form>
+            </Form>
 
             <div className="overflow-x-auto -mx-5 px-5">
               <table className="w-full text-xs min-w-[760px]">

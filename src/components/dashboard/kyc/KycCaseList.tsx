@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { KYC_CASE_STATUSES } from "@/types/kyc";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface KycCaseListProps {
   initialCases: any[];
@@ -49,7 +50,7 @@ export function KycCaseList({
     }
     params.set("page", "1");
     startTransition(() => {
-      router.push(`/dashboard/kyc/cases?${params.toString()}`);
+      router.push(`/dashboard/kyc/cases?${params.toString()}`, { scroll: false });
     });
   };
 
@@ -157,77 +158,81 @@ export function KycCaseList({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-slate-100 bg-[#fbfaf8] text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  <th className="py-3.5 px-6">Case Number</th>
-                  <th className="py-3.5 px-6">Buyer Party</th>
-                  <th className="py-3.5 px-6">Property / Deal</th>
-                  <th className="py-3.5 px-6">Status</th>
-                  <th className="py-3.5 px-6">Progress</th>
-                  <th className="py-3.5 px-6 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
-                {initialCases.map((kCase) => (
-                  <tr key={kCase._id} className="hover:bg-[#fbfaf8]/80 transition-colors">
-                    <td className="py-4 px-6 font-mono font-bold text-[#071a28]">
-                      {kCase.kycCaseNumber}
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-bold text-[#071a28]">{kCase.partyId?.displayName || "—"}</div>
-                      <div className="text-[11px] text-slate-400 font-mono">
-                        {kCase.partyId?.partyType || "INDIVIDUAL"}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="text-slate-700 font-semibold">{kCase.propertyId?.title || "—"}</div>
-                      {kCase.dealId && (
-                        <div className="text-[11px] text-slate-400 font-mono">
-                          Deal: {kCase.dealId.dealNumber}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-4 px-6">
-                      <span
-                        className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
-                          statusColors[kCase.status] || "bg-slate-100 text-slate-700 border-slate-200"
-                        }`}
-                      >
-                        {kCase.status.replace(/_/g, " ")}
-                      </span>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-2">
-                        <div className="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                          <div
-                            className="h-full bg-[#087fc3] rounded-full"
-                            style={{
-                              width: `${
-                                kCase.totalRequirementsCount > 0
-                                  ? (kCase.satisfiedRequirementsCount / kCase.totalRequirementsCount) * 100
-                                  : 0
-                              }%`,
-                            }}
-                          />
-                        </div>
-                        <span className="text-[11px] text-slate-500">
-                          {kCase.satisfiedRequirementsCount}/{kCase.totalRequirementsCount}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-4 px-6 text-right">
-                      <Link
-                        href={`/dashboard/kyc/cases/${kCase._id}`}
-                        className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#071a28] font-bold text-xs shadow-2xs transition-colors"
-                      >
-                        Workspace
-                      </Link>
-                    </td>
+            <BulkSelect kind="kycCase" ids={initialCases.map((x) => x._id)}>
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-[#fbfaf8] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <SelectAll />
+                    <th className="py-3.5 px-6">Case Number</th>
+                    <th className="py-3.5 px-6">Buyer Party</th>
+                    <th className="py-3.5 px-6">Property / Deal</th>
+                    <th className="py-3.5 px-6">Status</th>
+                    <th className="py-3.5 px-6">Progress</th>
+                    <th className="py-3.5 px-6 text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium">
+                  {initialCases.map((kCase) => (
+                    <tr key={kCase._id} className="hover:bg-[#fbfaf8]/80 transition-colors">
+                      <SelectRow id={kCase._id} label={kCase.kycCaseNumber} />
+                      <td className="py-4 px-6 font-mono font-bold text-[#071a28]">
+                        {kCase.kycCaseNumber}
+                      </td>
+                      <td className="py-4 px-6">
+                        <div className="font-bold text-[#071a28]">{kCase.partyId?.displayName || "—"}</div>
+                        <div className="text-[11px] text-slate-400 font-mono">
+                          {kCase.partyId?.partyType || "INDIVIDUAL"}
+                        </div>
+                      </td>
+                      <td className="py-4 px-6">
+                        <div className="text-slate-700 font-semibold">{kCase.propertyId?.title || "—"}</div>
+                        {kCase.dealId && (
+                          <div className="text-[11px] text-slate-400 font-mono">
+                            Deal: {kCase.dealId.dealNumber}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-4 px-6">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            statusColors[kCase.status] || "bg-slate-100 text-slate-700 border-slate-200"
+                          }`}
+                        >
+                          {kCase.status.replace(/_/g, " ")}
+                        </span>
+                      </td>
+                      <td className="py-4 px-6">
+                        <div className="flex items-center gap-2">
+                          <div className="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div
+                              className="h-full bg-[#087fc3] rounded-full"
+                              style={{
+                                width: `${
+                                  kCase.totalRequirementsCount > 0
+                                    ? (kCase.satisfiedRequirementsCount / kCase.totalRequirementsCount) * 100
+                                    : 0
+                                }%`,
+                              }}
+                            />
+                          </div>
+                          <span className="text-[11px] text-slate-500">
+                            {kCase.satisfiedRequirementsCount}/{kCase.totalRequirementsCount}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-4 px-6 text-right">
+                        <Link
+                          href={`/dashboard/kyc/cases/${kCase._id}`}
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#071a28] font-bold text-xs shadow-2xs transition-colors"
+                        >
+                          Workspace
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </BulkSelect>
           </div>
         )}
 

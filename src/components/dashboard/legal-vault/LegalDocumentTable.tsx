@@ -19,6 +19,7 @@ import {
   DocumentStatus,
   DocumentClassification,
 } from "@/types/legal-vault";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 const STATUS_BADGES: Record<DocumentStatus, { bg: string; text: string; border: string }> = {
   DRAFT: { bg: "bg-sky-50", text: "text-sky-700", border: "border-sky-200" },
@@ -67,134 +68,138 @@ export function LegalDocumentTable({
   return (
     <div className="bg-white rounded-2xl border border-[rgba(7,26,40,0.08)] shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr className="bg-[#f8f7f4] border-b border-[rgba(7,26,40,0.06)] text-[10px] font-mono uppercase tracking-wider text-[#647581]">
-              <th className="py-3 px-4">Document Reference</th>
-              <th className="py-3 px-4">Title & Category</th>
-              <th className="py-3 px-4">Property</th>
-              <th className="py-3 px-4">Classification</th>
-              <th className="py-3 px-4">Status</th>
-              <th className="py-3 px-4">Expiry Date</th>
-              <th className="py-3 px-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[rgba(7,26,40,0.04)] font-mono text-xs">
-            {documents.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="py-16 text-center text-[#647581] italic">
-                  No legal documents found matching your active filter criteria.
-                </td>
+        <BulkSelect kind="legalDocument" ids={documents.map((x) => x._id)}>
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="bg-[#f8f7f4] border-b border-[rgba(7,26,40,0.06)] text-[10px] font-mono uppercase tracking-wider text-[#647581]">
+                <SelectAll />
+                <th className="py-3 px-4">Document Reference</th>
+                <th className="py-3 px-4">Title & Category</th>
+                <th className="py-3 px-4">Property</th>
+                <th className="py-3 px-4">Classification</th>
+                <th className="py-3 px-4">Status</th>
+                <th className="py-3 px-4">Expiry Date</th>
+                <th className="py-3 px-4 text-right">Actions</th>
               </tr>
-            ) : (
-              documents.map((doc) => {
-                const statusBadge = STATUS_BADGES[doc.status] || STATUS_BADGES.DRAFT;
-                const classBadge = CLASSIFICATION_BADGES[doc.classification] || CLASSIFICATION_BADGES.CONFIDENTIAL;
+            </thead>
+            <tbody className="divide-y divide-[rgba(7,26,40,0.04)] font-mono text-xs">
+              {documents.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-16 text-center text-[#647581] italic">
+                    No legal documents found matching your active filter criteria.
+                  </td>
+                </tr>
+              ) : (
+                documents.map((doc) => {
+                  const statusBadge = STATUS_BADGES[doc.status] || STATUS_BADGES.DRAFT;
+                  const classBadge = CLASSIFICATION_BADGES[doc.classification] || CLASSIFICATION_BADGES.CONFIDENTIAL;
 
-                const isExpiringSoon =
-                  doc.expiryDate &&
-                  new Date(doc.expiryDate).getTime() > Date.now() &&
-                  new Date(doc.expiryDate).getTime() <= Date.now() + 30 * 86400000;
+                  const isExpiringSoon =
+                    doc.expiryDate &&
+                    new Date(doc.expiryDate).getTime() > Date.now() &&
+                    new Date(doc.expiryDate).getTime() <= Date.now() + 30 * 86400000;
 
-                const isExpired =
-                  doc.expiryDate && new Date(doc.expiryDate).getTime() <= Date.now();
+                  const isExpired =
+                    doc.expiryDate && new Date(doc.expiryDate).getTime() <= Date.now();
 
-                return (
-                  <tr key={doc._id} className="hover:bg-[#f8f7f4]/60 transition-colors">
-                    <td className="py-3 px-4">
-                      <Link
-                        href={`/dashboard/legal-vault/documents/${doc._id}`}
-                        className="font-bold text-[#071a28] hover:text-[#087fc3] block font-mono"
-                      >
-                        {doc.documentReference}
-                      </Link>
-                      <span className="text-[10px] text-[#647581]">
-                        v{doc.currentVersionNumber}
-                      </span>
-                    </td>
-
-                    <td className="py-3 px-4 text-[#071a28] font-sans">
-                      <Link
-                        href={`/dashboard/legal-vault/documents/${doc._id}`}
-                        className="font-bold block hover:text-[#087fc3] truncate max-w-[220px]"
-                      >
-                        {doc.title}
-                      </Link>
-                      <span className="text-[10px] text-[#647581] font-mono block">
-                        {doc.category.replace(/_/g, " ")}
-                      </span>
-                    </td>
-
-                    <td className="py-3 px-4 text-[#071a28] font-sans font-medium truncate max-w-[160px]">
-                      {doc.propertyName}
-                    </td>
-
-                    <td className="py-3 px-4">
-                      <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${classBadge.bg} ${classBadge.text}`}
-                      >
-                        {doc.classification}
-                      </span>
-                    </td>
-
-                    <td className="py-3 px-4">
-                      <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${statusBadge.bg} ${statusBadge.text} ${statusBadge.border}`}
-                      >
-                        {doc.status.replace(/_/g, " ")}
-                      </span>
-                    </td>
-
-                    <td className="py-3 px-4 font-mono text-[11px]">
-                      {doc.expiryDate ? (
-                        <div className="flex items-center gap-1.5">
-                          {isExpired ? (
-                            <span className="text-rose-700 font-bold flex items-center gap-1">
-                              <AlertTriangle className="w-3 h-3 shrink-0" />
-                              <span>{doc.expiryDate.slice(0, 10)}</span>
-                            </span>
-                          ) : isExpiringSoon ? (
-                            <span className="text-amber-700 font-bold flex items-center gap-1">
-                              <Clock className="w-3 h-3 shrink-0" />
-                              <span>{doc.expiryDate.slice(0, 10)}</span>
-                            </span>
-                          ) : (
-                            <span className="text-[#647581]">{doc.expiryDate.slice(0, 10)}</span>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-slate-400">—</span>
-                      )}
-                    </td>
-
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1.5 font-sans">
+                  return (
+                    <tr key={doc._id} className="hover:bg-[#f8f7f4]/60 transition-colors">
+                      <SelectRow id={doc._id} label={doc.title} />
+                      <td className="py-3 px-4">
                         <Link
                           href={`/dashboard/legal-vault/documents/${doc._id}`}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-[#087fc3] hover:bg-[#f8f7f4]"
-                          title="View Details"
+                          className="font-bold text-[#071a28] hover:text-[#087fc3] block font-mono"
                         >
-                          <Eye className="w-3.5 h-3.5" />
+                          {doc.documentReference}
                         </Link>
+                        <span className="text-[10px] text-[#647581]">
+                          v{doc.currentVersionNumber}
+                        </span>
+                      </td>
 
-                        {doc.currentVersionId && (
-                          <a
-                            href={`/api/legal-vault/download/${doc._id}`}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#071a28] hover:bg-[#f8f7f4]"
-                            title="Download Signed File"
-                            download
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                          </a>
+                      <td className="py-3 px-4 text-[#071a28] font-sans">
+                        <Link
+                          href={`/dashboard/legal-vault/documents/${doc._id}`}
+                          className="font-bold block hover:text-[#087fc3] truncate max-w-[220px]"
+                        >
+                          {doc.title}
+                        </Link>
+                        <span className="text-[10px] text-[#647581] font-mono block">
+                          {doc.category.replace(/_/g, " ")}
+                        </span>
+                      </td>
+
+                      <td className="py-3 px-4 text-[#071a28] font-sans font-medium truncate max-w-[160px]">
+                        {doc.propertyName}
+                      </td>
+
+                      <td className="py-3 px-4">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${classBadge.bg} ${classBadge.text}`}
+                        >
+                          {doc.classification}
+                        </span>
+                      </td>
+
+                      <td className="py-3 px-4">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${statusBadge.bg} ${statusBadge.text} ${statusBadge.border}`}
+                        >
+                          {doc.status.replace(/_/g, " ")}
+                        </span>
+                      </td>
+
+                      <td className="py-3 px-4 font-mono text-[11px]">
+                        {doc.expiryDate ? (
+                          <div className="flex items-center gap-1.5">
+                            {isExpired ? (
+                              <span className="text-rose-700 font-bold flex items-center gap-1">
+                                <AlertTriangle className="w-3 h-3 shrink-0" />
+                                <span>{doc.expiryDate.slice(0, 10)}</span>
+                              </span>
+                            ) : isExpiringSoon ? (
+                              <span className="text-amber-700 font-bold flex items-center gap-1">
+                                <Clock className="w-3 h-3 shrink-0" />
+                                <span>{doc.expiryDate.slice(0, 10)}</span>
+                              </span>
+                            ) : (
+                              <span className="text-[#647581]">{doc.expiryDate.slice(0, 10)}</span>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">—</span>
                         )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
+                      </td>
+
+                      <td className="py-3 px-4 text-right">
+                        <div className="flex items-center justify-end gap-1.5 font-sans">
+                          <Link
+                            href={`/dashboard/legal-vault/documents/${doc._id}`}
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#087fc3] hover:bg-[#f8f7f4]"
+                            title="View Details"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                          </Link>
+
+                          {doc.currentVersionId && (
+                            <a
+                              href={`/api/legal-vault/download/${doc._id}`}
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-[#071a28] hover:bg-[#f8f7f4]"
+                              title="Download Signed File"
+                              download
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </BulkSelect>
       </div>
 
       {/* Pagination Bar */}

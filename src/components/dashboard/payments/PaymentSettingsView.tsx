@@ -81,12 +81,12 @@ export function PaymentSettingsView() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#071a28] text-white space-y-2">
-            <div className="text-[10px] font-mono uppercase text-[#42b7e8] tracking-widest font-bold flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-[#eaf5fa] border border-[#087fc3]/15 text-[#071a28] space-y-2">
+            <div className="text-xs text-[#0a6ba3] font-bold flex items-center gap-1.5">
               <Lock className="w-3 h-3" />
               <span>PCI-DSS & RBI Data Security Policy</span>
             </div>
-            <p className="text-[11px] text-[#cbd5e1] leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Ratiwal Dream Estates strictly adheres to RBI card storage and payment aggregation directives. Full card numbers, CVV codes, UPI MPINs, and customer netbanking credentials are never accepted, processed, or persisted on our application servers.
             </p>
           </div>

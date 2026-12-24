@@ -4,6 +4,7 @@ import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createDealAction } from "@/lib/actions/deal.actions";
 import { DealPriority, DealSource } from "@/types/deal";
+import { withToast } from "@/lib/sweetalert";
 
 interface CreateDealFormProps {
   leads: {
@@ -54,7 +55,7 @@ export function CreateDealForm({ leads, properties, units }: CreateDealFormProps
     }
 
     startTransition(async () => {
-      const res = await createDealAction({
+      const res = await withToast(createDealAction({
         leadId,
         propertyId,
         unitId: unitId || undefined,
@@ -63,7 +64,7 @@ export function CreateDealForm({ leads, properties, units }: CreateDealFormProps
         expectedCloseDate: expectedCloseDate || undefined,
         offeredAmountPaise: selectedUnit ? selectedUnit.basePriceRupees * 100 : undefined,
         internalNotes: notes.trim() || undefined,
-      });
+      }), "Deal created");
 
       if (!res.success) {
         setError(res.message);

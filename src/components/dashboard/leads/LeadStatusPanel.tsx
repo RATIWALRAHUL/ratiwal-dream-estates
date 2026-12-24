@@ -5,6 +5,7 @@ import { changeLeadStatusAction, changeLeadPriorityAction } from "@/lib/actions/
 import { LeadStatusBadge } from "./LeadStatusBadge";
 import { LeadPriorityBadge } from "./LeadPriorityBadge";
 import { LEAD_PRIORITIES, VALID_STATUS_TRANSITIONS, LOST_REASONS, type LeadStatus, type LeadPriority, type LostReason } from "@/types/lead";
+import { withToast } from "@/lib/sweetalert";
 
 interface LeadStatusPanelProps {
   leadId: string;
@@ -41,7 +42,7 @@ export function LeadStatusPanel({ leadId, status, priority, version, archivedAt 
     if (newStatus === "LOST") { setPendingStatus(newStatus); setShowLostForm(true); return; }
     setError(null);
     startTransition(async () => {
-      const result = await changeLeadStatusAction(leadId, newStatus, version);
+      const result = await withToast(changeLeadStatusAction(leadId, newStatus, version), "Status updated");
       if (!result.success) setError(result.message);
     });
   };
@@ -51,7 +52,7 @@ export function LeadStatusPanel({ leadId, status, priority, version, archivedAt 
     if (!pendingStatus) return;
     setError(null);
     startTransition(async () => {
-      const result = await changeLeadStatusAction(leadId, pendingStatus, version, lostReason, lostExplanation);
+      const result = await withToast(changeLeadStatusAction(leadId, pendingStatus, version, lostReason, lostExplanation), "Status updated");
       if (result.success) { setShowLostForm(false); } else { setError(result.message); }
     });
   };
@@ -59,7 +60,7 @@ export function LeadStatusPanel({ leadId, status, priority, version, archivedAt 
   const handlePriorityChange = (newPriority: LeadPriority) => {
     setError(null);
     startTransition(async () => {
-      const result = await changeLeadPriorityAction(leadId, newPriority, version);
+      const result = await withToast(changeLeadPriorityAction(leadId, newPriority, version), "Priority updated");
       if (!result.success) setError(result.message);
     });
   };

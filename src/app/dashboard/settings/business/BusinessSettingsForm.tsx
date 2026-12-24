@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, Check, AlertCircle, Calendar, Shield, Users } from "lucide-react";
 import { updateBusinessSettingsAction } from "@/lib/actions/settings.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface BusinessSettingsFormProps {
   initialSettings: any;
@@ -26,13 +27,13 @@ export function BusinessSettingsForm({ initialSettings }: BusinessSettingsFormPr
     setError(null);
     setSuccess(false);
 
-    const res = await updateBusinessSettingsAction({
+    const res = await withToast(updateBusinessSettingsAction({
       currentVersion: version,
       leads,
       siteVisits,
       legalVault,
       reason,
-    });
+    }), "Settings saved");
 
     setIsLoading(false);
 

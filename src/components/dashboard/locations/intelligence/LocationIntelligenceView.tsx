@@ -165,10 +165,10 @@ export function LocationIntelligenceView({
         {trends.hasSufficientData ? (
           <div className="space-y-6">
             {/* SVG Trend Graph */}
-            <div className="p-6 rounded-2xl bg-[#071a28] text-white border border-[#0d2c42] shadow-inner space-y-4">
-              <div className="flex items-center justify-between text-xs font-mono text-[#a0b6c6]">
+            <div className="p-6 rounded-2xl bg-[#f8f7f4] text-[#071a28] border border-[rgba(7,26,40,0.08)] space-y-4">
+              <div className="flex items-center justify-between text-xs font-mono text-[#647581]">
                 <span>Corridor Historical Curve</span>
-                <span className="text-emerald-400 font-bold">
+                <span className="text-emerald-700 font-bold">
                   {trends.periods[0].period} → {trends.periods[trends.periods.length - 1].period}
                 </span>
               </div>
@@ -181,14 +181,14 @@ export function LocationIntelligenceView({
 
                   return (
                     <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
-                      <div className="text-[10px] font-mono text-[#42b7e8] opacity-0 group-hover:opacity-100 transition-opacity font-bold">
+                      <div className="text-[10px] font-mono text-[#087fc3] opacity-0 group-hover:opacity-100 transition-opacity font-bold">
                         ₹{p.rateRupees.toLocaleString()}
                       </div>
                       <div
                         style={{ height: `${heightPercent}%` }}
-                        className="w-full max-w-[48px] rounded-t-xl bg-gradient-to-t from-[#087fc3] to-[#42b7e8] group-hover:from-[#0a6ba3] group-hover:to-emerald-400 transition-all shadow-[0_0_12px_rgba(8,127,195,0.4)]"
+                        className="w-full max-w-[48px] rounded-t-xl bg-[#087fc3] group-hover:bg-[#0a6ba3] transition-colors"
                       />
-                      <span className="text-[10px] font-mono text-[#cbd5e1] font-semibold">
+                      <span className="text-[10px] font-mono text-[#647581] font-semibold">
                         {p.period}
                       </span>
                     </div>

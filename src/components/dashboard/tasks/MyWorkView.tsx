@@ -24,6 +24,7 @@ import {
 } from "@/lib/actions/task.actions";
 import { TaskFormModal } from "./TaskFormModal";
 import { FollowUpOutcomeModal } from "./FollowUpOutcomeModal";
+import { withToast } from "@/lib/sweetalert";
 
 interface TeamMemberOption {
   id: string;
@@ -64,7 +65,7 @@ export function MyWorkView({
   const handleAccept = (taskId: string) => {
     setActionInProgress(taskId);
     startTransition(async () => {
-      const res = await acceptTaskAction(taskId);
+      const res = await withToast(acceptTaskAction(taskId), "Task accepted");
       if (res.success) {
         setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: "TO_DO" as const } : t)));
       }
@@ -75,7 +76,7 @@ export function MyWorkView({
   const handleStart = (taskId: string) => {
     setActionInProgress(taskId);
     startTransition(async () => {
-      const res = await startTaskAction(taskId);
+      const res = await withToast(startTaskAction(taskId), "Task started");
       if (res.success) {
         setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: "IN_PROGRESS" as const } : t)));
       }
@@ -86,7 +87,7 @@ export function MyWorkView({
   const handleReview = (taskId: string) => {
     setActionInProgress(taskId);
     startTransition(async () => {
-      const res = await submitTaskForReviewAction(taskId);
+      const res = await withToast(submitTaskForReviewAction(taskId), "Task sent for review");
       if (res.success) {
         setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: "IN_REVIEW" as const } : t)));
       }
@@ -97,7 +98,7 @@ export function MyWorkView({
   const handleComplete = (taskId: string) => {
     setActionInProgress(taskId);
     startTransition(async () => {
-      const res = await updateTaskStatusAction(taskId, "COMPLETED", "Task completed directly.");
+      const res = await withToast(updateTaskStatusAction(taskId, "COMPLETED", "Task completed directly."), "Task updated");
       if (res.success) {
         setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: "COMPLETED" as const } : t)));
       }

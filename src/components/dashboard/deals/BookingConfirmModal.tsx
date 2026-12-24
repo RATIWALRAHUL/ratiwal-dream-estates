@@ -3,6 +3,7 @@
 import React, { useState, useTransition } from "react";
 import { X } from "lucide-react";
 import { confirmBookingAction } from "@/lib/actions/deal.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface BookingConfirmModalProps {
   reservationId: string;
@@ -42,7 +43,7 @@ export function BookingConfirmModal({
     }
 
     startTransition(async () => {
-      const res = await confirmBookingAction({
+      const res = await withToast(confirmBookingAction({
         reservationId,
         requirements: {
           identityProofVerified: identityVerified,
@@ -52,7 +53,7 @@ export function BookingConfirmModal({
           verificationNotes: notes.trim() || undefined,
         },
         markDealWon: true,
-      });
+      }), "Booking confirmed");
 
       if (!res.success) {
         setError(res.message);

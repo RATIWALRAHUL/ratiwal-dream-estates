@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RotateCcw } from "lucide-react";
 import { rollbackSettingsAction } from "@/lib/actions/settings.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface SettingsRollbackButtonProps {
   changeId: string;
@@ -28,7 +29,7 @@ export function SettingsRollbackButton({
     setIsLoading(true);
     setError(null);
 
-    const res = await rollbackSettingsAction(changeId);
+    const res = await withToast(rollbackSettingsAction(changeId), "Older settings restored");
     setIsLoading(false);
 
     if (res.success) {

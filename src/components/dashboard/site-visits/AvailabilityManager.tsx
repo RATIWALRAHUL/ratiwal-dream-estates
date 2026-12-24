@@ -7,6 +7,7 @@ import {
   removeAvailabilityExceptionAction,
 } from "@/lib/actions/site-visit.actions";
 import type { AvailabilityExceptionType } from "@/types/site-visit";
+import { withToast } from "@/lib/sweetalert";
 
 interface DaySchedule {
   dayOfWeek: number;
@@ -91,7 +92,7 @@ export function AvailabilityManager({
     setErrorMessage(null);
 
     startTransition(async () => {
-      const result = await updateAdvisorAvailabilityAction({
+      const result = await withToast(updateAdvisorAvailabilityAction({
         advisorId,
         weeklySchedule: schedule,
         defaultVisitDurationMinutes: duration,
@@ -99,7 +100,7 @@ export function AvailabilityManager({
         bufferAfterMinutes: bufferAfter,
         minBookingNoticeHours: noticeHours,
         maxAdvanceBookingDays: advanceDays,
-      });
+      }), "Availability saved");
 
       if (result.success) {
         setStatusMessage("Availability rules saved successfully.");
@@ -117,7 +118,7 @@ export function AvailabilityManager({
     setErrorMessage(null);
 
     startTransition(async () => {
-      const result = await addAvailabilityExceptionAction(advisorId, newDate, newType, newReason);
+      const result = await withToast(addAvailabilityExceptionAction(advisorId, newDate, newType, newReason), "Blocked date added");
       if (result.success) {
         setExceptions((prev) => [
           ...prev,
@@ -139,7 +140,7 @@ export function AvailabilityManager({
 
   const handleRemoveException = (exceptionId: string) => {
     startTransition(async () => {
-      const result = await removeAvailabilityExceptionAction(advisorId, exceptionId);
+      const result = await withToast(removeAvailabilityExceptionAction(advisorId, exceptionId), "Blocked date removed");
       if (result.success) {
         setExceptions((prev) => prev.filter((e) => e.id !== exceptionId));
         setStatusMessage("Exception removed.");

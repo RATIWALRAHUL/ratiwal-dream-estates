@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -23,6 +23,7 @@ import {
   restoreLocationToDraftAction,
 } from "@/lib/actions/location.actions";
 import type { DashboardLocationItem } from "@/lib/services/dashboard.service";
+import { withToast } from "@/lib/sweetalert";
 
 interface LocationActionMenuProps {
   location: DashboardLocationItem;
@@ -30,7 +31,9 @@ interface LocationActionMenuProps {
 
 export function LocationActionMenu({ location }: LocationActionMenuProps) {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
+  const menuId = useId();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeMenu = () => menuRef.current?.hidePopover();
   const [isPending, startTransition] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -41,9 +44,9 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
   const handleSubmitForReview = () => {
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await submitLocationForReviewAction(location.id);
+      const res = await withToast(submitLocationForReviewAction(location.id), "Location sent for review");
       if (res.success) {
-        setIsOpen(false);
+        closeMenu();
         router.refresh();
       } else {
         setErrorMsg(res.message);
@@ -54,9 +57,9 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
   const handlePublish = () => {
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await publishLocationAction(location.id);
+      const res = await withToast(publishLocationAction(location.id), "Location published");
       if (res.success) {
-        setIsOpen(false);
+        closeMenu();
         router.refresh();
       } else {
         setErrorMsg(res.message);
@@ -71,10 +74,10 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
     }
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await archiveLocationAction(location.id, { reason: archiveReason });
+      const res = await withToast(archiveLocationAction(location.id, { reason: archiveReason }), "Location archived");
       if (res.success) {
         setArchiveModalOpen(false);
-        setIsOpen(false);
+        closeMenu();
         router.refresh();
       } else {
         setErrorMsg(res.message);
@@ -85,9 +88,9 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
   const handleRestore = () => {
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await restoreLocationToDraftAction(location.id);
+      const res = await withToast(restoreLocationToDraftAction(location.id), "Location restored to draft");
       if (res.success) {
-        setIsOpen(false);
+        closeMenu();
         router.refresh();
       } else {
         setErrorMsg(res.message);
@@ -100,7 +103,7 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
       <div className="relative inline-block text-left">
         <button
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
+          popoverTarget={menuId}
           className="p-1.5 rounded-lg border border-[rgba(7,26,40,0.1)] text-[#071a28] hover:bg-slate-50 hover:text-[#087fc3] transition-colors"
           title="Location actions"
           aria-label="Location actions menu"
@@ -108,109 +111,111 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
           <MoreVertical className="w-4 h-4" />
         </button>
 
-        {isOpen && (
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-            <div className="absolute right-0 mt-1 w-52 rounded-xl bg-white border border-[rgba(7,26,40,0.1)] shadow-xl z-50 py-1.5 text-xs">
-              {errorMsg && (
-                <div className="px-3 py-2 mx-1.5 mb-1 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[11px]">
-                  {errorMsg}
-                </div>
-              )}
-
-              {/* Edit */}
-              <Link
-                href={`/dashboard/locations/${location.id}/edit`}
-                className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
-              >
-                <Edit className="w-3.5 h-3.5 text-[#087fc3]" />
-                <span>Edit Corridor</span>
-              </Link>
-
-              {/* Preview */}
-              <Link
-                href={`/dashboard/locations/${location.id}/preview`}
-                className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
-              >
-                <Eye className="w-3.5 h-3.5 text-[#647581]" />
-                <span>Preview Draft</span>
-              </Link>
-
-              {/* Intelligence Hub */}
-              <Link
-                href={`/dashboard/locations/${location.id}/intelligence`}
-                className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
-              >
-                <TrendingUp className="w-3.5 h-3.5 text-[#087fc3]" />
-                <span>Market Intelligence</span>
-              </Link>
-
-              <div className="my-1 border-t border-slate-100" />
-
-              {/* Lifecycle Actions */}
-              {location.publicationStatus === "DRAFT" && (
-                <button
-                  type="button"
-                  onClick={handleSubmitForReview}
-                  disabled={isPending}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-amber-700 font-medium transition-colors text-left"
-                >
-                  {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-                  <span>Submit for Review</span>
-                </button>
-              )}
-
-              {location.publicationStatus === "REVIEW" && (
-                <button
-                  type="button"
-                  onClick={handlePublish}
-                  disabled={isPending}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-emerald-50 text-emerald-700 font-medium transition-colors text-left"
-                >
-                  {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
-                  <span>Publish Location</span>
-                </button>
-              )}
-
-              {location.publicationStatus === "PUBLISHED" && (
-                <>
-                  <Link
-                    href={`/locations/${location.slug}`}
-                    target="_blank"
-                    className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#42b7e8]" />
-                    <span>Public Landing Page</span>
-                  </Link>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setErrorMsg(null);
-                      setArchiveModalOpen(true);
-                    }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-rose-50 text-rose-700 font-medium transition-colors text-left"
-                  >
-                    <Archive className="w-3.5 h-3.5" />
-                    <span>Archive Location</span>
-                  </button>
-                </>
-              )}
-
-              {location.publicationStatus === "ARCHIVED" && (
-                <button
-                  type="button"
-                  onClick={handleRestore}
-                  disabled={isPending}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors text-left"
-                >
-                  {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
-                  <span>Restore to Draft</span>
-                </button>
-              )}
+        {/* Popover: drawn above the page, so the card or table cannot cut it off; flips upward when there is no room below. */}
+        <div
+          ref={menuRef}
+          id={menuId}
+          popover="auto"
+          className="m-auto supports-[position-area:bottom]:m-1 [position-area:bottom_span-left] [position-try-fallbacks:flip-block] w-52 rounded-xl bg-white border border-[rgba(7,26,40,0.1)] shadow-xl py-1.5 text-xs"
+        >
+          {errorMsg && (
+            <div className="px-3 py-2 mx-1.5 mb-1 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[11px]">
+              {errorMsg}
             </div>
-          </>
-        )}
+          )}
+
+          {/* Edit */}
+          <Link
+            href={`/dashboard/locations/${location.id}/edit`}
+            className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
+          >
+            <Edit className="w-3.5 h-3.5 text-[#087fc3]" />
+            <span>Edit Corridor</span>
+          </Link>
+
+          {/* Preview */}
+          <Link
+            href={`/dashboard/locations/${location.id}/preview`}
+            className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
+          >
+            <Eye className="w-3.5 h-3.5 text-[#647581]" />
+            <span>Preview Draft</span>
+          </Link>
+
+          {/* Intelligence Hub */}
+          <Link
+            href={`/dashboard/locations/${location.id}/intelligence`}
+            className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
+          >
+            <TrendingUp className="w-3.5 h-3.5 text-[#087fc3]" />
+            <span>Market Intelligence</span>
+          </Link>
+
+          <div className="my-1 border-t border-slate-100" />
+
+          {/* Lifecycle Actions */}
+          {location.publicationStatus === "DRAFT" && (
+            <button
+              type="button"
+              onClick={handleSubmitForReview}
+              disabled={isPending}
+              className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-amber-700 font-medium transition-colors text-left"
+            >
+              {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+              <span>Submit for Review</span>
+            </button>
+          )}
+
+          {location.publicationStatus === "REVIEW" && (
+            <button
+              type="button"
+              onClick={handlePublish}
+              disabled={isPending}
+              className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-emerald-50 text-emerald-700 font-medium transition-colors text-left"
+            >
+              {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+              <span>Publish Location</span>
+            </button>
+          )}
+
+          {location.publicationStatus === "PUBLISHED" && (
+            <>
+              <Link
+                href={`/locations/${location.slug}`}
+                target="_blank"
+                className="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-[#42b7e8]" />
+                <span>Public Landing Page</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorMsg(null);
+                  closeMenu();
+                  setArchiveModalOpen(true);
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-rose-50 text-rose-700 font-medium transition-colors text-left"
+              >
+                <Archive className="w-3.5 h-3.5" />
+                <span>Archive Location</span>
+              </button>
+            </>
+          )}
+
+          {location.publicationStatus === "ARCHIVED" && (
+            <button
+              type="button"
+              onClick={handleRestore}
+              disabled={isPending}
+              className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 text-[#071a28] font-medium transition-colors text-left"
+            >
+              {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
+              <span>Restore to Draft</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Archive Modal */}

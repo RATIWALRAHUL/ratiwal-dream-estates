@@ -66,7 +66,7 @@ export function PropertyFilters({ locations }: PropertyFiltersProps) {
     params.set("page", "1");
 
     startTransition(() => {
-      router.push(`${pathname}?${params.toString()}`);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
     });
   };
 
@@ -89,7 +89,7 @@ export function PropertyFilters({ locations }: PropertyFiltersProps) {
   const handleClear = () => {
     setSearch("");
     startTransition(() => {
-      router.push(pathname);
+      router.push(pathname, { scroll: false });
     });
   };
 

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { AlertTriangle, KeyRound, Loader2, X } from "lucide-react";
 import { changePublishedLocationSlugAction } from "@/lib/actions/location.actions";
 import { normalizeSlug } from "@/lib/utils/slug";
+import { withToast } from "@/lib/sweetalert";
 
 interface PublishedSlugModalProps {
   isOpen: boolean;
@@ -34,11 +35,11 @@ export function PublishedSlugModal({
 
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await changePublishedLocationSlugAction(locationId, {
+      const res = await withToast(changePublishedLocationSlugAction(locationId, {
         newSlug: normalizeSlug(newSlug),
         reason,
         confirmed: true,
-      });
+      }), "Web address updated");
 
       if (res.success && res.data) {
         onSuccess(res.data.newSlug);

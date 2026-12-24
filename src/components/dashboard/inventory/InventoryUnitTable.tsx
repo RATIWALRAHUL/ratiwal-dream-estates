@@ -1,19 +1,17 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Building,
   Edit,
   Eye,
-  CheckSquare,
-  Square,
   ShieldAlert,
   ArrowUpDown,
   Compass,
 } from "lucide-react";
 import { InventoryUnitSummary, UnitStatus } from "@/types/inventory";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 const STATUS_BADGES: Record<UnitStatus, { bg: string; text: string; border: string }> = {
   AVAILABLE: { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200" },
@@ -32,9 +30,6 @@ interface InventoryUnitTableProps {
   total: number;
   page: number;
   perPage: number;
-  selectedUnitIds?: string[];
-  onToggleSelect?: (unitId: string) => void;
-  onSelectAll?: () => void;
 }
 
 export function InventoryUnitTable({
@@ -42,37 +37,10 @@ export function InventoryUnitTable({
   total,
   page,
   perPage,
-  selectedUnitIds: controlledSelectedUnitIds,
-  onToggleSelect: controlledOnToggleSelect,
-  onSelectAll: controlledOnSelectAll,
 }: InventoryUnitTableProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>([]);
-  const selectedUnitIds = controlledSelectedUnitIds ?? internalSelectedIds;
-
-  const handleToggleSelect = (unitId: string) => {
-    if (controlledOnToggleSelect) {
-      controlledOnToggleSelect(unitId);
-    } else {
-      setInternalSelectedIds((prev) =>
-        prev.includes(unitId) ? prev.filter((id) => id !== unitId) : [...prev, unitId]
-      );
-    }
-  };
-
-  const handleSelectAll = () => {
-    if (controlledOnSelectAll) {
-      controlledOnSelectAll();
-    } else {
-      setInternalSelectedIds((prev) =>
-        prev.length === units.length ? [] : units.map((u) => u._id)
-      );
-    }
-  };
-
-  const allSelected = units.length > 0 && units.every((u) => selectedUnitIds.includes(u._id));
   const totalPages = Math.ceil(total / perPage);
 
   const handlePageChange = (newPage: number) => {
@@ -84,23 +52,11 @@ export function InventoryUnitTable({
   return (
     <div className="bg-white rounded-2xl border border-[rgba(7,26,40,0.08)] shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
+        <BulkSelect kind="unit" ids={units.map((u) => u._id)}>
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="bg-[#f8f7f4] border-b border-[rgba(7,26,40,0.06)] text-[10px] font-mono uppercase tracking-wider text-[#647581]">
-              <th className="py-3 px-4 w-10">
-                <button
-                  type="button"
-                  onClick={handleSelectAll}
-                  className="text-slate-500 hover:text-[#071a28]"
-                  title="Select All"
-                >
-                  {allSelected ? (
-                    <CheckSquare className="w-4 h-4 text-[#087fc3]" />
-                  ) : (
-                    <Square className="w-4 h-4" />
-                  )}
-                </button>
-              </th>
+              <SelectAll />
               <th className="py-3 px-4">Unit / Plot Ref</th>
               <th className="py-3 px-4">Property & Block</th>
               <th className="py-3 px-4">Category & Config</th>
@@ -120,29 +76,14 @@ export function InventoryUnitTable({
               </tr>
             ) : (
               units.map((u) => {
-                const isSelected = selectedUnitIds.includes(u._id);
                 const badge = STATUS_BADGES[u.status] || STATUS_BADGES.AVAILABLE;
 
                 return (
                   <tr
                     key={u._id}
-                    className={`hover:bg-[#f8f7f4]/60 transition-colors ${
-                      isSelected ? "bg-[#087fc3]/5" : ""
-                    }`}
+                    className="hover:bg-[#f8f7f4]/60 transition-colors"
                   >
-                    <td className="py-3 px-4">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleSelect(u._id)}
-                        className="text-slate-500 hover:text-[#071a28]"
-                      >
-                        {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#087fc3]" />
-                        ) : (
-                          <Square className="w-4 h-4" />
-                        )}
-                      </button>
-                    </td>
+                    <SelectRow id={u._id} label={u.unitNumber} />
 
                     <td className="py-3 px-4">
                       <Link
@@ -229,6 +170,7 @@ export function InventoryUnitTable({
             )}
           </tbody>
         </table>
+        </BulkSelect>
       </div>
 
       {/* Pagination Bar */}

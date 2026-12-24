@@ -35,6 +35,7 @@ import {
   Tablet,
   Monitor,
 } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface CmsBlockEditorViewProps {
   initialData?: any;
@@ -153,7 +154,7 @@ export function CmsBlockEditorView({
     formData.append("structuredDataType", structuredDataType);
     formData.append("blocks", JSON.stringify(blocks));
 
-    const res = await saveCmsDraftAction(formData);
+    const res = await withToast(saveCmsDraftAction(formData), "Draft saved");
     setIsSaving(false);
 
     if (res.success) {
@@ -174,7 +175,7 @@ export function CmsBlockEditorView({
 
     setIsPublishing(true);
     setError(null);
-    const res = await publishCmsAction(entry._id);
+    const res = await withToast(publishCmsAction(entry._id), "Published on website");
     setIsPublishing(false);
 
     if (res.success) {
@@ -190,7 +191,7 @@ export function CmsBlockEditorView({
       setError("Please save the draft first before generating a preview link.");
       return;
     }
-    const res = await generatePreviewLinkAction(entry._id);
+    const res = await withToast(generatePreviewLinkAction(entry._id), "Preview link ready");
     if (res.success && res.data?.previewUrl) {
       setPreviewLink(res.data.previewUrl);
     } else {
@@ -200,7 +201,7 @@ export function CmsBlockEditorView({
 
   async function handleRollback(targetVersion: number) {
     if (!entry?._id) return;
-    const res = await rollbackCmsVersionAction(entry._id, targetVersion);
+    const res = await withToast(rollbackCmsVersionAction(entry._id, targetVersion), "Older version restored");
     if (res.success) {
       setStatusMessage(`Rolled back to version ${targetVersion}.`);
       router.refresh();

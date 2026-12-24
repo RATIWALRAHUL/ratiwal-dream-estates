@@ -6,6 +6,7 @@ import { Check, AlertCircle, Save } from "lucide-react";
 import { updateTeamMemberAction } from "@/lib/actions/team.actions";
 import { PermissionMatrix } from "@/components/dashboard/settings/PermissionMatrix";
 import { DATA_SCOPES, DataScope } from "@/types/settings-team";
+import { withToast } from "@/lib/sweetalert";
 
 interface MemberPermissionsEditorProps {
   member: any;
@@ -32,12 +33,12 @@ export function MemberPermissionsEditor({
     setError(null);
     setSuccess(false);
 
-    const res = await updateTeamMemberAction({
+    const res = await withToast(updateTeamMemberAction({
       memberId: member._id,
       currentVersion: member.version,
       roleKey,
       dataScope,
-    });
+    }), "Member saved");
 
     setIsLoading(false);
 

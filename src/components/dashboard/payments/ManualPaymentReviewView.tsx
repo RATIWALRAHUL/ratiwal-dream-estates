@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { reviewManualPaymentAction } from "@/lib/actions/payment.actions";
 import { MoneyUtils } from "@/lib/utils/money";
+import { withToast } from "@/lib/sweetalert";
+import { BulkSelect, SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface ManualPaymentReviewViewProps {
   submissions: any[];
@@ -35,13 +37,13 @@ export function ManualPaymentReviewView({ submissions }: ManualPaymentReviewView
     setSuccessMsg(null);
 
     startTransition(async () => {
-      const res = await reviewManualPaymentAction({
+      const res = await withToast(reviewManualPaymentAction({
         submissionId: selectedSub._id.toString(),
         decision,
         rejectionReason: decision === "REJECT" ? reason : undefined,
         actionRequiredReason: decision === "ACTION_REQUIRED" ? reason : undefined,
         verificationNotes: notes.trim() || undefined,
-      });
+      }), "Review saved");
 
       if (!res.success) {
         setErrorMsg(res.message);
@@ -111,6 +113,7 @@ export function ManualPaymentReviewView({ submissions }: ManualPaymentReviewView
               <p>No offline payment claims currently require verification.</p>
             </div>
           ) : (
+            <BulkSelect cards kind="manualPayment" ids={submissions.map((sub) => sub._id)}>
             <div className="divide-y divide-slate-100 text-xs">
               {submissions.map((sub) => (
                 <div
@@ -119,6 +122,7 @@ export function ManualPaymentReviewView({ submissions }: ManualPaymentReviewView
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
+                      <SelectBox id={sub._id} label={sub.submissionNumber} />
                       <span className="font-mono font-bold text-[#071a28]">
                         {sub.submissionNumber}
                       </span>
@@ -163,6 +167,7 @@ export function ManualPaymentReviewView({ submissions }: ManualPaymentReviewView
                 </div>
               ))}
             </div>
+            </BulkSelect>
           )}
         </div>
 

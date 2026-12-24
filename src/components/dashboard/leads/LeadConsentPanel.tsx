@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { ShieldCheck, ShieldOff, Loader2 } from "lucide-react";
 import { recordConsentWithdrawalAction } from "@/lib/actions/lead.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface LeadConsentPanelProps {
   leadId: string;
@@ -38,7 +39,7 @@ export function LeadConsentPanel({
     if (!reason.trim()) { setError("A reason is required."); return; }
     setError(null);
     startTransition(async () => {
-      const result = await recordConsentWithdrawalAction(leadId, reason);
+      const result = await withToast(recordConsentWithdrawalAction(leadId, reason), "Consent withdrawal recorded");
       if (result.success) { setShowForm(false); } else { setError(result.message); }
     });
   };

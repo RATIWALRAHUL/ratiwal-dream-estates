@@ -25,6 +25,7 @@ import {
   Eye,
   UserCheck,
 } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface TeamMemberOption {
   id: string;
@@ -63,32 +64,32 @@ export function TaskDetailView({
 
   async function handleAccept() {
     setActionInProgress("accept");
-    await acceptTaskAction(task._id);
+    await withToast(acceptTaskAction(task._id), "Task accepted");
     setActionInProgress(null);
   }
 
   async function handleStart() {
     setActionInProgress("start");
-    await startTaskAction(task._id);
+    await withToast(startTaskAction(task._id), "Task started");
     setActionInProgress(null);
   }
 
   async function handleSubmitReview() {
     setActionInProgress("review");
-    await submitTaskForReviewAction(task._id);
+    await withToast(submitTaskForReviewAction(task._id), "Task sent for review");
     setActionInProgress(null);
   }
 
   async function handleApprove() {
     setActionInProgress("approve");
-    await approveTaskAction(task._id);
+    await withToast(approveTaskAction(task._id), "Task approved");
     setActionInProgress(null);
   }
 
   async function handleReturn() {
     if (!returnReason.trim()) return;
     setActionInProgress("return");
-    await returnTaskForChangesAction(task._id, returnReason.trim());
+    await withToast(returnTaskForChangesAction(task._id, returnReason.trim()), "Task sent back for changes");
     setIsReturnOpen(false);
     setActionInProgress(null);
   }
@@ -96,14 +97,14 @@ export function TaskDetailView({
   async function handleReassign() {
     if (!newAssigneeId || !reassignReason.trim()) return;
     setActionInProgress("reassign");
-    await reassignTaskAction(task._id, newAssigneeId, reassignReason.trim());
+    await withToast(reassignTaskAction(task._id, newAssigneeId, reassignReason.trim()), "Task reassigned");
     setIsReassignOpen(false);
     setActionInProgress(null);
   }
 
   async function handleComplete() {
     setActionInProgress("complete");
-    await updateTaskStatusAction(task._id, "COMPLETED", "Task completed directly.");
+    await withToast(updateTaskStatusAction(task._id, "COMPLETED", "Task completed directly."), "Task updated");
     setActionInProgress(null);
   }
 
@@ -111,8 +112,8 @@ export function TaskDetailView({
     e.preventDefault();
     if (!commentText.trim()) return;
     setIsSubmittingComment(true);
-    await addTaskCommentAction(task._id, commentText.trim());
-    setCommentText("");
+    const res = await withToast(addTaskCommentAction(task._id, commentText.trim()), "Comment added");
+    if (res.success) setCommentText("");
     setIsSubmittingComment(false);
   }
 

@@ -15,7 +15,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#f7f5ef] text-[#071a28] flex font-body antialiased selection:bg-[#087fc3] selection:text-white">
+    <div className="dashboard-ui min-h-screen bg-[#f7f5ef] text-[#071a28] flex font-body antialiased selection:bg-[#087fc3] selection:text-white">
       {/* Desktop Sidebar (Fixed and sticky on desktop) */}
       <div className="hidden lg:block shrink-0 sticky top-0 h-screen z-40">
         <DashboardSidebar user={user} />

@@ -30,13 +30,13 @@ export function DeliveryFilterToolbar() {
   const handleFilterChange = (key: string, value: string) => {
     startTransition(() => {
       const qs = createQueryString({ [key]: value });
-      router.push(`${pathname}${qs ? `?${qs}` : ""}`);
+      router.push(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
     });
   };
 
   const handleReset = () => {
     startTransition(() => {
-      router.push(pathname);
+      router.push(pathname, { scroll: false });
     });
   };
 

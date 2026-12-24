@@ -7,6 +7,7 @@ import { ArrowLeft, Sparkles, AlertTriangle } from "lucide-react";
 import { createPropertyDraftAction } from "@/lib/actions/property.actions";
 import { normalizeSlug } from "@/lib/utils/slug";
 import type { ListingStatus } from "@/types/database";
+import { withToast } from "@/lib/sweetalert";
 
 interface NewPropertyFormProps {
   locations: { id: string; name: string; city: string; state: string }[];
@@ -59,14 +60,14 @@ export function NewPropertyForm({ locations }: NewPropertyFormProps) {
     }
 
     startTransition(async () => {
-      const res = await createPropertyDraftAction({
+      const res = await withToast(createPropertyDraftAction({
         title: title.trim(),
         slug: slug.trim() || undefined,
         locationId,
         propertyType,
         shortDescription: shortDescription.trim(),
         listingStatus,
-      });
+      }), "Property draft created");
 
       if (res.success && res.data) {
         // Redirect to full editor

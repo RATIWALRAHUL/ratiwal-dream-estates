@@ -41,6 +41,7 @@ import { SeoSection } from "./sections/SeoSection";
 import { PublishingChecklistModal } from "./sections/PublishingChecklistModal";
 import { ReturnToDraftModal, ArchiveLocationModal } from "./sections/LifecycleModals";
 import { PublishedSlugModal } from "./sections/PublishedSlugModal";
+import { withToast } from "@/lib/sweetalert";
 
 interface LocationEditorProps {
   initialData: ILocation & { _id: string };
@@ -77,7 +78,7 @@ export function LocationEditor({
   const handleSave = () => {
     setFeedback(null);
     startTransition(async () => {
-      const res = await updateLocationAction(formData._id, {
+      const res = await withToast(updateLocationAction(formData._id, {
         expectedVersion: currentVersion,
         name: formData.name,
         city: formData.city,
@@ -96,7 +97,7 @@ export function LocationEditor({
         verifiedBy: formData.verifiedBy,
         verificationNotes: formData.verificationNotes,
         seo: formData.seo,
-      });
+      }), "Location saved");
 
       if (res.success && res.data) {
         setCurrentVersion(res.data.version);
@@ -110,7 +111,7 @@ export function LocationEditor({
   const handleSubmitForReview = () => {
     setFeedback(null);
     startTransition(async () => {
-      const res = await submitLocationForReviewAction(formData._id);
+      const res = await withToast(submitLocationForReviewAction(formData._id), "Location sent for review");
       if (res.success) {
         setFormData((prev) => ({ ...prev, publicationStatus: "REVIEW" }));
         setFeedback({ type: "success", message: "Location submitted for editorial review." });
@@ -123,7 +124,7 @@ export function LocationEditor({
 
   const handleConfirmPublish = () => {
     startTransition(async () => {
-      const res = await publishLocationAction(formData._id);
+      const res = await withToast(publishLocationAction(formData._id), "Location published");
       if (res.success) {
         setFormData((prev) => ({ ...prev, publicationStatus: "PUBLISHED" }));
         setChecklistModalOpen(false);
@@ -138,7 +139,7 @@ export function LocationEditor({
   const handleRestore = () => {
     setFeedback(null);
     startTransition(async () => {
-      const res = await restoreLocationToDraftAction(formData._id);
+      const res = await withToast(restoreLocationToDraftAction(formData._id), "Location restored to draft");
       if (res.success) {
         setFormData((prev) => ({ ...prev, publicationStatus: "DRAFT" }));
         setFeedback({ type: "success", message: "Location restored to DRAFT status." });
@@ -364,19 +365,19 @@ export function LocationEditor({
       </div>
 
       {/* Sticky Bottom Action Bar */}
-      <div className="sticky bottom-4 z-30 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#071a28]/95 backdrop-blur-md text-white border border-[#0d2c42] shadow-2xl">
+      <div className="sticky bottom-4 z-30 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white text-[#071a28] border border-[rgba(7,26,40,0.12)] shadow-lg">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleSave}
             disabled={isPending}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#087fc3] hover:bg-[#0a6ba3] text-white text-xs font-semibold shadow-[0_4px_16px_rgba(8,127,195,0.35)] transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#087fc3] hover:bg-[#0a6ba3] text-white text-xs font-semibold shadow-xs transition-colors disabled:opacity-50"
           >
             {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Changes</span>
           </button>
 
-          <span className="text-[11px] font-mono text-[#a0b6c6] hidden sm:inline">
+          <span className="text-[11px] font-mono text-[#647581] hidden sm:inline">
             Version {currentVersion}
           </span>
         </div>
@@ -402,9 +403,9 @@ export function LocationEditor({
                   type="button"
                   onClick={() => setReturnDraftModalOpen(true)}
                   disabled={isPending}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[rgba(7,26,40,0.12)] hover:bg-slate-50 text-[#071a28] text-xs font-semibold transition-colors"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                  <RotateCcw className="w-3.5 h-3.5 text-amber-600" />
                   <span>Return to Draft</span>
                 </button>
               )}
@@ -425,7 +426,7 @@ export function LocationEditor({
               type="button"
               onClick={() => setArchiveModalOpen(true)}
               disabled={isPending}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-700 text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors"
             >
               <Archive className="w-3.5 h-3.5" />
               <span>Archive Location</span>
@@ -437,7 +438,7 @@ export function LocationEditor({
               type="button"
               onClick={handleRestore}
               disabled={isPending}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[rgba(7,26,40,0.12)] hover:bg-slate-50 text-[#071a28] text-xs font-semibold transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5 text-emerald-400" />
               <span>Restore to Draft</span>

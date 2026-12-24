@@ -2,8 +2,11 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { saveTestimonialAction } from "@/lib/actions/cms.actions";
 import { ArrowLeft, Plus, Star, ShieldCheck } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
+import { BulkSelect, SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface TestimonialItem {
   _id: string;
@@ -19,8 +22,8 @@ interface CmsTestimonialsViewProps {
   initialTestimonials: TestimonialItem[];
 }
 
-export function CmsTestimonialsView({ initialTestimonials }: CmsTestimonialsViewProps) {
-  const [testimonials] = useState(initialTestimonials);
+export function CmsTestimonialsView({ initialTestimonials: testimonials }: CmsTestimonialsViewProps) {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [clientName, setClientName] = useState("");
   const [clientRoleOrCity, setClientRoleOrCity] = useState("");
@@ -41,10 +44,16 @@ export function CmsTestimonialsView({ initialTestimonials }: CmsTestimonialsView
     formData.append("hasClientConsent", String(hasClientConsent));
     formData.append("status", "PUBLISHED");
 
-    await saveTestimonialAction(formData);
+    const res = await withToast(saveTestimonialAction(formData), "Testimonial saved");
     setIsSubmitting(false);
+    if (!res.success) return;
     setIsModalOpen(false);
-    window.location.reload();
+    setClientName("");
+    setClientRoleOrCity("");
+    setTestimonialText("");
+    setRating(5);
+    setHasClientConsent(true);
+    router.refresh();
   }
 
   return (
@@ -76,6 +85,7 @@ export function CmsTestimonialsView({ initialTestimonials }: CmsTestimonialsView
         </button>
       </div>
 
+      <BulkSelect cards kind="testimonial" ids={testimonials.map((t) => t._id)}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {testimonials.map((t) => (
           <div
@@ -83,7 +93,8 @@ export function CmsTestimonialsView({ initialTestimonials }: CmsTestimonialsView
             className="p-5 rounded-3xl border border-[rgba(7,26,40,0.08)] bg-white shadow-[0_4px_20px_rgba(7,26,40,0.02)] space-y-3"
           >
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1 text-amber-500">
+              <SelectBox id={t._id} label={t.clientName} />
+              <div className="flex items-center gap-1 text-amber-500 ml-2 mr-auto">
                 {[...Array(t.rating)].map((_, i) => (
                   <Star key={i} className="w-3.5 h-3.5 fill-current" />
                 ))}
@@ -109,6 +120,7 @@ export function CmsTestimonialsView({ initialTestimonials }: CmsTestimonialsView
           </div>
         ))}
       </div>
+      </BulkSelect>
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">

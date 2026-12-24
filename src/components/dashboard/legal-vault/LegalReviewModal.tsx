@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { DocumentStatus, PERMITTED_LEGAL_STATUS_TRANSITIONS } from "@/types/legal-vault";
 import { transitionLegalDocumentStatusAction } from "@/lib/actions/legal-vault.actions";
 import { X, Loader2, AlertCircle } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface LegalReviewModalProps {
   documentId: string;
@@ -37,13 +38,13 @@ export function LegalReviewModal({
   const handleConfirm = () => {
     setError(null);
     startTransition(async () => {
-      const res = await transitionLegalDocumentStatusAction({
+      const res = await withToast(transitionLegalDocumentStatusAction({
         legalDocumentId: documentId,
         currentVersion,
         toStatus,
         reasonCode,
         comment,
-      });
+      }), "Document status updated");
 
       if (!res.success) {
         setError(res.message);

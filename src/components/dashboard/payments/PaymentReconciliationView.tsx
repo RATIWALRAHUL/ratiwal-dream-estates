@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { runPaymentReconciliationAction } from "@/lib/actions/payment.actions";
 import { ReconciliationRunResult } from "@/lib/services/payment-reconciliation.service";
+import { withToast } from "@/lib/sweetalert";
 
 interface PaymentReconciliationViewProps {
   initialResult: ReconciliationRunResult;
@@ -25,7 +26,7 @@ export function PaymentReconciliationView({ initialResult }: PaymentReconciliati
   const handleRunRecon = () => {
     setActionError(null);
     startTransition(async () => {
-      const res = await runPaymentReconciliationAction();
+      const res = await withToast(runPaymentReconciliationAction(), "Payment check completed");
       if (!res.success) {
         setActionError(res.message);
       } else {

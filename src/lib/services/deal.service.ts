@@ -28,6 +28,7 @@ import {
   DealPipelineSummary,
   isValidDealTransition,
 } from "@/types/deal";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export interface CreateDealInput {
   leadId: string;
@@ -356,7 +357,7 @@ export class DealService {
   }> {
     await connectToDatabase();
 
-    const filter: Record<string, any> = {};
+    const filter: Record<string, any> = await notArchived("deal");
 
     if (params.propertyId) filter.propertyId = new Types.ObjectId(params.propertyId);
     if (params.unitId) filter.unitId = new Types.ObjectId(params.unitId);

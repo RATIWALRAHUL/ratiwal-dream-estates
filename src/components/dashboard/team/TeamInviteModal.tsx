@@ -4,6 +4,7 @@ import { useState } from "react";
 import { X, Send, Copy, Check, AlertCircle } from "lucide-react";
 import { createTeamInvitationAction } from "@/lib/actions/team.actions";
 import { SYSTEM_ROLE_KEYS, DATA_SCOPES, DataScope } from "@/types/settings-team";
+import { withToast } from "@/lib/sweetalert";
 
 interface TeamInviteModalProps {
   isOpen: boolean;
@@ -31,7 +32,7 @@ export function TeamInviteModal({ isOpen, onClose, userRole }: TeamInviteModalPr
     setIsLoading(true);
     setError(null);
 
-    const res = await createTeamInvitationAction({
+    const res = await withToast(createTeamInvitationAction({
       email,
       fullName,
       jobTitle,
@@ -39,7 +40,7 @@ export function TeamInviteModal({ isOpen, onClose, userRole }: TeamInviteModalPr
       roleKey,
       dataScope,
       expiresInHours,
-    });
+    }), "Invitation sent");
 
     setIsLoading(false);
 

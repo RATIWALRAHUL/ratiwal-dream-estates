@@ -5,6 +5,7 @@ import Image from "next/image";
 import { MapPin, Building2, CheckCircle2, Layers, Sparkles, Filter } from "lucide-react";
 import { LocationActionMenu } from "./LocationActionMenu";
 import type { DashboardLocationItem } from "@/lib/services/dashboard.service";
+import { SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface DashboardLocationCardProps {
   location: DashboardLocationItem;
@@ -39,7 +40,10 @@ export function DashboardLocationCard({ location }: DashboardLocationCardProps) 
         <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B] via-transparent to-transparent opacity-80" />
 
         {/* State Badge & Verified / Featured Pills */}
-        <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2 z-10">
+        <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2 z-10">
+          <span className="p-1.5 rounded-md bg-white leading-none">
+            <SelectBox id={location.id} label={location.name} />
+          </span>
           <span className="px-3 py-1 rounded-full bg-[rgba(3,28,43,0.85)] backdrop-blur-md border border-[rgba(255,255,255,0.2)] text-white text-[11px] font-bold uppercase tracking-wider">
             {location.state}
           </span>

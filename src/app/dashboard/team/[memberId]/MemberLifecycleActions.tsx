@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ShieldAlert, UserCheck, ArrowRightLeft } from "lucide-react";
 import { suspendTeamMemberAction, reactivateTeamMemberAction } from "@/lib/actions/team.actions";
 import { TeamHandoverModal } from "@/components/dashboard/team/TeamHandoverModal";
+import { withToast } from "@/lib/sweetalert";
 
 interface MemberLifecycleActionsProps {
   member: any;
@@ -33,7 +34,7 @@ export function MemberLifecycleActions({
 
     setIsLoading(true);
     setError(null);
-    const res = await suspendTeamMemberAction(member._id, reason);
+    const res = await withToast(suspendTeamMemberAction(member._id, reason), "Member suspended");
     setIsLoading(false);
 
     if (!res.success) {
@@ -46,7 +47,7 @@ export function MemberLifecycleActions({
 
     setIsLoading(true);
     setError(null);
-    const res = await reactivateTeamMemberAction(member._id);
+    const res = await withToast(reactivateTeamMemberAction(member._id), "Member reactivated");
     setIsLoading(false);
 
     if (!res.success) {

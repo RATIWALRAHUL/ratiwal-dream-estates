@@ -3,6 +3,7 @@ import { useState, useTransition } from "react";
 import { Phone, MessageSquare, Mail, Users, PlusCircle, Loader2 } from "lucide-react";
 import { recordContactAttemptAction } from "@/lib/actions/lead.actions";
 import { CONTACT_ATTEMPT_TYPES, CONTACT_ATTEMPT_OUTCOMES, type ContactAttemptType, type ContactAttemptOutcome } from "@/types/lead";
+import { withToast } from "@/lib/sweetalert";
 
 interface ContactAttempt {
   id: string;
@@ -63,7 +64,7 @@ export function LeadContactLog({ leadId, attempts }: LeadContactLogProps) {
     e.preventDefault();
     setError(null);
     startTransition(async () => {
-      const result = await recordContactAttemptAction(leadId, type, outcome, note || undefined, nextFollowUp || undefined);
+      const result = await withToast(recordContactAttemptAction(leadId, type, outcome, note || undefined, nextFollowUp || undefined), "Contact saved");
       if (result.success) {
         setShowForm(false);
         setNote("");

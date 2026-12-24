@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Form from "next/form";
 import Link from "next/link";
 import { getAdminSession } from "@/lib/auth/session";
 import { connectToDatabase } from "@/lib/db/mongoose";
@@ -136,7 +137,7 @@ export default async function TeamPage({ searchParams }: TeamPageProps) {
 
       {/* Filter Bar */}
       <div className="bg-white rounded-2xl border border-[rgba(7,26,40,0.08)] p-4 shadow-xs">
-        <form method="GET" className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <Form action="/dashboard/team" scroll={false} key={`${search}|${department}|${status}`} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
             <input
               type="text"
@@ -193,7 +194,7 @@ export default async function TeamPage({ searchParams }: TeamPageProps) {
               </Link>
             )}
           </div>
-        </form>
+        </Form>
       </div>
 
       {/* Member Table */}

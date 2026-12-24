@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { setLegalHoldAction, runKycReconciliationAction } from "@/lib/actions/kyc.actions";
 import { RetentionCategory } from "@/types/kyc";
+import { withToast } from "@/lib/sweetalert";
 
 interface KycSettingsViewProps {
   templates: any[];
@@ -29,11 +30,11 @@ export function KycSettingsView({ templates, retentionPolicies }: KycSettingsVie
   const handleToggleLegalHold = (category: RetentionCategory, currentHold: boolean) => {
     setActionMessage(null);
     startTransition(async () => {
-      const res = await setLegalHoldAction({
+      const res = await withToast(setLegalHoldAction({
         category,
         holdActive: !currentHold,
         reason: !currentHold ? "Staff applied manual administrative legal hold" : "Staff lifted legal hold",
-      });
+      }), "Legal hold updated");
 
       if (res.success) {
         setActionMessage(res.message);
@@ -46,7 +47,7 @@ export function KycSettingsView({ templates, retentionPolicies }: KycSettingsVie
   const handleRunReconciliation = () => {
     setActionMessage(null);
     startTransition(async () => {
-      const res = await runKycReconciliationAction();
+      const res = await withToast(runKycReconciliationAction(), "KYC check completed");
       if (res.success) {
         setReconcileResult(res.data);
         setActionMessage(res.message);

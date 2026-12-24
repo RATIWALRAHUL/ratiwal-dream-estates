@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth/session";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { NewsletterSubscriber, type NewsletterStatus } from "@/models/NewsletterSubscriber";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 export const metadata: Metadata = {
   title: "Newsletter Subscribers | Ratiwal Dream Estates Dashboard",
@@ -64,40 +65,44 @@ export default async function NewsletterSubscribersPage({ searchParams }: { sear
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-[rgba(7,26,40,0.1)] bg-white">
-        <table className="min-w-full text-left text-xs sm:text-sm">
-          <thead className="bg-[#f5f7f9] text-[#647581]">
-            <tr>
-              <th className="px-4 py-3 font-semibold">Email</th>
-              <th className="px-4 py-3 font-semibold">Status</th>
-              <th className="px-4 py-3 font-semibold">Confirmed</th>
-              <th className="px-4 py-3 font-semibold">Source</th>
-              <th className="px-4 py-3 font-semibold">Consent version</th>
-              <th className="px-4 py-3 font-semibold">Unsubscribed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-[#647581]">No subscribers yet.</td></tr>
-            )}
-            {rows.map((r) => (
-              <tr key={String(r._id)} className="border-t border-[rgba(7,26,40,0.06)]">
-                <td className="px-4 py-3 break-all">{r.email}</td>
-                <td className="px-4 py-3">
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.status === "SUBSCRIBED" ? "bg-emerald-50 text-emerald-700" : r.status === "PENDING" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-600"}`}>
-                    {r.status === "SUBSCRIBED" ? "Subscribed" : r.status === "PENDING" ? "Awaiting confirmation" : "Unsubscribed"}
-                  </span>
-                  {r.status === "PENDING" && r.confirmEmailFailedAt && (
-                    <span className="mt-1 block text-xs text-red-700">Confirmation email could not be sent ({fmt(r.confirmEmailFailedAt)})</span>
-                  )}
-                </td>
-                <td className="px-4 py-3 whitespace-nowrap">{fmt(r.confirmedAt)}</td>
-                <td className="px-4 py-3">{r.source}{r.landingPath ? ` (${r.landingPath})` : ""}</td>
-                <td className="px-4 py-3">{r.consentTextVersion}</td>
-                <td className="px-4 py-3 whitespace-nowrap">{fmt(r.unsubscribedAt)}</td>
+        <BulkSelect kind="subscriber" ids={rows.map((x) => String(x._id))}>
+          <table className="min-w-full text-left text-xs sm:text-sm">
+            <thead className="bg-[#f5f7f9] text-[#647581]">
+              <tr>
+                <SelectAll />
+                <th className="px-4 py-3 font-semibold">Email</th>
+                <th className="px-4 py-3 font-semibold">Status</th>
+                <th className="px-4 py-3 font-semibold">Confirmed</th>
+                <th className="px-4 py-3 font-semibold">Source</th>
+                <th className="px-4 py-3 font-semibold">Consent version</th>
+                <th className="px-4 py-3 font-semibold">Unsubscribed</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.length === 0 && (
+                <tr><td colSpan={6} className="px-4 py-8 text-center text-[#647581]">No subscribers yet.</td></tr>
+              )}
+              {rows.map((r) => (
+                <tr key={String(r._id)} className="border-t border-[rgba(7,26,40,0.06)]">
+                  <SelectRow id={String(r._id)} label={r.email} />
+                  <td className="px-4 py-3 break-all">{r.email}</td>
+                  <td className="px-4 py-3">
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.status === "SUBSCRIBED" ? "bg-emerald-50 text-emerald-700" : r.status === "PENDING" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-600"}`}>
+                      {r.status === "SUBSCRIBED" ? "Subscribed" : r.status === "PENDING" ? "Awaiting confirmation" : "Unsubscribed"}
+                    </span>
+                    {r.status === "PENDING" && r.confirmEmailFailedAt && (
+                      <span className="mt-1 block text-xs text-red-700">Confirmation email could not be sent ({fmt(r.confirmEmailFailedAt)})</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">{fmt(r.confirmedAt)}</td>
+                  <td className="px-4 py-3">{r.source}{r.landingPath ? ` (${r.landingPath})` : ""}</td>
+                  <td className="px-4 py-3">{r.consentTextVersion}</td>
+                  <td className="px-4 py-3 whitespace-nowrap">{fmt(r.unsubscribedAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </BulkSelect>
       </div>
 
       {pages > 1 && (

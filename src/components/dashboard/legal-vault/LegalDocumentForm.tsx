@@ -16,6 +16,7 @@ import {
 } from "@/lib/actions/legal-vault.actions";
 import { Loader2, Save, ArrowLeft, Upload, FileText } from "lucide-react";
 import Link from "next/link";
+import { withToast } from "@/lib/sweetalert";
 
 interface LegalDocumentFormProps {
   properties: { _id: string; title: string }[];
@@ -80,7 +81,7 @@ export function LegalDocumentForm({
 
     startTransition(async () => {
       // 1. Create Legal Document root record
-      const createRes = await createLegalDocumentAction({
+      const createRes = await withToast(createLegalDocumentAction({
         propertyId,
         title,
         category,
@@ -96,7 +97,7 @@ export function LegalDocumentForm({
         checklistItemKey: checklistItemKey || undefined,
         publicVisibility,
         internalNotes,
-      });
+      }), "Document added");
 
       if (!createRes.success) {
         setError(createRes.message);
@@ -106,14 +107,14 @@ export function LegalDocumentForm({
       // 2. If file provided, upload version
       if (file) {
         const providerKey = `legal/${propertyId}/${createRes.documentId}_v1_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-        const addVerRes = await addLegalDocumentVersionAction({
+        const addVerRes = await withToast(addLegalDocumentVersionAction({
           legalDocumentId: createRes.documentId,
           providerKey,
           sanitizedOriginalFilename: file.name,
           mimeType: file.type,
           fileSize: file.size,
           versionNote: "Initial registration upload",
-        });
+        }), "New version added");
 
         if (!addVerRes.success) {
           setError(addVerRes.message);

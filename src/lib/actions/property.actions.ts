@@ -946,40 +946,18 @@ export async function deletePropertyAction(
 ): Promise<ActionResult> {
   try {
     const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
-    await connectToDatabase();
-
-    const property = await Property.findById(propertyId);
-    if (!property) {
-      return { success: false, code: "NOT_FOUND", message: "Property not found." };
+    const { removeRecords } = await import("@/lib/services/trash.service");
+    const { done, problems } = await removeRecords("property", [propertyId], session.user);
+    if (done.length === 0) {
+      return { success: false, code: "NOT_FOUND", message: problems[0] ?? "Property not found." };
     }
-
-    const title = property.title;
-    const slug = property.slug;
-
-    const { PlotOption } = await import("@/models/PlotOption");
-    const { MediaAsset } = await import("@/models/MediaAsset");
-
-    await PlotOption.deleteMany({ propertyId: property._id });
-    await MediaAsset.deleteMany({ ownerId: property._id });
-    await Property.findByIdAndDelete(property._id);
-
-    await logAuditEvent({
-      actor: session.user,
-      action: "PROPERTY_ARCHIVED",
-      targetPropertyId: property._id,
-      changes: [{ field: "deleted", to: true }],
-    });
 
     safeRevalidatePath("/dashboard/properties");
     safeRevalidatePath("/properties");
     safeRevalidatePath("/dashboard");
     safeRevalidatePath("/");
-    invalidatePropertyCache(slug);
 
-    return {
-      success: true,
-      message: `Property "${title}" and all associated inventory units deleted successfully.`,
-    };
+    return { success: true, message: "Property moved to Trash with its plots and photos. You can restore it for 30 days." };
   } catch (error: unknown) {
     const err = error as Error;
     return { success: false, code: "DATABASE_ERROR", message: err.message || "Failed to delete property." };

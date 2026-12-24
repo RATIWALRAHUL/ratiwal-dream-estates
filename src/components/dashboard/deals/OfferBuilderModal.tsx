@@ -3,6 +3,7 @@
 import React, { useState, useTransition } from "react";
 import { X } from "lucide-react";
 import { createOfferAction } from "@/lib/actions/deal.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface OfferBuilderModalProps {
   dealId: string;
@@ -56,7 +57,7 @@ export function OfferBuilderModal({
     }
 
     startTransition(async () => {
-      const res = await createOfferAction({
+      const res = await withToast(createOfferAction({
         dealId,
         unitId,
         basePricePaise: Math.round(base * 100),
@@ -67,7 +68,7 @@ export function OfferBuilderModal({
         discountReason: discountReason.trim() || undefined,
         validDays,
         termsAndConditions: terms.trim() || undefined,
-      });
+      }), "Offer created");
 
       if (!res.success) {
         setError(res.message);
@@ -192,20 +193,20 @@ export function OfferBuilderModal({
           )}
 
           {/* Pricing Summary Box */}
-          <div className="p-4 rounded-2xl bg-[#071a28] text-white space-y-2">
-            <div className="flex justify-between text-[11px] text-stone-300">
+          <div className="p-4 rounded-2xl bg-[#eaf5fa] border border-[#087fc3]/15 text-[#071a28] space-y-2">
+            <div className="flex justify-between text-[11px] text-[#647581]">
               <span>Gross Total:</span>
               <span>₹{grossTotal.toLocaleString("en-IN")}</span>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between text-[11px] text-amber-300 font-semibold">
+              <div className="flex justify-between text-[11px] text-amber-800 font-semibold">
                 <span>Discount Applied:</span>
                 <span>-₹{discount.toLocaleString("en-IN")}</span>
               </div>
             )}
-            <div className="flex justify-between text-sm font-bold pt-2 border-t border-white/10">
+            <div className="flex justify-between text-sm font-bold pt-2 border-t border-[#087fc3]/15">
               <span>Final Payable Offer:</span>
-              <span className="text-[#0088cc] font-serif text-base">₹{finalPayable.toLocaleString("en-IN")}</span>
+              <span className="text-[#087fc3] font-serif text-base">₹{finalPayable.toLocaleString("en-IN")}</span>
             </div>
           </div>
 

@@ -15,9 +15,13 @@ import { InventoryUnit } from "@/models/InventoryUnit";
 import { InventoryStatusHistory } from "@/models/InventoryStatusHistory";
 import { Booking } from "@/models/Booking";
 import { DealActivity } from "@/models/DealActivity";
+// Registers the models that the list below fills in by reference.
+import "@/models/Lead";
+import "@/models/Property";
 import { AdminSession } from "@/lib/auth/session";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { ReservationSummary } from "@/types/deal";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export interface CreateReservationInput {
   dealId: string;
@@ -272,7 +276,7 @@ export class ReservationService {
   }): Promise<{ reservations: ReservationSummary[]; total: number }> {
     await connectToDatabase();
 
-    const query: Record<string, any> = {};
+    const query: Record<string, any> = await notArchived("reservation");
     if (params.status && params.status !== "ALL") query.status = params.status;
     if (params.dealId) query.dealId = new Types.ObjectId(params.dealId);
     if (params.propertyId) query.propertyId = new Types.ObjectId(params.propertyId);

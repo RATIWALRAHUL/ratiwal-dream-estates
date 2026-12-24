@@ -49,14 +49,14 @@ export function AnalyticsDateRangeFilter() {
         updates.dateTo = null;
       }
       const qs = createQueryString(updates);
-      router.push(`${pathname}${qs ? `?${qs}` : ""}`);
+      router.push(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
     });
   };
 
   const handleDateChange = (key: "dateFrom" | "dateTo", val: string) => {
     startTransition(() => {
       const qs = createQueryString({ preset: "CUSTOM", [key]: val });
-      router.push(`${pathname}${qs ? `?${qs}` : ""}`);
+      router.push(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
     });
   };
 

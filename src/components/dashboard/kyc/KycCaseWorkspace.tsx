@@ -28,6 +28,7 @@ import {
   createSubmissionSessionAction,
 } from "@/lib/actions/kyc.actions";
 import { KycCaseStatus, VerificationMethod, VerificationResult, KycDocumentStatus } from "@/types/kyc";
+import { withToast } from "@/lib/sweetalert";
 
 interface KycCaseWorkspaceProps {
   caseData: {
@@ -64,11 +65,11 @@ export function KycCaseWorkspace({ caseData, userRole = "SUPER_ADMIN" }: KycCase
   const handleGenerateLink = () => {
     setActionError(null);
     startTransition(async () => {
-      const res = await createSubmissionSessionAction({
+      const res = await withToast(createSubmissionSessionAction({
         kycCaseId: kycCase._id.toString(),
         applicantId: selectedApplicantId,
         expiresInHours: 72,
-      });
+      }), "Upload link created");
 
       if (!res.success) {
         setActionError(res.message);
@@ -91,11 +92,11 @@ export function KycCaseWorkspace({ caseData, userRole = "SUPER_ADMIN" }: KycCase
   const handleStatusChange = (newStatus: KycCaseStatus) => {
     setActionError(null);
     startTransition(async () => {
-      const res = await updateKycCaseStatusAction({
+      const res = await withToast(updateKycCaseStatusAction({
         caseId: kycCase._id.toString(),
         newStatus,
         currentVersion: kycCase.version,
-      });
+      }), "KYC status updated");
       if (!res.success) {
         setActionError(res.message);
       }
@@ -107,7 +108,7 @@ export function KycCaseWorkspace({ caseData, userRole = "SUPER_ADMIN" }: KycCase
     setActionError(null);
 
     startTransition(async () => {
-      const res = await recordVerificationAction({
+      const res = await withToast(recordVerificationAction({
         documentId: selectedDoc._id.toString(),
         verificationMethod: verifMethod,
         verificationResult: verifResult,
@@ -118,7 +119,7 @@ export function KycCaseWorkspace({ caseData, userRole = "SUPER_ADMIN" }: KycCase
         rejectionReason: toStatus === "REJECTED" ? actionReason : undefined,
         auditNotes,
         caseId: kycCase._id.toString(),
-      });
+      }), "Verification saved");
 
       if (!res.success) {
         setActionError(res.message);

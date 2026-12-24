@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { LEAD_FOLLOW_UP_OUTCOMES, LeadFollowUpOutcome } from "@/types/task";
 import { completeLeadFollowUpAction } from "@/lib/actions/task.actions";
 import { CheckCircle2, X } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface FollowUpOutcomeModalProps {
   isOpen: boolean;
@@ -43,13 +44,13 @@ export function FollowUpOutcomeModal({
     setIsSubmitting(true);
     setError(null);
 
-    const res = await completeLeadFollowUpAction(
+    const res = await withToast(completeLeadFollowUpAction(
       leadId,
       taskId,
       outcome,
       notes.trim(),
       needsNextFollowUp ? nextFollowUpAt : undefined
-    );
+    ), "Follow-up completed");
 
     setIsSubmitting(false);
     if (res.success) {

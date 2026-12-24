@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Compass, Loader2, Sparkles, AlertCircle } from "lucide-react";
 import { createLocationDraftAction } from "@/lib/actions/location.actions";
 import { normalizeSlug } from "@/lib/utils/slug";
+import { withToast } from "@/lib/sweetalert";
 
 export function NewLocationForm() {
   const router = useRouter();
@@ -40,7 +41,7 @@ export function NewLocationForm() {
     setFieldErrors({});
 
     startTransition(async () => {
-      const res = await createLocationDraftAction({
+      const res = await withToast(createLocationDraftAction({
         name: formData.name,
         slug: formData.slug || undefined,
         city: formData.city,
@@ -48,7 +49,7 @@ export function NewLocationForm() {
         country: formData.country,
         region: formData.region || undefined,
         shortDescription: formData.shortDescription,
-      });
+      }), "Location draft created");
 
       if (res.success && res.data) {
         router.push(`/dashboard/locations/${res.data.locationId}/edit`);

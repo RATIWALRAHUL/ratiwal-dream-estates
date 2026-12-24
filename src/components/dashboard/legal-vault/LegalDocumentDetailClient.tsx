@@ -23,6 +23,7 @@ import {
   addLegalDocumentVersionAction,
   toggleLegalHoldAction,
 } from "@/lib/actions/legal-vault.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface LegalDocumentDetailClientProps {
   document: any;
@@ -69,14 +70,14 @@ export function LegalDocumentDetailClient({
 
     startTransition(async () => {
       const providerKey = `legal/${document.propertyId}/${document._id}_v${document.currentVersionNumber + 1}_${newVersionFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-      const res = await addLegalDocumentVersionAction({
+      const res = await withToast(addLegalDocumentVersionAction({
         legalDocumentId: document._id,
         providerKey,
         sanitizedOriginalFilename: newVersionFile.name,
         mimeType: newVersionFile.type,
         fileSize: newVersionFile.size,
         versionNote,
-      });
+      }), "New version added");
 
       if (res.success) {
         setIsUploadVersionOpen(false);
@@ -96,7 +97,7 @@ export function LegalDocumentDetailClient({
     if (!reason) return;
 
     startTransition(async () => {
-      await toggleLegalHoldAction(document._id, !document.legalHold, reason);
+      await withToast(toggleLegalHoldAction(document._id, !document.legalHold, reason), "Legal hold updated");
       router.refresh();
     });
   };

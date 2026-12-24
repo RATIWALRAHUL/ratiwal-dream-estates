@@ -19,6 +19,7 @@ import {
   KycCaseFilterParams,
   KycOverviewMetrics,
 } from "@/types/kyc";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export interface CreateKycCaseInput {
   partyType?: CustomerPartyType;
@@ -336,7 +337,7 @@ export class KycCaseService {
   public static async getCases(params: KycCaseFilterParams = {}) {
     await connectToDatabase();
 
-    const query: Record<string, unknown> = {};
+    const query: Record<string, unknown> = await notArchived("kycCase");
 
     if (params.status && params.status !== "ALL") {
       query.status = params.status;

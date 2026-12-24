@@ -51,7 +51,7 @@ export function LocationFilters() {
     params.set("page", "1");
 
     startTransition(() => {
-      router.push(`${pathname}?${params.toString()}`);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
     });
   };
 
@@ -74,7 +74,7 @@ export function LocationFilters() {
   const handleClear = () => {
     setSearch("");
     startTransition(() => {
-      router.push(pathname);
+      router.push(pathname, { scroll: false });
     });
   };
 

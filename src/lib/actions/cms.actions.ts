@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireSession } from "@/lib/auth/session";
+import { requireRole, requireSession } from "@/lib/auth/session";
+import { isValidObjectId } from "mongoose";
 import { connectToDatabase } from "@/lib/db/mongoose";
 
 import { RedirectRule } from "@/models/RedirectRule";
@@ -180,10 +181,10 @@ export async function createRedirectAction(sourcePath: string, destinationPath: 
  */
 export async function deleteRedirectAction(redirectId: string): Promise<ActionResult> {
   try {
-    await requireSession();
-    await connectToDatabase();
-
-    await RedirectRule.findByIdAndDelete(redirectId);
+    const session = await requireSession();
+    const { removeRecords } = await import("@/lib/services/trash.service");
+    const { problems } = await removeRecords("redirect", [redirectId], session.user);
+    if (problems.length > 0) return { success: false, code: "DELETE_ERROR", message: problems[0] };
     revalidatePath("/dashboard/content/redirects");
     return { success: true, message: "Redirect rule deleted." };
   } catch (error) {
@@ -310,24 +311,54 @@ export async function saveFaqAction(formData: FormData): Promise<ActionResult> {
 }
 
 /**
+ * Publishes a draft FAQ as it is stored, recording who approved it
+ */
+export async function publishFaqAction(id: string): Promise<ActionResult> {
+  try {
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
+    if (typeof id !== "string" || !isValidObjectId(id)) {
+      return { success: false, code: "VALIDATION_ERROR", message: "Invalid FAQ id." };
+    }
+    await connectToDatabase();
+
+    const updated = await CmsFaqItem.findByIdAndUpdate(
+      id,
+      { status: "PUBLISHED", reviewedBy: session.user.name, reviewedAt: new Date() },
+      { runValidators: true }
+    );
+    if (!updated) {
+      return { success: false, code: "NOT_FOUND", message: "FAQ record not found." };
+    }
+
+    invalidateFaqCache();
+    revalidatePath("/dashboard/content/faqs");
+    revalidatePath("/faq");
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+    return { success: true, message: "FAQ published." };
+  } catch (error) {
+    return { success: false, code: "SAVE_ERROR", message: getErrorMessage(error, "Failed to publish FAQ.") };
+  }
+}
+
+/**
  * Deletes an FAQ item from the knowledge base
  */
 export async function deleteFaqAction(id: string): Promise<ActionResult> {
   try {
-    await requireSession();
-    await connectToDatabase();
+    const session = await requireSession();
 
     const cleanId = id?.trim();
     if (!cleanId) {
       return { success: false, code: "VALIDATION_ERROR", message: "FAQ id is required." };
     }
 
-    const deleted = await CmsFaqItem.findByIdAndDelete(cleanId);
-    if (!deleted) {
+    const { removeRecords } = await import("@/lib/services/trash.service");
+    const { done } = await removeRecords("faq", [cleanId], session.user);
+    if (done.length === 0) {
       return { success: false, code: "NOT_FOUND", message: "FAQ record not found." };
     }
 
-    invalidateFaqCache();
     revalidatePath("/dashboard/content/faqs");
     revalidatePath("/faq");
     revalidatePath("/");

@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { statusLabel } from "@/lib/utils/status-label";
+import { useState, useTransition } from "react";
 import {
   sendPartnerInvitationAction,
   reviewPartnerComplianceAction,
   grantPartnerPropertyAccessAction,
 } from "@/lib/actions/partner-management.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface StaffPartnerDetailViewProps {
   partner: any;
@@ -29,7 +32,10 @@ export function StaffPartnerDetailView({
   submissions,
   accruals,
 }: StaffPartnerDetailViewProps) {
-  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const [isRefreshing, startRefresh] = useTransition();
+  const [submitting, setLoading] = useState(false);
+  const loading = submitting || isRefreshing;
   const [msg, setMsg] = useState<string | null>(null);
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
 
@@ -42,7 +48,7 @@ export function StaffPartnerDetailView({
     formData.append("invitedName", partner.displayName);
     formData.append("invitedPhone", partner.phone);
 
-    const res = await sendPartnerInvitationAction(formData);
+    const res = await withToast(sendPartnerInvitationAction(formData), "Invitation sent");
     setLoading(false);
 
     if (res.success) {
@@ -61,11 +67,11 @@ export function StaffPartnerDetailView({
     formData.append("reviewType", "STATUS");
     formData.append("status", newStatus);
 
-    const res = await reviewPartnerComplianceAction(formData);
+    const res = await withToast(reviewPartnerComplianceAction(formData), "Review saved");
     setLoading(false);
 
     if (res.success) {
-      window.location.reload();
+      startRefresh(() => router.refresh());
     } else {
       setMsg(`Error: ${res.error}`);
     }
@@ -80,11 +86,11 @@ export function StaffPartnerDetailView({
     formData.append("status", status);
     formData.append("verificationMethod", method);
 
-    const res = await reviewPartnerComplianceAction(formData);
+    const res = await withToast(reviewPartnerComplianceAction(formData), "Review saved");
     setLoading(false);
 
     if (res.success) {
-      window.location.reload();
+      startRefresh(() => router.refresh());
     } else {
       setMsg(`Error: ${res.error}`);
     }
@@ -96,11 +102,11 @@ export function StaffPartnerDetailView({
     const formData = new FormData(e.currentTarget);
     formData.append("partnerId", partner._id);
 
-    const res = await grantPartnerPropertyAccessAction(formData);
+    const res = await withToast(grantPartnerPropertyAccessAction(formData), "Property access given");
     setLoading(false);
 
     if (res.success) {
-      window.location.reload();
+      startRefresh(() => router.refresh());
     } else {
       setMsg(`Error: ${res.error}`);
     }
@@ -109,21 +115,21 @@ export function StaffPartnerDetailView({
   return (
     <div className="space-y-8">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(7,26,40,0.08)] pb-5">
         <div>
-          <Link href="/dashboard/partners" className="text-xs text-amber-400 hover:underline flex items-center space-x-1 mb-2">
+          <Link href="/dashboard/partners" className="text-xs text-[#087fc3] hover:underline flex items-center space-x-1 mb-2">
             <span>← Back to Partners</span>
           </Link>
           <div className="flex items-center space-x-3">
-            <h1 className="text-2xl font-serif font-bold text-white">{partner.displayName}</h1>
-            <span className="font-mono text-xs px-2.5 py-0.5 rounded bg-slate-800 text-amber-300">
+            <h1 className="text-2xl font-serif font-bold text-[#071a28]">{partner.displayName}</h1>
+            <span className="font-mono text-xs px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">
               {partner.partnerCode}
             </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 uppercase font-semibold">
-              {partner.status}
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+              {statusLabel(partner.status)}
             </span>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs md:text-sm text-[#647581] mt-1">
             Type: {partner.partnerType.replace(/_/g, " ")} • Email: {partner.email} • Phone: {partner.phone}
           </p>
         </div>
@@ -133,7 +139,7 @@ export function StaffPartnerDetailView({
           <button
             onClick={handleSendInvite}
             disabled={loading}
-            className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs rounded-lg shadow transition-all disabled:opacity-50"
+            className="px-3.5 py-2 bg-[#087fc3] hover:bg-[#0a6ba3] text-white font-medium text-xs rounded-xl shadow transition-all disabled:opacity-50"
           >
             {partner.status === "INVITED" ? "Re-send Invite" : "Send Onboarding Invite"}
           </button>
@@ -142,7 +148,7 @@ export function StaffPartnerDetailView({
             <button
               onClick={() => handleStatusChange("ACTIVE")}
               disabled={loading}
-              className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs rounded-lg shadow transition-all disabled:opacity-50"
+              className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-xl shadow transition-all disabled:opacity-50"
             >
               Activate Partner
             </button>
@@ -152,7 +158,7 @@ export function StaffPartnerDetailView({
             <button
               onClick={() => handleStatusChange("SUSPENDED")}
               disabled={loading}
-              className="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white font-medium text-xs rounded-lg shadow transition-all disabled:opacity-50"
+              className="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-medium text-xs rounded-xl shadow transition-all disabled:opacity-50"
             >
               Suspend Partner
             </button>
@@ -161,15 +167,15 @@ export function StaffPartnerDetailView({
       </div>
 
       {msg && (
-        <div className="p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-amber-300">
+        <div className="p-3 bg-white border border-[rgba(7,26,40,0.12)] rounded-xl text-xs text-[#071a28]">
           {msg}
         </div>
       )}
 
       {inviteUrl && (
-        <div className="p-3 bg-slate-900 border border-indigo-500/40 rounded-lg text-xs space-y-1">
-          <p className="text-slate-300 font-semibold">One-Time Claim Link:</p>
-          <p className="font-mono text-indigo-300 select-all break-all">{inviteUrl}</p>
+        <div className="p-3 bg-[#eaf5fa] border border-[#087fc3]/30 rounded-xl text-xs space-y-1">
+          <p className="text-slate-700 font-semibold">One-Time Claim Link:</p>
+          <p className="font-mono text-[#087fc3] select-all break-all">{inviteUrl}</p>
         </div>
       )}
 
@@ -177,37 +183,37 @@ export function StaffPartnerDetailView({
         {/* Left 2 Cols: Compliance Reviews & Grants */}
         <div className="lg:col-span-2 space-y-6">
           {/* RERA & Compliance Review */}
-          <div className="bg-[#0d131f] border border-[#232f48] rounded-xl p-5 shadow-lg space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-400">
+          <div className="bg-white border border-[rgba(7,26,40,0.08)] rounded-2xl p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-[rgba(7,26,40,0.08)] pb-3">
+              <h2 className="text-sm font-bold text-[#071a28]">
                 RERA Compliance Review
               </h2>
-              <span className="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+              <span className="text-xs px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">
                 {rera?.status || "NOT_PROVIDED"}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-4 text-xs">
               <div>
-                <p className="text-slate-400">Authority</p>
-                <p className="font-semibold text-white">{rera?.stateAuthority || "Rajasthan RERA"}</p>
+                <p className="text-[#647581]">Authority</p>
+                <p className="font-semibold text-[#071a28]">{rera?.stateAuthority || "Rajasthan RERA"}</p>
               </div>
               <div>
-                <p className="text-slate-400">Masked License</p>
-                <p className="font-mono text-slate-200">{rera?.registrationNumberMasked || "Not Provided"}</p>
+                <p className="text-[#647581]">Masked License</p>
+                <p className="font-mono text-slate-700">{rera?.registrationNumberMasked || "Not Provided"}</p>
               </div>
             </div>
 
             <div className="flex items-center space-x-3 pt-2">
               <button
                 onClick={() => handleReraReview("INTERNALLY_REVIEWED", "INTERNAL_DOCUMENT_CHECK")}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs rounded border border-slate-700"
+                className="px-3 py-1.5 bg-white hover:bg-slate-50 text-[#071a28] text-xs font-semibold rounded-xl border border-[rgba(7,26,40,0.12)]"
               >
                 Mark Internally Reviewed
               </button>
               <button
                 onClick={() => handleReraReview("OFFICIAL_SOURCE_VERIFIED", "OFFICIAL_GOVERNMENT_PORTAL")}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded"
+                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl"
               >
                 Mark Official Portal Verified
               </button>
@@ -215,15 +221,15 @@ export function StaffPartnerDetailView({
           </div>
 
           {/* Property Grants */}
-          <div className="bg-[#0d131f] border border-[#232f48] rounded-xl p-5 shadow-lg space-y-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-3">
+          <div className="bg-white border border-[rgba(7,26,40,0.08)] rounded-2xl p-5 shadow-xs space-y-4">
+            <h2 className="text-sm font-bold text-[#071a28] border-b border-[rgba(7,26,40,0.08)] pb-3">
               Authorized Estates & Property Grants
             </h2>
 
             <form onSubmit={handleGrantProperty} className="flex items-center space-x-3">
               <select
                 name="propertyId"
-                className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white flex-1"
+                className="px-3 py-1.5 bg-white border border-[rgba(7,26,40,0.12)] rounded-xl text-xs text-[#071a28] flex-1"
               >
                 {allProperties.map((p: any) => (
                   <option key={p._id} value={p._id}>
@@ -233,7 +239,7 @@ export function StaffPartnerDetailView({
               </select>
               <select
                 name="accessLevel"
-                className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white"
+                className="px-3 py-1.5 bg-white border border-[rgba(7,26,40,0.12)] rounded-xl text-xs text-[#071a28]"
               >
                 <option value="FULL_MARKETING">Full Marketing</option>
                 <option value="BASIC_INVENTORY">Basic Inventory</option>
@@ -241,20 +247,20 @@ export function StaffPartnerDetailView({
               </select>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs rounded"
+                className="px-4 py-1.5 bg-[#087fc3] hover:bg-[#0a6ba3] text-white font-semibold text-xs rounded-xl"
               >
                 Grant Access
               </button>
             </form>
 
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-[rgba(7,26,40,0.06)]">
               {grantedProperties.map((g: any) => (
                 <div key={g._id} className="py-2.5 flex items-center justify-between text-xs">
                   <div>
-                    <p className="font-semibold text-white">{g.propertyId?.title || "Property"}</p>
-                    <p className="text-[10px] text-slate-400">Level: {g.accessLevel}</p>
+                    <p className="font-semibold text-[#071a28]">{g.propertyId?.title || "Property"}</p>
+                    <p className="text-[10px] text-[#647581]">Level: {g.accessLevel}</p>
                   </div>
-                  <span className="text-emerald-400 text-[11px]">Active Grant</span>
+                  <span className="text-emerald-700 text-[11px]">Active Grant</span>
                 </div>
               ))}
             </div>
@@ -263,39 +269,39 @@ export function StaffPartnerDetailView({
 
         {/* Right Col: Tax & Bank details */}
         <div className="space-y-6">
-          <div className="bg-[#0d131f] border border-[#232f48] rounded-xl p-5 shadow-lg space-y-3 text-xs">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-2">
+          <div className="bg-white border border-[rgba(7,26,40,0.08)] rounded-2xl p-5 shadow-xs space-y-3 text-xs">
+            <h2 className="text-sm font-bold text-[#071a28] border-b border-[rgba(7,26,40,0.08)] pb-2">
               Bank Payout Account
             </h2>
             <div>
-              <p className="text-slate-400">Beneficiary</p>
-              <p className="font-semibold text-white">{payoutProfile?.beneficiaryName || "—"}</p>
+              <p className="text-[#647581]">Beneficiary</p>
+              <p className="font-semibold text-[#071a28]">{payoutProfile?.beneficiaryName || "—"}</p>
             </div>
             <div>
-              <p className="text-slate-400">Bank / IFSC</p>
-              <p className="font-mono text-slate-200">
+              <p className="text-[#647581]">Bank / IFSC</p>
+              <p className="font-mono text-slate-700">
                 {payoutProfile?.bankName || "—"} ({payoutProfile?.ifscCode || "—"})
               </p>
             </div>
             <div>
-              <p className="text-slate-400">Status</p>
-              <span className="inline-block px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono mt-1">
+              <p className="text-[#647581]">Status</p>
+              <span className="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono mt-1">
                 {payoutProfile?.verificationStatus || "NOT_CONFIGURED"}
               </span>
             </div>
           </div>
 
-          <div className="bg-[#0d131f] border border-[#232f48] rounded-xl p-5 shadow-lg space-y-3 text-xs">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-2">
+          <div className="bg-white border border-[rgba(7,26,40,0.08)] rounded-2xl p-5 shadow-xs space-y-3 text-xs">
+            <h2 className="text-sm font-bold text-[#071a28] border-b border-[rgba(7,26,40,0.08)] pb-2">
               Performance Snapshot
             </h2>
             <div className="flex justify-between">
-              <span className="text-slate-400">Total Leads Registered:</span>
-              <span className="font-bold text-white">{submissions.length}</span>
+              <span className="text-[#647581]">Total Leads Registered:</span>
+              <span className="font-bold text-[#071a28]">{submissions.length}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Total Accruals:</span>
-              <span className="font-bold text-white">{accruals.length}</span>
+              <span className="text-[#647581]">Total Accruals:</span>
+              <span className="font-bold text-[#071a28]">{accruals.length}</span>
             </div>
           </div>
         </div>

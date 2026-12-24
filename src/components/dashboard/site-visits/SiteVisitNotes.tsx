@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { PlusCircle, Loader2 } from "lucide-react";
 import { addSiteVisitNoteAction } from "@/lib/actions/site-visit.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface Note {
   id: string;
@@ -38,7 +39,7 @@ export function SiteVisitNotes({ visitId, notes, version }: SiteVisitNotesProps)
     if (!body.trim()) return;
     setError(null);
     startTransition(async () => {
-      const result = await addSiteVisitNoteAction(visitId, body, version);
+      const result = await withToast(addSiteVisitNoteAction(visitId, body, version), "Note added");
       if (result.success) {
         setBody("");
       } else {

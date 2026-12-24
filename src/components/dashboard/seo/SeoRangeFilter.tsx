@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import type { SeoRangeInfo } from "@/types/seo-analytics";
 import { buildHref } from "./seo-ui";
@@ -10,7 +11,7 @@ const PRESETS = [
 
 /**
  * Date range controls. Server-rendered: presets are links; the custom range is a
- * plain GET form, so it works without client JS and stays shareable by URL.
+ * GET form, so it works without client JS and stays shareable by URL.
  */
 export function SeoRangeFilter({
   base,
@@ -41,7 +42,7 @@ export function SeoRangeFilter({
         ))}
       </div>
 
-      <form method="get" action={base} className="flex flex-wrap items-end gap-2">
+      <Form action={base} scroll={false} key={`${range.preset}|${range.current.start}|${range.current.end}`} className="flex flex-wrap items-end gap-2">
         {Object.entries(extraParams).map(([k, v]) =>
           v ? <input key={k} type="hidden" name={k} value={v} /> : null
         )}
@@ -74,7 +75,7 @@ export function SeoRangeFilter({
         >
           Apply
         </button>
-      </form>
+      </Form>
 
       <p className="text-[11px] text-[#647581] pb-1.5">
         {range.current.start} → {range.current.end} vs {range.previous.start} → {range.previous.end}

@@ -28,7 +28,10 @@ import {
   CheckSquare,
   ListTodo,
   Globe,
+  Trash2,
+  TrendingUp,
 } from "lucide-react";
+import { HIDDEN_NAV } from "./hidden-nav";
 import type { AdminUser } from "@/lib/auth/session";
 
 interface DashboardMobileNavProps {
@@ -204,13 +207,25 @@ export function DashboardMobileNav({ user, isOpen, onClose }: DashboardMobileNav
       label: "Content & SEO",
       href: "/dashboard/content",
       icon: Globe,
-      active: pathname.startsWith("/dashboard/content") || pathname.startsWith("/dashboard/seo"),
+      active: pathname.startsWith("/dashboard/content"),
+    },
+    {
+      label: "SEO Performance",
+      href: "/dashboard/seo",
+      icon: TrendingUp,
+      active: pathname.startsWith("/dashboard/seo"),
     },
     {
       label: "Team Management",
       href: "/dashboard/team",
       icon: Users,
       active: pathname.startsWith("/dashboard/team"),
+    },
+    {
+      label: "Trash",
+      href: "/dashboard/trash",
+      icon: Trash2,
+      active: pathname.startsWith("/dashboard/trash"),
     },
     {
       label: "System Settings",
@@ -220,7 +235,6 @@ export function DashboardMobileNav({ user, isOpen, onClose }: DashboardMobileNav
     },
   ];
 
-  const upcomingNavItems: { label: string; icon: any; badge: string }[] = [];
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden flex">
@@ -270,7 +284,7 @@ export function DashboardMobileNav({ user, isOpen, onClose }: DashboardMobileNav
                 Core Modules
               </div>
 
-              {coreNavItems.map((item) => {
+              {coreNavItems.filter((item) => !HIDDEN_NAV.has(item.href)).map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
@@ -296,31 +310,7 @@ export function DashboardMobileNav({ user, isOpen, onClose }: DashboardMobileNav
               })}
             </div>
 
-            {/* Upcoming Modules */}
-            <div className="space-y-1.5 pt-2 border-t border-[#0d2c42]/60">
-              <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#647581] font-bold">
-                Upcoming Modules
-              </div>
-
-              {upcomingNavItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.label}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs text-[#647581] opacity-60 cursor-not-allowed"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className="w-4 h-4" />
-                      <span>{item.label}</span>
-                    </div>
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#0d2c42] text-[#647581]">
-                      {item.badge}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </nav>
+        </nav>
 
         {/* Footer info */}
         <div className="p-4 border-t border-[#0d2c42] space-y-3 shrink-0 bg-[#071a28]">

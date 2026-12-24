@@ -20,6 +20,7 @@ import { IRowValidationError } from "@/models/InventoryImportJob";
 import { ParsedCsvRow } from "@/lib/services/inventory-import.service";
 
 import { getErrorMessage } from "@/lib/api/errors";
+import { withToast } from "@/lib/sweetalert";
 interface InventoryImportWizardProps {
   properties: { _id: string; title: string }[];
 }
@@ -91,7 +92,7 @@ export function InventoryImportWizard({ properties }: InventoryImportWizardProps
     setError(null);
     startTransition(async () => {
       try {
-        const res = await executeInventoryImportAction(jobId, propertyId, parsedRows);
+        const res = await withToast(executeInventoryImportAction(jobId, propertyId, parsedRows), "Import completed");
         if (!res.success) {
           setError(res.message || "Import execution failed.");
           return;
@@ -240,7 +241,7 @@ export function InventoryImportWizard({ properties }: InventoryImportWizardProps
 
           {/* Preview Table */}
           <div className="border border-[rgba(7,26,40,0.08)] rounded-xl overflow-hidden">
-            <div className="max-h-64 overflow-y-auto">
+            <div className="max-h-64 overflow-x-auto overflow-y-auto">
               <table className="w-full text-left text-xs border-collapse font-mono">
                 <thead>
                   <tr className="bg-[#f8f7f4] border-b border-[rgba(7,26,40,0.06)] text-[10px] uppercase text-[#647581]">

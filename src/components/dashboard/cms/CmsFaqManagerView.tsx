@@ -6,10 +6,13 @@ import { useRouter } from "next/navigation";
 import {
   saveFaqAction,
   deleteFaqAction,
+  publishFaqAction,
   generateTrendingFaqsAction,
 } from "@/lib/actions/cms.actions";
 import { FAQ_CATEGORY_LABELS, slugifyFaqQuestion } from "@/data/faqs";
-import { ArrowLeft, Loader2, Pencil, Plus, Sparkles, Trash2, TrendingUp, X } from "lucide-react";
+import { showConfirmModal, showToast, withToast } from "@/lib/sweetalert";
+import { ArrowLeft, CheckCircle2, Loader2, Pencil, Plus, Sparkles, Trash2, TrendingUp, X } from "lucide-react";
+import { BulkSelect, SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface FaqItem {
   _id: string;
@@ -129,7 +132,7 @@ export function CmsFaqManagerView({
     formData.append("showOnHome", String(showOnHome));
     formData.append("schemaOwner", schemaOwner);
 
-    const res = await saveFaqAction(formData);
+    const res = await withToast(saveFaqAction(formData), "FAQ saved");
     setIsSubmitting(false);
     if (!res.success) {
       setFeedback({ type: "error", text: res.message || "Failed to save FAQ." });
@@ -143,7 +146,7 @@ export function CmsFaqManagerView({
   async function handleGenerateTrendingNow() {
     setIsGeneratingTrending(true);
     setFeedback(null);
-    const res = await generateTrendingFaqsAction();
+    const res = await withToast(generateTrendingFaqsAction(), "FAQ drafts created");
     setIsGeneratingTrending(false);
     if (!res.success) {
       setFeedback({ type: "error", text: res.message || "Failed to generate trending FAQs." });
@@ -156,9 +159,29 @@ export function CmsFaqManagerView({
     router.refresh();
   }
 
+  async function handlePublish(item: FaqItem) {
+    // The card cuts the answer short, so show all of it before it goes live.
+    const confirmed = await showConfirmModal({
+      title: item.question,
+      text: item.plainTextAnswer,
+      confirmButtonText: "Publish on website",
+      icon: "question",
+    });
+    if (!confirmed) return;
+    setIsSubmitting(true);
+    const res = await publishFaqAction(item._id);
+    setIsSubmitting(false);
+    if (!res.success) {
+      showToast.error("Publish Failed", res.message || "Failed to publish FAQ.");
+      return;
+    }
+    showToast.success("FAQ Published", "It is now live on the FAQ page.");
+    router.refresh();
+  }
+
   async function handleDelete(id: string) {
     setIsSubmitting(true);
-    const res = await deleteFaqAction(id);
+    const res = await withToast(deleteFaqAction(id), "FAQ moved to Trash");
     setIsSubmitting(false);
     setConfirmDeleteId(null);
     if (!res.success) {
@@ -311,6 +334,7 @@ export function CmsFaqManagerView({
       )}
 
       {/* FAQ Grid */}
+      <BulkSelect cards kind="faq" ids={visibleFaqs.map((f) => f._id)}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {visibleFaqs.map((f) => (
           <div
@@ -319,7 +343,8 @@ export function CmsFaqManagerView({
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[10px] font-mono font-bold text-[#0088cc] uppercase tracking-wider bg-[#eaf5fa] px-2.5 py-1 rounded-full border border-[#0088cc]/20">
+                <SelectBox id={f._id} label={f.question} />
+                <span className="mr-auto text-[10px] font-mono font-bold text-[#0088cc] uppercase tracking-wider bg-[#eaf5fa] px-2.5 py-1 rounded-full border border-[#0088cc]/20">
                   {FAQ_CATEGORY_LABELS[f.category] || f.category.replace(/_/g, " ")}
                 </span>
                 <div className="flex items-center gap-2 text-[10px] font-mono font-bold">
@@ -379,6 +404,17 @@ export function CmsFaqManagerView({
                 </div>
               ) : (
                 <>
+                  {f.status !== "PUBLISHED" && (
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => handlePublish(f)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#087fc3] text-xs font-semibold text-white hover:bg-[#0a6ba3] transition disabled:opacity-50"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Publish</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => openEditModal(f)}
@@ -401,6 +437,7 @@ export function CmsFaqManagerView({
           </div>
         ))}
       </div>
+      </BulkSelect>
 
       {/* Add / Edit Modal */}
       {isModalOpen && (

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PaginatedLocationsResult } from "@/lib/services/dashboard.service";
 import { DashboardLocationCard } from "./DashboardLocationCard";
+import { BulkSelect } from "@/components/dashboard/BulkSelect";
 
 interface LocationGridProps {
   data: PaginatedLocationsResult;
@@ -40,11 +41,13 @@ export function LocationGrid({ data }: LocationGridProps) {
   return (
     <div className="space-y-6">
       {/* Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {items.map((loc) => (
-          <DashboardLocationCard key={loc.id} location={loc} />
-        ))}
-      </div>
+      <BulkSelect cards kind="location" ids={items.map((loc) => loc.id)}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {items.map((loc) => (
+            <DashboardLocationCard key={loc.id} location={loc} />
+          ))}
+        </div>
+      </BulkSelect>
 
       {/* Pagination Controls */}
       {pagination.totalPages > 1 && (

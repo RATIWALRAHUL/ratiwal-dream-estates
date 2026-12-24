@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { Clock, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { scheduleLeadFollowUpAction, completeLeadFollowUpAction } from "@/lib/actions/lead.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface LeadFollowUpPanelProps {
   leadId: string;
@@ -31,7 +32,7 @@ export function LeadFollowUpPanel({ leadId, nextFollowUpAt, lastContactedAt }: L
     e.preventDefault();
     setError(null);
     startTransition(async () => {
-      const result = await scheduleLeadFollowUpAction(leadId, scheduledAt, note || undefined);
+      const result = await withToast(scheduleLeadFollowUpAction(leadId, scheduledAt, note || undefined), "Follow-up scheduled");
       if (result.success) { setShowSchedule(false); setScheduledAt(""); setNote(""); }
       else setError(result.message);
     });
@@ -40,7 +41,7 @@ export function LeadFollowUpPanel({ leadId, nextFollowUpAt, lastContactedAt }: L
   const handleComplete = () => {
     setError(null);
     startTransition(async () => {
-      const result = await completeLeadFollowUpAction(leadId, completeOutcome);
+      const result = await withToast(completeLeadFollowUpAction(leadId, completeOutcome), "Follow-up completed");
       if (!result.success) setError(result.message);
     });
   };

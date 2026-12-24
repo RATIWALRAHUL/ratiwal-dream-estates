@@ -3,6 +3,7 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 import { CommissionAccrual } from "@/models/CommissionAccrual";
 import { CommissionPlan } from "@/models/CommissionPlan";
 import { StaffCommissionsView } from "@/components/dashboard/commissions/StaffCommissionsView";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export default async function DashboardCommissionsPage() {
   await requireRole(["ADMIN", "SUPER_ADMIN"]);
   await connectToDatabase();
 
-  const rawAccruals = await CommissionAccrual.find()
+  const rawAccruals = await CommissionAccrual.find(await notArchived("commission"))
     .populate("partnerId", "displayName partnerCode")
     .populate("bookingId", "bookingNumber")
     .sort({ createdAt: -1 })

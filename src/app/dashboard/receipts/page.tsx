@@ -1,6 +1,7 @@
 import "server-only";
 import { PaymentReceipt } from "@/models/PaymentReceipt";
 import { PaymentReceiptsView } from "@/components/dashboard/payments/PaymentReceiptsView";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export const metadata = {
 };
 
 export default async function PaymentReceiptsPage() {
-  const receipts = await PaymentReceipt.find()
+  const receipts = await PaymentReceipt.find(await notArchived("receipt"))
     .populate("bookingId", "bookingNumber")
     .populate("partyId", "displayName")
     .sort({ createdAt: -1 })

@@ -70,7 +70,7 @@ export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
     const reqNum = selectedTicket.requestNumber;
     const confirmed = await showConfirmModal({
       title: "Delete Support Ticket?",
-      text: `Are you sure you want to permanently delete support inquiry ${reqNum}? All messages and staff notes will be purged.`,
+      text: `Support inquiry ${reqNum} moves to Trash with its messages. You can restore it for 30 days.`,
       confirmButtonText: "Delete Ticket",
       cancelButtonText: "Cancel",
       isDangerous: true,
@@ -98,7 +98,7 @@ export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
     const count = selectedBulkIds.length;
     const confirmed = await showConfirmModal({
       title: `Delete ${count} Support Tickets?`,
-      text: `Are you sure you want to permanently delete ${count} selected support inquiries? This cannot be undone.`,
+      text: `${count} support inquiries move to Trash. You can restore them for 30 days.`,
       confirmButtonText: `Delete ${count} Tickets`,
       cancelButtonText: "Cancel",
       isDangerous: true,
@@ -154,7 +154,7 @@ export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
 
           {/* Bulk delete action banner */}
           {selectedBulkIds.length > 0 && (
-            <div className="p-2.5 rounded-xl bg-slate-900 text-white flex items-center justify-between gap-2 text-xs">
+            <div className="p-2.5 rounded-xl bg-[#eaf5fa] border border-[#087fc3]/15 text-[#071a28] flex items-center justify-between gap-2 text-xs">
               <span className="font-mono text-[11px]">
                 {selectedBulkIds.length} Selected
               </span>

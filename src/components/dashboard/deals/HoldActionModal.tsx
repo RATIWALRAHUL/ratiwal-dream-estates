@@ -3,6 +3,7 @@
 import React, { useState, useTransition } from "react";
 import { X } from "lucide-react";
 import { acquireHoldAction, extendHoldAction, releaseHoldAction } from "@/lib/actions/deal.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface HoldActionModalProps {
   dealId: string;
@@ -39,28 +40,28 @@ export function HoldActionModal({
           setError("Unit must be selected before placing a hold.");
           return;
         }
-        const res = await acquireHoldAction({
+        const res = await withToast(acquireHoldAction({
           dealId,
           unitId,
           durationHours,
-        });
+        }), "Hold placed");
         if (!res.success) setError(res.message);
         else onClose();
       } else if (mode === "EXTEND") {
         if (!activeHoldId) return;
-        const res = await extendHoldAction({
+        const res = await withToast(extendHoldAction({
           holdId: activeHoldId,
           extensionHours: durationHours,
           reason: reason.trim() || "Customer requested additional time for financing",
-        });
+        }), "Hold extended");
         if (!res.success) setError(res.message);
         else onClose();
       } else if (mode === "RELEASE") {
         if (!activeHoldId) return;
-        const res = await releaseHoldAction({
+        const res = await withToast(releaseHoldAction({
           holdId: activeHoldId,
           reason: reason.trim() || "Hold released by staff",
-        });
+        }), "Hold released");
         if (!res.success) setError(res.message);
         else onClose();
       }

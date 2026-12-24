@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { PlusCircle, Loader2, Lock, StickyNote, Send, Phone, Coins, MapPin, Car, Clock } from "lucide-react";
 import { addLeadNoteAction } from "@/lib/actions/lead.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface Note {
   id: string;
@@ -60,7 +61,7 @@ export function LeadNotes({ leadId, notes, version }: LeadNotesProps) {
     if (!body.trim()) return;
     setError(null);
     startTransition(async () => {
-      const result = await addLeadNoteAction(leadId, body, version);
+      const result = await withToast(addLeadNoteAction(leadId, body, version), "Note added");
       if (result.success) {
         setBody("");
       } else {

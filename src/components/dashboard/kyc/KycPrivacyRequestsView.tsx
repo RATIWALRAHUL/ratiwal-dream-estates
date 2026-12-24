@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, ArrowLeft, Send } from "lucide-react";
 import { updatePrivacyRequestAction } from "@/lib/actions/kyc.actions";
 import { PrivacyRequestStatus } from "@/types/kyc";
+import { withToast } from "@/lib/sweetalert";
 
 interface KycPrivacyRequestsViewProps {
   requests: any[];
@@ -24,12 +25,12 @@ export function KycPrivacyRequestsView({ requests }: KycPrivacyRequestsViewProps
 
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await updatePrivacyRequestAction({
+      const res = await withToast(updatePrivacyRequestAction({
         requestId: selectedReq._id.toString(),
         newStatus,
         legalExceptionReason: legalReason.trim() || undefined,
         dispositionNotes: notes.trim() || undefined,
-      });
+      }), "Request updated");
 
       if (!res.success) {
         setErrorMsg(res.message);

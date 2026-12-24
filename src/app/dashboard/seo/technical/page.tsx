@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { getSeoAccess } from "@/lib/seo-analytics/access";
 import { SeoTechnicalService, type TechSummaryView, type TechIssueRow } from "@/lib/services/seo-technical.service";
@@ -182,7 +183,7 @@ export default async function SeoTechnicalPage({
                 </Link>
               ))}
             </div>
-            <form method="get" action={BASE} className="flex flex-wrap items-end gap-2">
+            <Form action={BASE} scroll={false} key={`${severity}|${type}`} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="state" value={state} />
               <label className="text-[11px] text-[#647581] font-semibold">
                 Severity
@@ -205,7 +206,7 @@ export default async function SeoTechnicalPage({
               <button type="submit" className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[rgba(7,26,40,0.12)] bg-white text-[#071a28] hover:bg-stone-50">
                 Filter
               </button>
-            </form>
+            </Form>
           </div>
 
           {list.total === 0 ? (

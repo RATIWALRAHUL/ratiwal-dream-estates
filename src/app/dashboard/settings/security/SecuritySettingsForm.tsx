@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, Check, AlertCircle } from "lucide-react";
 import { updateSecuritySettingsAction } from "@/lib/actions/settings.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface SecuritySettingsFormProps {
   initialSettings: any;
@@ -24,11 +25,11 @@ export function SecuritySettingsForm({ initialSettings }: SecuritySettingsFormPr
     setError(null);
     setSuccess(false);
 
-    const res = await updateSecuritySettingsAction({
+    const res = await withToast(updateSecuritySettingsAction({
       currentVersion: version,
       data: formData,
       reason,
-    });
+    }), "Settings saved");
 
     setIsLoading(false);
 

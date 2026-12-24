@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { getSeoAccess } from "@/lib/seo-analytics/access";
@@ -165,7 +166,7 @@ export default async function SeoKeywordsPage({
 
           <SeoCard>
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-              <form method="get" action={BASE} className="flex flex-wrap items-end gap-2">
+              <Form action={BASE} scroll={false} key={`${q}|${intent}`} className="flex flex-wrap items-end gap-2">
                 {Object.entries(rangeParams(result.range)).map(([k, v]) => (
                   <input key={k} type="hidden" name={k} value={v} />
                 ))}
@@ -202,7 +203,7 @@ export default async function SeoKeywordsPage({
                     Clear
                   </Link>
                 )}
-              </form>
+              </Form>
               <a
                 href={exportHref}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[rgba(7,26,40,0.12)] bg-white text-[#071a28] hover:bg-stone-50"

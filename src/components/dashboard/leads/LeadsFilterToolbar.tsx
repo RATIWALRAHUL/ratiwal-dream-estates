@@ -51,7 +51,7 @@ export function LeadsFilterToolbar() {
       }
       params.delete("page"); // reset pagination on filter change
       startTransition(() => {
-        router.push(`${pathname}?${params.toString()}`);
+        router.push(`${pathname}?${params.toString()}`, { scroll: false });
       });
     },
     [router, pathname, searchParams]
@@ -76,7 +76,7 @@ export function LeadsFilterToolbar() {
   const clearAll = () => {
     setSearchValue("");
     startTransition(() => {
-      router.push(pathname);
+      router.push(pathname, { scroll: false });
     });
   };
 

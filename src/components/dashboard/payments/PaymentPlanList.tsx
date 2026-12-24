@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { MoneyUtils } from "@/lib/utils/money";
 import { PAYMENT_PLAN_STATUSES } from "@/types/payment";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface PaymentPlanListProps {
   initialPlans: any[];
@@ -46,7 +47,7 @@ export function PaymentPlanList({
     }
     params.set("page", "1");
     startTransition(() => {
-      router.push(`/dashboard/payment-plans?${params.toString()}`);
+      router.push(`/dashboard/payment-plans?${params.toString()}`, { scroll: false });
     });
   };
 
@@ -121,58 +122,62 @@ export function PaymentPlanList({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-slate-100 bg-[#fbfaf8] text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  <th className="py-3.5 px-6">Plan Number</th>
-                  <th className="py-3.5 px-6">Booking / Property</th>
-                  <th className="py-3.5 px-6">Total Consideration</th>
-                  <th className="py-3.5 px-6">Status</th>
-                  <th className="py-3.5 px-6">Version</th>
-                  <th className="py-3.5 px-6 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
-                {initialPlans.map((plan) => (
-                  <tr key={plan._id} className="hover:bg-[#fbfaf8]/80 transition-colors">
-                    <td className="py-4 px-6 font-mono font-bold text-[#071a28]">
-                      {plan.paymentPlanNumber}
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-bold text-[#071a28]">
-                        Booking: {plan.bookingId?.bookingNumber || "—"}
-                      </div>
-                      <div className="text-[11px] text-slate-500 font-semibold">
-                        {plan.propertyId?.title || "—"} • Unit {plan.unitId?.unitNumber || "—"}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6 font-bold text-[#071a28]">
-                      {MoneyUtils.format(plan.totalConsiderationPaise, plan.currency)}
-                    </td>
-                    <td className="py-4 px-6">
-                      <span
-                        className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
-                          statusColors[plan.status] || "bg-slate-100 text-slate-700"
-                        }`}
-                      >
-                        {plan.status}
-                      </span>
-                    </td>
-                    <td className="py-4 px-6 font-mono text-slate-500">
-                      v{plan.version}
-                    </td>
-                    <td className="py-4 px-6 text-right">
-                      <Link
-                        href={`/dashboard/payment-plans/${plan._id}`}
-                        className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#071a28] font-bold text-xs shadow-2xs transition-colors"
-                      >
-                        Workspace
-                      </Link>
-                    </td>
+            <BulkSelect kind="paymentPlan" ids={initialPlans.map((x) => x._id)}>
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-[#fbfaf8] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <SelectAll />
+                    <th className="py-3.5 px-6">Plan Number</th>
+                    <th className="py-3.5 px-6">Booking / Property</th>
+                    <th className="py-3.5 px-6">Total Consideration</th>
+                    <th className="py-3.5 px-6">Status</th>
+                    <th className="py-3.5 px-6">Version</th>
+                    <th className="py-3.5 px-6 text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium">
+                  {initialPlans.map((plan) => (
+                    <tr key={plan._id} className="hover:bg-[#fbfaf8]/80 transition-colors">
+                      <SelectRow id={plan._id} label={plan.paymentPlanNumber} />
+                      <td className="py-4 px-6 font-mono font-bold text-[#071a28]">
+                        {plan.paymentPlanNumber}
+                      </td>
+                      <td className="py-4 px-6">
+                        <div className="font-bold text-[#071a28]">
+                          Booking: {plan.bookingId?.bookingNumber || "—"}
+                        </div>
+                        <div className="text-[11px] text-slate-500 font-semibold">
+                          {plan.propertyId?.title || "—"} • Unit {plan.unitId?.unitNumber || "—"}
+                        </div>
+                      </td>
+                      <td className="py-4 px-6 font-bold text-[#071a28]">
+                        {MoneyUtils.format(plan.totalConsiderationPaise, plan.currency)}
+                      </td>
+                      <td className="py-4 px-6">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            statusColors[plan.status] || "bg-slate-100 text-slate-700"
+                          }`}
+                        >
+                          {plan.status}
+                        </span>
+                      </td>
+                      <td className="py-4 px-6 font-mono text-slate-500">
+                        v{plan.version}
+                      </td>
+                      <td className="py-4 px-6 text-right">
+                        <Link
+                          href={`/dashboard/payment-plans/${plan._id}`}
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#071a28] font-bold text-xs shadow-2xs transition-colors"
+                        >
+                          Workspace
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </BulkSelect>
           </div>
         )}
 

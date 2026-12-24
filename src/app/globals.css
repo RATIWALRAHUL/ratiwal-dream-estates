@@ -142,6 +142,33 @@ main { padding-top: 0; }
 .mesh-glow { position: relative; }
 .mesh-glow::after { content:""; position:absolute; inset:-15%; background:radial-gradient(38% 42% at 12% 15%,rgba(66,183,232,.32),transparent 70%),radial-gradient(34% 38% at 88% 80%,rgba(8,127,195,.26),transparent 70%); filter:blur(6px); pointer-events:none; z-index:0; animation:drift 22s var(--ease-out) infinite alternate; }
 
+/* Dashboard corners: 16px cards like the website's cards, smaller on buttons and fields.
+   The site radii above also resize Tailwind's rounded-lg / rounded-xl, which made dashboard boxes far too round. */
+.dashboard-ui {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+}
+
+/* Dashboard tables keep their natural column width and slide sideways when they do not fit. */
+.dashboard-ui .overflow-x-auto {
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.dashboard-ui .overflow-x-auto table {
+  width: max-content;
+  min-width: 100%;
+}
+.dashboard-ui .overflow-x-auto th {
+  white-space: nowrap;
+}
+.dashboard-ui .overflow-x-auto td {
+  max-width: 24rem;
+}
+
 /* Navigation */
 /* Navigation: Transparent at Top, Sleek White on Scroll */
 .site-header {

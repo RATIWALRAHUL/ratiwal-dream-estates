@@ -130,7 +130,7 @@ export async function showConfirmModal({
 export async function confirmDeleteInquiry(reference: string, clientName?: string): Promise<boolean> {
   return showConfirmModal({
     title: "Delete Lead Inquiry?",
-    text: `Are you sure you want to permanently delete lead inquiry ${reference}${clientName ? ` for ${clientName}` : ""}? All timeline logs and notes will be purged.`,
+    text: `Lead ${reference}${clientName ? ` (${clientName})` : ""} moves to Trash with its notes. It stays there until you delete it from Trash.`,
     confirmButtonText: "Delete Inquiry",
     cancelButtonText: "Cancel",
     isDangerous: true,
@@ -144,10 +144,28 @@ export async function confirmDeleteInquiry(reference: string, clientName?: strin
 export async function confirmBulkDeleteInquiries(count: number): Promise<boolean> {
   return showConfirmModal({
     title: `Delete ${count} Lead Inquiries?`,
-    text: `You are about to permanently delete ${count} selected lead records. This action cannot be undone.`,
+    text: `${count} leads move to Trash with their notes. They stay there until you delete them from Trash.`,
     confirmButtonText: `Delete ${count} Leads`,
     cancelButtonText: "Cancel",
     isDangerous: true,
     icon: "warning",
   });
+}
+
+/**
+ * Waits for a save, edit or delete action and shows its result as a toast.
+ * Returns the action's own result, so callers handle it as before.
+ */
+export async function withToast<T>(action: Promise<T>, done: string): Promise<T> {
+  let res: T;
+  try {
+    res = await action;
+  } catch (error) {
+    showToast.error("Not saved", "Please check your connection and try again.");
+    throw error;
+  }
+  const r = res as { success?: boolean; message?: string; error?: string } | undefined;
+  if (r?.success === false) showToast.error("Not saved", r.message || r.error || "Please try again.");
+  else showToast.success(done);
+  return res;
 }

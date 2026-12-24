@@ -152,7 +152,7 @@ export function SeoAuditView() {
           <p className="text-xs text-[#647581] leading-relaxed">
             Our sitemap dynamically includes all public standard routes, approved location pages, verified properties, published insights, and active CMS landing pages with genuine <code>lastModified</code> timestamps.
           </p>
-          <div className="p-4 rounded-2xl bg-[#0b132b] text-emerald-300 font-mono text-xs overflow-x-auto shadow-inner">
+          <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-[rgba(7,26,40,0.08)] text-[#071a28] font-mono text-xs overflow-x-auto">
             <code>
               {`<!-- XML Sitemap Endpoint: https://ratiwaldreamestates.com/sitemap.xml -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -179,7 +179,7 @@ export function SeoAuditView() {
           <h3 className="font-serif text-base font-bold text-[#071a28]">
             Robots.txt Crawling Directives
           </h3>
-          <div className="p-4 rounded-2xl bg-[#0b132b] text-cyan-300 font-mono text-xs overflow-x-auto shadow-inner">
+          <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-[rgba(7,26,40,0.08)] text-[#071a28] font-mono text-xs overflow-x-auto">
             <code>
               {`User-agent: *
 Allow: /
@@ -203,7 +203,7 @@ Sitemap: https://ratiwaldreamestates.com/sitemap.xml`}
           <h3 className="font-serif text-base font-bold text-[#071a28]">
             Schema.org RealEstateAgent Structured Data
           </h3>
-          <div className="p-4 rounded-2xl bg-[#0b132b] text-amber-200 font-mono text-xs overflow-x-auto shadow-inner">
+          <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-[rgba(7,26,40,0.08)] text-[#071a28] font-mono text-xs overflow-x-auto">
             <code>
               {`{
   "@context": "https://schema.org",

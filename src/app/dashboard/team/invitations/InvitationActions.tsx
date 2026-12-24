@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { RefreshCw, Ban, Copy, Check } from "lucide-react";
 import { resendTeamInvitationAction, revokeTeamInvitationAction } from "@/lib/actions/team.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface InvitationActionsProps {
   invitationId: string;
@@ -19,7 +20,7 @@ export function InvitationActions({ invitationId, email, status }: InvitationAct
   const handleResend = async () => {
     setIsLoading(true);
     setError(null);
-    const res = await resendTeamInvitationAction(invitationId);
+    const res = await withToast(resendTeamInvitationAction(invitationId), "Invitation sent again");
     setIsLoading(false);
 
     if (res.success && res.rawToken) {
@@ -35,7 +36,7 @@ export function InvitationActions({ invitationId, email, status }: InvitationAct
 
     setIsLoading(true);
     setError(null);
-    const res = await revokeTeamInvitationAction(invitationId, reason);
+    const res = await withToast(revokeTeamInvitationAction(invitationId, reason), "Invitation cancelled");
     setIsLoading(false);
 
     if (!res.success) {

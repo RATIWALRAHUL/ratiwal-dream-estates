@@ -23,6 +23,7 @@ import {
 } from "@/lib/actions/payment.actions";
 import { MoneyUtils } from "@/lib/utils/money";
 import { PaymentMethod } from "@/types/payment";
+import { withToast } from "@/lib/sweetalert";
 
 interface PaymentPlanWorkspaceProps {
   planData: {
@@ -55,7 +56,7 @@ export function PaymentPlanWorkspace({ planData }: PaymentPlanWorkspaceProps) {
     setActionError(null);
     setActionMessage(null);
     startTransition(async () => {
-      const res = await activatePaymentPlanAction(plan._id.toString());
+      const res = await withToast(activatePaymentPlanAction(plan._id.toString()), "Payment plan activated");
       if (res.success) {
         setActionMessage(res.message);
       } else {
@@ -91,7 +92,7 @@ export function PaymentPlanWorkspace({ planData }: PaymentPlanWorkspaceProps) {
 
     setActionError(null);
     startTransition(async () => {
-      const res = await submitManualPaymentAction({
+      const res = await withToast(submitManualPaymentAction({
         bookingId: plan.bookingId?._id?.toString() || plan.bookingId?.toString(),
         installmentId: selectedInstId || undefined,
         claimedAmountPaise: Math.round(manualAmount * 100),
@@ -99,7 +100,7 @@ export function PaymentPlanWorkspace({ planData }: PaymentPlanWorkspaceProps) {
         referenceNumber: manualRef.trim(),
         paymentDate: manualDate,
         bankName: manualBank.trim(),
-      });
+      }), "Payment submitted");
 
       if (!res.success) {
         setActionError(res.message);

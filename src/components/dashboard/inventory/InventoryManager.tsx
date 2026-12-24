@@ -28,6 +28,8 @@ import {
 import { rupeesToPaise, paiseToRupees, formatPaiseToRupeeString } from "@/lib/utils/currency";
 import { sqFtToSqYards } from "@/lib/utils/area";
 import type { PlotStatus } from "@/types/database";
+import { withToast } from "@/lib/sweetalert";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 export type FacingDirection = "NORTH" | "SOUTH" | "EAST" | "WEST" | "NORTH_EAST" | "NORTH_WEST" | "SOUTH_EAST" | "SOUTH_WEST";
 
@@ -147,12 +149,12 @@ export function InventoryManager({ initialData, userRole }: InventoryManagerProp
     startTransition(async () => {
       let res;
       if (editModalPlot) {
-        res = await updatePlotOptionAction(property.id, editModalPlot._id, {
+        res = await withToast(updatePlotOptionAction(property.id, editModalPlot._id, {
           ...payload,
           expectedVersion: editModalPlot.__v,
-        });
+        }), "Plot saved");
       } else {
-        res = await createPlotOptionAction(property.id, payload);
+        res = await withToast(createPlotOptionAction(property.id, payload), "Plot added");
       }
 
       if (res.success) {
@@ -170,7 +172,7 @@ export function InventoryManager({ initialData, userRole }: InventoryManagerProp
   const handleQuickStatusChange = async (plotId: string, newStatus: PlotStatus) => {
     setToastMessage(null);
     startTransition(async () => {
-      const res = await changePlotOptionStatusAction(property.id, plotId, newStatus);
+      const res = await withToast(changePlotOptionStatusAction(property.id, plotId, newStatus), "Plot status updated");
       if (res.success) {
         setToastMessage({ type: "success", text: res.message });
         router.refresh();
@@ -186,7 +188,7 @@ export function InventoryManager({ initialData, userRole }: InventoryManagerProp
     }
     setToastMessage(null);
     startTransition(async () => {
-      const res = await removePlotOptionAction(property.id, plotId);
+      const res = await withToast(removePlotOptionAction(property.id, plotId), "Plot removed");
       if (res.success) {
         setToastMessage({ type: "success", text: res.message });
         router.refresh();
@@ -368,93 +370,97 @@ export function InventoryManager({ initialData, userRole }: InventoryManagerProp
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-[rgba(7,26,40,0.08)] bg-[#f7f5ef]/40 text-[#647581] font-mono uppercase tracking-wider text-[10px]">
-                  <th className="py-3 px-4 font-semibold">Plot #</th>
-                  <th className="py-3 px-4 font-semibold">Area</th>
-                  <th className="py-3 px-4 font-semibold">Dimensions</th>
-                  <th className="py-3 px-4 font-semibold">Orientation</th>
-                  <th className="py-3 px-4 font-semibold">Base Price</th>
-                  <th className="py-3 px-4 font-semibold">Status</th>
-                  <th className="py-3 px-4 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[rgba(7,26,40,0.04)] font-medium text-[#071a28]">
-                {items.map((plot: any) => {
-                  const style = statusPillStyles[plot.status] || statusPillStyles.AVAILABLE;
+            <BulkSelect kind="plot" ids={items.map((x: any) => x._id)}>
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-[rgba(7,26,40,0.08)] bg-[#f7f5ef]/40 text-[#647581] font-mono uppercase tracking-wider text-[10px]">
+                    <SelectAll />
+                    <th className="py-3 px-4 font-semibold">Plot #</th>
+                    <th className="py-3 px-4 font-semibold">Area</th>
+                    <th className="py-3 px-4 font-semibold">Dimensions</th>
+                    <th className="py-3 px-4 font-semibold">Orientation</th>
+                    <th className="py-3 px-4 font-semibold">Base Price</th>
+                    <th className="py-3 px-4 font-semibold">Status</th>
+                    <th className="py-3 px-4 font-semibold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[rgba(7,26,40,0.04)] font-medium text-[#071a28]">
+                  {items.map((plot: any) => {
+                    const style = statusPillStyles[plot.status] || statusPillStyles.AVAILABLE;
 
-                  return (
-                    <tr key={plot._id} className="hover:bg-[#f7f5ef]/40 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#071a28]">
-                        <div className="flex items-center gap-1.5">
-                          <span>{plot.plotNumber}</span>
-                          {plot.isCorner && (
-                            <span className="text-[9px] font-mono font-bold bg-amber-50 text-amber-700 px-1 py-0.2 rounded border border-amber-200">
-                              Corner
-                            </span>
-                          )}
-                        </div>
-                        {plot.label && <span className="text-[10px] text-[#647581] block">{plot.label}</span>}
-                      </td>
+                    return (
+                      <tr key={plot._id} className="hover:bg-[#f7f5ef]/40 transition-colors">
+                        <SelectRow id={plot._id} label={plot.plotNumber} />
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#071a28]">
+                          <div className="flex items-center gap-1.5">
+                            <span>{plot.plotNumber}</span>
+                            {plot.isCorner && (
+                              <span className="text-[9px] font-mono font-bold bg-amber-50 text-amber-700 px-1 py-0.2 rounded border border-amber-200">
+                                Corner
+                              </span>
+                            )}
+                          </div>
+                          {plot.label && <span className="text-[10px] text-[#647581] block">{plot.label}</span>}
+                        </td>
 
-                      <td className="py-3.5 px-4 font-mono">
-                        <span className="font-semibold text-[#071a28]">{sqFtToSqYards(plot.areaSqFt)} sq yd</span>
-                        <span className="text-[10px] text-[#647581] block">({plot.areaSqFt} sq ft)</span>
-                      </td>
+                        <td className="py-3.5 px-4 font-mono">
+                          <span className="font-semibold text-[#071a28]">{sqFtToSqYards(plot.areaSqFt)} sq yd</span>
+                          <span className="text-[10px] text-[#647581] block">({plot.areaSqFt} sq ft)</span>
+                        </td>
 
-                      <td className="py-3.5 px-4 font-mono text-[#647581]">
-                        {plot.dimensions?.widthFt && plot.dimensions?.lengthFt
-                          ? `${plot.dimensions.widthFt}' × ${plot.dimensions.lengthFt}'`
-                          : "—"}
-                      </td>
+                        <td className="py-3.5 px-4 font-mono text-[#647581]">
+                          {plot.dimensions?.widthFt && plot.dimensions?.lengthFt
+                            ? `${plot.dimensions.widthFt}' × ${plot.dimensions.lengthFt}'`
+                            : "—"}
+                        </td>
 
-                      <td className="py-3.5 px-4 text-xs font-semibold">{plot.facing}</td>
+                        <td className="py-3.5 px-4 text-xs font-semibold">{plot.facing}</td>
 
-                      <td className="py-3.5 px-4 font-mono font-semibold">
-                        {plot.basePricePaise ? formatPaiseToRupeeString(plot.basePricePaise) : "On Request"}
-                      </td>
+                        <td className="py-3.5 px-4 font-mono font-semibold">
+                          {plot.basePricePaise ? formatPaiseToRupeeString(plot.basePricePaise) : "On Request"}
+                        </td>
 
-                      <td className="py-3.5 px-4">
-                        <select
-                          value={plot.status}
-                          onChange={(e) => handleQuickStatusChange(plot._id, e.target.value as PlotStatus)}
-                          disabled={isPending}
-                          className={`px-2 py-1 rounded-full text-[10px] font-mono font-bold uppercase border cursor-pointer ${style}`}
-                        >
-                          <option value="AVAILABLE">AVAILABLE</option>
-                          <option value="RESERVED">RESERVED</option>
-                          <option value="SOLD">SOLD</option>
-                          <option value="ON_REQUEST">ON REQUEST</option>
-                          <option value="UNAVAILABLE">UNAVAILABLE</option>
-                        </select>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-right">
-                        <div className="inline-flex items-center gap-1 justify-end">
-                          <button
-                            type="button"
-                            onClick={() => openEditModal(plot)}
-                            title="Edit Plot"
-                            className="p-1.5 rounded-lg text-[#071a28] hover:bg-slate-100 border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                        <td className="py-3.5 px-4">
+                          <select
+                            value={plot.status}
+                            onChange={(e) => handleQuickStatusChange(plot._id, e.target.value as PlotStatus)}
+                            disabled={isPending}
+                            className={`px-2 py-1 rounded-full text-[10px] font-mono font-bold uppercase border cursor-pointer ${style}`}
                           >
-                            <Edit className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleRemovePlot(plot._id)}
-                            title="Archive Plot"
-                            className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-[rgba(7,26,40,0.1)] cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                            <option value="AVAILABLE">AVAILABLE</option>
+                            <option value="RESERVED">RESERVED</option>
+                            <option value="SOLD">SOLD</option>
+                            <option value="ON_REQUEST">ON REQUEST</option>
+                            <option value="UNAVAILABLE">UNAVAILABLE</option>
+                          </select>
+                        </td>
+
+                        <td className="py-3.5 px-4 text-right">
+                          <div className="inline-flex items-center gap-1 justify-end">
+                            <button
+                              type="button"
+                              onClick={() => openEditModal(plot)}
+                              title="Edit Plot"
+                              className="p-1.5 rounded-lg text-[#071a28] hover:bg-slate-100 border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                            >
+                              <Edit className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleRemovePlot(plot._id)}
+                              title="Archive Plot"
+                              className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </BulkSelect>
           </div>
         )}
       </div>

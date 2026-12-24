@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, Check, AlertCircle } from "lucide-react";
 import { updateRegionalSettingsAction } from "@/lib/actions/settings.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface RegionalSettingsFormProps {
   initialSettings: any;
@@ -43,11 +44,11 @@ export function RegionalSettingsForm({ initialSettings }: RegionalSettingsFormPr
     setError(null);
     setSuccess(false);
 
-    const res = await updateRegionalSettingsAction({
+    const res = await withToast(updateRegionalSettingsAction({
       currentVersion: version,
       data: formData,
       reason,
-    });
+    }), "Settings saved");
 
     setIsLoading(false);
 

@@ -6,6 +6,7 @@ import { Save, AlertCircle } from "lucide-react";
 import { createCustomRoleAction } from "@/lib/actions/settings.actions";
 import { PermissionMatrix } from "@/components/dashboard/settings/PermissionMatrix";
 import { DATA_SCOPES, DataScope, validatePermissionDependencies } from "@/types/settings-team";
+import { withToast } from "@/lib/sweetalert";
 
 export function CustomRoleBuilder() {
   const router = useRouter();
@@ -46,13 +47,13 @@ export function CustomRoleBuilder() {
 
     setIsLoading(true);
 
-    const res = await createCustomRoleAction({
+    const res = await withToast(createCustomRoleAction({
       roleKey,
       displayName,
       description,
       permissionKeys: selectedPermissions,
       defaultDataScope,
-    });
+    }), "Role created");
 
     setIsLoading(false);
 

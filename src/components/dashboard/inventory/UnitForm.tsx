@@ -21,6 +21,7 @@ import {
 } from "@/lib/actions/inventory-unit.actions";
 import { Loader2, Save, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { withToast } from "@/lib/sweetalert";
 
 interface UnitFormProps {
   properties: { _id: string; title: string }[];
@@ -96,7 +97,7 @@ export function UnitForm({ properties, initialData, isEdit = false }: UnitFormPr
       const chargeableArea = chargeableAreaSqFt ? parseFloat(chargeableAreaSqFt) : undefined;
 
       if (isEdit) {
-        const res = await updateInventoryUnitAction(initialData._id, {
+        const res = await withToast(updateInventoryUnitAction(initialData._id, {
           version: initialData.version,
           phaseName,
           towerBlockSector,
@@ -116,7 +117,7 @@ export function UnitForm({ properties, initialData, isEdit = false }: UnitFormPr
           cornerUnit,
           visibility,
           internalNotes,
-        });
+        }), "Unit saved");
 
         if (!res.success) {
           setError(res.message);
@@ -124,7 +125,7 @@ export function UnitForm({ properties, initialData, isEdit = false }: UnitFormPr
           router.push(`/dashboard/inventory/${initialData._id}`);
         }
       } else {
-        const res = await createInventoryUnitAction({
+        const res = await withToast(createInventoryUnitAction({
           propertyId,
           phaseName,
           towerBlockSector,
@@ -147,7 +148,7 @@ export function UnitForm({ properties, initialData, isEdit = false }: UnitFormPr
           status,
           visibility,
           internalNotes,
-        });
+        }), "Unit added");
 
         if (!res.success) {
           setError(res.message);

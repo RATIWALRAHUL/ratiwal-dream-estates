@@ -2,6 +2,7 @@ import "server-only";
 import { RefundRequest } from "@/models/RefundRequest";
 import { PaymentTransaction } from "@/models/PaymentTransaction";
 import { RefundsManagementView } from "@/components/dashboard/payments/RefundsManagementView";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export const metadata = {
 
 export default async function RefundsPage() {
   const [refundRequests, eligiblePayments] = await Promise.all([
-    RefundRequest.find()
+    RefundRequest.find(await notArchived("refund"))
       .populate("bookingId", "bookingNumber")
       .populate("partyId", "displayName")
       .sort({ createdAt: -1 })

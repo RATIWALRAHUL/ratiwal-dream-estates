@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { CmsEntryListItemDTO, CMS_PUBLISHING_STATUSES } from "@/types/cms";
 import { Plus, Search, ArrowLeft } from "lucide-react";
+import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface CmsEntryListViewProps {
   initialEntries: CmsEntryListItemDTO[];
@@ -13,12 +14,11 @@ interface CmsEntryListViewProps {
 }
 
 export function CmsEntryListView({
-  initialEntries,
+  initialEntries: entries,
   defaultType,
   title,
   description,
 }: CmsEntryListViewProps) {
-  const [entries] = useState(initialEntries);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [typeFilter, setTypeFilter] = useState<string>(defaultType || "ALL");
@@ -95,62 +95,66 @@ export function CmsEntryListView({
       {/* Content Table */}
       <div className="rounded-3xl border border-[rgba(7,26,40,0.08)] bg-white overflow-hidden shadow-[0_4px_24px_rgba(7,26,40,0.03)]">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[rgba(7,26,40,0.06)] bg-[#f8f7f4] text-[#647581] font-mono text-[10px] uppercase tracking-wider">
-              <tr>
-                <th className="p-4 font-bold">Title & Ref</th>
-                <th className="p-4 font-bold">Slug</th>
-                <th className="p-4 font-bold">Status</th>
-                <th className="p-4 font-bold">Version</th>
-                <th className="p-4 font-bold">Author</th>
-                <th className="p-4 font-bold">Last Updated</th>
-                <th className="p-4 text-right font-bold">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[rgba(7,26,40,0.05)] text-[#071a28]">
-              {filteredEntries.length === 0 ? (
+          <BulkSelect kind="content" ids={filteredEntries.map((x) => x.id)}>
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[rgba(7,26,40,0.06)] bg-[#f8f7f4] text-[#647581] font-mono text-[10px] uppercase tracking-wider">
                 <tr>
-                  <td colSpan={7} className="p-10 text-center text-[#647581]">
-                    No content entries found matching criteria.
-                  </td>
+                  <SelectAll />
+                  <th className="p-4 font-bold">Title & Ref</th>
+                  <th className="p-4 font-bold">Slug</th>
+                  <th className="p-4 font-bold">Status</th>
+                  <th className="p-4 font-bold">Version</th>
+                  <th className="p-4 font-bold">Author</th>
+                  <th className="p-4 font-bold">Last Updated</th>
+                  <th className="p-4 text-right font-bold">Action</th>
                 </tr>
-              ) : (
-                filteredEntries.map((e) => (
-                  <tr key={e.id} className="hover:bg-[#fbf9f5] transition">
-                    <td className="p-4 font-semibold text-[#071a28]">
-                      <div>{e.title}</div>
-                      <span className="font-mono text-[10px] text-[#647581] font-normal">{e.entryReference}</span>
-                    </td>
-                    <td className="p-4 font-mono text-[11px] text-[#0088cc] font-semibold">
-                      /{e.slug}
-                    </td>
-                    <td className="p-4">
-                      <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-[#071a28] border border-[rgba(7,26,40,0.06)]">
-                        {e.status}
-                      </span>
-                    </td>
-                    <td className="p-4 font-mono text-[#647581]">
-                      v{e.currentVersionNumber}
-                    </td>
-                    <td className="p-4 text-[#647581]">
-                      {e.authorName}
-                    </td>
-                    <td className="p-4 text-[#647581]">
-                      {new Date(e.updatedAt).toLocaleDateString("en-IN", { month: "short", day: "numeric" })}
-                    </td>
-                    <td className="p-4 text-right">
-                      <Link
-                        href={`/dashboard/content/editor/${e.id}`}
-                        className="px-3 py-1.5 text-xs font-semibold text-[#0088cc] bg-[#eaf5fa] hover:bg-[#d6ecf7] rounded-lg transition"
-                      >
-                        Edit
-                      </Link>
+              </thead>
+              <tbody className="divide-y divide-[rgba(7,26,40,0.05)] text-[#071a28]">
+                {filteredEntries.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="p-10 text-center text-[#647581]">
+                      No content entries found matching criteria.
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : (
+                  filteredEntries.map((e) => (
+                    <tr key={e.id} className="hover:bg-[#fbf9f5] transition">
+                      <SelectRow id={e.id} label={e.title} />
+                      <td className="p-4 font-semibold text-[#071a28]">
+                        <div>{e.title}</div>
+                        <span className="font-mono text-[10px] text-[#647581] font-normal">{e.entryReference}</span>
+                      </td>
+                      <td className="p-4 font-mono text-[11px] text-[#0088cc] font-semibold">
+                        /{e.slug}
+                      </td>
+                      <td className="p-4">
+                        <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-[#071a28] border border-[rgba(7,26,40,0.06)]">
+                          {e.status}
+                        </span>
+                      </td>
+                      <td className="p-4 font-mono text-[#647581]">
+                        v{e.currentVersionNumber}
+                      </td>
+                      <td className="p-4 text-[#647581]">
+                        {e.authorName}
+                      </td>
+                      <td className="p-4 text-[#647581]">
+                        {new Date(e.updatedAt).toLocaleDateString("en-IN", { month: "short", day: "numeric" })}
+                      </td>
+                      <td className="p-4 text-right">
+                        <Link
+                          href={`/dashboard/content/editor/${e.id}`}
+                          className="px-3 py-1.5 text-xs font-semibold text-[#0088cc] bg-[#eaf5fa] hover:bg-[#d6ecf7] rounded-lg transition"
+                        >
+                          Edit
+                        </Link>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </BulkSelect>
         </div>
       </div>
     </div>

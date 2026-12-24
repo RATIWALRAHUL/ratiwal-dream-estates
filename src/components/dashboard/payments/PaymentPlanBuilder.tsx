@@ -15,6 +15,7 @@ import {
 import { createPaymentPlanAction } from "@/lib/actions/payment.actions";
 import { MoneyUtils } from "@/lib/utils/money";
 import { InstallmentType } from "@/types/payment";
+import { withToast } from "@/lib/sweetalert";
 
 interface PaymentPlanBuilderProps {
   bookings: any[];
@@ -161,7 +162,7 @@ export function PaymentPlanBuilder({ bookings }: PaymentPlanBuilderProps) {
     setFormError(null);
 
     startTransition(async () => {
-      const res = await createPaymentPlanAction({
+      const res = await withToast(createPaymentPlanAction({
         bookingId: selectedBookingId,
         currency: "INR",
         totalConsiderationPaise: Math.round(totalConsiderationRupees * 100),
@@ -173,7 +174,7 @@ export function PaymentPlanBuilder({ bookings }: PaymentPlanBuilderProps) {
           dueDate: i.dueDate,
           milestoneReference: i.milestoneReference?.trim() || undefined,
         })),
-      });
+      }), "Payment plan created");
 
       if (!res.success) {
         setFormError(res.message);

@@ -11,6 +11,7 @@ import {
 } from "@/lib/actions/dashboard-auth.actions";
 import { SessionCard } from "@/components/dashboard/auth/SessionCard";
 import { ReauthenticationDialog } from "@/components/dashboard/auth/ReauthenticationDialog";
+import { withToast } from "@/lib/sweetalert";
 
 export default function SecuritySessionsPage() {
   const [sessions, setSessions] = useState<AdminAuthSessionDTO[]>([]);
@@ -34,7 +35,7 @@ export default function SecuritySessionsPage() {
 
   const handleRevokeSingle = async (sessionId: string) => {
     setRevokingId(sessionId);
-    const res = await revokeAdminSessionAction(sessionId);
+    const res = await withToast(revokeAdminSessionAction(sessionId), "Device signed out");
     setRevokingId(null);
     if (res.success) {
       setStatusMessage("Session terminated successfully.");
@@ -43,7 +44,7 @@ export default function SecuritySessionsPage() {
   };
 
   const handleRevokeAllOther = async (password: string) => {
-    const res = await revokeAllOtherAdminSessionsAction(password);
+    const res = await withToast(revokeAllOtherAdminSessionsAction(password), "Other devices signed out");
     if (res.success) {
       setStatusMessage(`Successfully revoked ${res.revokedCount} other active session(s).`);
       loadSessions();

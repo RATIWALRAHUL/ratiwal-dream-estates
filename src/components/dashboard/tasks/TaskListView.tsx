@@ -15,6 +15,9 @@ import {
   Clock,
   ChevronRight,
 } from "lucide-react";
+import { showConfirmModal, withToast } from "@/lib/sweetalert";
+import { removeRecordsAction } from "@/lib/actions/trash.actions";
+import { countLabel } from "@/lib/utils/trash-kinds";
 
 interface TeamMemberOption {
   id: string;
@@ -29,11 +32,10 @@ interface TaskListViewProps {
 }
 
 export function TaskListView({
-  initialTasks,
+  initialTasks: tasks,
   teamMembers,
   currentUserId,
 }: TaskListViewProps) {
-  const [tasks, setTasks] = useState(initialTasks);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [priorityFilter, setPriorityFilter] = useState<string>("ALL");
@@ -69,10 +71,24 @@ export function TaskListView({
     );
   };
 
+  async function handleBulkDelete() {
+    const ok = await showConfirmModal({
+      title: `Delete ${countLabel("task", selectedTaskIds.length)}?`,
+      text: "They move to Trash. You can restore them for 30 days.",
+      confirmButtonText: "Move to Trash",
+      isDangerous: true,
+    });
+    if (!ok) return;
+    setIsBulkSubmitting(true);
+    const res = await withToast(removeRecordsAction("task", selectedTaskIds), "Moved to Trash");
+    if (res.success) setSelectedTaskIds([]);
+    setIsBulkSubmitting(false);
+  }
+
   async function handleBulkStatus(status: TaskStatus) {
     if (selectedTaskIds.length === 0) return;
     setIsBulkSubmitting(true);
-    await bulkUpdateTasksAction(selectedTaskIds, { status });
+    await withToast(bulkUpdateTasksAction(selectedTaskIds, { status }), "Tasks updated");
     setSelectedTaskIds([]);
     setIsBulkSubmitting(false);
   }
@@ -218,6 +234,13 @@ export function TaskListView({
                 className="px-3 py-1.5 text-xs font-semibold text-stone-700 bg-stone-200 hover:bg-stone-300 rounded-lg transition shadow-2xs"
               >
                 Cancel Selected
+              </button>
+              <button
+                onClick={handleBulkDelete}
+                disabled={isBulkSubmitting}
+                className="px-3 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition"
+              >
+                Delete
               </button>
             </div>
           </div>

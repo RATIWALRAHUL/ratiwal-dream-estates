@@ -69,7 +69,7 @@ export function LeadDeleteButton({
           className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 transition-colors disabled:opacity-50"
         >
           {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4 text-rose-600" />}
-          <span>Permanently Delete Inquiry</span>
+          <span>Move to Trash</span>
         </button>
       )}
     </>

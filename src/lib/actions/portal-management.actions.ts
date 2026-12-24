@@ -10,7 +10,6 @@ import { CustomerPortalInvitation } from "@/models/CustomerPortalInvitation";
 import { PortalSupportService } from "@/lib/services/portal-support.service";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { CommunicationOutboxService } from "@/lib/services/communication-outbox.service";
-import { CustomerSupportRequest } from "@/models/CustomerSupportRequest";
 import { PortalAccessRole } from "@/types/portal";
 
 /**
@@ -168,25 +167,12 @@ export async function staffReplySupportAction(params: {
 export async function deleteSupportTicketAction(requestId: string) {
   try {
     const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
-    await connectToDatabase();
-
-    const ticket = await CustomerSupportRequest.findById(requestId);
-    if (!ticket) {
-      return { success: false, error: "Support ticket not found." };
-    }
-
-    const reqNum = ticket.requestNumber;
-    await CustomerSupportRequest.findByIdAndDelete(requestId);
-
-    await logAuditEvent({
-      actor: session.user,
-      action: "SUPPORT_TICKET_DELETED",
-      targetSupportRequestId: ticket._id,
-      reason: `Deleted support inquiry ${reqNum}`,
-    });
+    const { removeRecords } = await import("@/lib/services/trash.service");
+    const { done } = await removeRecords("support", [requestId], session.user);
+    if (done.length === 0) return { success: false, error: "Support ticket not found." };
 
     revalidatePath("/dashboard/support");
-    return { success: true, message: `Support inquiry ${reqNum} deleted.` };
+    return { success: true, message: "Moved to Trash. You can restore it for 30 days." };
   } catch (err) {
     return { success: false, error: (err as Error).message || "Failed to delete support inquiry." };
   }
@@ -198,23 +184,16 @@ export async function deleteSupportTicketAction(requestId: string) {
 export async function bulkDeleteSupportTicketsAction(requestIds: string[]) {
   try {
     const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
-    await connectToDatabase();
-
     if (!Array.isArray(requestIds) || requestIds.length === 0) {
       return { success: false, error: "No support inquiries selected." };
     }
 
-    const validIds = requestIds.filter((id) => typeof id === "string" && id.trim().length > 0);
-    const result = await CustomerSupportRequest.deleteMany({ _id: { $in: validIds } });
-
-    await logAuditEvent({
-      actor: session.user,
-      action: "SUPPORT_TICKETS_BULK_DELETED",
-      reason: `Bulk deleted ${result.deletedCount || validIds.length} support inquiries`,
-    });
+    const { removeRecords } = await import("@/lib/services/trash.service");
+    const { done, problems } = await removeRecords("support", requestIds, session.user);
+    if (done.length === 0) return { success: false, error: problems[0] ?? "These support inquiries no longer exist." };
 
     revalidatePath("/dashboard/support");
-    return { success: true, message: `Deleted ${result.deletedCount} support inquiries.` };
+    return { success: true, message: `${done.length} moved to Trash. You can restore them for 30 days.` };
   } catch (err) {
     return { success: false, error: (err as Error).message || "Failed to bulk delete support inquiries." };
   }

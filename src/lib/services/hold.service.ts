@@ -12,10 +12,14 @@ import { Deal } from "@/models/Deal";
 import { InventoryUnit } from "@/models/InventoryUnit";
 import { InventoryStatusHistory } from "@/models/InventoryStatusHistory";
 import { DealActivity } from "@/models/DealActivity";
+// Registers the models that the list below fills in by reference.
+import "@/models/Lead";
+import "@/models/Property";
 import { AdminSession } from "@/lib/auth/session";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { HoldSummary } from "@/types/deal";
 import { logger } from "@/lib/logger";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export interface AcquireHoldInput {
   dealId: string;
@@ -395,7 +399,7 @@ export class HoldService {
   }): Promise<{ holds: HoldSummary[]; total: number }> {
     await connectToDatabase();
 
-    const query: Record<string, any> = {};
+    const query: Record<string, any> = await notArchived("hold");
     if (params.status && params.status !== "ALL") query.status = params.status;
     if (params.dealId) query.dealId = new Types.ObjectId(params.dealId);
     if (params.propertyId) query.propertyId = new Types.ObjectId(params.propertyId);

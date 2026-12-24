@@ -20,6 +20,7 @@ import {
   isValidLegalStatusTransition,
 } from "@/types/legal-vault";
 import { logger } from "@/lib/logger";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export interface CreateLegalDocumentInput {
   propertyId: string;
@@ -371,7 +372,7 @@ export class LegalVaultService {
     const perPage = Math.min(Math.max(params.perPage || 25, 1), 100);
     const skip = (page - 1) * perPage;
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = await notArchived("legalDocument");
 
     if (params.propertyId) {
       filter.propertyId = new Types.ObjectId(params.propertyId);

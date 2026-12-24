@@ -9,7 +9,7 @@ interface DashboardAuthLayoutProps {
 
 export function DashboardAuthLayout({ children }: DashboardAuthLayoutProps) {
   return (
-    <div className="min-h-[100svh] w-full bg-[#f7f5ef] text-[#071a28] flex font-body antialiased selection:bg-[#0088cc] selection:text-white">
+    <div className="dashboard-ui min-h-[100svh] w-full bg-[#f7f5ef] text-[#071a28] flex font-body antialiased selection:bg-[#0088cc] selection:text-white">
       {/* Left Branding Panel (Hidden on mobile / tablet < 1024px) */}
       <div className="hidden lg:block lg:w-[48%] xl:w-[46%] sticky top-0 h-[100svh] overflow-hidden shrink-0">
         <AuthBrandPanel />

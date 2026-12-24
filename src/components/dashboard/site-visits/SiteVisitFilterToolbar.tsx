@@ -40,13 +40,13 @@ export function SiteVisitFilterToolbar() {
         params.delete(key);
       }
       params.delete("page"); // reset pagination
-      router.push(`${pathname}?${params.toString()}`);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
     },
     [router, pathname, searchParams]
   );
 
   const clearAll = () => {
-    router.push(pathname);
+    router.push(pathname, { scroll: false });
   };
 
   const hasActiveFilters =

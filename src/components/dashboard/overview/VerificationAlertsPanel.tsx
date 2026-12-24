@@ -19,18 +19,18 @@ export function VerificationAlertsPanel({ alerts }: VerificationAlertsPanelProps
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-700">
-                100% Statutory Compliance
+                Checks
               </span>
               <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800">
                 <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                Audit Passed
+                No open flags
               </span>
             </div>
             <h3 className="text-base font-bold font-serif text-[#071a28] mt-0.5">
-              All Property Due Diligence in Order
+              No property needs attention
             </h3>
             <p className="text-xs text-[#647581] mt-0.5">
-              Every registered parcel meets mandatory 90A revenue conversion, statutory RERA registration, and physical boundary demarcation standards.
+              No listing is marked unverified, missing RERA details or missing a main photo.
             </p>
           </div>
         </div>

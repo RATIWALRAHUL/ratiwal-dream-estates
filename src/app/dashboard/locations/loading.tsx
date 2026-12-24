@@ -1,27 +1,27 @@
 export function MarketAtlasSkeleton() {
   return (
-    <div className="relative rounded-2xl sm:rounded-3xl bg-[#071a28] border border-[#0d2c42] shadow-[0_18px_44px_rgba(7,26,40,0.18)] p-6 sm:p-8 lg:p-10 overflow-hidden">
+    <div className="rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-xs p-5 sm:p-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div className="space-y-3 max-w-xl">
-          <div className="h-5 w-48 rounded-full bg-white/10 animate-pulse" />
-          <div className="h-9 w-3/4 rounded-xl bg-white/15 animate-pulse" />
-          <div className="h-4 w-full rounded-lg bg-white/10 animate-pulse" />
+          <div className="h-5 w-48 rounded-full bg-slate-200 animate-pulse" />
+          <div className="h-9 w-3/4 rounded-xl bg-slate-200 animate-pulse" />
+          <div className="h-4 w-full rounded-lg bg-slate-200 animate-pulse" />
         </div>
-        <div className="h-10 w-44 rounded-xl bg-white/10 animate-pulse shrink-0" />
+        <div className="h-10 w-44 rounded-xl bg-slate-200 animate-pulse shrink-0" />
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-white/10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-[rgba(7,26,40,0.06)]">
         {[...Array(4)].map((_, i) => (
           <div
             key={i}
-            className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.08] space-y-3"
+            className="p-4 rounded-xl bg-[#f8f7f4] border border-[rgba(7,26,40,0.06)] space-y-3"
           >
             <div className="flex justify-between items-center">
-              <div className="h-3 w-20 rounded bg-white/10 animate-pulse" />
-              <div className="w-6 h-6 rounded-lg bg-white/10 animate-pulse" />
+              <div className="h-3 w-20 rounded bg-slate-200 animate-pulse" />
+              <div className="w-6 h-6 rounded-lg bg-slate-200 animate-pulse" />
             </div>
-            <div className="h-7 w-16 rounded bg-white/20 animate-pulse" />
-            <div className="h-3 w-24 rounded bg-white/10 animate-pulse" />
+            <div className="h-7 w-16 rounded bg-slate-200 animate-pulse" />
+            <div className="h-3 w-24 rounded bg-slate-200 animate-pulse" />
           </div>
         ))}
       </div>

@@ -7,6 +7,7 @@ import {
   archiveLocationAction,
   restoreLocationToDraftAction,
 } from "@/lib/actions/location.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface ReturnToDraftModalProps {
   isOpen: boolean;
@@ -33,7 +34,7 @@ export function ReturnToDraftModal({
 
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await returnLocationToDraftAction(locationId, { reason });
+      const res = await withToast(returnLocationToDraftAction(locationId, { reason }), "Location returned to draft");
       if (res.success) {
         onSuccess();
         onClose();
@@ -135,7 +136,7 @@ export function ArchiveLocationModal({
 
     setErrorMsg(null);
     startTransition(async () => {
-      const res = await archiveLocationAction(locationId, { reason });
+      const res = await withToast(archiveLocationAction(locationId, { reason }), "Location archived");
       if (res.success) {
         onSuccess();
         onClose();

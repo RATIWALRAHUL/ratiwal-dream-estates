@@ -47,6 +47,7 @@ import {
 } from "@/lib/actions/property.actions";
 import type { PublishingChecklistResult } from "@/lib/services/property-editor.service";
 import type { AdminRole } from "@/lib/auth/session";
+import { withToast } from "@/lib/sweetalert";
 
 interface PropertyEditorProps {
   initialProperty: any;
@@ -157,10 +158,10 @@ export function PropertyEditor({
     setToastMessage(null);
 
     startTransition(async () => {
-      const res = await updatePropertyAction(initialProperty._id, {
+      const res = await withToast(updatePropertyAction(initialProperty._id, {
         expectedVersion: version,
         ...formData,
-      });
+      }), "Property saved");
 
       if (res.success && res.data) {
         setVersion(res.data.version);
@@ -197,7 +198,7 @@ export function PropertyEditor({
 
   const handleConfirmPublish = async () => {
     startTransition(async () => {
-      const res = await publishPropertyAction(initialProperty._id, version);
+      const res = await withToast(publishPropertyAction(initialProperty._id, version), "Property published");
       if (res.success) {
         setPublicationStatus("PUBLISHED");
         setChecklistOpen(false);
@@ -212,7 +213,7 @@ export function PropertyEditor({
 
   const handleSubmitForReview = async () => {
     startTransition(async () => {
-      const res = await submitPropertyForReviewAction(initialProperty._id, version);
+      const res = await withToast(submitPropertyForReviewAction(initialProperty._id, version), "Property sent for review");
       if (res.success) {
         setPublicationStatus("REVIEW");
         setToastMessage({ type: "success", text: res.message });
@@ -226,7 +227,7 @@ export function PropertyEditor({
 
   const handleConfirmReturnToDraft = async (reason: string) => {
     startTransition(async () => {
-      const res = await returnPropertyToDraftAction(initialProperty._id, reason, version);
+      const res = await withToast(returnPropertyToDraftAction(initialProperty._id, reason, version), "Property returned to draft");
       if (res.success) {
         setPublicationStatus("DRAFT");
         setReturnModalOpen(false);
@@ -242,7 +243,7 @@ export function PropertyEditor({
   const handleConfirmArchive = async () => {
     if (!archiveReason.trim()) return;
     startTransition(async () => {
-      const res = await archivePropertyAction(initialProperty._id, archiveReason, version);
+      const res = await withToast(archivePropertyAction(initialProperty._id, archiveReason, version), "Property archived");
       if (res.success) {
         setPublicationStatus("ARCHIVED");
         setArchiveModalOpen(false);
@@ -258,7 +259,7 @@ export function PropertyEditor({
 
   const handleRestoreToDraft = async () => {
     startTransition(async () => {
-      const res = await restorePropertyToDraftAction(initialProperty._id, version);
+      const res = await withToast(restorePropertyToDraftAction(initialProperty._id, version), "Property restored to draft");
       if (res.success) {
         setPublicationStatus("DRAFT");
         setToastMessage({ type: "success", text: res.message });

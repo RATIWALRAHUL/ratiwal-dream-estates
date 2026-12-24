@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { X, ArrowRightLeft, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { executeTeamHandoverAction } from "@/lib/actions/team.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface TeamHandoverModalProps {
   isOpen: boolean;
@@ -45,12 +46,12 @@ export function TeamHandoverModal({
     setIsLoading(true);
     setError(null);
 
-    const res = await executeTeamHandoverAction({
+    const res = await withToast(executeTeamHandoverAction({
       sourceMemberId: sourceMember._id,
       targetMemberId,
       reason,
       deactivateSourceAfterHandover: deactivateAfter,
-    });
+    }), "Handover completed");
 
     setIsLoading(false);
 

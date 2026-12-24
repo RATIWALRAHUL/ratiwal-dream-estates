@@ -3,6 +3,7 @@ import { useState, useTransition } from "react";
 import { Calendar, CheckCircle2, RefreshCw, Loader2, MapPin } from "lucide-react";
 import { confirmSiteVisitAction, rescheduleSiteVisitAction } from "@/lib/actions/site-visit.actions";
 import type { SiteVisitStatus } from "@/types/site-visit";
+import { withToast } from "@/lib/sweetalert";
 
 interface SiteVisitSchedulePanelProps {
   visitId: string;
@@ -78,7 +79,7 @@ export function SiteVisitSchedulePanel({
 
     setError(null);
     startTransition(async () => {
-      const result = await confirmSiteVisitAction(
+      const result = await withToast(confirmSiteVisitAction(
         visitId,
         start.toISOString(),
         end.toISOString(),
@@ -90,7 +91,7 @@ export function SiteVisitSchedulePanel({
         address,
         instructions,
         meetingUrl
-      );
+      ), "Site visit confirmed");
       if (result.success) {
         setShowConfirmModal(false);
       } else {
@@ -110,13 +111,13 @@ export function SiteVisitSchedulePanel({
 
     setError(null);
     startTransition(async () => {
-      const result = await rescheduleSiteVisitAction(
+      const result = await withToast(rescheduleSiteVisitAction(
         visitId,
         start.toISOString(),
         end.toISOString(),
         rescheduleReason,
         version
-      );
+      ), "Site visit rescheduled");
       if (result.success) {
         setShowRescheduleModal(false);
         setRescheduleStart("");

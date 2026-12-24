@@ -14,6 +14,7 @@ import {
   type SiteVisitPriority,
   type CancellationReason,
 } from "@/types/site-visit";
+import { withToast } from "@/lib/sweetalert";
 
 interface SiteVisitStatusPanelProps {
   visitId: string;
@@ -63,7 +64,7 @@ export function SiteVisitStatusPanel({
     }
     setError(null);
     startTransition(async () => {
-      const result = await completeSiteVisitAction(
+      const result = await withToast(completeSiteVisitAction(
         visitId,
         {
           outcomeSummary,
@@ -71,7 +72,7 @@ export function SiteVisitStatusPanel({
           followUpRecommendation: recommendation,
         },
         version
-      );
+      ), "Site visit completed");
       if (result.success) setActiveModal(null);
       else setError(result.message);
     });
@@ -85,7 +86,7 @@ export function SiteVisitStatusPanel({
     }
     setError(null);
     startTransition(async () => {
-      const result = await markSiteVisitNoShowAction(visitId, noShowNote, version);
+      const result = await withToast(markSiteVisitNoShowAction(visitId, noShowNote, version), "Marked as no-show");
       if (result.success) setActiveModal(null);
       else setError(result.message);
     });
@@ -95,7 +96,7 @@ export function SiteVisitStatusPanel({
     e.preventDefault();
     setError(null);
     startTransition(async () => {
-      const result = await cancelSiteVisitAction(visitId, cancelReason, cancelNote, version);
+      const result = await withToast(cancelSiteVisitAction(visitId, cancelReason, cancelNote, version), "Site visit cancelled");
       if (result.success) setActiveModal(null);
       else setError(result.message);
     });

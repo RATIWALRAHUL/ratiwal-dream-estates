@@ -296,12 +296,12 @@ export function KycOverviewView({ metrics, recentCases }: KycOverviewViewProps) 
             </div>
           </div>
 
-          <div className="p-5 rounded-3xl bg-[#071a28] text-white space-y-2">
-            <div className="text-[10px] font-mono uppercase text-[#42b7e8] tracking-widest font-bold">
+          <div className="p-5 rounded-3xl bg-[#eaf5fa] border border-[#087fc3]/15 text-[#071a28] space-y-2">
+            <div className="text-xs text-[#0a6ba3] font-bold">
               Privacy & Security Policy
             </div>
             <h4 className="font-serif font-bold text-sm">Protected PII Architecture</h4>
-            <p className="text-[11px] text-[#cbd5e1] leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               All raw identity fields are encrypted at rest with AES-256-GCM. Plaintext Aadhaar numbers and biometrics are never stored. Duplicate detection uses server-side keyed HMACs.
             </p>
           </div>

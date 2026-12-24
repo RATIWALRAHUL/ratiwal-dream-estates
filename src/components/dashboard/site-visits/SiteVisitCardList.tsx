@@ -3,6 +3,7 @@ import { Eye, MapPin, Video, Building, Calendar, User } from "lucide-react";
 import { SiteVisitStatusBadge } from "./SiteVisitStatusBadge";
 import { SiteVisitPriorityBadge } from "./SiteVisitPriorityBadge";
 import type { SiteVisitListItem } from "@/lib/services/site-visit.service";
+import { BulkSelect, SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface SiteVisitCardListProps {
   items: SiteVisitListItem[];
@@ -50,6 +51,7 @@ export function SiteVisitCardList({
   }
 
   return (
+    <BulkSelect cards kind="siteVisit" ids={items.map((visit) => visit.id)}>
     <div className="space-y-3" role="list" aria-label="Site visits">
       {items.map((visit) => {
         const displayTime = visit.scheduledStartAt || visit.requestedStartAt;
@@ -61,7 +63,8 @@ export function SiteVisitCardList({
           >
             {/* Header row */}
             <div className="flex items-start justify-between gap-2">
-              <div>
+              <SelectBox id={visit.id} label={visit.referenceNumber} />
+              <div className="mr-auto">
                 <p className="font-bold text-sm text-[#071a28]">{visit.visitorName}</p>
                 <p className="text-[10px] font-mono text-[#647581]">{visit.maskedPhone}</p>
               </div>
@@ -137,5 +140,6 @@ export function SiteVisitCardList({
         </div>
       </div>
     </div>
+    </BulkSelect>
   );
 }

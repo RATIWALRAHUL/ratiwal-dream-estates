@@ -356,7 +356,7 @@ export function LeadDetailView({ lead, role, userId }: LeadDetailViewProps) {
                 Danger Zone
               </h3>
               <p className="text-xs text-[#647581] leading-relaxed">
-                Permanently purge this client inquiry, timeline activity logs, and contact notes.
+                Moves this lead and its notes to Trash. It stays there until you delete it.
               </p>
               <LeadDeleteButton
                 leadId={lead.id}

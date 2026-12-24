@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, Check, AlertCircle } from "lucide-react";
 import { updateGeneralSettingsAction } from "@/lib/actions/settings.actions";
+import { withToast } from "@/lib/sweetalert";
 
 interface GeneralSettingsFormProps {
   initialSettings: any;
@@ -24,11 +25,11 @@ export function GeneralSettingsForm({ initialSettings }: GeneralSettingsFormProp
     setError(null);
     setSuccess(false);
 
-    const res = await updateGeneralSettingsAction({
+    const res = await withToast(updateGeneralSettingsAction({
       currentVersion: version,
       data: formData,
       reason,
-    });
+    }), "Settings saved");
 
     setIsLoading(false);
 

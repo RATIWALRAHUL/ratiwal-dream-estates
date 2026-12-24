@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { UnitStatus, UnitVisibility, UNIT_STATUSES, UNIT_VISIBILITIES } from "@/types/inventory";
 import { bulkUpdateUnitsAction } from "@/lib/actions/inventory-unit.actions";
 import { X, Loader2 } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface BulkActionModalProps {
   selectedUnitIds: string[];
@@ -31,14 +32,14 @@ export function BulkActionModal({
   const handleConfirm = () => {
     setError(null);
     startTransition(async () => {
-      const res = await bulkUpdateUnitsAction({
+      const res = await withToast(bulkUpdateUnitsAction({
         unitIds: selectedUnitIds,
         actionType,
         newStatus: actionType === "CHANGE_STATUS" ? newStatus : undefined,
         newVisibility: actionType === "CHANGE_VISIBILITY" ? newVisibility : undefined,
         reasonCode,
         comment,
-      });
+      }), "Units updated");
 
       if (!res.success) {
         setError(res.message);

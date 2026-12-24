@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { initiateKycCaseAction } from "@/lib/actions/kyc.actions";
 import { CustomerPartyType, ApplicantRole } from "@/types/kyc";
+import { withToast } from "@/lib/sweetalert";
 
 interface KycInitiateFormProps {
   properties: any[];
@@ -104,7 +105,7 @@ export function KycInitiateForm({
     setFormError(null);
 
     startTransition(async () => {
-      const res = await initiateKycCaseAction({
+      const res = await withToast(initiateKycCaseAction({
         partyType,
         templateKey,
         propertyId,
@@ -129,7 +130,7 @@ export function KycInitiateForm({
           city: co.city.trim(),
           state: co.state.trim(),
         })),
-      });
+      }), "KYC case created");
 
       if (!res.success) {
         setFormError(res.message);

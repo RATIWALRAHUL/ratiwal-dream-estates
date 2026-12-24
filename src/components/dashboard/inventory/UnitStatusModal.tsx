@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { UnitStatus, PERMITTED_STATUS_TRANSITIONS } from "@/types/inventory";
 import { transitionUnitStatusAction } from "@/lib/actions/inventory-unit.actions";
 import { X, Loader2, AlertCircle } from "lucide-react";
+import { withToast } from "@/lib/sweetalert";
 
 interface UnitStatusModalProps {
   unitId: string;
@@ -37,13 +38,13 @@ export function UnitStatusModal({
   const handleConfirm = () => {
     setError(null);
     startTransition(async () => {
-      const res = await transitionUnitStatusAction({
+      const res = await withToast(transitionUnitStatusAction({
         unitId,
         toStatus,
         currentVersion,
         reasonCode,
         comment,
-      });
+      }), "Unit status updated");
 
       if (!res.success) {
         setError(res.message);

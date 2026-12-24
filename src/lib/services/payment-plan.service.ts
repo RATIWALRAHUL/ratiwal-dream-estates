@@ -8,6 +8,7 @@ import { MoneyUtils } from "@/lib/utils/money";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { AdminSession } from "@/lib/auth/session";
 import { InstallmentType, PaymentPlanStatus } from "@/types/payment";
+import { notArchived } from "@/lib/services/archived-filter";
 
 export interface CreateInstallmentInput {
   installmentKey: string;
@@ -228,7 +229,7 @@ export class PaymentPlanService {
     limit?: number;
   }) {
     await connectToDatabase();
-    const query: Record<string, unknown> = {};
+    const query: Record<string, unknown> = await notArchived("paymentPlan");
 
     if (params.status && params.status !== "ALL") {
       query.status = params.status;

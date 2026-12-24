@@ -16,6 +16,7 @@ import {
 import { updateLeadRequirementsAction } from "@/lib/actions/lead.actions";
 import { formatPaiseToRupeeString } from "@/lib/utils/currency";
 import type { LeadDetail } from "@/lib/services/lead.service";
+import { withToast } from "@/lib/sweetalert";
 
 interface LeadRequirementsEditorProps {
   lead: LeadDetail;
@@ -100,7 +101,7 @@ export function LeadRequirementsEditor({ lead }: LeadRequirementsEditorProps) {
     }
 
     startTransition(async () => {
-      const res = await updateLeadRequirementsAction(
+      const res = await withToast(updateLeadRequirementsAction(
         lead.id,
         {
           preferredLocation: preferredLocation || undefined,
@@ -112,7 +113,7 @@ export function LeadRequirementsEditor({ lead }: LeadRequirementsEditorProps) {
           investmentPurpose: investmentPurpose || undefined,
         },
         lead.version
-      );
+      ), "Requirements saved");
 
       if (res.success) {
         setIsOpen(false);
