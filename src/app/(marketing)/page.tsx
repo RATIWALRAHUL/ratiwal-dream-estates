@@ -10,7 +10,7 @@ import { summarizeLocations } from "@/lib/utils/listing-summary";
 import { homeCopy } from "@/lib/seo-copy";
 import { testimonials } from "@/data/testimonials";
 import { PropertyDeck } from "@/components/home/PropertyDeck";
-import { ServiceDeck } from "@/components/home/ServiceDeck";
+import { ServiceCards } from "@/components/home/ServiceCards";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { PropertyAdvisorSection } from "@/components/home/PropertyAdvisorSection";
@@ -109,16 +109,7 @@ export default async function HomePage() {
           </div>
         </Reveal>
       </section>
-      <section className="section-wrap" aria-labelledby="services-title">
-        <Reveal>
-          <div className="section-heading-row">
-            <WordHeading id="services-title" lines={["From shortlist", "to registry."]} />
-          </div>
-        </Reveal>
-        <Reveal>
-          <ServiceDeck />
-        </Reveal>
-      </section>
+      <ServiceCards />
       <Reveal>
         <section className="about-section" aria-labelledby="about-title">
           <div className="about-copy">

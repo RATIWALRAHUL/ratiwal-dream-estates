@@ -796,52 +796,77 @@ main { padding-top: 0; }
   .deck-shade { display: none; }
 }
 
-/* "From shortlist to registry" cards: the same stack, with a larger photo because the text is short. */
-.service-frame { position: relative; width: 100%; height: 100%; }
-.service-card .deck-info { padding-top: 48px; }
-.service-card h3 { margin-top: 0; }
-.service-card .deck-photo img { transition: scale 600ms var(--ease-out); }
+/* "From shortlist to registry" cards. Default (no JavaScript, reduced motion, very low screens): a grid. */
+.slide-section { padding-top: var(--section-y); }
+.slide-head { width: min(1300px, calc(100% - 48px)); margin: 0 auto 4px; }
+.slide-row {
+  --photo-h: 210px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 20px;
+  padding: 8px max(24px, (100% - 1300px) / 2);
+}
+.service-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--corner-lg);
+  padding: 12px 12px 24px;
+}
+.service-frame { position: relative; }
+.service-photo { position: relative; height: var(--photo-h); border-radius: var(--corner-sm); overflow: hidden; background: var(--mist-blue); }
+.service-photo img { transition: scale 600ms var(--ease-out); }
+.service-card h3 { margin: 44px 12px 0; font: 400 var(--fs-h3)/1.15 var(--font-heading); letter-spacing: -.02em; color: var(--midnight); }
+.service-card > p { margin: 8px 12px 0; font-size: var(--fs-copy); line-height: 1.55; color: #4A5568; }
 .service-number {
   position: absolute;
   top: 0;
   left: 0;
   width: 220px;
   height: 150px;
-  padding: 16px 20px;
+  padding: 14px 18px;
   background: radial-gradient(ellipse farthest-side at 0 0, rgba(7,26,40,.7) 25%, rgba(7,26,40,0));
   color: #ffffff;
   font-size: var(--fs-lead);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.service-note { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: var(--corner-sm); background: rgba(7,26,40,.72); color: #ffffff; font-size: var(--fs-label); }
+.service-note { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: var(--corner-sm); background: rgba(7,26,40,.72); color: #ffffff; font-size: var(--fs-label); }
 .service-badge {
   position: absolute;
   left: 8px;
   bottom: -32px;
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
   border: 6px solid #ffffff;
   border-radius: calc(var(--corner-sm) + 6px);
   background: var(--ratiwal-blue);
   color: #ffffff;
 }
-.service-badge svg { width: 28px; height: 28px; }
-@media (min-width: 901px) {
-  .service-card { --deck-h: 520px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-  .service-card .deck-info { justify-content: center; padding-top: 32px; }
-  .service-card .deck-visual { background: none; }
-  .service-badge { left: -36px; bottom: 28px; }
+.service-badge svg { width: 26px; height: 26px; }
+@media (max-width: 767px) {
+  .slide-head { width: calc(100% - 32px); }
+  .slide-row { padding-inline: 16px; }
 }
-@media (min-width: 901px) and (max-height: 700px) {
-  .deck-card.service-card { --deck-h: 420px; }
+/* The row stays on screen and slides sideways with the scroll (SlideScroll). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+  .slide-stage { position: sticky; top: max(92px, 50vh - 270px); overflow-x: clip; }
+  .slide-row { display: flex; width: max-content; translate: var(--x, 0) 0; }
+  .service-card { flex: none; width: min(82vw, clamp(400px, 28vw, 440px)); }
+}
+@media (min-width: 768px) {
+  .slide-row { --photo-h: clamp(180px, 100vh - 380px, 270px); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .service-card { transition: translate var(--dur-base) var(--ease-out); }
+  .slide-row > .service-card.service-card {
+    transition-property: opacity, transform, translate;
+    transition-duration: var(--dur-reveal), var(--dur-reveal), var(--dur-base);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0ms;
+  }
   .service-card:hover { translate: 0 -6px; }
-  .service-card:hover .deck-photo img { scale: 1.04; }
+  .service-card:hover .service-photo img { scale: 1.04; }
 }
 
 .favorite-button {

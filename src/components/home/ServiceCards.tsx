@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FileCheck2, MapPinned, Scale, Stamp, type LucideIcon } from "lucide-react";
-import { DeckScroll } from "@/components/home/DeckScroll";
+import { Reveal, WordHeading } from "@/components/home/Reveal";
+import { SlideScroll } from "@/components/home/SlideScroll";
 
 interface Service {
   title: string;
@@ -37,38 +38,40 @@ const services: Service[] = [
   },
 ];
 
-/** The steps from shortlist to registry, stacking on scroll exactly like the property cards. */
-export function ServiceDeck() {
+/** "From shortlist to registry.": a row of cards that slides sideways while the page is scrolled down. */
+export function ServiceCards() {
   return (
-    <DeckScroll>
-      {services.map(({ title, text, icon: Icon, photo }, index) => (
-        <article className="deck-card service-card" key={title}>
-          <div className="deck-info">
-            <h3>{title}</h3>
-            <p className="deck-desc">{text}</p>
-          </div>
-          <div className="deck-visual">
-            <div className="service-frame">
-              <div className="deck-photo">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 760px"
-                  quality={80}
-                  className="object-cover object-[50%_80%]"
-                />
-                {photo.representative && <span className="service-note">Representative image</span>}
-                <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
+    <section className="slide-section" aria-labelledby="services-title">
+      <SlideScroll>
+        <div className="slide-head section-heading-row">
+          <WordHeading id="services-title" lines={["From shortlist to registry."]} />
+        </div>
+        <Reveal className="reveal-stagger slide-row">
+          {services.map(({ title, text, icon: Icon, photo }, index) => (
+            <article className="service-card" key={title}>
+              <div className="service-frame">
+                <div className="service-photo">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 90vw, 430px"
+                    quality={80}
+                    className="object-cover object-[50%_80%]"
+                  />
+                  <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
+                  {photo.representative && <span className="service-note">Representative image</span>}
+                </div>
+                <span className="service-badge">
+                  <Icon aria-hidden="true" />
+                </span>
               </div>
-              <span className="service-badge">
-                <Icon aria-hidden="true" />
-              </span>
-            </div>
-          </div>
-          <div className="deck-shade" aria-hidden="true" />
-        </article>
-      ))}
-    </DeckScroll>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </Reveal>
+      </SlideScroll>
+    </section>
   );
 }
