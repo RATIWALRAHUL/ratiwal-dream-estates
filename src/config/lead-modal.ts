@@ -10,7 +10,9 @@ const on = (value: string | undefined) => value?.trim().toLowerCase() === "true"
 
 export const leadModalConfig = {
   mustSignup: on(process.env.NEXT_PUBLIC_LEAD_MODAL_MUST_SIGNUP),
-  delayMs: 3000,
+  /** Opens after this long on the page, or once this share of the page is scrolled, whichever comes first. */
+  delayMs: 35_000,
+  scrollShare: 0.5,
   /** Slug of the project the modal presents. Its name, place and photo are read from the database. */
   projectSlug: "happy-greenova-city",
   /** The modal never opens on these paths (or below them). */

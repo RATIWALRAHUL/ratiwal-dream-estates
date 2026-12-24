@@ -20,7 +20,7 @@ export default function FloatingWhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "fixed bottom-[calc(1rem+var(--consent-h,0px))] right-4 sm:bottom-[calc(1.5rem+var(--consent-h,0px))] sm:right-6 z-40 flex items-center justify-center",
+        "fixed bottom-[calc(1rem+var(--consent-h,0px))] right-4 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center",
         "h-12 w-12 sm:h-14 sm:w-14 rounded-full",
         "motion-launcher motion-whatsapp bg-[#25D366] text-white shadow-lg hover:bg-[#128C7E]",
         "focus-visible:outline",
