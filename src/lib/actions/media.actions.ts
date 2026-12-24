@@ -176,11 +176,15 @@ export async function reorderMediaAction(
     if (ownerType !== "PROPERTY" && ownerType !== "LOCATION") {
       return { success: false, code: "VALIDATION_ERROR", message: "Invalid ownerType." };
     }
-    if (!Types.ObjectId.isValid(ownerId)) {
+    if (typeof ownerId !== "string" || !Types.ObjectId.isValid(ownerId)) {
       return { success: false, code: "VALIDATION_ERROR", message: "Invalid ownerId." };
     }
-    if (!Array.isArray(orderedAssetIds) || orderedAssetIds.length === 0) {
-      return { success: false, code: "VALIDATION_ERROR", message: "orderedAssetIds must be a non-empty array." };
+    if (
+      !Array.isArray(orderedAssetIds) ||
+      orderedAssetIds.length === 0 ||
+      !orderedAssetIds.every((id) => typeof id === "string" && Types.ObjectId.isValid(id))
+    ) {
+      return { success: false, code: "VALIDATION_ERROR", message: "orderedAssetIds must be a non-empty array of ids." };
     }
 
     await assertCanEditOwner(session, ownerType, ownerId);

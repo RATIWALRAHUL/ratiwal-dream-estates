@@ -87,6 +87,9 @@ async function main() {
   await refused("choose the main photo of a live property", media.setPrimaryImageAction(String(livePhoto)));
   await refused("reorder photos of a live property", media.reorderMediaAction("PROPERTY", String(liveProp), [String(livePhoto)]));
   await refused("reorder with a query in place of the type", media.reorderMediaAction({ $ne: "x" } as never, String(liveProp), [String(livePhoto)]), /Invalid ownerType/);
+  const twoFaced = { _id: String(draftProp), id: liveProp.id, toHexString: () => String(liveProp) };
+  await refused("reorder with an object in place of the id", media.reorderMediaAction("PROPERTY", twoFaced as never, [String(livePhoto)]), /Invalid ownerId/);
+  await refused("reorder with an object in place of a photo id", media.reorderMediaAction("PROPERTY", String(draftProp), [twoFaced as never]), /array of ids/);
   const upload = await completeUpload(String(livePhoto));
   assert.equal(upload.status, 403, "finish an upload for a live property");
   await refused("delete a photo", media.detachAssetAction(String(draftPhoto)));
