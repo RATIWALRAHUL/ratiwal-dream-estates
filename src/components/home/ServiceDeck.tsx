@@ -6,8 +6,8 @@ interface Service {
   title: string;
   text: string;
   icon: LucideIcon;
-  /** A real photo from public/images/services. Until one is set, the card shows a marked empty panel. */
-  photo?: { src: string; alt: string };
+  /** From public/images/services. `representative` labels a generated picture; drop it when a real photo replaces it. */
+  photo: { src: string; alt: string; representative?: boolean };
 }
 
 const services: Service[] = [
@@ -15,21 +15,25 @@ const services: Service[] = [
     title: "Document Verification",
     text: "We review title and approval papers with you before you decide.",
     icon: FileCheck2,
+    photo: { src: "/images/services/document-verification.jpg", alt: "Hands going over a plot layout map and a file of papers on a desk", representative: true },
   },
   {
     title: "Site Visit",
     text: "We take you to the plot so you can see the location and surroundings yourself.",
     icon: MapPinned,
+    photo: { src: "/images/services/site-visit.jpg", alt: "A couple being shown open plots beside an internal road", representative: true },
   },
   {
     title: "Registry Support",
     text: "We help you from plot selection through to registry.",
     icon: Stamp,
+    photo: { src: "/images/services/registry-support.jpg", alt: "A person signing a document while another points to the right place", representative: true },
   },
   {
     title: "Legal Support",
     text: "End-to-end assistance and legal support.",
     icon: Scale,
+    photo: { src: "/images/services/legal-support.jpg", alt: "A couple in discussion across an office table with an open file", representative: true },
   },
 ];
 
@@ -46,18 +50,15 @@ export function ServiceDeck() {
           <div className="deck-visual">
             <div className="service-frame">
               <div className="deck-photo">
-                {photo ? (
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 760px"
-                    quality={80}
-                    className="object-cover"
-                  />
-                ) : (
-                  <p className="service-empty">Photo to be added</p>
-                )}
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  quality={80}
+                  className="object-cover object-[50%_80%]"
+                />
+                {photo.representative && <span className="service-note">Representative image</span>}
                 <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <span className="service-badge">

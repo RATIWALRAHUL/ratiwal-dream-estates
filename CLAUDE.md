@@ -63,7 +63,7 @@
 - **Home Page Properties Grid:**
   - Display strictly maximum 4 featured properties on the home page, as large cards that stack while scrolling (`PropertyDeck`). They show no WhatsApp button and the price as plain text. *(Was 3 grid cards, changed 2026-12-24.)*
   - Follow immediately with a centered "View All Properties" CTA button linking to `/properties`.
-- **Home Page Service Cards ("From shortlist to registry."):** `ServiceDeck`, same scroll stack. Photos must be real; until one is set the card says "Photo to be added".
+- **Home Page Service Cards ("From shortlist to registry."):** `ServiceDeck`, same scroll stack. The owner allowed AI images here temporarily (2026-12-24, these four cards only); each carries a "Representative image" label until a real photo replaces it.
 
 ---
 

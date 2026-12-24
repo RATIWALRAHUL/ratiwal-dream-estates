@@ -818,7 +818,7 @@ main { padding-top: 0; }
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.service-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-secondary); font-size: var(--fs-copy); }
+.service-note { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: var(--corner-sm); background: rgba(7,26,40,.72); color: #ffffff; font-size: var(--fs-label); }
 .service-badge {
   position: absolute;
   left: 8px;
