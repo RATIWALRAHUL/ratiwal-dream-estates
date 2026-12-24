@@ -31,7 +31,7 @@ import {
   Trash2,
   TrendingUp,
 } from "lucide-react";
-import { HIDDEN_NAV } from "./hidden-nav";
+import { showInNav } from "./hidden-nav";
 import type { AdminUser } from "@/lib/auth/session";
 
 interface DashboardMobileNavProps {
@@ -284,7 +284,7 @@ export function DashboardMobileNav({ user, isOpen, onClose }: DashboardMobileNav
                 Core Modules
               </div>
 
-              {coreNavItems.filter((item) => !HIDDEN_NAV.has(item.href)).map((item) => {
+              {coreNavItems.filter((item) => showInNav(item.href, user.role)).map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link

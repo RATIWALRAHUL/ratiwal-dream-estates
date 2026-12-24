@@ -13,6 +13,7 @@ import {
   Square,
   Loader2,
 } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { LeadStatusBadge } from "./LeadStatusBadge";
 import { LeadPriorityBadge } from "./LeadPriorityBadge";
 import type { LeadListItem } from "@/lib/services/lead.service";
@@ -50,6 +51,7 @@ export function LeadCardList({
   currentParams,
 }: LeadCardListProps) {
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isPending, startTransition] = useTransition();
 
@@ -135,32 +137,34 @@ export function LeadCardList({
   return (
     <div className="space-y-3" role="list" aria-label="Lead inquiries">
       {/* Mobile Selection Header */}
-      <div className="flex items-center justify-between p-2 px-3 rounded-xl bg-slate-100/80 border border-slate-200/60 text-xs">
-        <button
-          type="button"
-          onClick={toggleSelectAll}
-          className="flex items-center gap-2 font-medium text-slate-700 hover:text-slate-900"
-        >
-          {allOnPageSelected ? (
-            <CheckSquare className="w-4 h-4 text-[#087fc3]" />
-          ) : (
-            <Square className="w-4 h-4 text-slate-400" />
-          )}
-          <span>{allOnPageSelected ? "Deselect Page" : "Select All on Page"}</span>
-        </button>
-
-        {someSelected && (
+      {isAdmin && (
+        <div className="flex items-center justify-between p-2 px-3 rounded-xl bg-slate-100/80 border border-slate-200/60 text-xs">
           <button
             type="button"
-            disabled={isPending}
-            onClick={handleBulkDelete}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-xs disabled:opacity-50"
+            onClick={toggleSelectAll}
+            className="flex items-center gap-2 font-medium text-slate-700 hover:text-slate-900"
           >
-            {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-            <span>Delete ({selectedIds.length})</span>
+            {allOnPageSelected ? (
+              <CheckSquare className="w-4 h-4 text-[#087fc3]" />
+            ) : (
+              <Square className="w-4 h-4 text-slate-400" />
+            )}
+            <span>{allOnPageSelected ? "Deselect Page" : "Select All on Page"}</span>
           </button>
-        )}
-      </div>
+
+          {someSelected && (
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={handleBulkDelete}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-xs disabled:opacity-50"
+            >
+              {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              <span>Delete ({selectedIds.length})</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Cards */}
       {items.map((lead) => {
@@ -178,18 +182,20 @@ export function LeadCardList({
             {/* Header row with checkbox */}
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
-                <button
-                  type="button"
-                  onClick={() => toggleSelectCard(lead.id)}
-                  className="mt-0.5 text-slate-400 hover:text-[#071a28] p-0.5"
-                  aria-label={`Select lead ${lead.referenceNumber}`}
-                >
-                  {isSelected ? (
-                    <CheckSquare className="w-4 h-4 text-[#087fc3]" />
-                  ) : (
-                    <Square className="w-4 h-4 text-slate-300" />
-                  )}
-                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => toggleSelectCard(lead.id)}
+                    className="mt-0.5 text-slate-400 hover:text-[#071a28] p-0.5"
+                    aria-label={`Select lead ${lead.referenceNumber}`}
+                  >
+                    {isSelected ? (
+                      <CheckSquare className="w-4 h-4 text-[#087fc3]" />
+                    ) : (
+                      <Square className="w-4 h-4 text-slate-300" />
+                    )}
+                  </button>
+                )}
                 <div className="min-w-0">
                   <p className="font-bold text-sm text-[#071a28] truncate">{lead.fullName}</p>
                   <p className="text-[10px] font-mono text-[#647581]">{lead.maskedPhone}</p>
@@ -241,15 +247,17 @@ export function LeadCardList({
                   <Eye className="w-3 h-3" />
                   View
                 </Link>
-                <button
-                  type="button"
-                  disabled={isPending}
-                  onClick={() => handleSingleDelete(lead)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors disabled:opacity-50"
-                  aria-label={`Delete lead ${lead.referenceNumber}`}
-                >
-                  <Trash2 className="w-3 h-3" />
-                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    disabled={isPending}
+                    onClick={() => handleSingleDelete(lead)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors disabled:opacity-50"
+                    aria-label={`Delete lead ${lead.referenceNumber}`}
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                )}
               </div>
             </div>
           </div>

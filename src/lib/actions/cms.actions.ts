@@ -1,10 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireRole, requireSession } from "@/lib/auth/session";
+import { requireSession } from "@/lib/auth/session";
 import { isValidObjectId } from "mongoose";
 import { connectToDatabase } from "@/lib/db/mongoose";
 
+import { CmsEntry } from "@/models/CmsEntry";
 import { RedirectRule } from "@/models/RedirectRule";
 import { CmsTestimonial } from "@/models/CmsTestimonial";
 import { CmsFaqItem, CMS_FAQ_CATEGORIES } from "@/models/CmsFaqItem";
@@ -18,6 +19,7 @@ import {
 } from "@/lib/services/trending-faq.service";
 
 import { getErrorMessage } from "@/lib/api/errors";
+import { assertCanEditLive, requireAdminSession } from "@/lib/auth/guard";
 export interface ActionResult<T = any> {
   success: boolean;
   message?: string;
@@ -58,6 +60,13 @@ export async function saveCmsDraftAction(formData: FormData): Promise<ActionResu
       return { success: false, code: "VALIDATION_ERROR", message: "Title, slug, and content type are required." };
     }
 
+    if (entryId) {
+      // Saving a live entry turns it back into a draft, which takes the page off the website.
+      await connectToDatabase();
+      const current = await CmsEntry.findById(entryId, { status: 1 }).lean();
+      if (current) assertCanEditLive(session, current.status);
+    }
+
     const entry = await CmsPublishingService.saveDraft({
       entryId,
       contentType,
@@ -90,7 +99,7 @@ export async function saveCmsDraftAction(formData: FormData): Promise<ActionResu
  */
 export async function publishCmsAction(entryId: string): Promise<ActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     const entry = await CmsPublishingService.publishEntry(
       entryId,
       session.user.id,
@@ -111,7 +120,7 @@ export async function publishCmsAction(entryId: string): Promise<ActionResult> {
  */
 export async function rollbackCmsVersionAction(entryId: string, targetVersion: number): Promise<ActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await CmsPublishingService.rollbackVersion(
       entryId,
       targetVersion,
@@ -150,7 +159,7 @@ export async function generatePreviewLinkAction(entryId: string): Promise<Action
  */
 export async function createRedirectAction(sourcePath: string, destinationPath: string, redirectType: any = "301", reason: string = "Manual redirect"): Promise<ActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const normalizedSource = sourcePath.toLowerCase().trim();
@@ -181,7 +190,7 @@ export async function createRedirectAction(sourcePath: string, destinationPath: 
  */
 export async function deleteRedirectAction(redirectId: string): Promise<ActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     const { removeRecords } = await import("@/lib/services/trash.service");
     const { problems } = await removeRecords("redirect", [redirectId], session.user);
     if (problems.length > 0) return { success: false, code: "DELETE_ERROR", message: problems[0] };
@@ -197,7 +206,7 @@ export async function deleteRedirectAction(redirectId: string): Promise<ActionRe
  */
 export async function saveTestimonialAction(formData: FormData): Promise<ActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const id = formData.get("id") as string;
@@ -268,8 +277,9 @@ export async function saveFaqAction(formData: FormData): Promise<ActionResult> {
     const schemaOwner: "faq" | "home" | "insight" =
       rawSchemaOwner === "home" ? "home" : rawSchemaOwner === "insight" ? "insight" : "faq";
     const rawStatus = (formData.get("status") as string)?.trim();
+    const isEditor = session.user.role === "EDITOR";
     const status: "DRAFT" | "PUBLISHED" | "ARCHIVED" =
-      rawStatus === "DRAFT" ? "DRAFT" : rawStatus === "ARCHIVED" ? "ARCHIVED" : "PUBLISHED";
+      isEditor || rawStatus === "DRAFT" ? "DRAFT" : rawStatus === "ARCHIVED" ? "ARCHIVED" : "PUBLISHED";
 
     if (!question || !answerHtml || !category || !slug) {
       return {
@@ -294,7 +304,18 @@ export async function saveFaqAction(formData: FormData): Promise<ActionResult> {
     };
 
     if (id) {
-      await CmsFaqItem.findByIdAndUpdate(id, payload, { runValidators: true });
+      const updated = await CmsFaqItem.findOneAndUpdate(
+        { _id: id, ...(isEditor ? { status: "DRAFT" } : {}) },
+        payload,
+        { runValidators: true }
+      );
+      if (!updated) {
+        return {
+          success: false,
+          code: "NOT_FOUND",
+          message: isEditor ? "Only drafts can be edited. Please ask an Admin to change this FAQ." : "FAQ record not found.",
+        };
+      }
     } else {
       await CmsFaqItem.create(payload);
     }
@@ -315,7 +336,7 @@ export async function saveFaqAction(formData: FormData): Promise<ActionResult> {
  */
 export async function publishFaqAction(id: string): Promise<ActionResult> {
   try {
-    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     if (typeof id !== "string" || !isValidObjectId(id)) {
       return { success: false, code: "VALIDATION_ERROR", message: "Invalid FAQ id." };
     }
@@ -346,7 +367,7 @@ export async function publishFaqAction(id: string): Promise<ActionResult> {
  */
 export async function deleteFaqAction(id: string): Promise<ActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
 
     const cleanId = id?.trim();
     if (!cleanId) {

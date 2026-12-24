@@ -445,14 +445,16 @@ export function InventoryManager({ initialData, userRole }: InventoryManagerProp
                             >
                               <Edit className="w-3.5 h-3.5" />
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => handleRemovePlot(plot._id)}
-                              title="Archive Plot"
-                              className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-[rgba(7,26,40,0.1)] cursor-pointer"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            {userRole !== "EDITOR" && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemovePlot(plot._id)}
+                                title="Archive Plot"
+                                className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-[rgba(7,26,40,0.1)] cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
                           </div>
                         </td>
                       </tr>

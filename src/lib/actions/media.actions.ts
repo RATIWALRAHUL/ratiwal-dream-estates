@@ -5,7 +5,10 @@ import { Types } from "mongoose";
 import { revalidatePath } from "next/cache";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { MediaAsset } from "@/models/MediaAsset";
-import { requireAdminSession } from "@/lib/auth/guard";
+import { assertCanEditLive, requireAdminSession } from "@/lib/auth/guard";
+import type { AdminSession } from "@/lib/auth/session";
+import { Location } from "@/models/Location";
+import { Property } from "@/models/Property";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { getStorageProvider } from "@/lib/storage";
 import { ALWAYS_PRIVATE_PURPOSES } from "@/lib/storage/types";
@@ -17,6 +20,14 @@ function safeRevalidate(path: string) {
 }
 
 // ─── Query: List assets for an owner ─────────────────────────────────────────
+
+/** Editors may arrange the photos of a draft, not of a property or location that is live. */
+async function assertCanEditOwner(session: AdminSession, ownerType: string, ownerId: string | Types.ObjectId): Promise<void> {
+  if (session.user.role !== "EDITOR") return;
+  const filter = { _id: ownerId, publicationStatus: "PUBLISHED" as const };
+  const live = ownerType === "PROPERTY" ? await Property.exists(filter) : await Location.exists(filter);
+  if (live) assertCanEditLive(session, "PUBLISHED");
+}
 
 export async function getOwnerAssetsAction(
   ownerType: "PROPERTY" | "LOCATION",
@@ -94,8 +105,10 @@ export async function updateAltTextAction(
       return { success: false, code: "VALIDATION_ERROR", message: "Alt text cannot exceed 300 characters." };
     }
 
-    const asset = await MediaAsset.findByIdAndUpdate(assetId, { altText: trimmed }, { new: true });
+    const asset = await MediaAsset.findById(assetId);
     if (!asset) return { success: false, code: "NOT_FOUND", message: "Asset not found." };
+    await assertCanEditOwner(session, asset.ownerType, asset.ownerId);
+    await MediaAsset.findByIdAndUpdate(assetId, { altText: trimmed });
 
     await logAuditEvent({
       actor: session.user,
@@ -128,6 +141,7 @@ export async function setPrimaryImageAction(
 
     const asset = await MediaAsset.findById(assetId);
     if (!asset) return { success: false, code: "NOT_FOUND", message: "Asset not found." };
+    await assertCanEditOwner(session, asset.ownerType, asset.ownerId);
     if (asset.status !== "READY") {
       return { success: false, code: "INVALID_STATUS_TRANSITION", message: "Only READY assets can be set as primary." };
     }
@@ -177,6 +191,7 @@ export async function reorderMediaAction(
       return { success: false, code: "VALIDATION_ERROR", message: "orderedAssetIds must be a non-empty array." };
     }
 
+    await assertCanEditOwner(session, ownerType, ownerId);
     const objectId = new Types.ObjectId(ownerId);
     const assets = await MediaAsset.find({
       ownerType, ownerId: objectId,
@@ -211,7 +226,7 @@ export async function detachAssetAction(
   assetId: string
 ): Promise<ActionResult<{ assetId: string }>> {
   try {
-    const session = await requireAdminSession(["EDITOR", "ADMIN", "SUPER_ADMIN"]);
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     if (!Types.ObjectId.isValid(assetId)) {
@@ -220,10 +235,6 @@ export async function detachAssetAction(
 
     const asset = await MediaAsset.findById(assetId);
     if (!asset) return { success: false, code: "NOT_FOUND", message: "Asset not found." };
-
-    if (session.user.role === "EDITOR" && asset.uploadedBy !== session.user.id) {
-      return { success: false, code: "FORBIDDEN", message: "Editors can only detach their own uploads." };
-    }
 
     await MediaAsset.findByIdAndUpdate(assetId, { status: "DELETED", deletedAt: new Date(), isPrimary: false });
 

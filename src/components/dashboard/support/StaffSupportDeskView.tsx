@@ -7,6 +7,7 @@ import {
   CheckSquare,
   Square,
 } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import {
   staffReplySupportAction,
   deleteSupportTicketAction,
@@ -20,6 +21,7 @@ interface StaffSupportDeskViewProps {
 
 export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
   const [selectedTicketId, setSelectedTicketId] = useState(tickets[0]?._id?.toString() || "");
+  const isAdmin = useIsAdmin();
   const [selectedBulkIds, setSelectedBulkIds] = useState<string[]>([]);
   const [replyMessage, setReplyMessage] = useState("");
   const [newStatus, setNewStatus] = useState<any>("AWAITING_CUSTOMER");
@@ -141,7 +143,7 @@ export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Active Tickets ({tickets.length})
             </div>
-            {tickets.length > 0 && (
+            {isAdmin && tickets.length > 0 && (
               <button
                 type="button"
                 onClick={toggleSelectAll}
@@ -187,17 +189,19 @@ export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
                   >
                     <div className="flex items-center justify-between text-[11px] mb-1">
                       <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={(e) => toggleSelectTicket(t._id.toString(), e)}
-                          className="text-slate-400 hover:text-slate-700 p-0.5"
-                        >
-                          {isBulkChecked ? (
-                            <CheckSquare className="w-3.5 h-3.5 text-[#087fc3]" />
-                          ) : (
-                            <Square className="w-3.5 h-3.5 text-slate-300" />
-                          )}
-                        </button>
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            onClick={(e) => toggleSelectTicket(t._id.toString(), e)}
+                            className="text-slate-400 hover:text-slate-700 p-0.5"
+                          >
+                            {isBulkChecked ? (
+                              <CheckSquare className="w-3.5 h-3.5 text-[#087fc3]" />
+                            ) : (
+                              <Square className="w-3.5 h-3.5 text-slate-300" />
+                            )}
+                          </button>
+                        )}
                         <span className="font-mono font-semibold text-[#087fc3]">
                           {t.requestNumber}
                         </span>
@@ -244,16 +248,18 @@ export function StaffSupportDeskView({ tickets }: StaffSupportDeskViewProps) {
                     <div className="text-xs text-slate-500 font-medium">
                       Priority: <span className="font-semibold">{selectedTicket.priority}</span>
                     </div>
-                    <button
-                      type="button"
-                      disabled={isPending}
-                      onClick={handleSingleDelete}
-                      className="p-2 rounded-xl text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors"
-                      title="Delete this support ticket"
-                      aria-label="Delete ticket"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        disabled={isPending}
+                        onClick={handleSingleDelete}
+                        className="p-2 rounded-xl text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors"
+                        title="Delete this support ticket"
+                        aria-label="Delete ticket"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
 

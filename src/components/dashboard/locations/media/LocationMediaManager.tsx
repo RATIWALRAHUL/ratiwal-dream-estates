@@ -208,7 +208,12 @@ export default function LocationMediaManager({
     const newAssets = [...assets];
     [newAssets[idx], newAssets[next]] = [newAssets[next], newAssets[idx]];
     setAssets(newAssets);
-    await reorderMediaAction("LOCATION", locationId, newAssets.map((a) => a.id));
+    const result = await reorderMediaAction("LOCATION", locationId, newAssets.map((a) => a.id));
+    if (!result.success) {
+      setAssets(assets);
+      showToast(result.message, "error");
+      return;
+    }
   };
 
   const setPrimary = async (assetId: string) => {
@@ -376,9 +381,11 @@ export default function LocationMediaManager({
                         {!asset.isPrimary && (
                           <button onClick={() => setPrimary(asset.id)} className="p-1.5 rounded-lg border border-stone-200 text-stone-400 hover:text-amber-600 transition-colors" aria-label="Set as hero image"><StarOff size={14} /></button>
                         )}
-                        <button onClick={() => detach(asset.id)} disabled={detaching[asset.id]} className="p-1.5 rounded-lg border border-stone-200 text-stone-400 hover:text-red-600 disabled:opacity-40 transition-colors" aria-label={`Remove ${asset.safeDisplayName}`}>
-                          {detaching[asset.id] ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
-                        </button>
+                        {userRole !== "EDITOR" && (
+                          <button onClick={() => detach(asset.id)} disabled={detaching[asset.id]} className="p-1.5 rounded-lg border border-stone-200 text-stone-400 hover:text-red-600 disabled:opacity-40 transition-colors" aria-label={`Remove ${asset.safeDisplayName}`}>
+                            {detaching[asset.id] ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DashboardSidebar } from "./DashboardSidebar";
 import { DashboardTopBar } from "./DashboardTopBar";
 import { DashboardMobileNav } from "./DashboardMobileNav";
+import { RoleProvider } from "./RoleContext";
 import type { AdminUser } from "@/lib/auth/session";
 
 interface DashboardShellProps {
@@ -37,7 +38,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1320px] w-full mx-auto !pt-4 sm:!pt-6">
-          {children}
+          <RoleProvider role={user.role}>{children}</RoleProvider>
         </main>
       </div>
     </div>

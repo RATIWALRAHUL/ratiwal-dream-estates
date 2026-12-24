@@ -14,7 +14,7 @@ function safeRevalidatePath(path: string) {
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { PlotOption } from "@/models/PlotOption";
 import { Property } from "@/models/Property";
-import { requireAdminSession } from "@/lib/auth/guard";
+import { assertCanEditLive, requireAdminSession } from "@/lib/auth/guard";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import {
   createPlotOptionSchema,
@@ -46,6 +46,7 @@ export async function createPlotOptionAction(
     if (!property) {
       return { success: false, code: "NOT_FOUND", message: "Parent property does not exist." };
     }
+    assertCanEditLive(session, property.publicationStatus);
 
     const parsed = createPlotOptionSchema.safeParse(input);
     if (!parsed.success) {
@@ -147,6 +148,7 @@ export async function updatePlotOptionAction(
     if (!plot || !property) {
       return { success: false, code: "NOT_FOUND", message: "Plot or property record not found." };
     }
+    assertCanEditLive(session, property.publicationStatus);
 
     const parsed = updatePlotOptionSchema.safeParse(input);
     if (!parsed.success) {
@@ -247,6 +249,8 @@ export async function changePlotOptionStatusAction(
     if (!plot) {
       return { success: false, code: "NOT_FOUND", message: "Plot record not found." };
     }
+    const property = await Property.findById(plot.propertyId, { publicationStatus: 1 }).lean();
+    if (property) assertCanEditLive(session, property.publicationStatus);
 
     const fromStatus = plot.status;
     plot.status = newStatus;

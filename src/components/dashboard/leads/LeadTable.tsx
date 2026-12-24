@@ -11,6 +11,7 @@ import {
   Square,
   Loader2,
 } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { LeadStatusBadge } from "./LeadStatusBadge";
 import { LeadPriorityBadge } from "./LeadPriorityBadge";
 import type { LeadListItem } from "@/lib/services/lead.service";
@@ -70,6 +71,7 @@ export function LeadTable({
   currentParams,
 }: LeadTableProps) {
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isPending, startTransition] = useTransition();
 
@@ -200,25 +202,27 @@ export function LeadTable({
           <table className="w-full text-xs" role="table" aria-label="Lead inquiries table">
             <thead>
               <tr className="border-b border-[rgba(7,26,40,0.06)] bg-[#f8f7f4]">
-                <th className="w-10 px-4 py-3 text-center">
-                  <button
-                    type="button"
-                    onClick={toggleSelectAll}
-                    className="text-slate-400 hover:text-[#071a28] transition-colors p-1"
-                    title={allOnPageSelected ? "Deselect all on this page" : "Select all on this page"}
-                    aria-label="Toggle select all on page"
-                  >
-                    {allOnPageSelected ? (
-                      <CheckSquare className="w-4 h-4 text-[#087fc3]" />
-                    ) : someSelected ? (
-                      <div className="w-4 h-4 rounded border-2 border-[#087fc3] bg-[#087fc3]/20 flex items-center justify-center">
-                        <div className="w-2 h-0.5 bg-[#087fc3]" />
-                      </div>
-                    ) : (
-                      <Square className="w-4 h-4 text-slate-300" />
-                    )}
-                  </button>
-                </th>
+                {isAdmin && (
+                  <th className="w-10 px-4 py-3 text-center">
+                    <button
+                      type="button"
+                      onClick={toggleSelectAll}
+                      className="text-slate-400 hover:text-[#071a28] transition-colors p-1"
+                      title={allOnPageSelected ? "Deselect all on this page" : "Select all on this page"}
+                      aria-label="Toggle select all on page"
+                    >
+                      {allOnPageSelected ? (
+                        <CheckSquare className="w-4 h-4 text-[#087fc3]" />
+                      ) : someSelected ? (
+                        <div className="w-4 h-4 rounded border-2 border-[#087fc3] bg-[#087fc3]/20 flex items-center justify-center">
+                          <div className="w-2 h-0.5 bg-[#087fc3]" />
+                        </div>
+                      ) : (
+                        <Square className="w-4 h-4 text-slate-300" />
+                      )}
+                    </button>
+                  </th>
+                )}
                 <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-[#647581]">Reference</th>
                 <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-[#647581]">Client</th>
                 <th className="px-4 py-3 text-left font-mono text-[10px] uppercase tracking-widest text-[#647581]">Interest</th>
@@ -241,20 +245,22 @@ export function LeadTable({
                       isSelected ? "bg-[#087fc3]/5" : "hover:bg-[#f8f7f4]/60"
                     }`}
                   >
-                    <td className="px-4 py-3 text-center">
-                      <button
-                        type="button"
-                        onClick={() => toggleSelectRow(lead.id)}
-                        className="text-slate-400 hover:text-[#071a28] transition-colors p-1"
-                        aria-label={`Select lead ${lead.referenceNumber}`}
-                      >
-                        {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#087fc3]" />
-                        ) : (
-                          <Square className="w-4 h-4 text-slate-300" />
-                        )}
-                      </button>
-                    </td>
+                    {isAdmin && (
+                      <td className="px-4 py-3 text-center">
+                        <button
+                          type="button"
+                          onClick={() => toggleSelectRow(lead.id)}
+                          className="text-slate-400 hover:text-[#071a28] transition-colors p-1"
+                          aria-label={`Select lead ${lead.referenceNumber}`}
+                        >
+                          {isSelected ? (
+                            <CheckSquare className="w-4 h-4 text-[#087fc3]" />
+                          ) : (
+                            <Square className="w-4 h-4 text-slate-300" />
+                          )}
+                        </button>
+                      </td>
+                    )}
                     <td className="px-4 py-3">
                       <span className="font-mono text-[10px] font-bold text-[#647581] tracking-widest">{lead.referenceNumber}</span>
                     </td>
@@ -304,16 +310,18 @@ export function LeadTable({
                           <Eye className="w-3 h-3" />
                           View
                         </Link>
-                        <button
-                          type="button"
-                          disabled={isPending}
-                          onClick={() => handleSingleDelete(lead)}
-                          className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold text-rose-600 border border-rose-200 hover:bg-rose-50 hover:border-rose-300 transition-colors disabled:opacity-50"
-                          title="Delete inquiry"
-                          aria-label={`Delete lead ${lead.referenceNumber}`}
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </button>
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            disabled={isPending}
+                            onClick={() => handleSingleDelete(lead)}
+                            className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold text-rose-600 border border-rose-200 hover:bg-rose-50 hover:border-rose-300 transition-colors disabled:opacity-50"
+                            title="Delete inquiry"
+                            aria-label={`Delete lead ${lead.referenceNumber}`}
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

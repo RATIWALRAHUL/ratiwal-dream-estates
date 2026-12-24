@@ -35,6 +35,7 @@ import {
   Tablet,
   Monitor,
 } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { withToast } from "@/lib/sweetalert";
 
 interface CmsBlockEditorViewProps {
@@ -49,8 +50,10 @@ export function CmsBlockEditorView({
   defaultType,
 }: CmsBlockEditorViewProps) {
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const entry = initialData?.entry;
   const versions = initialData?.versions || [];
+  const lockedForEditor = !isAdmin && entry?.status === "PUBLISHED";
 
   const [contentType, setContentType] = useState<CmsContentType>(
     entry?.contentType || (defaultType as CmsContentType) || "STANDARD_PAGE"
@@ -252,23 +255,31 @@ export function CmsBlockEditorView({
 
           <button
             onClick={handleSaveDraft}
-            disabled={isSaving}
+            disabled={isSaving || lockedForEditor}
             className="px-4 py-2 text-xs font-semibold text-[#071a28] bg-white hover:bg-stone-50 border border-[rgba(7,26,40,0.12)] rounded-xl shadow-2xs transition disabled:opacity-50 flex items-center gap-1.5"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{isSaving ? "Saving..." : "Save Draft"}</span>
           </button>
 
-          <button
-            onClick={handlePublish}
-            disabled={isPublishing}
-            className="px-5 py-2 text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] rounded-xl shadow-xs transition disabled:opacity-50 flex items-center gap-1.5"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>{isPublishing ? "Publishing..." : "Publish Page"}</span>
-          </button>
+          {isAdmin && (
+            <button
+              onClick={handlePublish}
+              disabled={isPublishing}
+              className="px-5 py-2 text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] rounded-xl shadow-xs transition disabled:opacity-50 flex items-center gap-1.5"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>{isPublishing ? "Publishing..." : "Publish Page"}</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {lockedForEditor && (
+        <p className="p-3.5 text-xs text-[#071a28] bg-[#eaf5fa] rounded-2xl border border-[rgba(7,26,40,0.12)]">
+          This page is live on the website, so only an Admin can change it.
+        </p>
+      )}
 
       {statusMessage && (
         <div className="p-3.5 text-xs text-emerald-800 bg-emerald-50 rounded-2xl border border-emerald-200 flex items-center gap-2">
@@ -648,13 +659,15 @@ export function CmsBlockEditorView({
                     </span>
                   </div>
 
-                  <button
-                    onClick={() => handleRollback(v.versionNumber)}
-                    className="px-3 py-1.5 text-xs font-semibold text-[#0088cc] bg-[#eaf5fa] hover:bg-[#d6ecf7] rounded-lg transition flex items-center gap-1"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>Rollback</span>
-                  </button>
+                  {isAdmin && (
+                    <button
+                      onClick={() => handleRollback(v.versionNumber)}
+                      className="px-3 py-1.5 text-xs font-semibold text-[#0088cc] bg-[#eaf5fa] hover:bg-[#d6ecf7] rounded-lg transition flex items-center gap-1"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>Rollback</span>
+                    </button>
+                  )}
                 </div>
               ))
             )}

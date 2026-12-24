@@ -31,6 +31,13 @@ export async function requireAdminSession(allowedRoles?: AdminRole[]): Promise<A
   return session;
 }
 
+/** Editors prepare drafts. Anything visitors can already see is changed by an Admin only. */
+export function assertCanEditLive(session: AdminSession, status: string): void {
+  if (session.user.role === "EDITOR" && status === "PUBLISHED") {
+    throw new AuthorizationError("This is live on the website. Please ask an Admin to change it.");
+  }
+}
+
 /**
  * Checks if the current user is an authenticated admin without throwing an error.
  */

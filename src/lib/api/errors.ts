@@ -53,6 +53,7 @@ export class AuthenticationError extends AppError {
       code: "AUTHENTICATION_ERROR",
       cause,
     });
+    this.name = "AuthenticationError"; // callers compare it, and the production build shortens class names
   }
 }
 
@@ -66,6 +67,7 @@ export class AuthorizationError extends AppError {
       code: "AUTHORIZATION_ERROR",
       cause,
     });
+    this.name = "AuthorizationError"; // callers compare it, and the production build shortens class names
   }
 }
 

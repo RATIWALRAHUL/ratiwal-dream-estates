@@ -14,7 +14,7 @@ function safeRevalidatePath(path: string) {
 
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { Location } from "@/models/Location";
-import { requireAdminSession } from "@/lib/auth/guard";
+import { assertCanEditLive, requireAdminSession } from "@/lib/auth/guard";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import {
   validateLocationPublishingChecklist,
@@ -160,6 +160,7 @@ export async function updateLocationAction(
     if (!location) {
       return { success: false, code: "NOT_FOUND", message: "Location not found." };
     }
+    assertCanEditLive(session, location.publicationStatus);
 
     if (location.publicationStatus === "ARCHIVED") {
       return {
@@ -706,6 +707,7 @@ export async function addMicroMarketAction(
     if (!location) {
       return { success: false, code: "NOT_FOUND", message: "Location not found." };
     }
+    assertCanEditLive(session, location.publicationStatus);
 
     const slug = parsed.data.slug || normalizeSlug(parsed.data.name);
     const isDuplicate = location.microMarkets?.some((m) => m.slug === slug);
@@ -766,7 +768,7 @@ export async function removeMicroMarketAction(
   microMarketId: string
 ): Promise<ActionResult<{ success: boolean }>> {
   try {
-    const session = await requireAdminSession(["EDITOR", "ADMIN", "SUPER_ADMIN"]);
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const location = await Location.findById(locationId);
@@ -826,6 +828,7 @@ export async function addInfrastructureMilestoneAction(
     if (!location) {
       return { success: false, code: "NOT_FOUND", message: "Location not found." };
     }
+    assertCanEditLive(session, location.publicationStatus);
 
     const newId = new Types.ObjectId();
     const newMilestone = {
@@ -868,7 +871,7 @@ export async function removeInfrastructureMilestoneAction(
   milestoneId: string
 ): Promise<ActionResult<{ success: boolean }>> {
   try {
-    const session = await requireAdminSession(["EDITOR", "ADMIN", "SUPER_ADMIN"]);
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const location = await Location.findById(locationId);
@@ -928,6 +931,7 @@ export async function addConnectivityMilestoneAction(
     if (!location) {
       return { success: false, code: "NOT_FOUND", message: "Location not found." };
     }
+    assertCanEditLive(session, location.publicationStatus);
 
     const newId = new Types.ObjectId();
     const newMilestone = {
@@ -970,7 +974,7 @@ export async function removeConnectivityMilestoneAction(
   milestoneId: string
 ): Promise<ActionResult<{ success: boolean }>> {
   try {
-    const session = await requireAdminSession(["EDITOR", "ADMIN", "SUPER_ADMIN"]);
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const location = await Location.findById(locationId);
@@ -1030,6 +1034,7 @@ export async function addMarketObservationAction(
     if (!location) {
       return { success: false, code: "NOT_FOUND", message: "Location not found." };
     }
+    assertCanEditLive(session, location.publicationStatus);
 
     const newId = new Types.ObjectId();
     const isInternal = parsed.data.sourceType === "INTERNAL_RESEARCH";
@@ -1076,7 +1081,7 @@ export async function removeMarketObservationAction(
   observationId: string
 ): Promise<ActionResult<{ success: boolean }>> {
   try {
-    const session = await requireAdminSession(["EDITOR", "ADMIN", "SUPER_ADMIN"]);
+    const session = await requireAdminSession(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const location = await Location.findById(locationId);

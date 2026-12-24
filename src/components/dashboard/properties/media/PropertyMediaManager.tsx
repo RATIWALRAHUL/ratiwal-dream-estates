@@ -290,7 +290,12 @@ export default function PropertyMediaManager({
     if (target < 0 || target >= newAssets.length) return;
     [newAssets[idx], newAssets[target]] = [newAssets[target], newAssets[idx]];
     setAssets(newAssets);
-    await reorderMediaAction("PROPERTY", propertyId, newAssets.map((a) => a.id));
+    const result = await reorderMediaAction("PROPERTY", propertyId, newAssets.map((a) => a.id));
+    if (!result.success) {
+      setAssets(assets);
+      showToast(result.message, "error");
+      return;
+    }
     showToast("Gallery order saved.");
   };
 
@@ -644,14 +649,16 @@ export default function PropertyMediaManager({
                         )}
 
                         {/* Detach */}
-                        <button
-                          onClick={() => detach(asset.id)}
-                          disabled={detaching[asset.id]}
-                          className="p-1.5 rounded-lg border border-stone-200 text-stone-400 hover:text-red-600 hover:border-red-200 disabled:opacity-40 transition-colors"
-                          aria-label={`Remove ${asset.safeDisplayName} from gallery`}
-                        >
-                          {detaching[asset.id] ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
-                        </button>
+                        {userRole !== "EDITOR" && (
+                          <button
+                            onClick={() => detach(asset.id)}
+                            disabled={detaching[asset.id]}
+                            className="p-1.5 rounded-lg border border-stone-200 text-stone-400 hover:text-red-600 hover:border-red-200 disabled:opacity-40 transition-colors"
+                            aria-label={`Remove ${asset.safeDisplayName} from gallery`}
+                          >
+                            {detaching[asset.id] ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

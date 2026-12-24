@@ -5,7 +5,7 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 import { MediaAsset } from "@/models/MediaAsset";
 import { Property } from "@/models/Property";
 import { Location } from "@/models/Location";
-import { requireAdminSession } from "@/lib/auth/guard";
+import { assertCanEditLive, requireAdminSession } from "@/lib/auth/guard";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { getStorageProvider } from "@/lib/storage";
 import {
@@ -125,12 +125,14 @@ export async function POST(request: NextRequest) {
       if (prop.publicationStatus === "ARCHIVED") {
         return err(403, "Cannot upload media to an archived property.");
       }
+      if (category === "IMAGE") assertCanEditLive(session, prop.publicationStatus);
     } else {
       const loc = await Location.findById(objectId).select("_id publicationStatus").lean();
       if (!loc) return err(404, "Location corridor not found.");
       if (loc.publicationStatus === "ARCHIVED") {
         return err(403, "Cannot upload media to an archived location.");
       }
+      if (category === "IMAGE") assertCanEditLive(session, loc.publicationStatus);
     }
 
     // 9. Validate filename & extension
@@ -245,7 +247,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Authentication required." }, { status: 401 });
     }
     if (e.name === "AuthorizationError") {
-      return NextResponse.json({ success: false, error: "Insufficient permissions." }, { status: 403 });
+      return NextResponse.json({ success: false, error: e.message }, { status: 403 });
     }
     console.error("[upload/authorize] Unexpected error:", e.message);
     return NextResponse.json(

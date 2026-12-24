@@ -12,6 +12,7 @@ import {
 import { FAQ_CATEGORY_LABELS, slugifyFaqQuestion } from "@/data/faqs";
 import { showConfirmModal, showToast, withToast } from "@/lib/sweetalert";
 import { ArrowLeft, CheckCircle2, Loader2, Pencil, Plus, Sparkles, Trash2, TrendingUp, X } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { BulkSelect, SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface FaqItem {
@@ -56,6 +57,7 @@ export function CmsFaqManagerView({
   cronSecretConfigured = false,
 }: CmsFaqManagerViewProps) {
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const [filterCategory, setFilterCategory] = useState("ALL");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -94,7 +96,7 @@ export function CmsFaqManagerView({
     setAnswer("");
     setCategory("COMPANY");
     setDisplayOrder(initialFaqs.length + 1);
-    setStatus("PUBLISHED");
+    setStatus(isAdmin ? "PUBLISHED" : "DRAFT");
     setShowOnHome(false);
     setSchemaOwner("faq");
     setFeedback(null);
@@ -138,7 +140,7 @@ export function CmsFaqManagerView({
       setFeedback({ type: "error", text: res.message || "Failed to save FAQ." });
       return;
     }
-    setFeedback({ type: "success", text: "FAQ saved and /faq updated." });
+    setFeedback({ type: "success", text: isAdmin ? "FAQ saved and /faq updated." : "Draft saved. An Admin can publish it." });
     setIsModalOpen(false);
     router.refresh();
   }
@@ -207,7 +209,7 @@ export function CmsFaqManagerView({
             FAQs &amp; Knowledge Base
           </h1>
           <p className="text-xs md:text-sm text-[#647581] mt-1">
-            Add, edit, publish, order, and delete questions powering the public{" "}
+            {isAdmin ? "Add, edit, publish, order, and delete" : "Write drafts for an Admin to publish. These are the"} questions powering the public{" "}
             <Link href="/faq" target="_blank" className="text-[#0088cc] underline">
               /faq
             </Link>{" "}
@@ -404,7 +406,7 @@ export function CmsFaqManagerView({
                 </div>
               ) : (
                 <>
-                  {f.status !== "PUBLISHED" && (
+                  {isAdmin && f.status !== "PUBLISHED" && (
                     <button
                       type="button"
                       disabled={isSubmitting}
@@ -415,22 +417,26 @@ export function CmsFaqManagerView({
                       <span>Publish</span>
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => openEditModal(f)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[rgba(7,26,40,0.12)] text-xs font-semibold text-[#071a28] hover:border-[#0088cc] hover:text-[#0088cc] transition"
-                  >
-                    <Pencil className="w-3.5 h-3.5" />
-                    <span>Edit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDeleteId(f._id)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50 transition"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Delete</span>
-                  </button>
+                  {(isAdmin || f.status === "DRAFT") && (
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(f)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[rgba(7,26,40,0.12)] text-xs font-semibold text-[#071a28] hover:border-[#0088cc] hover:text-[#0088cc] transition"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  )}
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(f._id)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50 transition"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  )}
                 </>
               )}
             </div>
@@ -481,9 +487,9 @@ export function CmsFaqManagerView({
                     onChange={(e) => setStatus(e.target.value as "PUBLISHED" | "DRAFT" | "ARCHIVED")}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[rgba(7,26,40,0.12)] bg-white text-[#071a28]"
                   >
-                    <option value="PUBLISHED">PUBLISHED</option>
+                    {isAdmin && <option value="PUBLISHED">PUBLISHED</option>}
                     <option value="DRAFT">DRAFT</option>
-                    <option value="ARCHIVED">ARCHIVED</option>
+                    {isAdmin && <option value="ARCHIVED">ARCHIVED</option>}
                   </select>
                 </div>
               </div>

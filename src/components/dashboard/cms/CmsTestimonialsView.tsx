@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { saveTestimonialAction } from "@/lib/actions/cms.actions";
 import { ArrowLeft, Plus, Star, ShieldCheck } from "lucide-react";
 import { withToast } from "@/lib/sweetalert";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { BulkSelect, SelectBox } from "@/components/dashboard/BulkSelect";
 
 interface TestimonialItem {
@@ -24,6 +25,7 @@ interface CmsTestimonialsViewProps {
 
 export function CmsTestimonialsView({ initialTestimonials: testimonials }: CmsTestimonialsViewProps) {
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [clientName, setClientName] = useState("");
   const [clientRoleOrCity, setClientRoleOrCity] = useState("");
@@ -76,13 +78,15 @@ export function CmsTestimonialsView({ initialTestimonials: testimonials }: CmsTe
           </p>
         </div>
 
-        <button
-          onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] rounded-xl shadow-xs transition self-start md:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Testimonial</span>
-        </button>
+        {isAdmin && (
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] rounded-xl shadow-xs transition self-start md:self-auto"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Testimonial</span>
+          </button>
+        )}
       </div>
 
       <BulkSelect cards kind="testimonial" ids={testimonials.map((t) => t._id)}>

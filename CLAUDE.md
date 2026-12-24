@@ -81,6 +81,10 @@
 
 ---
 
+- **Dashboard rights (owner, 2026-12-24):** Editors write drafts only. Publishing, deleting and changing anything live is for Admins, checked in the server action (`assertCanEditLive`, `requireAdminSession`), not only by hiding the button. Test: `scripts/test-editor-rights.ts` (local database only).
+
+---
+
 ## 8. SEO Development Rules
 
 For every new page or modification:

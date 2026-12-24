@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useTransition, type ReactNode } from "react";
 import { Archive, Loader2, RotateCcw, Trash2, X } from "lucide-react";
 import { removeRecordsAction, restoreRecordsAction, purgeRecordsAction, type TrashActionResult } from "@/lib/actions/trash.actions";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { showConfirmModal, showToast } from "@/lib/sweetalert";
 import { countLabel, isArchiveKind, type TrashKind } from "@/lib/utils/trash-kinds";
 
@@ -24,8 +25,9 @@ type BulkSelectProps = {
   | { trash: "TRASH" | "ARCHIVE"; kind?: undefined }
 );
 
-/** Adds "select several, then delete or archive" to a list. Put SelectAll and SelectRow inside its table. */
+/** Adds "select several, then delete or archive" to a list, for Admins. Put SelectAll and SelectRow inside its table. */
 export function BulkSelect({ ids, cards, children, kind, trash }: BulkSelectProps) {
+  const isAdmin = useIsAdmin();
   const [picked, setSelected] = useState<string[]>([]);
   const [isPending, startTransition] = useTransition();
   // Rows that a filter or a delete took off the page no longer count.
@@ -80,7 +82,7 @@ export function BulkSelect({ ids, cards, children, kind, trash }: BulkSelectProp
 
   return (
     <SelectionContext.Provider value={{ ids, selected, setSelected }}>
-      {cards && ids.length > 0 && (
+      {cards && isAdmin && ids.length > 0 && (
         <label className="flex items-center gap-2 w-fit px-1 py-2 text-xs font-semibold text-[#071a28] cursor-pointer">
           <SelectAllBox />
           Select all
@@ -151,8 +153,9 @@ function SelectAllBox() {
 
 /** Header cell with the "select all on this page" checkbox. Renders nothing for an empty list. */
 export function SelectAll() {
+  const isAdmin = useIsAdmin();
   const { ids } = useContext(SelectionContext);
-  if (ids.length === 0) return null;
+  if (!isAdmin || ids.length === 0) return null;
   return (
     <th scope="col" className="w-12 px-4 py-3 text-center">
       <SelectAllBox />
@@ -162,7 +165,9 @@ export function SelectAll() {
 
 /** One record's checkbox, for cards. */
 export function SelectBox({ id, label }: { id: string; label: string }) {
+  const isAdmin = useIsAdmin();
   const { selected, setSelected } = useContext(SelectionContext);
+  if (!isAdmin) return null;
   const on = selected.includes(id);
   return (
     <input
@@ -177,6 +182,8 @@ export function SelectBox({ id, label }: { id: string; label: string }) {
 
 /** One record's checkbox as a table cell. */
 export function SelectRow(props: { id: string; label: string }) {
+  const isAdmin = useIsAdmin();
+  if (!isAdmin) return null;
   return (
     <td className="w-12 px-4 py-3 text-center">
       <SelectBox {...props} />

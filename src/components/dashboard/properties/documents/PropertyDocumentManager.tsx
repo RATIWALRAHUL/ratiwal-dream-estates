@@ -654,15 +654,17 @@ export default function PropertyDocumentManager({
                       )}
 
                       {/* Detach */}
-                      <button
-                        onClick={() => detach(doc.id)}
-                        disabled={detaching[doc.id]}
-                        className="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-stone-200 text-red-500 hover:bg-red-50 disabled:opacity-40 transition-colors"
-                        aria-label={`Remove ${doc.safeDisplayName}`}
-                      >
-                        {detaching[doc.id] ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
-                        Remove
-                      </button>
+                      {isAdmin && (
+                        <button
+                          onClick={() => detach(doc.id)}
+                          disabled={detaching[doc.id]}
+                          className="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-stone-200 text-red-500 hover:bg-red-50 disabled:opacity-40 transition-colors"
+                          aria-label={`Remove ${doc.safeDisplayName}`}
+                        >
+                          {detaching[doc.id] ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                          Remove
+                        </button>
+                      )}
                     </div>
 
                     {/* Rejection reason */}

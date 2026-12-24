@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { withToast } from "@/lib/sweetalert";
 import { createRedirectAction, deleteRedirectAction } from "@/lib/actions/cms.actions";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import { BulkSelect, SelectAll, SelectRow } from "@/components/dashboard/BulkSelect";
 
 interface RedirectItem {
@@ -25,6 +26,7 @@ interface CmsRedirectsViewProps {
 
 export function CmsRedirectsView({ initialRedirects: redirects }: CmsRedirectsViewProps) {
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [sourcePath, setSourcePath] = useState("");
   const [destinationPath, setDestinationPath] = useState("");
@@ -82,13 +84,15 @@ export function CmsRedirectsView({ initialRedirects: redirects }: CmsRedirectsVi
           </p>
         </div>
 
-        <button
-          onClick={() => setIsCreateOpen(true)}
-          className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] rounded-xl shadow-xs transition self-start md:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>New Redirect Rule</span>
-        </button>
+        {isAdmin && (
+          <button
+            onClick={() => setIsCreateOpen(true)}
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] rounded-xl shadow-xs transition self-start md:self-auto"
+          >
+            <Plus className="w-4 h-4" />
+            <span>New Redirect Rule</span>
+          </button>
+        )}
       </div>
 
       {/* Redirects Table */}
@@ -136,13 +140,15 @@ export function CmsRedirectsView({ initialRedirects: redirects }: CmsRedirectsVi
                         {r.hitCount}
                       </td>
                       <td className="p-4 text-right">
-                        <button
-                          onClick={() => handleDelete(r._id)}
-                          className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition"
-                          title="Delete redirect"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        {isAdmin && (
+                          <button
+                            onClick={() => handleDelete(r._id)}
+                            className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition"
+                            title="Delete redirect"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </td>
                     </tr>
                   ))

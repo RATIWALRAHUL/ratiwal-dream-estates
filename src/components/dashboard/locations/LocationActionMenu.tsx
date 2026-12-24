@@ -16,6 +16,7 @@ import {
   Loader2,
   ExternalLink,
 } from "lucide-react";
+import { useIsAdmin } from "@/components/dashboard/RoleContext";
 import {
   submitLocationForReviewAction,
   publishLocationAction,
@@ -30,6 +31,7 @@ interface LocationActionMenuProps {
 }
 
 export function LocationActionMenu({ location }: LocationActionMenuProps) {
+  const isAdmin = useIsAdmin();
   const router = useRouter();
   const menuId = useId();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -166,7 +168,7 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
             </button>
           )}
 
-          {location.publicationStatus === "REVIEW" && (
+          {isAdmin && location.publicationStatus === "REVIEW" && (
             <button
               type="button"
               onClick={handlePublish}
@@ -189,22 +191,24 @@ export function LocationActionMenu({ location }: LocationActionMenuProps) {
                 <span>Public Landing Page</span>
               </Link>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setErrorMsg(null);
-                  closeMenu();
-                  setArchiveModalOpen(true);
-                }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-rose-50 text-rose-700 font-medium transition-colors text-left"
-              >
-                <Archive className="w-3.5 h-3.5" />
-                <span>Archive Location</span>
-              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMsg(null);
+                    closeMenu();
+                    setArchiveModalOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3 py-2 hover:bg-rose-50 text-rose-700 font-medium transition-colors text-left"
+                >
+                  <Archive className="w-3.5 h-3.5" />
+                  <span>Archive Location</span>
+                </button>
+              )}
             </>
           )}
 
-          {location.publicationStatus === "ARCHIVED" && (
+          {isAdmin && location.publicationStatus === "ARCHIVED" && (
             <button
               type="button"
               onClick={handleRestore}
