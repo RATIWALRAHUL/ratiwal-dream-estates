@@ -59,7 +59,7 @@ export const showToast = {
   success: (title: string, text?: string) => {
     return ratiwalToast.fire({
       icon: "success",
-      title,
+      titleText: title,
       text,
     });
   },
@@ -67,7 +67,7 @@ export const showToast = {
   error: (title: string, text?: string) => {
     return ratiwalToast.fire({
       icon: "error",
-      title,
+      titleText: title,
       text,
       timer: 4500,
     });
@@ -76,7 +76,7 @@ export const showToast = {
   warning: (title: string, text?: string) => {
     return ratiwalToast.fire({
       icon: "warning",
-      title,
+      titleText: title,
       text,
     });
   },
@@ -84,7 +84,7 @@ export const showToast = {
   info: (title: string, text?: string) => {
     return ratiwalToast.fire({
       icon: "info",
-      title,
+      titleText: title,
       text,
     });
   },
@@ -102,7 +102,7 @@ export async function showConfirmModal({
   icon = "warning",
 }: ConfirmOptions): Promise<boolean> {
   const result = await ratiwalModal.fire({
-    title,
+    titleText: title, // plain text: titles can hold saved content such as an FAQ question
     text,
     icon,
     showCancelButton: true,

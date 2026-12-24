@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireSession } from "@/lib/auth/session";
+import { requireRole } from "@/lib/auth/session";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { ChannelPartner } from "@/models/ChannelPartner";
 
@@ -20,7 +20,7 @@ import { getErrorMessage } from "@/lib/api/errors";
 
 export async function createChannelPartnerAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const legalName = formData.get("legalName")?.toString()?.trim();
@@ -80,7 +80,7 @@ export async function createChannelPartnerAction(formData: FormData): Promise<Pa
 
 export async function sendPartnerInvitationAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
 
     const partnerId = formData.get("partnerId")?.toString()?.trim();
     const invitedEmail = formData.get("invitedEmail")?.toString()?.trim();
@@ -119,7 +119,7 @@ export async function sendPartnerInvitationAction(formData: FormData): Promise<P
 
 export async function reviewPartnerComplianceAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
 
     const partnerId = formData.get("partnerId")?.toString()?.trim();
     const reviewType = formData.get("reviewType")?.toString(); // "RERA" | "TAX" | "PAYOUT" | "STATUS"
@@ -187,7 +187,7 @@ export async function reviewPartnerComplianceAction(formData: FormData): Promise
 
 export async function grantPartnerPropertyAccessAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
     const partnerId = formData.get("partnerId")?.toString()?.trim();
@@ -209,7 +209,7 @@ export async function grantPartnerPropertyAccessAction(formData: FormData): Prom
         grantedBy: session.user.id,
         grantedByName: session.user.name,
       },
-      { upsert: true, new: true }
+      { upsert: true, new: true, runValidators: true }
     );
 
     revalidatePath(`/dashboard/partners/${partnerId}`);
@@ -223,7 +223,7 @@ export async function grantPartnerPropertyAccessAction(formData: FormData): Prom
 
 export async function createCommissionPayoutAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
 
     const partnerId = formData.get("partnerId")?.toString()?.trim();
     const accrualIds = formData.getAll("accrualIds").map((id) => id.toString().trim());
@@ -250,7 +250,7 @@ export async function createCommissionPayoutAction(formData: FormData): Promise<
 
 export async function approveCommissionPayoutAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
     const payoutId = formData.get("payoutId")?.toString()?.trim();
 
     if (!payoutId) {
@@ -274,7 +274,7 @@ export async function approveCommissionPayoutAction(formData: FormData): Promise
 
 export async function processCommissionPayoutAction(formData: FormData): Promise<PartnerActionResult> {
   try {
-    const session = await requireSession();
+    const session = await requireRole(["ADMIN", "SUPER_ADMIN"]);
     const payoutId = formData.get("payoutId")?.toString()?.trim();
     const bankReferenceNumber = formData.get("bankReferenceNumber")?.toString()?.trim();
 

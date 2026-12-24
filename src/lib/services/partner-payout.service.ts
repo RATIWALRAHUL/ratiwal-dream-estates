@@ -115,6 +115,10 @@ export class PartnerPayoutService {
       throw new Error("NOT_FOUND: Payout record not found.");
     }
 
+    if (payout.status !== "PENDING_APPROVAL") {
+      throw new Error("INVALID_STATE: Only payouts waiting for approval can be approved.");
+    }
+
     // Maker-checker enforcement
     if (payout.requestedBy === params.actorId) {
       throw new Error("MAKER_CHECKER_VIOLATION: Approver must be distinct from creator.");
