@@ -1,7 +1,7 @@
 import { CountUp } from "./CountUp";
 import Image from "next/image";
 import { Mail, ShieldCheck } from "lucide-react";
-import { Reveal } from "@/components/home/Reveal";
+import { Reveal, WordHeading } from "@/components/home/Reveal";
 import { advisorData } from "@/data/advisorData";
 import { firmStats, siteConfig } from "@/config/site";
 
@@ -75,13 +75,7 @@ export function PropertyAdvisorSection() {
           {/* Intro card */}
           <div className={`${card} lg:col-span-7 p-6 sm:p-9 flex flex-col justify-center`}>
             <p className="eyebrow">Your property advisor</p>
-            <h2
-              id="advisor-heading"
-              className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.08] tracking-[-0.03em] text-(length:--fs-h2)"
-            >
-              Property guidance,
-              <br className="hidden sm:inline" /> shaped around you.
-            </h2>
+            <WordHeading id="advisor-heading" className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.08] tracking-[-0.03em] text-(length:--fs-h2)" lines={["Property guidance,", "shaped around you."]} />
             <p className="mt-4 max-w-[34rem] text-(length:--fs-copy) leading-[1.7] text-[#4a5568]">
               Every enquiry is handled one-on-one by {advisorData.name}, from the first conversation
               to the final registry. Titles are verified, corridor valuations are genuine, and

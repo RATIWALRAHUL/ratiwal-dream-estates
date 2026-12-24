@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ChevronDown, MessageCircle, Phone, ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/home/Reveal";
+import { Reveal, WordHeading } from "@/components/home/Reveal";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { HOME_FAQS, type HomeFaqItem } from "@/data/home-faqs";
 import { advisorData } from "@/data/advisorData";
@@ -74,13 +74,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
           <Reveal className="lg:col-span-7 flex">
             <div className={`${card} w-full p-6 sm:p-9 flex flex-col justify-center`}>
               <p className="eyebrow">Frequently asked questions</p>
-              <h2
-                id="home-faq-title"
-                className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.08] tracking-[-0.03em] text-(length:--fs-h2)"
-              >
-                Clear answers to
-                <br className="hidden sm:inline" /> common questions.
-              </h2>
+              <WordHeading id="home-faq-title" className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.08] tracking-[-0.03em] text-(length:--fs-h2)" lines={["Clear answers to", "common questions."]} />
               <p className="mt-4 max-w-[34rem] text-(length:--fs-copy) leading-[1.7] text-[#4a5568]">
                 Statutory approvals, site visits, legal due diligence and buying verified land with
                 Ratiwal Dream Estates, answered plainly.

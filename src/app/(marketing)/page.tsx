@@ -9,13 +9,13 @@ import { getHomeFaqs } from "@/lib/data/faqs";
 import { summarizeLocations } from "@/lib/utils/listing-summary";
 import { homeCopy } from "@/lib/seo-copy";
 import { testimonials } from "@/data/testimonials";
-import { PropertyCard } from "@/components/property/PropertyCard";
+import { PropertyDeck } from "@/components/home/PropertyDeck";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { PropertyAdvisorSection } from "@/components/home/PropertyAdvisorSection";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { JsonLd, getFaqPageSchema } from "@/components/seo/JsonLd";
-import { Reveal } from "@/components/home/Reveal";
+import { Reveal, WordHeading } from "@/components/home/Reveal";
 import { MagneticButton } from "@/components/home/MagneticButton";
 
 // ISR: the page has no per-request data. On-demand revalidation (revalidatePath("/"))
@@ -64,7 +64,7 @@ export default async function HomePage() {
   const heroLocations = openingLocation
     ? [openingLocation, ...locations.filter((location) => location !== openingLocation)].map((location) => location.name)
     : ["Jaipur"];
-  const displayedProperties = selectHomeProperties(properties, 3);
+  const displayedProperties = selectHomeProperties(properties, 4);
   const faqJsonLd = getFaqPageSchema(homeFaqs);
 
   return (
@@ -87,9 +87,7 @@ export default async function HomePage() {
           <div className="section-heading-row">
             <div>
               <p className="eyebrow">Handpicked opportunities</p>
-              <h2 id="featured-title">
-                Properties selected<br className="hidden sm:inline" /> with purpose.
-              </h2>
+              <WordHeading id="featured-title" lines={["Properties selected", "with purpose."]} />
               <i aria-hidden="true" />
             </div>
             <Link href="/properties" className="text-link">
@@ -98,11 +96,7 @@ export default async function HomePage() {
           </div>
         </Reveal>
         {displayedProperties.length > 0 && (
-          <Reveal className="property-grid editorial-grid reveal-stagger">
-            {displayedProperties.map((property) => (
-              <PropertyCard property={property} key={property.id} />
-            ))}
-          </Reveal>
+          <PropertyDeck properties={displayedProperties} />
         )}
         <Reveal>
           <div className="flex justify-center mt-10 sm:mt-12">
@@ -118,9 +112,7 @@ export default async function HomePage() {
         <section className="about-section" aria-labelledby="about-title">
           <div className="about-copy">
             <p className="eyebrow">About Ratiwal Dream Estates</p>
-            <h2 id="about-title">
-              Property decisions,<br className="hidden sm:inline" /> made with clarity.
-            </h2>
+            <WordHeading id="about-title" lines={["Property decisions,", "made with clarity."]} />
             <p>
               We help buyers and investors discover verified land opportunities across Rajasthan and Maharashtra. Every recommendation is guided by transparency, documentation, and a long-term view.
             </p>
@@ -162,9 +154,7 @@ export default async function HomePage() {
           <div className="client-story-feature">
             <div className="client-heading">
               <p className="eyebrow">Client stories</p>
-              <h2 id="testimonials-title">
-                Trusted through<br className="hidden sm:inline" /> every step.
-              </h2>
+              <WordHeading id="testimonials-title" lines={["Trusted through", "every step."]} />
               <Link
                 href="/testimonials"
                 className="text-link mt-2.5 mb-5 sm:mb-0 inline-flex items-center gap-1.5"
@@ -226,9 +216,7 @@ export default async function HomePage() {
           <div className="prefooter-overlay" />
           <div>
             <p className="eyebrow">Start with a conversation</p>
-            <h2 id="cta-title">
-              Ready to find the<br className="hidden sm:inline" /> right property?
-            </h2>
+            <WordHeading id="cta-title" lines={["Ready to find the", "right property?"]} />
             <p>Speak with our advisors and discover verified opportunities that fit your goals.</p>
             <MagneticButton>
               <Link href="/contact" className="newsletter-button">
