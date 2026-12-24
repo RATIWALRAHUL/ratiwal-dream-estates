@@ -6,53 +6,11 @@ import Link from "next/link";
 import { MagneticButton } from "./MagneticButton";
 import { HeroLocationTyper } from "./HeroLocationTyper";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
-
-export interface HeroSlide {
-  id: number;
-  image: string;
-  alt: string;
-  title: string;
-  location: string;
-  headlineHighlight: string;
-}
-
-const HERO_SLIDES: HeroSlide[] = [
-  {
-    id: 1,
-    image: "/images/hero/hero-happy-business-park-gate.webp",
-    alt: "Architectural render of the stone-pillared entrance gate at Happy Business Park, Gagwana, Ajmer",
-    title: "Business Park Entrance",
-    location: "Happy Business Park, Gagwana, Ajmer",
-    headlineHighlight: "future begins.",
-  },
-  {
-    id: 2,
-    image: "/images/hero/hero-heritage-park.jpg",
-    alt: "Royal heritage gazebos, botanical gardens and landscaped paved pathways at Riyasat Heritage Extension, Chaksu",
-    title: "Heritage Enclaves",
-    location: "Chaksu Urban Masterplan, Jaipur",
-    headlineHighlight: "legacy grows.",
-  },
-  {
-    id: 3,
-    image: "/images/hero/hero-plotted-layout.jpg",
-    alt: "JDA approved demarcated residential plots with paved curb and sector signage at Riyasat Paradise II",
-    title: "Approved Plotted Layouts",
-    location: "Jaipur Ring Road Expressway",
-    headlineHighlight: "dreams settle.",
-  },
-  {
-    id: 4,
-    image: "/images/hero/hero-divine-enclave.jpg",
-    alt: "Neelkanth Nagar monumental gated entrance with Trishul emblem, palm boulevards and secure community living",
-    title: "Divine Gated Living",
-    location: "Chaksu Highway Corridor, Jaipur",
-    headlineHighlight: "families gather.",
-  },
-];
+import { heroPhotos } from "@/config/hero";
 
 const AUTO_PLAY_INTERVAL = 6000;
-const INITIAL_SLIDE_INDEX = 1;
+const INITIAL_SLIDE_INDEX = 0;
+const DRONE_PATHS = 4; // .slide-drone-1 to .slide-drone-4 in globals.css
 
 export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] }) {
   const reduceMotion = useReducedMotion();
@@ -83,14 +41,14 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   const nextSlide = useCallback(() => {
     setCurrentIndex((current) => {
       setPrevIndex(current);
-      return (current + 1) % HERO_SLIDES.length;
+      return (current + 1) % heroPhotos.length;
     });
   }, []);
 
   const prevSlide = useCallback(() => {
     setCurrentIndex((current) => {
       setPrevIndex(current);
-      return (current - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      return (current - 1 + heroPhotos.length) % heroPhotos.length;
     });
   }, []);
 
@@ -101,7 +59,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   };
 
   useEffect(() => {
-    if (reduceMotion) {
+    if (reduceMotion || heroPhotos.length < 2) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -152,13 +110,13 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
     >
       {/* Background Image Carousel Layers with Continuous Drone View Camera Paths */}
       <div className="hero-backdrop-container" aria-hidden="true">
-        {HERO_SLIDES.map((slide, index) => {
+        {heroPhotos.map((slide, index) => {
           const isActive = index === currentIndex;
           const isExiting = index === prevIndex && !isActive;
           return (
             <div
-              key={slide.id}
-              className={`hero-slide-item slide-drone-${index + 1} ${
+              key={slide.image}
+              className={`hero-slide-item slide-drone-${(index % DRONE_PATHS) + 1} ${
                 isActive ? "active" : isExiting ? "exiting" : ""
               }`}
             >
@@ -239,24 +197,26 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
         </div>
 
         {/* Bottom-Right Simple Slide Indicator Dots */}
-        <div className="hero-bottom-bar">
-          <div className="hero-slide-dots" role="tablist" aria-label="Select slide">
-            {HERO_SLIDES.map((slide, idx) => {
-              const isActive = idx === currentIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => goToSlide(idx)}
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-                  className={`hero-slide-dot ${isActive ? "active" : ""}`}
-                />
-              );
-            })}
+        {heroPhotos.length > 1 && (
+          <div className="hero-bottom-bar">
+            <div className="hero-slide-dots" role="tablist" aria-label="Select slide">
+              {heroPhotos.map((slide, idx) => {
+                const isActive = idx === currentIndex;
+                return (
+                  <button
+                    key={slide.image}
+                    type="button"
+                    onClick={() => goToSlide(idx)}
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+                    className={`hero-slide-dot ${isActive ? "active" : ""}`}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

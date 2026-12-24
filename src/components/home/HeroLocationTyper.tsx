@@ -53,13 +53,5 @@ export function HeroLocationTyper({ locations }: { locations: string[] }) {
     return () => clearTimeout(timer);
   }, [names]);
 
-  return (
-    <>
-      {text}.
-      <span className="hero-dots" aria-hidden="true">
-        <span />
-        <span />
-      </span>
-    </>
-  );
+  return <>{text}.</>;
 }

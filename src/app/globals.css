@@ -1075,12 +1075,19 @@ main { padding-top: 0; }
   z-index: 2;
   background: linear-gradient(
     90deg,
-    rgba(6, 20, 32, 0.82) 0%,
-    rgba(6, 20, 32, 0.55) 45%,
-    rgba(6, 20, 32, 0.10) 75%,
-    rgba(6, 20, 32, 0.20) 100%
+    rgba(6, 20, 32, 0.92) 0%,
+    rgba(6, 20, 32, 0.80) 40%,
+    rgba(6, 20, 32, 0.42) 65%,
+    rgba(6, 20, 32, 0.14) 100%
   );
   pointer-events: none;
+}
+
+/* On phones the text spans the full width, so the shade does too. */
+@media (max-width: 767px) {
+  .hero-overlay-scrim {
+    background: linear-gradient(180deg, rgba(6, 20, 32, 0.78) 0%, rgba(6, 20, 32, 0.74) 65%, rgba(6, 20, 32, 0.4) 100%);
+  }
 }
 
 .hero-overlay-top {
@@ -1878,14 +1885,6 @@ select:focus-visible {
 
 .hero-main-title { overflow-wrap: anywhere; }
 
-/* Two small dots after the full stop pulse one after the other while the location types. */
-.hero-dots { display: inline-flex; gap: 0.06em; margin-left: 0.04em; }
-.hero-dots span { animation: hero-dot-pulse 1.2s ease-in-out infinite; }
-.hero-dots span::before { content: "."; }
-.hero-dots span:nth-child(2) { animation-delay: 0.3s; }
-@keyframes hero-dot-pulse { 0%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
-
-
 .motion-whatsapp { view-transition-name: marketing-whatsapp; }
 ::view-transition-group(root),
 ::view-transition-group(marketing-header),
@@ -1968,5 +1967,4 @@ select:focus-visible {
     transform: none !important;
     scale: none !important;
   }
-  .hero-dots { display: none; }
 }
