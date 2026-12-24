@@ -27,7 +27,7 @@ const ledger: { label: string; value: string }[] = [
 
 /* Bento card: the site's white story-card surface. */
 const card =
-  "rounded-[26px] border border-[rgba(7,29,45,0.08)] bg-white shadow-[0_14px_35px_rgba(7,29,45,0.06)]";
+  "rounded-(--corner-lg) border border-[rgba(7,29,45,0.08)] bg-white shadow-[0_14px_35px_rgba(7,29,45,0.06)]";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087fc3]";
@@ -42,7 +42,7 @@ export function PropertyAdvisorSection() {
       <section
         id="property-advisor"
         aria-labelledby="advisor-heading"
-        className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1300px] mx-auto py-10 sm:py-16 lg:py-20"
+        className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1300px] mx-auto pt-(--section-y)"
       >
         {/*
           Bento grid. Row 1-2: photo (tall) beside intro + credentials. Row 3: contact strip.
@@ -77,12 +77,12 @@ export function PropertyAdvisorSection() {
             <p className="eyebrow">Your property advisor</p>
             <h2
               id="advisor-heading"
-              className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.04] tracking-tight text-[2.2rem] xs:text-[2.5rem] sm:text-[3rem] xl:text-[3.6rem]"
+              className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.08] tracking-[-0.03em] text-(length:--fs-h2)"
             >
               Property guidance,
               <br className="hidden sm:inline" /> shaped around you.
             </h2>
-            <p className="mt-4 max-w-[34rem] text-[.95rem] sm:text-base leading-[1.7] text-[#4a5568]">
+            <p className="mt-4 max-w-[34rem] text-(length:--fs-copy) leading-[1.7] text-[#4a5568]">
               Every enquiry is handled one-on-one by {advisorData.name}, from the first conversation
               to the final registry. Titles are verified, corridor valuations are genuine, and
               nothing is hidden from you.
@@ -91,7 +91,7 @@ export function PropertyAdvisorSection() {
 
           {/* Credentials card */}
           <div className={`${card} lg:col-span-7 p-6 sm:p-9`}>
-            <h3 className="text-[.82rem] font-semibold text-[#071a28]">Credentials</h3>
+            <h3 className="text-(length:--fs-label) font-semibold text-[#071a28]">Credentials</h3>
             <dl className="mt-2">
               {ledger.map((row, i) => (
                 <div
@@ -100,8 +100,8 @@ export function PropertyAdvisorSection() {
                     i === 0 ? "" : "border-t border-[rgba(7,26,40,0.07)]"
                   }`}
                 >
-                  <dt className="text-[.86rem] text-[#566773]">{row.label}</dt>
-                  <dd className="text-[.92rem] font-semibold text-[#071a28] tabular-nums sm:max-lg:text-right">{row.label === "Land transacted"
+                  <dt className="text-(length:--fs-small) text-[#566773]">{row.label}</dt>
+                  <dd className="text-(length:--fs-small) font-semibold text-[#071a28] tabular-nums sm:max-lg:text-right">{row.label === "Land transacted"
                     ? <CountUp end={Number(firmStats.sqYardsTransacted.replace(/[^0-9]/g, ""))} suffix="+ sq. yards" />
                     : row.value}</dd>
                 </div>
@@ -111,20 +111,20 @@ export function PropertyAdvisorSection() {
 
           {/* Contact strip: dark card, same navy as the hero and closing banner */}
           <div
-            className="lg:col-span-12 relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9
+            className="lg:col-span-12 relative overflow-hidden rounded-(--corner-lg) bg-[#071a28] text-white p-6 sm:p-9
                        shadow-[0_30px_74px_rgba(7,26,40,0.18)] flex flex-col md:flex-row md:items-center md:justify-between gap-6"
           >
             <div>
-              <p className="text-[.82rem] font-semibold text-white/70">
+              <p className="text-(length:--fs-label) font-semibold text-white/70">
                 Speak to {advisorData.name.split(" ")[0]} directly
               </p>
               <a
                 href={`tel:${advisorData.phoneRaw}`}
-                className={`mt-1 inline-block font-instrument text-[2.2rem] sm:text-[3rem] leading-tight text-white hover:text-[#42b7e8] transition-colors rounded ${focusRing}`}
+                className={`mt-1 inline-block font-instrument text-(length:--fs-h2) leading-tight text-white hover:text-[#42b7e8] transition-colors rounded ${focusRing}`}
               >
                 {advisorData.phone}
               </a>
-              <p className="mt-1 text-[.78rem] text-white/60">
+              <p className="mt-1 text-(length:--fs-label) text-white/60">
                 Free and confidential. Office hours {siteConfig.contact.officeHours}.
               </p>
             </div>

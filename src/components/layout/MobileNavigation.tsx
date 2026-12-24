@@ -65,7 +65,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
     <div
       id="mobile-navigation"
       className={cn(
-        "fixed inset-0 z-[100] xl:hidden transition-all duration-300",
+        "site-ui fixed inset-0 z-[100] xl:hidden transition-all duration-300",
         isOpen ? "pointer-events-auto visible" : "pointer-events-none invisible"
       )}
       aria-hidden={!isOpen}
@@ -172,7 +172,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
                           className="flex flex-col py-1.5 px-3 rounded-lg text-xs text-slate-700 hover:bg-slate-50 hover:text-[#087fc3] transition-colors"
                         >
                           <span className="font-semibold text-slate-900">{loc.name}</span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-(length:--fs-label) text-slate-400">
                             {loc.city ? `${loc.city}, ${loc.state}` : loc.state || "Corridor"}
                           </span>
                         </Link>
@@ -224,7 +224,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
             <ArrowRight className="h-4 w-4" />
           </Link>
 
-          <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-[var(--text-secondary)] font-medium">
+          <div className="flex items-center justify-center gap-2 pt-2 text-(length:--fs-label) text-[var(--text-secondary)] font-medium">
             <ShieldCheck size={13} className="text-[var(--ratiwal-blue)]" />
             <span>Document-checked land advisory</span>
           </div>

@@ -233,7 +233,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
               className={cn(
                 "absolute transition-all duration-200 ease-out pointer-events-none select-none flex items-center leading-none",
                 isFloating
-                  ? "top-1.5 -translate-y-1/2 left-3 px-1.5 bg-white text-[11px] sm:text-xs font-bold z-10"
+                  ? "top-1.5 -translate-y-1/2 left-3 px-1.5 bg-white text-xs font-bold z-10"
                   : "top-1/2 -translate-y-1/2 left-4 text-xs sm:text-sm font-normal text-[var(--text-secondary)]",
                 isFloating
                   ? isOpen

@@ -68,7 +68,7 @@ export default async function HomePage() {
   const faqJsonLd = getFaqPageSchema(homeFaqs);
 
   return (
-    <>
+    <div className="site-ui">
       <JsonLd data={faqJsonLd} />
       <HeroSlider locations={heroLocations} />
       <HomeSearch properties={properties} />
@@ -167,7 +167,7 @@ export default async function HomePage() {
               </h2>
               <Link
                 href="/testimonials"
-                className="text-link mt-2.5 mb-5 sm:mb-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#0784C8] hover:underline"
+                className="text-link mt-2.5 mb-5 sm:mb-0 inline-flex items-center gap-1.5"
               >
                 <span>Read all client story</span>
                 <ArrowRight size={15} />
@@ -238,6 +238,6 @@ export default async function HomePage() {
           </div>
         </section>
       </Reveal>
-    </>
+    </div>
   );
 }

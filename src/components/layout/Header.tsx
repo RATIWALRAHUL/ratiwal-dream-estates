@@ -76,7 +76,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
 
   return (
     <>
-      <header className={cn("site-header", isScrolled && "is-scrolled", !isHomePage && "is-inner-page")}>
+      <header className={cn("site-ui site-header", isScrolled && "is-scrolled", !isHomePage && "is-inner-page")}>
         <div className="nav-shell">
           {/* Logo Brand Title */}
           <Link href="/" className="nav-logo flex items-center justify-center my-auto shrink-0 relative" aria-label="Ratiwal Dream Estates home">
@@ -151,12 +151,12 @@ export default function Header({ initialLocations }: { initialLocations?: Public
                     >
                       {/* Dropdown Header */}
                       <div className="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-(length:--fs-label) font-bold uppercase tracking-wider text-slate-400">
                           Markets & Corridors
                         </span>
                         <Link
                           href="/locations"
-                          className="text-[11px] font-bold text-[#087fc3] hover:underline inline-flex items-center gap-0.5"
+                          className="text-(length:--fs-label) font-bold text-[#087fc3] hover:underline inline-flex items-center gap-0.5"
                           onClick={() => setIsLocationDropdownOpen(false)}
                         >
                           <span>All</span>
@@ -189,7 +189,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
                                   <div className="text-xs font-bold text-slate-900 truncate">
                                     {loc.name}
                                   </div>
-                                  <div className="text-[10px] text-slate-500 truncate">
+                                  <div className="text-(length:--fs-label) text-slate-500 truncate">
                                     {loc.city ? `${loc.city}, ${loc.state}` : loc.state || "Prime Corridor"}
                                   </div>
                                 </div>
@@ -212,7 +212,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
                         <Link
                           href="/locations"
                           onClick={() => setIsLocationDropdownOpen(false)}
-                          className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-[#071a28] text-white hover:bg-[#0c2c44] transition-colors"
+                          className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-(length:--fs-label) font-bold bg-[#071a28] text-white hover:bg-[#0c2c44] transition-colors"
                         >
                           <MapPin size={12} className="text-[#38bdf8]" />
                           <span>Explore All Verified Markets</span>
@@ -260,7 +260,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-bold tracking-tight transition-transform duration-150 active:scale-[0.98]",
+                "inline-flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-(length:--fs-label) font-bold tracking-tight transition-transform duration-150 active:scale-[0.98]",
                 showDarkTheme
                   ? "bg-[#087fc3] text-white shadow-sm hover:bg-[#0a6ba3]"
                   : "bg-white/95 hover:bg-white text-[#071a28] shadow-[0_2px_10px_rgba(0,0,0,0.18)]"

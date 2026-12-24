@@ -18,7 +18,7 @@ export function FormPolicyNotice({ kind, tone = "light" }: FormPolicyNoticeProps
   const text = tone === "dark" ? "text-[#9fb3c2]" : "text-slate-500";
   const link = tone === "dark" ? "text-[#52BDE9] hover:text-white" : "text-[#087fc3] hover:text-[#056a9f]";
   return (
-    <p className={`text-[11.5px] leading-snug ${text}`} data-policy-notice={kind}>
+    <p className={`text-(length:--fs-label) leading-snug ${text}`} data-policy-notice={kind}>
       {lead}
       {legalApproval.revision ? " and does not sign you up for marketing messages" : ""}. We use your details as described
       in our{" "}

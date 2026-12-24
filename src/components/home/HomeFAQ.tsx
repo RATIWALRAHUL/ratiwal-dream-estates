@@ -31,7 +31,7 @@ function FormSkeleton() {
 
 /* Bento card: the site's white story-card surface. */
 const card =
-  "rounded-[26px] border border-[rgba(7,29,45,0.08)] bg-white shadow-[0_14px_35px_rgba(7,29,45,0.06)]";
+  "rounded-(--corner-lg) border border-[rgba(7,29,45,0.08)] bg-white shadow-[0_14px_35px_rgba(7,29,45,0.06)]";
 
 export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -63,7 +63,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
 
   return (
     <section id="faq" aria-labelledby="home-faq-title">
-      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1300px] mx-auto py-14 sm:py-20 lg:py-24">
+      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1300px] mx-auto pt-(--section-y)">
         {/*
           Bento grid, two rows. Cards in the same row always share one height (grid items stretch):
           row 1 heading | contact, row 2 questions | form.
@@ -76,18 +76,18 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
               <p className="eyebrow">Frequently asked questions</p>
               <h2
                 id="home-faq-title"
-                className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.04] tracking-tight text-[2.2rem] xs:text-[2.5rem] sm:text-[3rem] xl:text-[3.6rem]"
+                className="mt-3 font-instrument font-normal text-[#071a28] leading-[1.08] tracking-[-0.03em] text-(length:--fs-h2)"
               >
                 Clear answers to
                 <br className="hidden sm:inline" /> common questions.
               </h2>
-              <p className="mt-4 max-w-[34rem] text-[.95rem] sm:text-base leading-[1.7] text-[#4a5568]">
+              <p className="mt-4 max-w-[34rem] text-(length:--fs-copy) leading-[1.7] text-[#4a5568]">
                 Statutory approvals, site visits, legal due diligence and buying verified land with
                 Ratiwal Dream Estates, answered plainly.
               </p>
               <Link
                 href="/faq"
-                className="mt-4 inline-flex items-center gap-1.5 text-[.86rem] font-bold text-[#087fc3] hover:underline self-start"
+                className="mt-4 inline-flex items-center gap-1.5 text-(length:--fs-small) font-bold text-[#087fc3] hover:underline self-start"
               >
                 <span>View all FAQs</span>
                 <ArrowRight size={15} aria-hidden="true" />
@@ -98,14 +98,14 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
           {/* Contact card (dark): sits last on mobile */}
           <Reveal className="lg:col-span-5 flex order-4 lg:order-none" delay={80}>
             <div
-              className="w-full relative overflow-hidden rounded-[26px] bg-[#071a28] text-white p-6 sm:p-9 flex flex-col justify-center gap-5 md:max-lg:flex-row md:max-lg:items-center md:max-lg:justify-between
+              className="w-full relative overflow-hidden rounded-(--corner-lg) bg-[#071a28] text-white p-6 sm:p-9 flex flex-col justify-center gap-5 md:max-lg:flex-row md:max-lg:items-center md:max-lg:justify-between
                          shadow-[0_30px_74px_rgba(7,26,40,0.18)]"
             >
               <div>
-              <p className="text-[.82rem] font-semibold text-white/70">Prefer to talk?</p>
+              <p className="text-(length:--fs-label) font-semibold text-white/70">Prefer to talk?</p>
               <a
                 href={`tel:${advisorData.phoneRaw}`}
-                className="mt-1 inline-flex items-center gap-3 font-instrument text-[2rem] sm:text-[2.4rem] leading-tight text-white hover:text-[#42b7e8] transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42b7e8]"
+                className="mt-1 inline-flex items-center gap-3 font-instrument text-(length:--fs-h3) leading-tight text-white hover:text-[#42b7e8] transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42b7e8]"
               >
                 <Phone className="w-6 h-6 text-[#42b7e8] flex-shrink-0" aria-hidden="true" />
                 {advisorData.phone}
@@ -123,7 +123,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-[.86rem] font-bold text-white/85 hover:text-white underline decoration-white/30 underline-offset-4"
+                  className="inline-flex items-center gap-1.5 text-(length:--fs-small) font-bold text-white/85 hover:text-white underline decoration-white/30 underline-offset-4"
                 >
                   <span>Full contact page</span>
                   <ArrowRight size={15} aria-hidden="true" />
@@ -145,7 +145,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                   return (
                     <div
                       key={index}
-                      className={`rounded-[18px] border transition-colors duration-300 overflow-hidden flex flex-col ${
+                      className={`rounded-(--corner-sm) border transition-colors duration-300 overflow-hidden flex flex-col ${
                         isOpen
                           ? "border-[#087fc3]/40 bg-[#f5f9fc]"
                           : "flex-1 justify-center border-[rgba(7,29,45,0.08)] bg-white hover:border-[#087fc3]/30"
@@ -159,7 +159,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                         onClick={() => toggleItem(index)}
                         className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#087fc3]"
                       >
-                        <span className="text-[.95rem] font-semibold leading-snug text-[#071a28]">
+                        <span className="text-(length:--fs-copy) font-semibold leading-snug text-[#071a28]">
                           {faq.question}
                         </span>
                         <span
@@ -182,7 +182,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                         role="region"
                         aria-labelledby={buttonId}
                       >
-                        <div><p className="px-5 pb-5 text-[.9rem] leading-[1.7] text-[#425466]">{faq.answer}</p></div>
+                        <div><p className="px-5 pb-5 text-(length:--fs-copy) leading-[1.7] text-[#425466]">{faq.answer}</p></div>
                       </div>
                     </div>
                   );
@@ -195,10 +195,10 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
           <Reveal className="lg:col-span-5 flex order-3 lg:order-none" delay={80}>
             <div ref={formRef} className={`${card} w-full p-6 sm:p-8`}>
               <p className="eyebrow">Ask an advisor</p>
-              <h3 className="mt-2 font-instrument text-[1.8rem] sm:text-[2.1rem] leading-[1.1] text-[#071a28]">
+              <h3 className="mt-2 font-instrument text-(length:--fs-h3) leading-[1.1] text-[#071a28]">
                 Still have a question? Ask us directly.
               </h3>
-              <p className="mt-2 mb-6 text-[.9rem] leading-[1.7] text-[#425466]">
+              <p className="mt-2 mb-6 text-(length:--fs-copy) leading-[1.7] text-[#425466]">
                 Share your requirement and a senior land advisor will get back to you. Free and
                 confidential.
               </p>

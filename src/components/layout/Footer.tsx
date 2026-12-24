@@ -133,7 +133,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
   ];
 
   return (
-    <footer className="w-full bg-white border-t border-slate-200/90 text-slate-700 relative z-10" aria-label="Site footer">
+    <footer className="site-ui w-full bg-white border-t border-slate-200/90 text-slate-700 relative z-10" aria-label="Site footer">
       {/* Top Trust & Value Strip */}
       <div className="border-b border-slate-100 bg-slate-50/70">
         <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1300px] mx-auto px-0 py-8">
@@ -402,7 +402,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                   <span className="text-xs font-medium text-slate-500 block">
                     Inquiries & Proposals
                   </span>
-                  <span className="font-semibold text-slate-900 text-xs sm:text-sm break-all block group-hover:text-[#087fc3] transition-colors">
+                  <span className="font-semibold text-slate-900 text-xs break-all block group-hover:text-[#087fc3] transition-colors">
                     {siteConfig.contact.email}
                   </span>
                 </div>
@@ -483,7 +483,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 {newsletterStatus === "error" && (
                   <p role="alert" className="text-xs text-red-700">{newsletterMessage}</p>
                 )}
-                <p className="text-[12px] leading-snug text-slate-500">
+                <p className="text-(length:--fs-label) leading-snug text-slate-500">
                   {NEWSLETTER_CONSENT_TEXT}{" "}
                   <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-[#087fc3]">
                     Privacy Policy

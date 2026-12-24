@@ -180,7 +180,7 @@ export function LeadModal({ project, onClose }: { project: LeadModalProject | nu
         aria-modal="true"
         aria-labelledby="lead-modal-title"
         aria-describedby="lead-modal-desc"
-        className="lead-modal-in relative m-auto grid w-full max-w-3xl overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-white shadow-[var(--shadow-lg)] md:grid-cols-[5fr_6fr]"
+        className="site-ui lead-modal-in relative m-auto grid w-full max-w-3xl overflow-hidden rounded-(--corner-lg) border border-[var(--line)] bg-white shadow-[var(--shadow-lg)] md:grid-cols-[5fr_6fr]"
       >
         {!mustSignup && (
           <button

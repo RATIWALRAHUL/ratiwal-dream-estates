@@ -54,7 +54,7 @@ export function CookieConsentBar() {
       role="region"
       aria-label="Cookie consent"
       data-consent-banner
-      className="fixed bottom-3 left-3 right-3 z-[var(--z-consent)] rounded-[28px] border border-[var(--line)] bg-white p-4 shadow-[var(--shadow-md)] sm:bottom-6 sm:left-6 sm:right-auto sm:w-[380px] sm:p-5"
+      className="site-ui fixed bottom-3 left-3 right-3 z-[var(--z-consent)] rounded-(--corner-lg) border border-[var(--line)] bg-white p-4 shadow-[var(--shadow-md)] sm:bottom-6 sm:left-6 sm:right-auto sm:w-[380px] sm:p-5"
     >
       <div className="flex flex-col gap-3">
         <p className="text-sm leading-snug text-[var(--text-secondary)]">
