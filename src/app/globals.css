@@ -220,6 +220,10 @@ main { padding-top: 0; }
     transform: translateY(-4px);
   }
 }
+/* While scrolling down. Stays put for someone moving through it with the keyboard. */
+.site-header.is-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 32px));
+}
 
 .nav-shell {
   width: min(1300px, calc(100% - 48px));

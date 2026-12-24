@@ -12,9 +12,13 @@ import { cn } from "@/lib/utils";
 import { useLocations, type PublicLocation } from "@/lib/hooks/useLocations";
 import MobileNavigation from "./MobileNavigation";
 
+/** The header comes back this long after the last scroll event. */
+const SHOW_AFTER_SCROLL_MS = 250;
+
 export default function Header({ initialLocations }: { initialLocations?: PublicLocation[] } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const locationDropdownTimeout = useRef<NodeJS.Timeout | null>(null);
   // Vercel pre-renders the home page as "/index"; without this it is served with the white inner-page header.
@@ -44,7 +48,18 @@ export default function Header({ initialLocations }: { initialLocations?: Public
   const normalizedPathname = pathname === "/" || pathname === "" ? "/" : pathname.replace(/\/+$/, "");
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    // Out of the way while scrolling down; back at once when scrolling up, and shortly after scrolling stops.
+    let lastY = window.scrollY;
+    let stopTimer: ReturnType<typeof setTimeout> | undefined;
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 40);
+      if (y <= 40 || y < lastY) setIsHidden(false);
+      else if (y > lastY) setIsHidden(true);
+      lastY = y;
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => setIsHidden(false), SHOW_AFTER_SCROLL_MS);
+    };
 
     // A fresh visit to the home page opens at the top with the transparent header: undo any scroll the
     // browser restored (a reload, bfcache restore, or client transition back home) before and just after load.
@@ -63,6 +78,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
 
     return () => {
       window.cancelAnimationFrame(frame);
+      clearTimeout(stopTimer);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("load", startAtTop);
       window.removeEventListener("pageshow", startAtTop);
@@ -76,7 +92,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
 
   return (
     <>
-      <header className={cn("site-ui site-header", isScrolled && "is-scrolled", !isHomePage && "is-inner-page")}>
+      <header className={cn("site-ui site-header", isScrolled && "is-scrolled", isHidden && !isLocationDropdownOpen && "is-hidden", !isHomePage && "is-inner-page")}>
         <div className="nav-shell">
           {/* Logo Brand Title */}
           <Link href="/" className="nav-logo flex items-center justify-center my-auto shrink-0 relative" aria-label="Ratiwal Dream Estates home">

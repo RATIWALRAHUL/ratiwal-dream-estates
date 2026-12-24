@@ -249,9 +249,9 @@ Featuring verified plot sizes from 100 Sq. Yds up to 250 Sq. Yds, the enclave is
     shortDescription: "JDA approved green township on North Jaipur's Sikar Road highway corridor, providing ready-to-construct plots with landscaped parks and clean title registry.",
     fullDescription: `Bhumija Green Block A brings modern community living to the rapidly expanding North Jaipur corridor along Sikar Road (NH-52). Fully approved by the Jaipur Development Authority and certified by Rajasthan RERA (RAJ/P/2025/4362), this project offers buyers unmatched security and long-term appreciation.
 
-The development accommodates verified plot sizes from 100 Sq. Yds (900 Sq. Ft) up to 523 Sq. Yds (4,709 Sq. Ft, preserving the source range of 1,000–4,709 Sq. Ft). Built with eco-friendly infrastructure including rainwater harvesting, organic green parks, and durable asphalt internal roads, Bhumija Green is primed for immediate residential construction.`,
+The development accommodates verified plot sizes from 100 Sq. Yds (900 Sq. Ft) up to 286.2 Sq. Yds (2,575.8 Sq. Ft, the largest plot registered with RERA). Built with eco-friendly infrastructure including rainwater harvesting, organic green parks, and durable asphalt internal roads, Bhumija Green is primed for immediate residential construction.`,
     minimumAreaSqFt: 900,
-    maximumAreaSqFt: 4709,
+    maximumAreaSqFt: 2575.8, // largest plot on the RERA record
     highlights: [
       "JDA Approved & RERA Registered (RAJ/P/2025/4362)",
       "Strategic North Jaipur Corridor on Main Sikar Road Belt",
@@ -280,7 +280,7 @@ The development accommodates verified plot sizes from 100 Sq. Yds (900 Sq. Ft) u
       { plotNumber: "BG-112", label: "150 Sq. Yds Residential Plot", areaSqFt: 1350, facing: "NORTH_EAST" },
       { plotNumber: "BG-120", label: "200 Sq. Yds Main Road Plot", areaSqFt: 1800, facing: "EAST" },
       { plotNumber: "BG-130", label: "278 Sq. Yds (2500 Sq. Ft) Plot", areaSqFt: 2500, facing: "NORTH" },
-      { plotNumber: "BG-145", label: "523 Sq. Yds (4709 Sq. Ft) Villa Estate", areaSqFt: 4709, facing: "NORTH" }
+      { plotNumber: "BG-145", label: "286.2 Sq. Yds Plot", areaSqFt: 2575.8, facing: "NORTH" }
     ],
     images: [
       {
@@ -326,13 +326,13 @@ The development accommodates verified plot sizes from 100 Sq. Yds (900 Sq. Ft) u
     shortDescription: "JDA approved upscale heritage plotted development in South Jaipur featuring expansive estate plots, boulevard avenues, and landscaped gardens.",
     fullDescription: `Riyasat Heritage Extension is an exclusive plotted estate in Salagrampura–Dahar, Chaksu, engineered for homebuyers who desire larger living dimensions and grander surroundings. Approved by the Jaipur Development Authority and registered under Rajasthan RERA (RAJ/P/2026/5264), the development represents the pinnacle of luxury country living.
 
-The development offers verified plot sizes from 100 Sq. Yds up to estate parcels of 450 Sq. Yds and 500 Sq. Yds. Wide 40-ft and 60-ft internal boulevards, ornate entrance structures, manicured perimeter green belts, and robust utilities make this township an outstanding residential and investment asset.`,
+The development offers verified plot sizes from 100 Sq. Yds up to 431.5 Sq. Yds. Wide 40-ft and 60-ft internal boulevards, ornate entrance structures, manicured perimeter green belts, and robust utilities make this township an outstanding residential and investment asset.`,
     minimumAreaSqFt: 900,
-    maximumAreaSqFt: 4500,
+    maximumAreaSqFt: 3883.5, // largest plot on the RERA record
     highlights: [
       "JDA Approved & RERA Certified (RAJ/P/2026/5264)",
       "Exclusive Low-Density Plotted Community",
-      "Features Large Estate Plots (450 Sq. Yds & 500 Sq. Yds)",
+      "Features Large Plots (up to 431.5 Sq. Yds)",
       "Wide 40 ft & 60 ft Masterplan Boulevards",
       "High Return Capital Appreciation Belt in Chaksu Urban Masterplan",
       "Immediate Demarcation and Registry"
@@ -355,8 +355,7 @@ The development offers verified plot sizes from 100 Sq. Yds up to estate parcels
       { plotNumber: "RH-102", label: "111 Sq. Yds Residential Plot", areaSqFt: 1000, facing: "NORTH" },
       { plotNumber: "RH-108", label: "150 Sq. Yds Residential Plot", areaSqFt: 1350, facing: "NORTH_EAST" },
       { plotNumber: "RH-115", label: "200 Sq. Yds Boulevard Plot", areaSqFt: 1800, facing: "EAST" },
-      { plotNumber: "RH-125", label: "450 Sq. Yds Signature Estate Plot", areaSqFt: 4050, facing: "NORTH" },
-      { plotNumber: "RH-130", label: "500 Sq. Yds Grand Boulevard Estate", areaSqFt: 4500, facing: "NORTH" }
+      { plotNumber: "RH-130", label: "431.5 Sq. Yds Plot", areaSqFt: 3883.5, facing: "NORTH" }
     ],
     images: [
       {
