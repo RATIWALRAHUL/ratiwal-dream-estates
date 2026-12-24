@@ -5,10 +5,7 @@ import { Types } from "mongoose";
 import { revalidatePath } from "next/cache";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { MediaAsset } from "@/models/MediaAsset";
-import { assertCanEditLive, requireAdminSession } from "@/lib/auth/guard";
-import type { AdminSession } from "@/lib/auth/session";
-import { Location } from "@/models/Location";
-import { Property } from "@/models/Property";
+import { assertCanEditOwner, requireAdminSession } from "@/lib/auth/guard";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { getStorageProvider } from "@/lib/storage";
 import { ALWAYS_PRIVATE_PURPOSES } from "@/lib/storage/types";
@@ -20,14 +17,6 @@ function safeRevalidate(path: string) {
 }
 
 // ─── Query: List assets for an owner ─────────────────────────────────────────
-
-/** Editors may arrange the photos of a draft, not of a property or location that is live. */
-async function assertCanEditOwner(session: AdminSession, ownerType: string, ownerId: string | Types.ObjectId): Promise<void> {
-  if (session.user.role !== "EDITOR") return;
-  const filter = { _id: ownerId, publicationStatus: "PUBLISHED" as const };
-  const live = ownerType === "PROPERTY" ? await Property.exists(filter) : await Location.exists(filter);
-  if (live) assertCanEditLive(session, "PUBLISHED");
-}
 
 export async function getOwnerAssetsAction(
   ownerType: "PROPERTY" | "LOCATION",
@@ -107,7 +96,7 @@ export async function updateAltTextAction(
 
     const asset = await MediaAsset.findById(assetId);
     if (!asset) return { success: false, code: "NOT_FOUND", message: "Asset not found." };
-    await assertCanEditOwner(session, asset.ownerType, asset.ownerId);
+    await assertCanEditOwner(session, asset.ownerType, asset.ownerId.toString());
     await MediaAsset.findByIdAndUpdate(assetId, { altText: trimmed });
 
     await logAuditEvent({
@@ -141,7 +130,7 @@ export async function setPrimaryImageAction(
 
     const asset = await MediaAsset.findById(assetId);
     if (!asset) return { success: false, code: "NOT_FOUND", message: "Asset not found." };
-    await assertCanEditOwner(session, asset.ownerType, asset.ownerId);
+    await assertCanEditOwner(session, asset.ownerType, asset.ownerId.toString());
     if (asset.status !== "READY") {
       return { success: false, code: "INVALID_STATUS_TRANSITION", message: "Only READY assets can be set as primary." };
     }
@@ -184,6 +173,9 @@ export async function reorderMediaAction(
     const session = await requireAdminSession(["EDITOR", "ADMIN", "SUPER_ADMIN"]);
     await connectToDatabase();
 
+    if (ownerType !== "PROPERTY" && ownerType !== "LOCATION") {
+      return { success: false, code: "VALIDATION_ERROR", message: "Invalid ownerType." };
+    }
     if (!Types.ObjectId.isValid(ownerId)) {
       return { success: false, code: "VALIDATION_ERROR", message: "Invalid ownerId." };
     }

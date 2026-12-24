@@ -32,6 +32,9 @@ async function main() {
   const media = await import("@/lib/actions/media.actions");
   const col = (name: string) => mongoose.connection.collection(name);
   const id = () => new Types.ObjectId();
+  const { POST } = await import("@/app/api/dashboard/uploads/complete/route");
+  const completeUpload = (assetId: string) =>
+    POST(new Request("http://localhost/x", { method: "POST", body: JSON.stringify({ assetId }) }) as never);
   const form = (fields: Record<string, string>) => {
     const data = new FormData();
     for (const [key, value] of Object.entries(fields)) data.append(key, value);
@@ -83,6 +86,9 @@ async function main() {
   await refused("change a plot on a live property", plots.changePlotOptionStatusAction(String(liveProp), String(livePlot), "SOLD" as never));
   await refused("choose the main photo of a live property", media.setPrimaryImageAction(String(livePhoto)));
   await refused("reorder photos of a live property", media.reorderMediaAction("PROPERTY", String(liveProp), [String(livePhoto)]));
+  await refused("reorder with a query in place of the type", media.reorderMediaAction({ $ne: "x" } as never, String(liveProp), [String(livePhoto)]), /Invalid ownerType/);
+  const upload = await completeUpload(String(livePhoto));
+  assert.equal(upload.status, 403, "finish an upload for a live property");
   await refused("delete a photo", media.detachAssetAction(String(draftPhoto)));
   assert.equal((await col("cmsfaqitems").findOne({ _id: liveFaq }))?.status, "PUBLISHED");
   assert.equal((await col("cmsentries").findOne({ _id: livePage }))?.status, "PUBLISHED", "the live page must stay on the website");

@@ -38,6 +38,19 @@ export function assertCanEditLive(session: AdminSession, status: string): void {
   }
 }
 
+/** The same rule for a photo: it follows the property or location it belongs to. An unknown owner is refused. */
+export async function assertCanEditOwner(session: AdminSession, ownerType: string, ownerId: string): Promise<void> {
+  if (session.user.role !== "EDITOR") return;
+  const owner =
+    ownerType === "PROPERTY"
+      ? await (await import("@/models/Property")).Property.findById(ownerId, { publicationStatus: 1 }).lean()
+      : ownerType === "LOCATION"
+        ? await (await import("@/models/Location")).Location.findById(ownerId, { publicationStatus: 1 }).lean()
+        : null;
+  if (!owner) throw new AuthorizationError("The property or location of this file was not found.");
+  assertCanEditLive(session, owner.publicationStatus);
+}
+
 /**
  * Checks if the current user is an authenticated admin without throwing an error.
  */

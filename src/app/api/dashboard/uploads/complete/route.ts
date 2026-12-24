@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Types } from "mongoose";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { MediaAsset } from "@/models/MediaAsset";
-import { requireAdminSession } from "@/lib/auth/guard";
+import { assertCanEditOwner, requireAdminSession } from "@/lib/auth/guard";
 import { logAuditEvent } from "@/lib/services/audit.service";
 import { getStorageProvider } from "@/lib/storage";
 import { ALLOWED_IMAGE_MIMES, ALLOWED_DOCUMENT_MIMES, getMaxBytesForMime } from "@/lib/storage/policy";
@@ -55,6 +55,9 @@ export async function POST(request: NextRequest) {
     if (!asset) {
       return err(404, "Asset record not found.");
     }
+
+    // The property or location may have gone live since the upload was authorized.
+    if (asset.assetCategory === "IMAGE") await assertCanEditOwner(session, asset.ownerType, asset.ownerId.toString());
 
     // 4. Replay attack prevention — already completed
     if (asset.status === "READY" || asset.status === "PROCESSING") {
@@ -185,7 +188,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Authentication required." }, { status: 401 });
     }
     if (err2.name === "AuthorizationError") {
-      return NextResponse.json({ success: false, error: "Insufficient permissions." }, { status: 403 });
+      return NextResponse.json({ success: false, error: err2.message }, { status: 403 });
     }
     console.error("[upload/complete] Error:", err2.message);
     return NextResponse.json(
