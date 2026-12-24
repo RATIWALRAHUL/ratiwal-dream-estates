@@ -755,20 +755,28 @@ main { padding-top: 0; }
   .deck-visual { display: flex; align-items: center; padding: clamp(20px, 2.2vw, 32px); background: var(--mist-blue); }
   .deck-photo { width: 100%; height: 100%; min-height: 380px; aspect-ratio: auto; border-radius: var(--corner-sm); }
 }
-@media (min-width: 901px) and (min-height: 640px) {
+@media (min-width: 901px) and (min-height: 480px) {
   .deck { margin-bottom: -12vh; }
   .deck::after { content: ""; display: block; height: 40vh; } /* the full stack rests this long, then leaves together */
   .deck-card {
     --top: clamp(84px, 11vh, 108px);
     position: sticky;
     top: var(--top);
-    height: min(calc(100vh - var(--top) - 32px), 600px);
+    height: min(calc(100vh - var(--top) - 20px), 600px);
     margin-bottom: 12vh;
     transform: scale(calc(1 - var(--q, 0) * .06));
     transform-origin: 50% 0;
   }
   .deck-photo { min-height: 0; }
   .deck-shade { display: block; position: absolute; inset: 0; background: var(--midnight); opacity: calc(var(--q, 0) * .22); pointer-events: none; }
+}
+/* Laptops at 125-150% display scale leave only about 550px of height: tighter card, smaller name. */
+@media (min-width: 901px) and (max-height: 700px) {
+  .deck-info { padding: 26px 40px; }
+  .deck-card h3 { font-size: var(--fs-h3); }
+  .deck-sizes { margin-top: 12px; }
+  .deck-actions { padding-top: 16px; }
+  .deck-visual { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .deck-card { transform: none; }
