@@ -15,7 +15,7 @@ export function RelatedInsights({ relatedArticles }: RelatedInsightsProps) {
   return (
     <section className="mt-16 pt-12 border-t border-[rgba(7,26,40,0.1)]" aria-labelledby="related-insights-heading">
       <div className="max-w-[720px] mb-8">
-        <span className="text-xs font-bold text-[#0784C8] uppercase tracking-wider block mb-2">
+        <span className="text-xs font-bold text-[#0773b0] uppercase tracking-wider block mb-2">
           Recommended Reading
         </span>
         <h2 id="related-insights-heading" className="font-heading text-2xl text-[#031C2B] font-normal">
@@ -46,17 +46,17 @@ export function RelatedInsights({ relatedArticles }: RelatedInsightsProps) {
 
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <span className="text-[11px] font-bold text-[#0784C8] uppercase tracking-wider block mb-1.5">
+                <span className="text-[11px] font-bold text-[#0773b0] uppercase tracking-wider block mb-1.5">
                   {article.category}
                 </span>
-                <h3 className="font-heading text-base font-bold text-[#031C2B] leading-snug group-hover:text-[#0784C8] transition-colors mb-3 line-clamp-2">
+                <h3 className="font-heading text-base font-bold text-[#031C2B] leading-snug group-hover:text-[#0773b0] transition-colors mb-3 line-clamp-2">
                   {article.title}
                 </h3>
               </div>
 
               <Link
                 href={`/insights/${article.slug}`}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#0784C8] hover:underline mt-2"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0773b0] hover:underline mt-2"
                 aria-label={`Read guide: ${article.title}`}
               >
                 <span>Read Guide</span>

@@ -21,7 +21,7 @@ interface PropertyCardProps {
 }
 
 import { shouldPrefetch } from "@/lib/utils/network";
-import { MAX_LISTED_PLOT_SIZES, summarizePlotSizes } from "@/lib/utils/plot-sizes";
+import { MAX_LISTED_PLOT_SIZES, isBuiltUnits, propertyTypeLabel, summarizePlotSizes } from "@/lib/utils/plot-sizes";
 
 export function PropertyCard({ property, useSharedTransition = true }: PropertyCardProps) {
   const router = useRouter();
@@ -109,7 +109,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
         {/* Floating tags */}
         <div className="pointer-events-none absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
           <Badge variant={property.propertyType === "Commercial Plot" ? "primary" : "secondary"}>
-            {property.propertyType}
+            {propertyTypeLabel(property)}
           </Badge>
           {property.status !== "Available" && (
             <Badge variant={property.status === "Sold Out" ? "error" : "warning"}>
@@ -134,7 +134,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
         <h3 className="font-heading text-[16px] sm:text-[18px] text-[#0B2239] font-bold line-clamp-2 leading-snug">
           <Link
             href={`/properties/${property.slug}`}
-            className="hover:text-[#0784C8] transition-colors focus-visible:outline-none after:content-[''] after:absolute after:inset-0 after:z-[5]"
+            className="hover:text-[#0773b0] transition-colors focus-visible:outline-none after:content-[''] after:absolute after:inset-0 after:z-[5]"
           >
             {displayName}
           </Link>
@@ -146,7 +146,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
           </p>
           <p className="text-xs sm:text-sm text-slate-500 flex items-center space-x-1.5">
             <Maximize className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#0798D8] flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <span className="line-clamp-1">Plot sizes: {displayPlotSizes}</span>
+            <span className="line-clamp-1">{isBuiltUnits(property.plotSizes) ? "Unit" : "Plot"} sizes: {displayPlotSizes}</span>
           </p>
         </div>
       </CardHeader>
@@ -183,7 +183,7 @@ export function PropertyCard({ property, useSharedTransition = true }: PropertyC
           <Button
             variant="primary"
             size="sm"
-            className="w-full min-h-[42px] sm:min-h-[44px] bg-[#25D366] hover:bg-[#1fb355] text-white font-bold border-none flex items-center justify-center space-x-1.5 shadow-xs focus-visible:outline"
+            className="w-full min-h-[42px] sm:min-h-[44px] bg-[#25D366] hover:bg-[#1fb355] text-[#031C2B] font-bold border-none flex items-center justify-center space-x-1.5 shadow-xs focus-visible:outline"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span className="text-xs sm:text-sm">WhatsApp</span>

@@ -78,7 +78,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
 
         {/* Quote Content */}
         <div className="relative mb-5">
-          <Quote className="w-8 h-8 text-[#0784C8] opacity-15 mb-2 -ml-1" aria-hidden="true" />
+          <Quote className="w-8 h-8 text-[#0773b0] opacity-15 mb-2 -ml-1" aria-hidden="true" />
           <p className={`text-sm text-[#2c3e50] leading-relaxed italic ${!isExpanded && isLongQuote ? "line-clamp-4" : ""}`}>
             “{testimonial.quote}”
           </p>
@@ -87,7 +87,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="text-xs font-bold text-[#0784C8] hover:underline mt-2 inline-block"
+              className="text-xs font-bold text-[#0773b0] hover:underline mt-2 inline-block"
             >
               {isExpanded ? "Show less" : "Read full review"}
             </button>
@@ -98,7 +98,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
       {/* Card Footer: Client Identity */}
       <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0784C8] to-[#52BDE9] text-white flex items-center justify-center font-bold text-xs shadow-sm flex-shrink-0">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0773b0] to-[#52BDE9] text-white flex items-center justify-center font-bold text-xs shadow-sm flex-shrink-0">
             {testimonial.clientDisplayName.charAt(0)}
           </div>
           <div>
@@ -106,7 +106,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
               {testimonial.clientDisplayName}
             </h3>
             <p className="text-[11px] text-[#667d8f] flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-[#0784C8]" />
+              <MapPin className="w-3 h-3 text-[#0773b0]" />
               <span>{testimonial.clientType || displayLocation}</span>
             </p>
           </div>

@@ -217,7 +217,7 @@ export const locations: Location[] = [
     shortDescription:
       "India's premier planned metropolitan node in Maharashtra, driven by the Navi Mumbai International Airport (NMIA), the operational Atal Setu sea bridge, and CIDCO/NAINA master-planned infrastructure.",
     longDescription:
-      "Navi Mumbai represents the most transformative growth pole in the Mumbai Metropolitan Region (MMR). Master-planned by CIDCO and expanded through the NAINA (Navi Mumbai Airport Influence Notified Area) authority, the market is benefiting from massive infrastructure convergence. With direct 20-minute connectivity to South Mumbai via the operational Atal Setu (MTHL) and the upcoming commercial operationalization of NMIA, plotted and commercial opportunities in this region offer institutional-grade capital stability and long-term economic compounding.",
+      "Navi Mumbai represents the most transformative growth pole in the Mumbai Metropolitan Region (MMR). Master-planned by CIDCO and expanded through the NAINA (Navi Mumbai Airport Influence Notified Area) authority, the market is benefiting from massive infrastructure convergence. With direct 20-minute connectivity to South Mumbai via the operational Atal Setu (MTHL) and NMIA, open for commercial flights since 25 December 2025, plotted and commercial opportunities in this region offer institutional-grade capital stability and long-term economic compounding.",
     heroImage: "/images/locations/navi-mumbai.jpg",
     coordinates: {
       latitude: 19.0330,
@@ -231,7 +231,7 @@ export const locations: Location[] = [
         name: "Panvel & NAINA Aerotropolis Influence Zone",
         tagline: "Direct airport catchment node with CIDCO town planning schemes",
         description:
-          "Spread across notified nodes surrounding the upcoming Navi Mumbai International Airport, NAINA represents CIDCO's structured town planning framework with wide arterial roads and designated commercial hubs.",
+          "Spread across notified nodes surrounding Navi Mumbai International Airport, NAINA represents CIDCO's structured town planning framework with wide arterial roads and designated commercial hubs.",
         propertyTypes: ["Commercial Plots", "NA Plotted Layouts"],
         connectivityContext: "10-15 minutes to NMIA passenger terminals and Panvel railway junction.",
         highlights: [
@@ -275,9 +275,9 @@ export const locations: Location[] = [
         id: "inf-nm-airport",
         name: "Navi Mumbai International Airport (NMIA — Phase 1)",
         category: "Airport & Aviation",
-        status: "Under construction",
+        status: "Operational",
         description:
-          "Greenfield international airport developed by Adani Airport Holdings in partnership with CIDCO, designed for initial 20 million passenger annual capacity.",
+          "Greenfield international airport developed by Adani Airport Holdings in partnership with CIDCO. Phase 1 opened for commercial flights on 25 December 2025, with a design capacity of 20 million passengers a year.",
         source: "CIDCO & Ministry of Civil Aviation (MoCA)",
         sourceUrl: "https://cidco.maharashtra.gov.in",
         lastVerifiedAt: "2026-08-05",
@@ -625,9 +625,9 @@ export const locations: Location[] = [
         id: "inf-panvel-airport",
         name: "Navi Mumbai International Airport (NMIA)",
         category: "Airport & Aviation",
-        status: "Under construction",
+        status: "Operational",
         description:
-          "Mega greenfield international airport bordering Panvel node with initial phase passenger and cargo operations under rapid execution.",
+          "Greenfield international airport bordering the Panvel node, open for commercial flights since 25 December 2025.",
         source: "CIDCO / Ministry of Civil Aviation",
         sourceUrl: "https://cidco.maharashtra.gov.in",
         lastVerifiedAt: "2026-08-05",
@@ -733,7 +733,7 @@ export const locations: Location[] = [
           "Core Navi Mumbai nodes (Vashi, Nerul, Belapur) are predominantly multi-story apartment developments with limited freehold land. Panvel and the NAINA zone offer extensive master-planned freehold plotted land opportunities backed by CIDCO town planning schemes.",
       },
       {
-        question: "What is the expected connectivity advantage once NMIA is operational?",
+        question: "How does Navi Mumbai airport help buyers in Panvel?",
         answer:
           "Panvel is the closest metropolitan transit hub to NMIA, allowing residents and business owners to reach international passenger and cargo terminals in under 15 minutes.",
       },

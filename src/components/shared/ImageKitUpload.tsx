@@ -105,8 +105,8 @@ export function ImageKitUpload({
         onClick={() => fileInputRef.current?.click()}
         className={`relative p-6 rounded-2xl border-2 border-dashed transition-all cursor-pointer text-center ${
           isDragging
-            ? "border-[#087fc3] bg-[#eaf5fa]"
-            : "border-[rgba(7,26,40,0.15)] bg-[#fffdf8] hover:border-[#087fc3] hover:bg-[#f7f5ef]"
+            ? "border-[#0773b0] bg-[#eaf5fa]"
+            : "border-[rgba(7,26,40,0.15)] bg-[#fffdf8] hover:border-[#0773b0] hover:bg-[#f7f5ef]"
         }`}
       >
         <input
@@ -118,9 +118,9 @@ export function ImageKitUpload({
         />
 
         <div className="flex flex-col items-center justify-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#eaf5fa] text-[#087fc3] flex items-center justify-center shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#eaf5fa] text-[#0773b0] flex items-center justify-center shadow-xs">
             {isUploading ? (
-              <Loader2 className="w-6 h-6 animate-spin text-[#087fc3]" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#0773b0]" />
             ) : (
               <UploadCloud className="w-6 h-6" />
             )}
@@ -141,7 +141,7 @@ export function ImageKitUpload({
 
       {/* Progress / Status / Error Indicators */}
       {isUploading && uploadProgress && (
-        <div className="p-3 rounded-xl bg-[#eaf5fa] border border-[#42b7e8]/30 flex items-center gap-2 text-xs text-[#087fc3] font-medium">
+        <div className="p-3 rounded-xl bg-[#eaf5fa] border border-[#42b7e8]/30 flex items-center gap-2 text-xs text-[#0773b0] font-medium">
           <Loader2 className="w-4 h-4 animate-spin shrink-0" />
           <span className="truncate">{uploadProgress}</span>
         </div>

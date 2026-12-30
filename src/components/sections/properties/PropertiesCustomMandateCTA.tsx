@@ -48,7 +48,7 @@ export function PropertiesCustomMandateCTA() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] w-full sm:w-auto whitespace-nowrap min-h-[48px] sm:min-h-[52px]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-[#031C2B] font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] w-full sm:w-auto whitespace-nowrap min-h-[48px] sm:min-h-[52px]"
               >
                 <MessageSquare size={17} className="flex-shrink-0" />
                 <span>WhatsApp Advisory Desk</span>

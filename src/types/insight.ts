@@ -88,9 +88,7 @@ export interface InsightArticle {
   slug: string;
   title: string;
   focusKeyword?: string;
-  /** SEO-only <title> (without brand). Falls back to `title`. Not shown on the page. */
-  metaTitle?: string;
-  /** SEO-only meta description. Falls back to `excerpt`. Not shown on the page. */
+  /** Description in the Article schema. Falls back to `excerpt`. The meta tag comes from src/data/page-meta.ts. */
   metaDescription?: string;
   excerpt: string;
   category: InsightCategory;
@@ -130,12 +128,6 @@ export interface InsightArticle {
   disclaimer?: string;
   sources?: SourceReference[];
   downloadableResourceSlugs?: string[];
-  seo?: {
-    title?: string;
-    description?: string;
-    canonicalUrl?: string;
-    noindex?: boolean;
-  };
 }
 
 export interface DownloadableResource {

@@ -53,7 +53,7 @@ export function NewsletterActionForm({
         type="button"
         onClick={submit}
         disabled={state.kind === "busy"}
-        className="rounded-xl bg-[#087fc3] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+        className="rounded-xl bg-[#0773b0] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
       >
         {state.kind === "busy" ? busyLabel : button}
       </button>

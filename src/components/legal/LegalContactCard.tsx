@@ -88,7 +88,7 @@ export function LegalContactCard() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-white text-xs font-bold shadow-xs transition-colors flex-shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-[#031C2B] text-xs font-bold shadow-xs transition-colors flex-shrink-0"
         >
           <MessageSquare size={14} />
           <span>WhatsApp Advisory</span>

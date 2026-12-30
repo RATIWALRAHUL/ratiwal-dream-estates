@@ -132,8 +132,6 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "clarity-in-jda-patta-and-plot-shortlisting-jaipur",
     title: "Navigating JDA 90A Sanctions & Sectoral Plot Selection",
-    metaTitle: "JDA 90A Plot Selection Case Study",
-    metaDescription: "How first-time plot buyers navigated 90A land conversion and secured a JDA-sanctioned residential plot with immediate mutation, in a 45-day advisory.",
     tagline: "How a family found the right residential plot on Ajmer Road with complete revenue transparency",
     summary:
       "A structured 45-day advisory engagement helping first-time plot buyers navigate complex revenue land conversions and secure a JDA-sanctioned residential plot with immediate mutation rights.",
@@ -166,13 +164,11 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/jaipur.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "2026-08-01",
+    lastReviewedAt: "2026-08-19",
   },
   {
     slug: "remote-nri-due-diligence-panvel-naina-node",
     title: "Remote Due Diligence & NAINA Aerotropolis Land Acquisition",
-    metaTitle: "NRI Land Purchase in Panvel-NAINA",
-    metaDescription: "How an NRI investor bought plotted land in the Panvel-NAINA airport influence corridor through remote due diligence, without travelling from Dubai.",
     tagline: "Transparent remote documentation and legal liaison for an overseas buyer in Dubai",
     summary:
       "Comprehensive end-to-end legal and technical advisory for an NRI investor acquiring high-growth plotted land in the Panvel-NAINA airport influence corridor without international travel.",
@@ -205,13 +201,11 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/panvel.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "2026-08-01",
+    lastReviewedAt: "2026-08-19",
   },
   {
     slug: "commercial-logistics-land-banking-jaipur-ring-road",
     title: "Commercial Frontage & Heavy Freight Access Due Diligence",
-    metaTitle: "Ring Road Commercial Land Case Study",
-    metaDescription: "Case study: acquiring commercial land with 200ft Ring Road frontage, power sanction and heavy vehicle access checks for a logistics buyer in Jaipur.",
     tagline: "Structured land-banking for an institutional logistics and warehousing setup",
     summary:
       "Strategic acquisition of commercial land with 200ft direct Ring Road frontage, high-tension power sanction, and heavy vehicle turning radius clearances.",
@@ -244,13 +238,11 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/bhiwadi.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "2026-08-01",
+    lastReviewedAt: "2026-08-19",
   },
   {
     slug: "scenic-retreat-villa-plot-ajmer-pushkar",
     title: "Scenic Foothill Verification & ADA Layout Scrutiny",
-    metaTitle: "Ajmer Pushkar Bypass Plot Case Study",
-    metaDescription: "How a family acquired a holiday-home plot on the Pushkar Bypass in Ajmer after ADA scheme, forest boundary and Jamabandi verification. Read the case study.",
     tagline: "Holiday villa land acquisition along Pushkar Bypass with eco-sensitive clearance",
     summary:
       "Guiding a family through Ajmer Development Authority (ADA) scheme scrutiny to acquire a scenic holiday home plot overlooking the Aravalli mountains.",
@@ -283,7 +275,7 @@ export const caseStudies: CaseStudy[] = [
     heroImage: "/images/locations/ajmer.jpg",
     clientConsent: true,
     published: true,
-    lastReviewedAt: "2026-08-01",
+    lastReviewedAt: "2026-08-19",
   },
 ];
 

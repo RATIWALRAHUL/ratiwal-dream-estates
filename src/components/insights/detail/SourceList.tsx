@@ -13,7 +13,7 @@ export function SourceList({ sources }: SourceListProps) {
 
   return (
     <section className="pt-8 border-t border-[rgba(7,26,40,0.1)] mt-12" aria-labelledby="sources-heading">
-      <div className="flex items-center gap-2 text-xs font-bold text-[#0784C8] uppercase tracking-wider mb-4">
+      <div className="flex items-center gap-2 text-xs font-bold text-[#0773b0] uppercase tracking-wider mb-4">
         <BookCheck className="w-4 h-4" aria-hidden="true" />
         <h3 id="sources-heading">Statutory References &amp; Authoritative Sources</h3>
       </div>
@@ -31,7 +31,7 @@ export function SourceList({ sources }: SourceListProps) {
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-shrink-0 items-center gap-1 font-semibold text-[#087fc3] hover:underline after:absolute after:inset-0 after:rounded-xl"
+                className="inline-flex flex-shrink-0 items-center gap-1 font-semibold text-[#0773b0] hover:underline after:absolute after:inset-0 after:rounded-xl"
                 aria-label={`View source: ${src.title} (opens in a new tab)`}
               >
                 <span>View source</span>

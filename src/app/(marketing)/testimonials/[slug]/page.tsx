@@ -3,8 +3,11 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getMetadata, fitMetaText } from "@/lib/seo";
 import { getAllPublishedCaseStudies, getCaseStudyBySlug } from "@/data/testimonials";
-import { getPropertyBySlug } from "@/lib/data/properties";
+import { getAllProperties } from "@/lib/data/properties";
 import { getLocationBySlug } from "@/lib/data/locations";
+import { getPropertiesForLocation } from "@/lib/utils/location-stats";
+import { getRelatedGuides } from "@/lib/related-guides";
+import { RelatedGuides } from "@/components/shared/RelatedGuides";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import {
   ArrowLeft,
@@ -50,8 +53,8 @@ export async function generateMetadata({ params }: CaseStudyPageProps) {
     : undefined;
 
   return getMetadata({
-    title: caseStudy.metaTitle || caseStudy.title,
-    description: fitMetaText(caseStudy.metaDescription || caseStudy.summary),
+    title: caseStudy.title,
+    description: fitMetaText(caseStudy.summary),
     slug: `/testimonials/${caseStudy.slug}`,
     image: `${siteConfig.url}${locationImage || caseStudy.heroImage}`,
     imageAlt: caseStudy.location,
@@ -67,6 +70,8 @@ export async function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+// The project cards come from the database.
+export const revalidate = 3600;
 
 export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
@@ -76,13 +81,12 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
     notFound();
   }
 
-  const relatedProperty = caseStudy.relatedPropertySlug
-    ? await getPropertyBySlug(caseStudy.relatedPropertySlug)
-    : undefined;
-
   const relatedLocation = caseStudy.relatedLocationSlug
     ? await getLocationBySlug(caseStudy.relatedLocationSlug)
     : undefined;
+  const cityProjects = relatedLocation
+    ? getPropertiesForLocation(await getAllProperties(), relatedLocation.name).slice(0, 3)
+    : [];
 
   const whatsappUrl = generateWhatsAppUrl({
     type: "general",
@@ -112,7 +116,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
           },
         },
         datePublished: "2026-08-01",
-        dateModified: "2026-08-19",
+        dateModified: caseStudy.lastReviewedAt,
         mainEntityOfPage: `${siteConfig.url}/testimonials/${caseStudy.slug}`,
       },
       {
@@ -218,7 +222,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
               {/* Starting Objective & Main Challenge */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)]">
-                  <span className="text-xs font-bold text-[#0784C8] uppercase tracking-wider block mb-2">
+                  <span className="text-xs font-bold text-[#0773b0] uppercase tracking-wider block mb-2">
                     Primary Objective
                   </span>
                   <p className="text-sm text-[#2c3e50] leading-relaxed">
@@ -241,21 +245,18 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
                 <h2 className="font-heading text-2xl text-[#031C2B] font-normal mb-4">
                   Ratiwal Advisory Approach
                 </h2>
-                <div className="space-y-3">
+                <ol className="px-5 sm:px-6 rounded-2xl bg-white border border-[rgba(7,26,40,0.1)] shadow-xs divide-y divide-[rgba(7,26,40,0.08)]">
                   {caseStudy.advisoryApproach.map((step, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-start gap-3 shadow-xs"
-                    >
-                      <div className="w-6 h-6 rounded-full bg-[#edf5f9] text-[#0784C8] text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <li key={idx} className="py-4 flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full bg-[#edf5f9] text-[#0773b0] text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
                         {idx + 1}
                       </div>
                       <p className="text-sm text-[#2c3e50] leading-relaxed">
                         {step}
                       </p>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
 
               {/* Information & Verification Steps */}
@@ -266,7 +267,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
                 <div className="p-6 rounded-2xl bg-white border border-[rgba(7,26,40,0.1)] shadow-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {caseStudy.verificationSteps.map((vStep, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-[#2c3e50]">
+                      <div key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#2c3e50]">
                         <CheckCircle2 className="w-4 h-4 text-[#24D17F] flex-shrink-0 mt-0.5" />
                         <span>{vStep}</span>
                       </div>
@@ -297,7 +298,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
 
               {/* Legal Disclaimer */}
               <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)] flex items-start gap-3">
-                <Scale className="w-4 h-4 text-[#0784C8] flex-shrink-0 mt-0.5" />
+                <Scale className="w-4 h-4 text-[#0773b0] flex-shrink-0 mt-0.5" />
                 <p className="text-xs text-[#667d8f] leading-relaxed">
                   <strong>Advisory Disclaimer:</strong> This case study summarizes an authentic consulting engagement. Past client outcomes do not guarantee identical timelines or future financial appreciation. Final legal title and purchase decisions remain strictly with the buyer and their independent legal counsel.
                 </p>
@@ -326,12 +327,12 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
                   <h3 className="font-heading text-lg text-[#031C2B] font-bold mb-1">
                     {relatedLocation.name} Market Guide
                   </h3>
-                  <p className="text-xs text-[#536574] leading-relaxed mb-3">
+                  <p className="text-sm text-[#536574] leading-relaxed mb-3">
                     {relatedLocation.shortDescription}
                   </p>
                   <Link
                     href={`/locations/${relatedLocation.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0784C8] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0773b0] hover:underline"
                   >
                     <span>View {relatedLocation.name} Market Analysis</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -340,7 +341,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
               )}
 
               {/* Consultation Box */}
-              <div className="p-6 rounded-2xl bg-[#031C2B] text-white">
+              <div className="p-6 rounded-2xl bg-[#031C2B] text-white lg:sticky lg:top-28">
                 <h3 className="font-heading text-lg text-white font-normal mb-2">
                   Have a similar requirement?
                 </h3>
@@ -360,26 +361,36 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
             </div>
           </div>
 
-          {/* Related Property Section (if available) */}
-          {relatedProperty && (
-            <div className="mt-16 pt-12 border-t border-[rgba(7,26,40,0.1)]">
-              <span className="text-xs font-bold text-[#0784C8] uppercase tracking-wider block mb-2">
-                Featured Opportunity
-              </span>
-              <h2 className="font-heading text-2xl text-[#031C2B] font-normal mb-6">
-                Active opportunity in this corridor
+          {/* Projects listed in this city today. Not a claim about what the client bought. */}
+          {relatedLocation && cityProjects.length > 0 && (
+            <section aria-labelledby="city-projects-heading" className="mt-16 pt-12 border-t border-[rgba(7,26,40,0.1)]">
+              <h2 id="city-projects-heading" className="font-heading text-2xl text-[#031C2B] font-normal mb-2">
+                Projects we list in {relatedLocation.name} today
               </h2>
-              <div className="max-w-[420px]">
-                <PropertyCard property={relatedProperty} />
+              <p className="text-sm text-[#4a6171] leading-relaxed mb-6">
+                These are current listings. They are not the property described in this story.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {cityProjects.map((property) => (
+                  <PropertyCard key={property.id} property={property} />
+                ))}
               </div>
-            </div>
+            </section>
           )}
+
+          <div className="mt-12">
+            <RelatedGuides
+              id="story-guides-heading"
+              heading={relatedLocation ? `Guides for plot buyers in ${relatedLocation.name}.` : "Guides for plot buyers."}
+              guides={getRelatedGuides(caseStudy.relatedLocationSlug)}
+            />
+          </div>
 
           {/* Back to all testimonials link */}
           <div className="mt-12">
             <Link
               href="/testimonials"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#0784C8] hover:text-[#031C2B] uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#0773b0] hover:text-[#031C2B] uppercase tracking-wider transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to all client stories</span>

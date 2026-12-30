@@ -46,7 +46,7 @@ export function ArticleTableOfContents({ sections }: ArticleTableOfContentsProps
         aria-expanded={isOpenMobile}
       >
         <span className="font-heading text-sm font-bold text-[#031C2B] flex items-center gap-2">
-          <List className="w-4 h-4 text-[#0784C8]" />
+          <List className="w-4 h-4 text-[#0773b0]" />
           <span>Table of Contents</span>
         </span>
         <ChevronDown className={`w-4 h-4 text-[#667d8f] transition-transform ${isOpenMobile ? "rotate-180" : ""}`} />
@@ -54,7 +54,7 @@ export function ArticleTableOfContents({ sections }: ArticleTableOfContentsProps
 
       {/* Desktop Header */}
       <div className="hidden lg:flex items-center gap-2 pb-3 mb-3 border-b border-[rgba(7,26,40,0.06)]">
-        <List className="w-4 h-4 text-[#0784C8]" />
+        <List className="w-4 h-4 text-[#0773b0]" />
         <span className="font-heading text-sm font-bold text-[#031C2B]">Table of Contents</span>
       </div>
 
@@ -73,7 +73,7 @@ export function ArticleTableOfContents({ sections }: ArticleTableOfContentsProps
                   onClick={() => setIsOpenMobile(false)}
                   className={`block py-1 px-2.5 rounded-md transition-colors leading-relaxed ${
                     isActive
-                      ? "bg-[#edf5f9] text-[#0784C8] font-bold border-l-2 border-[#0784C8]"
+                      ? "bg-[#edf5f9] text-[#0773b0] font-bold border-l-2 border-[#0773b0]"
                       : "text-[#536574] hover:text-[#031C2B] hover:bg-[#F5F1E9]"
                   }`}
                 >

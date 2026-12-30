@@ -20,6 +20,8 @@ import { ArrowLeft } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getLocationBySlug } from "@/lib/data/locations";
 import { getPropertyBySlug } from "@/lib/data/properties";
+import { LinkGroups } from "@/components/shared/LinkGroups";
+import { guideLinkGroups } from "@/lib/link-groups";
 
 interface InsightDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -34,9 +36,8 @@ export async function generateMetadata({ params }: InsightDetailPageProps) {
   }
 
   return getMetadata({
-    // seo.title already carries the brand, so it is used as-is.
-    title: article.seo?.title ?? (article.metaTitle || article.title),
-    absoluteTitle: Boolean(article.seo?.title),
+    // A guide listed in src/data/page-meta.ts uses that title and description instead.
+    title: article.title,
     description: fitMetaText(article.metaDescription || article.excerpt, 155),
     slug: `/insights/${article.slug}`,
     image: `${siteConfig.url}${article.ogImage || article.heroImage}`,
@@ -69,6 +70,7 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
   }
 
   const relatedArticles = getRelatedArticles(article.slug, 3);
+  const moreGuides = guideLinkGroups(getAllApprovedArticles(), [article.slug, ...relatedArticles.map((a) => a.slug)]);
   // Unpublished records come back undefined and are dropped, so a guide never links to a 404.
   const [places, projects] = await Promise.all([
     Promise.all((article.relatedLocationSlugs ?? []).map((s) => getLocationBySlug(s))),
@@ -320,6 +322,14 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
 
           {/* Related Articles Section */}
           <RelatedInsights relatedArticles={relatedArticles} />
+          {moreGuides.length > 0 && (
+            <section aria-labelledby="more-guides-heading" className="mt-12">
+              <h2 id="more-guides-heading" className="font-heading text-2xl text-[#031C2B] font-normal mb-5">
+                More guides by topic
+              </h2>
+              <LinkGroups groups={moreGuides} />
+            </section>
+          )}
         </div>
       </section>
 

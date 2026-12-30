@@ -9,7 +9,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "essential-guide-plot-buying",
     title: "The Comprehensive Land & Plot Buying Due Diligence Guide",
-    metaTitle: "Plot Buying Due Diligence Guide",
     metaDescription: "Step-by-step due diligence for buying plotted land: check statutory sanctions, understand conversion orders and avoid unapproved agricultural layouts.",
     excerpt:
       "A step-by-step masterplan for evaluating freehold plotted land, verifying statutory development sanctions, understanding conversion orders, and avoiding unapproved agricultural layouts.",
@@ -108,7 +107,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "understanding-property-documentation",
     title: "Understanding Land Titles, 90A Sanctions & Revenue Extracts",
-    metaTitle: "Land Titles, 90A & Revenue Extracts",
     metaDescription: "A legal guide to Jamabandi, Khasra Milan maps, 7/12 extracts, title deeds and mutation, explained for plot buyers in Rajasthan and Maharashtra.",
     excerpt:
       "A comprehensive legal guide decoding Jamabandi (Parcha Khatauni), Khasra Milan maps, 7/12 extracts, title deeds, and municipal mutation protocols across Rajasthan and Maharashtra.",
@@ -202,7 +200,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "rera-fundamentals-for-plot-buyers",
     title: "RERA Compliance & Buyer Safeguards for Plotted Townships",
-    metaTitle: "RERA Safeguards for Plot Buyers",
     metaDescription: "How the RERA Act protects plot buyers: escrow account rules, layout disclosure requirements and project completion timelines, explained simply.",
     excerpt:
       "How the Real Estate (Regulation and Development) Act protects plot buyers: escrow account rules, layout disclosure mandates, and statutory project completion timelines.",
@@ -282,7 +279,6 @@ export const insights: InsightArticle[] = [
     slug: "site-visit-inspection-framework",
     howTo: true,
     title: "The On-Ground Plot & Land Inspection Protocol",
-    metaTitle: "Plot Site Visit Inspection Protocol",
     metaDescription: "A practical protocol for inspecting a plot on site: access roads, natural drainage, boundary pegs and power line setbacks, before you commit.",
     excerpt:
       "A practical engineering and legal protocol for evaluating physical access roads, natural drainage gradients, total station boundary pegs, and power line setbacks.",
@@ -349,7 +345,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "evaluating-corridor-infrastructure-claims",
     title: "Auditing Masterplan & Infrastructure Claims in Growth Corridors",
-    metaTitle: "Verify Infrastructure Claims",
     metaDescription: "How to tell approved, funded infrastructure from speculative announcements along the Delhi-Mumbai Expressway, ring roads and airport corridors.",
     excerpt:
       "How to distinguish approved, funded infrastructure projects from speculative developer announcements across the Delhi-Mumbai Expressway, Ring Roads, and Airport nodes.",
@@ -422,7 +417,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "demystifying-land-pricing-additional-charges",
     title: "Land Pricing Architecture: Base Price, PLC, Stamp Duty & Development Charges",
-    metaTitle: "Plot Pricing & Additional Charges",
     metaDescription: "Understand every cost in a land purchase: base rate, corner plot premium, external development charges and registration taxes such as stamp duty.",
     excerpt:
       "A complete financial breakdown of all costs associated with land acquisition: understanding basic land rates, corner plot premiums, external development levies, and statutory registration taxes.",
@@ -505,7 +499,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "section-90a-land-conversion-rajasthan",
     title: "Rajasthan Section 90-A Land Conversion Rules 2026: A Plot Buyer's Guide",
-    metaTitle: "Rajasthan 90-A Land Conversion Rules 2026",
     metaDescription: "Rajasthan's 90A land conversion rules from 12 November 2026: who can apply, Form-A, timeline, charges, 90-A vs 90-B, and how to check an order.",
     excerpt: "What Section 90-A land conversion means for plot buyers in Rajasthan, what the 2026 urban rules say, and which rural points are still only press reports.",
     category: "Legal & Documentation",
@@ -520,7 +513,6 @@ export const insights: InsightArticle[] = [
     updatedAt: "2026-12-23",
     lastReviewedAt: "2026-12-23",
     reviewStatus: "approved",
-    seo: { title: "90A Land Conversion Rules in Rajasthan 2026: Buyer's Guide" },
     featured: false,
     readingTimeMinutes: 11,
     relatedLocationSlugs: ["jaipur", "ajmer", "kishangarh"],
@@ -766,7 +758,6 @@ export const insights: InsightArticle[] = [
   {
     slug: "types-of-jda-patta-jaipur-verification",
     title: "Types of JDA Patta in Jaipur: Complete Verification, Registry & Legal Validity Guide",
-    metaTitle: "Types of JDA Patta in Jaipur",
     metaDescription: "JDA patta types, JDA patta vs society patta, how to check one on the JDA website, freehold e-patta services and JDA camp notices in Jaipur.",
     excerpt: "What a JDA patta is, how it differs from a housing society patta, and how to check one with the JDA before you pay for a plot in Jaipur.",
     category: "Legal & Documentation",
@@ -780,7 +771,6 @@ export const insights: InsightArticle[] = [
     publishedAt: "2026-09-10",
     updatedAt: "2026-12-23",
     lastReviewedAt: "2026-12-23",
-    seo: { title: "JDA Patta: Types, Meaning & How to Verify in Jaipur" },
     reviewStatus: "approved",
     featured: false,
     readingTimeMinutes: 11,
@@ -961,10 +951,6 @@ export const insights: InsightArticle[] = [
     slug: "dholera-plots-2026-buyer-checklist",
     title: "Dholera in 2026: Is It Finally Real? What to Check Before You Book a Plot",
     focusKeyword: "Dholera plots",
-    metaTitle: "Dholera Plots 2026: What's Real & What to Check",
-    seo: {
-      title: "Dholera Plots 2026: What's Real & What to Check",
-    },
     metaDescription:
       "Tata's chip fab, a new airport and a 109-km expressway are changing Dholera. Here is what is real, what is still coming, and how to buy safely.",
     excerpt:
@@ -1194,10 +1180,6 @@ export const insights: InsightArticle[] = [
     slug: "jda-new-plot-scheme-2026-bhojpur-manpura-tilawala",
     title: "JDA New Plot Schemes 2026: Bhojpur and Manpura Tilawala, and What to Check Before You Apply",
     focusKeyword: "JDA new scheme 2026",
-    metaTitle: "JDA New Plot Scheme 2026: Bhojpur & Manpura Rates",
-    seo: {
-      title: "JDA New Plot Scheme 2026: Bhojpur & Manpura Rates",
-    },
     metaDescription:
       "JDA's proposed Bhojpur and Manpura Tilawala plot schemes: reported rates, plot count, how to apply and what to check before buying in Jaipur.",
     excerpt:
@@ -1371,7 +1353,6 @@ export const insights: InsightArticle[] = [
     slug: "plot-loan-jda-approved-plots",
     title: "Plot Loan on a JDA Approved Plot: What Banks Lend, the Papers and the Build Deadline",
     focusKeyword: "plot loan on JDA approved plot",
-    seo: { title: "Plot Loan on JDA Approved Plots: Rules & Papers (2026)" },
     metaDescription:
       "Plot loans in Rajasthan: how much banks lend, the 3 to 4 year build deadline, the papers needed, and why an unapproved colony can stop the loan.",
     excerpt:

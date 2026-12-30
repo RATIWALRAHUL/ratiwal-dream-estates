@@ -5,11 +5,13 @@ import { PropertyDocumentItem } from "@/types/property";
 interface PropertyDocumentStatusProps {
   documents?: PropertyDocumentItem[];
   propertyName: string;
+  units?: boolean;
 }
 
 export function PropertyDocumentStatus({
   documents,
   propertyName,
+  units = false,
 }: PropertyDocumentStatusProps) {
   if (!documents || documents.length === 0) {
     return null;
@@ -30,7 +32,7 @@ export function PropertyDocumentStatus({
             Approvals and documents for {propertyName}.
           </h2>
           <p className="text-xs sm:text-sm text-[#4a6171]">
-            What we have checked and what you should ask us for before you pay for a plot in {propertyName}.
+            What we have checked and what you should ask us for before you pay for a {units ? "unit" : "plot"} in {propertyName}.
           </p>
         </div>
 
@@ -43,7 +45,7 @@ export function PropertyDocumentStatus({
             >
               <div>
                 <div className="flex items-center gap-2 mb-0.5">
-                  <FileCheck className="w-4 h-4 text-[#0784C8] flex-shrink-0" />
+                  <FileCheck className="w-4 h-4 text-[#0773b0] flex-shrink-0" />
                   <strong className="text-sm text-[#031C2B]">{doc.name}</strong>
                 </div>
                 <p className="text-xs text-[#536574] sm:pl-6">{doc.description}</p>
@@ -54,7 +56,7 @@ export function PropertyDocumentStatus({
                   doc.status === "Available"
                     ? "bg-[rgba(36,209,127,0.14)] text-[#10854d] border border-[rgba(36,209,127,0.3)]"
                     : doc.status === "Reviewed"
-                    ? "bg-[rgba(7,132,200,0.12)] text-[#0784C8] border border-[rgba(7,132,200,0.25)]"
+                    ? "bg-[rgba(7,132,200,0.12)] text-[#0773b0] border border-[rgba(7,132,200,0.25)]"
                     : "bg-[#fff8f0] text-[#b85e13] border border-[#fcd9b6]"
                 }`}
               >
@@ -66,12 +68,12 @@ export function PropertyDocumentStatus({
 
         {/* Legal Disclaimer Box */}
         <div className="p-4 rounded-xl bg-[#edf5f9] border border-[#c4e3f3] flex items-start gap-3 text-xs text-[#07537d]">
-          <Scale className="w-4 h-4 text-[#0784C8] flex-shrink-0 mt-0.5" />
+          <Scale className="w-4 h-4 text-[#0773b0] flex-shrink-0 mt-0.5" />
           <div>
             <p className="leading-relaxed">
               <strong>Statutory Legal Notice:</strong> Document availability and advisory review do not replace independent legal, financial, tax, or technical survey advice. Buyers are advised to conduct independent title verification prior to executing binding agreements.
             </p>
-            <div className="flex gap-4 mt-2 font-bold text-[#0784C8]">
+            <div className="flex gap-4 mt-2 font-bold text-[#0773b0]">
               <Link href="/why-choose-us" className="hover:underline flex items-center gap-1">
                 <span>Our Verification Standards</span>
                 <ExternalLink className="w-3 h-3" />

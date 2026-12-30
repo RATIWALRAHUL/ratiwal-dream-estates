@@ -12,7 +12,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Main Editorial Text (Left 7 cols) */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Overview</span>
             </div>
@@ -40,25 +40,25 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
-                  <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">Residential &amp; Villa End-Users</span>
+                  <span className="text-xs font-bold text-[#0773b0] uppercase block mb-1">Residential &amp; Villa End-Users</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
                     Buyers who want a plot in a planned township to build a home on, now or later.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
-                  <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">Commercial &amp; Logistics Enterprises</span>
+                  <span className="text-xs font-bold text-[#0773b0] uppercase block mb-1">Commercial &amp; Logistics Enterprises</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
                     Businesses that need a shop, showroom or office plot with easy road access.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
-                  <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">Long-Term Capital Investors</span>
+                  <span className="text-xs font-bold text-[#0773b0] uppercase block mb-1">Long-Term Capital Investors</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
                     Investors who plan to hold land for several years near government infrastructure projects.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)]">
-                  <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">NRI &amp; Remote Buyers</span>
+                  <span className="text-xs font-bold text-[#0773b0] uppercase block mb-1">NRI &amp; Remote Buyers</span>
                   <p className="text-xs text-[#4a6171] leading-relaxed">
                     Out-of-state buyers who need clear documents, video surveys and help from token to registry.
                   </p>
@@ -82,7 +82,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               {location.microMarkets[0]?.regulatoryAuthority && (
                 <div>
                   <span className="text-[#536574] uppercase font-semibold block mb-1">Layout approval authority</span>
-                  <span className="text-sm font-bold text-[#0784C8]">
+                  <span className="text-sm font-bold text-[#0773b0]">
                     {location.microMarkets[0].regulatoryAuthority}
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export function LocationOverview({ location }: LocationOverviewProps) {
               {location.coordinates && (
                 <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-4">
                   <span className="text-[#536574] uppercase font-semibold block mb-1">Coordinates</span>
-                  <span className="text-xs font-mono text-[#0784C8] max-sm:text-right">
+                  <span className="text-xs font-mono text-[#0773b0] max-sm:text-right">
                     {location.coordinates.latitude.toFixed(4)}° N, {location.coordinates.longitude.toFixed(4)}° E
                   </span>
                 </div>

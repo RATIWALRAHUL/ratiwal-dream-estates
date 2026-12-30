@@ -11,10 +11,10 @@
  * Google to ignore lastmod.
  */
 export const STATIC_PAGE_DATES: Record<string, string> = {
-  "": "2026-12-23",
+  "": "2026-12-30",
   "/properties": "2026-12-23",
   "/locations": "2026-12-23",
-  "/investment": "2026-12-23",
+  "/investment": "2026-12-30",
   "/about": "2026-12-23",
   "/why-choose-us": "2026-11-10",
   "/testimonials": "2026-12-23",

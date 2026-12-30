@@ -188,7 +188,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
             <div className="relative flex-1">
               <Search
                 size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#087fc3] pointer-events-none"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0773b0] pointer-events-none"
                 aria-hidden="true"
               />
               <label htmlFor="faq-search-input" className="sr-only">
@@ -200,7 +200,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search any question (e.g. 90-A, patta, RERA, DLC rate, stamp duty, JDA scheme)..."
-                className="w-full pl-11 pr-10 py-3 rounded-xl bg-[var(--alabaster)] border border-[rgba(7,26,40,0.08)] text-[#071a28] placeholder:text-slate-500 text-sm focus:bg-white focus:border-[#087fc3] focus:outline-none transition-colors"
+                className="w-full pl-11 pr-10 py-3 rounded-xl bg-[var(--alabaster)] border border-[rgba(7,26,40,0.08)] text-[#071a28] placeholder:text-slate-500 text-sm focus:bg-white focus:border-[#0773b0] focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -225,7 +225,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                     setActiveCategory("ALL");
                     setSearchQuery("");
                   }}
-                  className="text-xs font-bold text-[#087fc3] hover:underline whitespace-nowrap cursor-pointer"
+                  className="text-xs font-bold text-[#0773b0] hover:underline whitespace-nowrap cursor-pointer"
                 >
                   Reset
                 </button>
@@ -306,14 +306,14 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                           onClick={() => setActiveCategory(cat.key)}
                           className={`flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer ${
                             isSelected
-                              ? "bg-[#087fc3] text-white font-semibold"
+                              ? "bg-[#0773b0] text-white font-semibold"
                               : "text-[#425466] hover:bg-[var(--alabaster)] hover:text-[#071a28]"
                           }`}
                         >
                           <span className="inline-flex items-center gap-2.5 min-w-0">
                             <Icon
                               size={15}
-                              className={isSelected ? "text-white shrink-0" : "text-[#087fc3] shrink-0"}
+                              className={isSelected ? "text-white shrink-0" : "text-[#0773b0] shrink-0"}
                               aria-hidden="true"
                             />
                             <span className="truncate">{cat.label}</span>
@@ -348,7 +348,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                             setActiveCategory("ALL");
                           }
                         }}
-                        className="text-xs px-2.5 py-1 rounded-lg bg-[var(--alabaster)] text-[#425466] hover:text-[#087fc3] hover:bg-sky-50 transition-colors"
+                        className="text-xs px-2.5 py-1 rounded-lg bg-[var(--alabaster)] text-[#425466] hover:text-[#0773b0] hover:bg-sky-50 transition-colors"
                       >
                         {cat.label}
                       </a>
@@ -393,7 +393,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
             <div className="lg:col-span-8 space-y-10">
               {visibleCount === 0 && (
                 <div className="p-8 rounded-2xl bg-white border border-[rgba(7,26,40,0.08)] text-center shadow-xs">
-                  <HelpCircle className="w-9 h-9 text-[#087fc3] mx-auto mb-3" aria-hidden="true" />
+                  <HelpCircle className="w-9 h-9 text-[#0773b0] mx-auto mb-3" aria-hidden="true" />
                   <h2 className="font-heading text-2xl text-[#071a28] mb-2">
                     No matching FAQs found
                   </h2>
@@ -406,7 +406,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                       setActiveCategory("ALL");
                       setSearchQuery("");
                     }}
-                    className="px-5 py-2.5 rounded-full bg-[#071a28] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#087fc3] transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-full bg-[#071a28] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#0773b0] transition-colors cursor-pointer"
                   >
                     Show all {faqs.length} questions
                   </button>
@@ -427,7 +427,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                   >
                     <div className="pb-5 mb-5 border-b border-slate-100 space-y-3.5">
                       <div className="flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-[#087fc3] flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-[#0773b0] flex items-center justify-center shrink-0 mt-0.5">
                           <GroupIcon size={19} aria-hidden="true" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -454,7 +454,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                           {group.articleLink && (
                             <Link
                               href={group.articleLink.href}
-                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#087fc3] text-xs font-bold hover:bg-[#087fc3] hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0773b0] text-xs font-bold hover:bg-[#0773b0] hover:text-white transition-colors"
                             >
                               <span>{group.articleLink.label}</span>
                               <ArrowRight size={12} aria-hidden="true" />
@@ -478,8 +478,8 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                             hidden={!isVisible}
                             className={`scroll-mt-32 rounded-2xl border transition-colors duration-200 overflow-hidden ${
                               isOpen
-                                ? "border-[#087fc3]/35 bg-[#f7fafd]"
-                                : "border-[rgba(7,26,40,0.08)] bg-[var(--alabaster)]/55 hover:border-[#087fc3]/30 hover:bg-white"
+                                ? "border-[#0773b0]/35 bg-[#f7fafd]"
+                                : "border-[rgba(7,26,40,0.08)] bg-[var(--alabaster)]/55 hover:border-[#0773b0]/30 hover:bg-white"
                             }`}
                           >
                             <div className="flex items-stretch">
@@ -489,10 +489,10 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                                 aria-expanded={isOpen}
                                 aria-controls={panelId}
                                 onClick={() => toggleFaq(faq.slug)}
-                                className="flex-1 px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#087fc3]"
+                                className="flex-1 px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0773b0]"
                               >
                                 <span className="flex items-baseline gap-3 min-w-0">
-                                  <span className="text-[11px] font-mono font-bold text-[#087fc3]/75 shrink-0">
+                                  <span className="text-[11px] font-mono font-bold text-[#0773b0]/75 shrink-0">
                                     {String(idx + 1).padStart(2, "0")}
                                   </span>
                                   <h3 className="text-[15px] sm:text-base font-semibold leading-snug text-[#071a28]">
@@ -502,8 +502,8 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                                 <span
                                   className={`grid place-items-center w-8 h-8 rounded-full flex-shrink-0 transition-colors duration-300 ${
                                     isOpen
-                                      ? "bg-[#087fc3] text-white"
-                                      : "bg-white text-[#087fc3] border border-[rgba(7,26,40,0.08)]"
+                                      ? "bg-[#0773b0] text-white"
+                                      : "bg-white text-[#0773b0] border border-[rgba(7,26,40,0.08)]"
                                   }`}
                                 >
                                   <ChevronDown
@@ -520,7 +520,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                                 onClick={() => handleCopyAnchor(faq.slug)}
                                 aria-label={`Copy anchor link to: ${faq.question}`}
                                 title={copiedSlug === faq.slug ? "Anchor copied" : `/faq#${faq.slug}`}
-                                className="px-3 sm:px-3.5 flex items-center justify-center border-l border-[rgba(7,26,40,0.06)] text-slate-400 hover:text-[#087fc3] transition-colors"
+                                className="px-3 sm:px-3.5 flex items-center justify-center border-l border-[rgba(7,26,40,0.06)] text-slate-400 hover:text-[#0773b0] transition-colors"
                               >
                                 <Link2 size={14} aria-hidden="true" />
                               </a>
@@ -549,7 +549,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                                         <Link
                                           key={`${faq.slug}-${link.href}`}
                                           href={link.href}
-                                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(8,127,195,0.22)] text-[#087fc3] font-semibold hover:bg-[#087fc3] hover:text-white transition-colors"
+                                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(8,127,195,0.22)] text-[#0773b0] font-semibold hover:bg-[#0773b0] hover:text-white transition-colors"
                                         >
                                           <span>{link.label}</span>
                                           <ArrowRight size={11} aria-hidden="true" />
@@ -600,7 +600,7 @@ export function FaqDirectory({ faqs }: FaqDirectoryProps) {
                   </a>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#087fc3] hover:bg-[#0669a3] text-white text-xs sm:text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0773b0] hover:bg-[#0669a3] text-white text-xs sm:text-sm font-semibold transition-colors"
                   >
                     <span>Contact Us</span>
                     <ArrowRight size={15} aria-hidden="true" />

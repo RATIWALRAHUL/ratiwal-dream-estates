@@ -10,9 +10,6 @@ import { buildBreadcrumbSchema, buildWebPageSchema, sanitizeJsonLd } from "@/lib
 import { siteConfig } from "@/config/site";
 
 export const metadata = getMetadata({
-  title: "Book a Site Visit in Jaipur",
-  description:
-    "Visit our Jaipur office near Mansarovar Metro Station, Badarwas, or book an accompanied site visit. Call or WhatsApp +91-9929533436.",
   slug: "/contact",
 });
 

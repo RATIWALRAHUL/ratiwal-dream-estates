@@ -146,7 +146,7 @@ export function EnquiryForm({
           Enquiry Submitted Successfully
         </h4>
         <p className="text-xs text-[#536574]">
-          Reference ID: <strong className="font-mono text-[#0784C8]">#{confirmedRef}</strong>
+          Reference ID: <strong className="font-mono text-[#0773b0]">#{confirmedRef}</strong>
         </p>
         <p className="text-xs text-[#536574]">
           Thank you. We have sent a confirmation email to your inbox. A senior Ratiwal land advisor will connect with you shortly.

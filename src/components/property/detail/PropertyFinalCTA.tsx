@@ -50,10 +50,10 @@ export function PropertyFinalCTA({ propertyName, locationName }: PropertyFinalCT
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-xs sm:text-sm shadow-[0_10px_25px_rgba(37,211,102,0.3)] transition-all duration-300 whitespace-nowrap min-h-[48px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb355] text-[#031C2B] font-bold text-xs sm:text-sm shadow-[0_10px_25px_rgba(37,211,102,0.3)] transition-all duration-300 whitespace-nowrap min-h-[48px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 aria-label={`Start a private WhatsApp conversation for ${propertyName}`}
               >
-                <MessageCircle className="w-4 h-4 text-white" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Start a private conversation</span>
               </a>
 

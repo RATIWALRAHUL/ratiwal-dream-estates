@@ -16,7 +16,7 @@ export function FormPolicyNotice({ kind, tone = "light" }: FormPolicyNoticeProps
   const what = kind === "site-visit" ? "site-visit request" : "enquiry";
   const lead = `Sending this ${what} asks us to contact you about it. It does not book or reserve a property`;
   const text = tone === "dark" ? "text-[#9fb3c2]" : "text-slate-500";
-  const link = tone === "dark" ? "text-[#52BDE9] hover:text-white" : "text-[#087fc3] hover:text-[#056a9f]";
+  const link = tone === "dark" ? "text-[#52BDE9] hover:text-white" : "text-[#0773b0] hover:text-[#056a9f]";
   return (
     <p className={`text-(length:--fs-label) leading-snug ${text}`} data-policy-notice={kind}>
       {lead}

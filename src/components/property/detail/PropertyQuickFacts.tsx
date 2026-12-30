@@ -1,6 +1,6 @@
 import { Building, ShieldCheck, Ruler, User, Clock } from "lucide-react";
 import { Property } from "@/types/property";
-import { summarizePlotSizes } from "@/lib/utils/plot-sizes";
+import { isBuiltUnits, propertyTypeLabel, summarizePlotSizes } from "@/lib/utils/plot-sizes";
 import { formatReraDate, reraStatusText } from "@/lib/utils/rera";
 
 interface PropertyQuickFactsProps {
@@ -13,12 +13,12 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
     {
       icon: Building,
       label: "Property Classification",
-      value: property.propertyType,
+      value: propertyTypeLabel(property),
       subtext: undefined,
     },
     {
       icon: Ruler,
-      label: "Available Plot Dimensions",
+      label: isBuiltUnits(property.plotSizes) ? "Available Unit Sizes" : "Available Plot Dimensions",
       value: summarizePlotSizes(property.plotSizes),
       subtext: undefined,
     },
@@ -58,10 +58,10 @@ export function PropertyQuickFacts({ property }: PropertyQuickFactsProps) {
               className={`p-3.5 sm:p-5 rounded-2xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_2px_12px_rgba(7,26,40,0.03)] flex flex-col transition-all duration-200 hover:border-[rgba(8,127,195,0.25)] hover:shadow-sm ${wide ? "max-md:col-span-2 max-md:flex-row max-md:items-center max-md:justify-between max-md:gap-3" : ""}`}
             >
               <div className={`flex items-center gap-2 mb-2 min-w-0 ${wide ? "max-md:mb-0" : ""}`}>
-                <div className="w-6.5 h-6.5 sm:w-7 sm:h-7 rounded-lg bg-[var(--cyan-soft)] text-[#0784C8] flex items-center justify-center flex-shrink-0">
+                <div className="w-6.5 h-6.5 sm:w-7 sm:h-7 rounded-lg bg-[var(--cyan-soft)] text-[#0773b0] flex items-center justify-center flex-shrink-0">
                   <Icon className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-[#0784C8] uppercase tracking-wide sm:tracking-wider leading-tight">
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#0773b0] uppercase tracking-wide sm:tracking-wider leading-tight">
                   {fact.label}
                 </span>
               </div>

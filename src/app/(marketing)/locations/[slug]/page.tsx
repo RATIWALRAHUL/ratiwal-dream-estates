@@ -19,6 +19,8 @@ import { sanitizeJsonLd } from "@/lib/schema";
 import { getLocationIdsWithProperties, isLocationIndexable } from "@/lib/location-indexability";
 import { getRelatedGuides } from "@/lib/related-guides";
 import { RelatedGuides } from "@/components/shared/RelatedGuides";
+import { LinkGroups } from "@/components/shared/LinkGroups";
+import { projectLinkGroups } from "@/lib/link-groups";
 import { RelatedCaseStudies } from "@/components/shared/RelatedCaseStudies";
 import { getCaseStudiesForLocation } from "@/data/testimonials";
 
@@ -200,6 +202,17 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
       <MarketSnapshot marketData={location.marketData} locationName={location.name} />
 
       {regionalProperties.length === 0 && propertyGrid}
+      {regionalProperties.length === 0 && allProperties.length > 0 && (
+        <section
+          aria-labelledby="other-city-projects-heading"
+          className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1100px] mx-auto py-12 sm:py-16"
+        >
+          <h2 id="other-city-projects-heading" className="font-heading text-2xl sm:text-3xl text-[#031C2B] font-normal mb-5">
+            Current projects in other cities
+          </h2>
+          <LinkGroups groups={projectLinkGroups(allProperties)} />
+        </section>
+      )}
 
       {/* 8. Buyer Due Diligence Considerations & Disclosures */}
       {location.buyerConsiderations.length > 0 && (

@@ -139,7 +139,7 @@ export function SiteVisitForm({
       </div>
 
       <div className="p-3 bg-slate-50/80 border border-slate-200/70 rounded-xl text-xs text-[#536574] mb-2 flex items-center gap-2">
-        <MapPin className="w-3.5 h-3.5 text-[#0784C8] flex-shrink-0" />
+        <MapPin className="w-3.5 h-3.5 text-[#0773b0] flex-shrink-0" />
         <span>
           Tour Location: <strong className="text-[#071A28] font-semibold">{propertyName}</strong>
         </span>

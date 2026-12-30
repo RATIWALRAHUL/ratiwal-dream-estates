@@ -81,7 +81,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-full bg-white text-text-main flex flex-col font-body antialiased selection:bg-[#087fc3] selection:text-white"
+        className="min-h-full bg-white text-text-main flex flex-col font-body antialiased"
       >
         {children}
         <Analytics />

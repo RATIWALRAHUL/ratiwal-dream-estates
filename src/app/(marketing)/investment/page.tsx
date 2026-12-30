@@ -11,11 +11,10 @@ import {
 } from "@/components/sections/investment";
 import { buildBreadcrumbSchema, buildWebPageSchema, sanitizeJsonLd } from "@/lib/schema";
 import { siteConfig } from "@/config/site";
+import { RelatedGuides } from "@/components/shared/RelatedGuides";
+import { getGuidesBySlug } from "@/lib/related-guides";
 
 export const metadata = getMetadata({
-  title: "Land Investment & Growth Corridors",
-  description:
-    "Understand land investment with Ratiwal Dream Estates: compare growth corridors in Jaipur and Navi Mumbai, and review title verification.",
   slug: "/investment",
 });
 
@@ -50,6 +49,17 @@ export default function InvestmentPage() {
       <InvestmentRiskMitigation />
       <InvestmentProfiles />
       <InvestmentLifecycle />
+      <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1240px] mx-auto pt-12 sm:pt-16">
+        <RelatedGuides
+          id="investment-guides-heading"
+          heading="Guides to read before you invest in land."
+          guides={getGuidesBySlug([
+            "evaluating-corridor-infrastructure-claims",
+            "demystifying-land-pricing-additional-charges",
+            "plot-loan-jda-approved-plots",
+          ])}
+        />
+      </div>
       <InvestmentCTA />
     </div>
   );

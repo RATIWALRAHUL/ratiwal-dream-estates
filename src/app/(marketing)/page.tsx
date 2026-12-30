@@ -6,9 +6,10 @@ import { firmStats } from "@/config/site";
 import { getAllProperties } from "@/lib/data/properties";
 import { getAllLocations } from "@/lib/data/locations";
 import { getHomeFaqs } from "@/lib/data/faqs";
-import { summarizeLocations } from "@/lib/utils/listing-summary";
-import { homeCopy } from "@/lib/seo-copy";
 import { testimonials } from "@/data/testimonials";
+import { getAllApprovedArticles } from "@/data/insights";
+import { LinkGroups } from "@/components/shared/LinkGroups";
+import { projectLinkGroups } from "@/lib/link-groups";
 import { PropertyDeck } from "@/components/home/PropertyDeck";
 import { ServiceCards } from "@/components/home/ServiceCards";
 import { HomeSearch } from "@/components/home/HomeSearch";
@@ -23,15 +24,7 @@ import { MagneticButton } from "@/components/home/MagneticButton";
 // is triggered from property.actions.ts when a property changes.
 export const revalidate = 60;
 
-// Title/description are built from the saved Location records (MongoDB) that have at least one
-// listed property, main market first. A location with no listings (e.g. Navi Mumbai, Panvel) is not
-// advertised in the homepage title until it has inventory.
-export async function generateMetadata() {
-  const [locations, properties] = await Promise.all([getAllLocations(), getAllProperties()]);
-  const listed = new Set(properties.map((p) => p.city?.trim().toLowerCase()));
-  const withListings = locations.filter((l) => listed.has(l.name.trim().toLowerCase()));
-  return getMetadata({ ...homeCopy(summarizeLocations(withListings, properties)), slug: "" });
-}
+export const metadata = getMetadata({ slug: "" });
 
 // Text only: the repeated shield, file and map icons carried no extra meaning.
 const marqueeItems = [
@@ -66,6 +59,13 @@ export default async function HomePage() {
     ? [openingLocation, ...locations.filter((location) => location !== openingLocation)].map((location) => location.name)
     : ["Jaipur"];
   const displayedProperties = selectHomeProperties(properties, 4);
+  const newestGuides = getAllApprovedArticles()
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 3);
+  const moreLinks = [
+    ...projectLinkGroups(properties, displayedProperties.map((p) => p.slug)).map((g) => ({ ...g, label: `Projects in ${g.label}` })),
+    { label: "Newest buying guides", links: newestGuides.map((g) => ({ href: `/insights/${g.slug}`, label: g.title })) },
+  ];
   const faqJsonLd = getFaqPageSchema(homeFaqs);
 
   return (
@@ -199,6 +199,14 @@ export default async function HomePage() {
           </div>
         </section>
       </Reveal>
+      <section className="section-wrap" aria-labelledby="more-links-title">
+        <div className="section-heading-row">
+          <div>
+            <WordHeading id="more-links-title" lines={["More projects", "and new guides."]} />
+          </div>
+        </div>
+        <LinkGroups groups={moreLinks} />
+      </section>
       <HomeFAQ faqs={homeFaqs} />
       <Reveal>
         <section className="prefooter-cta grain" aria-labelledby="cta-title">

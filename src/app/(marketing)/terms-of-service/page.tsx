@@ -6,9 +6,6 @@ import { legalApproval } from "@/config/legal";
 import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
 
 export const metadata = getMetadata({
-  title: "Terms of Service & Conditions of Use",
-  description:
-    "Terms and conditions for using the Ratiwal Dream Estates website, including property inquiries, consultation services and corridor intelligence tools.",
   slug: "/terms-of-service",
 });
 

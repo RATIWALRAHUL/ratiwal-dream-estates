@@ -32,7 +32,7 @@ export function LocationCard({ location, properties }: LocationCardProps) {
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#071a28] via-[#0c314a] to-[#087fc3]/50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#071a28] via-[#0c314a] to-[#0773b0]/50 flex items-center justify-center p-4">
             <span className="font-instrument text-xl text-white/85">{location.name}</span>
           </div>
         )}
@@ -70,14 +70,14 @@ export function LocationCard({ location, properties }: LocationCardProps) {
           <div className="flex items-start justify-between gap-2 mb-1.5">
             <h3
               id={`loc-card-title-${location.slug}`}
-              className="font-heading text-xl sm:text-2xl text-[#031C2B] font-normal group-hover:text-[#0784C8] transition-colors"
+              className="font-heading text-xl sm:text-2xl text-[#031C2B] font-normal group-hover:text-[#0773b0] transition-colors"
             >
               {location.name}
             </h3>
-            <MapPin className="w-4 h-4 text-[#0784C8] flex-shrink-0 mt-1" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-[#0773b0] flex-shrink-0 mt-1" aria-hidden="true" />
           </div>
 
-          <p className="text-xs font-semibold text-[#0784C8] uppercase tracking-wider mb-3">
+          <p className="text-xs font-semibold text-[#0773b0] uppercase tracking-wider mb-3">
             {location.region}
           </p>
 
@@ -88,7 +88,7 @@ export function LocationCard({ location, properties }: LocationCardProps) {
           {/* Micro-markets Snippet */}
           <div className="mb-4 pt-3 border-t border-[rgba(7,26,40,0.06)]">
             <span className="text-[11px] font-semibold text-[#031C2B] uppercase tracking-wider block mb-2 flex items-center gap-1.5">
-              <Layers className="w-3 h-3 text-[#0784C8]" />
+              <Layers className="w-3 h-3 text-[#0773b0]" />
               Strategic Micro-Markets:
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -101,7 +101,7 @@ export function LocationCard({ location, properties }: LocationCardProps) {
                 </span>
               ))}
               {location.microMarkets.length > 2 && (
-                <span className="text-[11px] px-1.5 py-0.5 rounded text-[#0784C8] font-semibold">
+                <span className="text-[11px] px-1.5 py-0.5 rounded text-[#0773b0] font-semibold">
                   +{location.microMarkets.length - 2} more
                 </span>
               )}
@@ -117,7 +117,7 @@ export function LocationCard({ location, properties }: LocationCardProps) {
 
           <Link
             href={`/locations/${location.slug}`}
-            className="inline-flex min-h-9 items-center gap-1.5 text-xs font-bold text-[#0784C8] group-hover:text-[#031C2B] group-hover:translate-x-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0784C8] rounded-sm"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs font-bold text-[#0773b0] group-hover:text-[#031C2B] group-hover:translate-x-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0773b0] rounded-sm"
             aria-label={`Explore ${location.name} market guide and available properties`}
           >
             <span>Explore Market</span>

@@ -14,7 +14,7 @@ export function ResourceCard({ resource }: ResourceCardProps) {
       <div>
         {/* Header */}
         <div className="flex items-start justify-between gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-[#edf5f9] text-[#0784C8] flex items-center justify-center flex-shrink-0 shadow-2xs">
+          <div className="w-10 h-10 rounded-xl bg-[#edf5f9] text-[#0773b0] flex items-center justify-center flex-shrink-0 shadow-2xs">
             <FileText className="w-5 h-5" aria-hidden="true" />
           </div>
 
@@ -22,7 +22,7 @@ export function ResourceCard({ resource }: ResourceCardProps) {
             <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#F5F1E9] text-[#667d8f] border border-[rgba(7,26,40,0.06)]">
               {resource.version}
             </span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#edf5f9] text-[#0784C8] font-bold">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#edf5f9] text-[#0773b0] font-bold">
               {resource.fileType}
             </span>
           </div>
@@ -51,7 +51,7 @@ export function ResourceCard({ resource }: ResourceCardProps) {
         <a
           href={resource.fileUrl}
           download
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#031C2B] hover:bg-[#0784C8] text-white text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#031C2B]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#031C2B] hover:bg-[#0773b0] text-white text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#031C2B]"
           aria-label={`Download ${resource.title} (${resource.fileType}, ${resource.fileSize})`}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />

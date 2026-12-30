@@ -63,8 +63,8 @@ export function LogoLoader({
         className={cn("inline-flex items-center justify-center gap-1.5 shrink-0 select-none", className)}
       >
         <span className={cn("relative flex items-center justify-center", dotSize)}>
-          <span className={cn("motion-reduce:hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-[#087fc3] opacity-60")} />
-          <span className={cn("relative inline-flex rounded-full bg-[#087fc3]", dotSize)} />
+          <span className={cn("motion-reduce:hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0773b0] opacity-60")} />
+          <span className={cn("relative inline-flex rounded-full bg-[#0773b0]", dotSize)} />
         </span>
         <span className="sr-only">{displayText}</span>
       </span>
@@ -85,7 +85,7 @@ export function LogoLoader({
         )}
       >
         <div className="relative flex items-center justify-center mb-3">
-          <div className="absolute inset-0 bg-[#087fc3]/10 rounded-full blur-md motion-reduce:hidden animate-pulse" />
+          <div className="absolute inset-0 bg-[#0773b0]/10 rounded-full blur-md motion-reduce:hidden animate-pulse" />
           <Image
             src="/images/brand/ratiwal-logo.svg"
             alt="Ratiwal Dream Estates"
@@ -102,7 +102,7 @@ export function LogoLoader({
         )}
         {showProgressBar && (
           <div className="w-24 h-0.5 bg-slate-200 rounded-full overflow-hidden mt-3">
-            <div className="h-full bg-[#087fc3] rounded-full motion-reduce:w-full animate-[shimmer_1.5s_infinite_ease-in-out] w-1/2" />
+            <div className="h-full bg-[#0773b0] rounded-full motion-reduce:w-full animate-[shimmer_1.5s_infinite_ease-in-out] w-1/2" />
           </div>
         )}
       </div>
@@ -134,7 +134,7 @@ export function LogoLoader({
           <div
             className={cn(
               "absolute -inset-4 rounded-full blur-xl opacity-40 motion-reduce:hidden animate-pulse",
-              isDark ? "bg-[#087fc3]/40" : "bg-[#0088cc]/20"
+              isDark ? "bg-[#0773b0]/40" : "bg-[#0088cc]/20"
             )}
           />
           <div className="relative z-10 transition-transform duration-500 hover:scale-105">
@@ -153,7 +153,7 @@ export function LogoLoader({
         <p
           className={cn(
             "text-xs font-mono tracking-widest uppercase font-semibold mb-3",
-            isDark ? "text-[#52bde9]" : "text-[#087fc3]"
+            isDark ? "text-[#52bde9]" : "text-[#0773b0]"
           )}
         >
           {displayText}
@@ -170,7 +170,7 @@ export function LogoLoader({
             <div
               className={cn(
                 "absolute top-0 bottom-0 rounded-full motion-reduce:w-full animate-[progress_1.8s_ease-in-out_infinite]",
-                isDark ? "bg-gradient-to-r from-[#087fc3] to-[#52bde9]" : "bg-gradient-to-r from-[#0088cc] to-[#087fc3]"
+                isDark ? "bg-gradient-to-r from-[#0773b0] to-[#52bde9]" : "bg-gradient-to-r from-[#0088cc] to-[#0773b0]"
               )}
               style={{ width: "40%" }}
             />

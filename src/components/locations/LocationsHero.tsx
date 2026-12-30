@@ -42,8 +42,8 @@ export function LocationsHero({ locations, totalActiveProperties }: LocationsHer
         <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-12">
           <Reveal>
             <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100/80 mb-4 max-w-full">
-              <MapPin size={13} className="text-[#087fc3] flex-shrink-0" />
-              <span className="text-xs font-semibold text-[#087fc3] whitespace-nowrap">
+              <MapPin size={13} className="text-[#0773b0] flex-shrink-0" />
+              <span className="text-xs font-semibold text-[#0773b0] whitespace-nowrap">
                 {statesLabel}
               </span>
             </div>

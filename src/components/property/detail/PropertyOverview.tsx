@@ -9,7 +9,7 @@ export function PropertyOverview({ property }: PropertyOverviewProps) {
   return (
     <section aria-labelledby="property-overview-heading" className="mb-8 sm:mb-12">
       <div className="p-4 sm:p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Project Narrative &amp; Due Diligence</span>
         </div>
@@ -28,7 +28,7 @@ export function PropertyOverview({ property }: PropertyOverviewProps) {
         {/* Investment Perspective Callout */}
         {property.investmentPerspective && (
           <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#edf5f9] border border-[#c4e3f3] text-[#07537d] mb-6 sm:mb-8 flex items-start gap-3">
-            <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-[#0784C8] flex-shrink-0 mt-0.5" />
+            <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-[#0773b0] flex-shrink-0 mt-0.5" />
             <div>
               <strong className="text-[11px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5">
                 Strategic Investment Context

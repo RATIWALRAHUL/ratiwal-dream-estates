@@ -44,7 +44,7 @@ export function LocationComparison({ locations, properties }: LocationComparison
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-[700px]">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
               <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Comparative Due Diligence</span>
             </div>
@@ -118,7 +118,7 @@ export function LocationComparison({ locations, properties }: LocationComparison
                   </td>
                   {selectedLocations.map((loc) => (
                     <td key={loc.id} className="p-5">
-                      <span className="font-semibold text-[#0784C8]">
+                      <span className="font-semibold text-[#0773b0]">
                         {loc.microMarkets[0]?.regulatoryAuthority || "Statutory Planning Authority"}
                       </span>
                     </td>
@@ -213,7 +213,7 @@ export function LocationComparison({ locations, properties }: LocationComparison
                 <div className="flex items-center justify-between pb-3 border-b border-[rgba(7,26,40,0.08)]">
                   <div>
                     <h3 className="font-heading text-xl text-[#031C2B] font-bold">{loc.name}</h3>
-                    <span className="text-xs text-[#0784C8] font-semibold">{loc.state}</span>
+                    <span className="text-xs text-[#0773b0] font-semibold">{loc.state}</span>
                   </div>
                   <Link
                     href={`/locations/${loc.slug}`}

@@ -51,7 +51,7 @@ export function ClientJourney() {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>The Advisory Experience</span>
           </div>
@@ -77,7 +77,7 @@ export function ClientJourney() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono font-bold text-[#0784C8] bg-[#edf5f9] px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-mono font-bold text-[#0773b0] bg-[#edf5f9] px-2.5 py-1 rounded-md">
                       Stage {step.number}
                     </span>
                     <div className="w-8 h-8 rounded-full bg-[#F5F1E9] flex items-center justify-center text-[#031C2B]">
@@ -98,7 +98,7 @@ export function ClientJourney() {
 
         {/* Mandatory Independent Legal Disclaimer */}
         <div className="mt-8 p-4 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-start gap-3">
-          <Scale className="w-4 h-4 text-[#0784C8] flex-shrink-0 mt-0.5" />
+          <Scale className="w-4 h-4 text-[#0773b0] flex-shrink-0 mt-0.5" />
           <p className="text-xs text-[#667d8f] leading-relaxed">
             <strong>Advisory Notice:</strong> This framework represents our standard consultation methodology. Final legal, financial, technical, and investment decisions remain strictly with the buyer and their independent professional advisors.
           </p>

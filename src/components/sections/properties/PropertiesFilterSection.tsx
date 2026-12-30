@@ -62,7 +62,7 @@ function FilterDropdown({
         aria-expanded={isOpen}
         aria-label={ariaLabel}
         className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 sm:py-3 rounded-xl bg-white border ${
-          isOpen ? "border-[#087fc3]" : "border-slate-300 hover:border-slate-400"
+          isOpen ? "border-[#0773b0]" : "border-slate-300 hover:border-slate-400"
         } text-xs sm:text-sm font-semibold text-[var(--midnight)] transition-all shadow-none text-left cursor-pointer outline-none focus:outline-none`}
         style={{ outline: "none", boxShadow: "none" }}
       >
@@ -348,7 +348,7 @@ export function PropertiesFilterSection({ properties }: PropertiesFilterSectionP
               value={rawSearch}
               onChange={(e) => setRawSearch(e.target.value)}
               placeholder="Search by plot name, road, corridor, or keyword (e.g. Ajmer Road, Ring Road, Panvel)..."
-              className="w-full pl-11 pr-4 py-2.5 sm:py-3 rounded-xl bg-white border border-slate-300 hover:border-slate-400 focus:border-[#087fc3] text-xs sm:text-sm text-[var(--midnight)] outline-none focus:outline-none focus:ring-0 shadow-none transition-all"
+              className="w-full pl-11 pr-4 py-2.5 sm:py-3 rounded-xl bg-white border border-slate-300 hover:border-slate-400 focus:border-[#0773b0] text-xs sm:text-sm text-[var(--midnight)] outline-none focus:outline-none focus:ring-0 shadow-none transition-all"
               style={{ outline: "none", boxShadow: "none" }}
             />
             {rawSearch && (

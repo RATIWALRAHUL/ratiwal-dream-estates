@@ -6,9 +6,6 @@ import { legalApproval } from "@/config/legal";
 import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
 
 export const metadata = getMetadata({
-  title: "RERA & Legal Disclaimer for Buyers",
-  description:
-    "Statutory real estate disclaimer, RERA compliance disclosure, title diligence advisory, and dynamic pricing disclosures for Ratiwal Dream Estates.",
   slug: "/disclaimer",
 });
 

@@ -142,7 +142,7 @@ export function InvestmentThesis() {
             <div className="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 bg-slate-50 border-b border-[rgba(7,26,40,0.06)] text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <div className="md:col-span-3">Comparison Metric</div>
               <div className="md:col-span-5 text-[#0369a1] flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#087fc3]" /> Plotted Land Assets (Clear Title)
+                <CheckCircle2 size={14} className="text-[#0773b0]" /> Plotted Land Assets (Clear Title)
               </div>
               <div className="md:col-span-4 text-slate-600 flex items-center gap-1.5">
                 <XCircle size={14} className="text-slate-400" /> Built Real Estate (Apartments / Towers)
@@ -172,14 +172,14 @@ export function InvestmentThesis() {
                   </div>
 
                   {/* Plotted Land Card (Winner) */}
-                  <div className="md:col-span-5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#eff8ff] via-[#f0f9ff] to-[#e0f2fe] border border-[#087fc3]/30 border-l-[4px] border-l-[#087fc3] shadow-xs flex flex-col justify-between group transition-all">
+                  <div className="md:col-span-5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#eff8ff] via-[#f0f9ff] to-[#e0f2fe] border border-[#0773b0]/30 border-l-[4px] border-l-[#0773b0] shadow-xs flex flex-col justify-between group transition-all">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-[#087fc3]/15">
+                      <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-[#0773b0]/15">
                         <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0369a1]">
-                          <CheckCircle2 size={15} className="text-[#087fc3] flex-shrink-0" />
+                          <CheckCircle2 size={15} className="text-[#0773b0] flex-shrink-0" />
                           <span>Plotted Land Asset</span>
                         </div>
-                        <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#087fc3]/15 text-[#0369a1]">
+                        <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0773b0]/15 text-[#0369a1]">
                           Alpha Yield
                         </span>
                       </div>

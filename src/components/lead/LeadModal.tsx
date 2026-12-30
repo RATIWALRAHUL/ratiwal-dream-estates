@@ -169,6 +169,7 @@ export function LeadModal({ project, onClose }: { project: LeadModalProject | nu
 
   return (
     <div
+      data-clear-consent
       className="fixed inset-0 z-[var(--z-modal)] flex overflow-y-auto bg-[var(--midnight)]/60 p-4 pb-[calc(1rem+var(--consent-h,0px))] backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !mustSignup) onClose();

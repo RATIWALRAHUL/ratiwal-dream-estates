@@ -1,10 +1,12 @@
 import { siteConfig } from "@/config/site";
+import { isBuiltUnits } from "@/lib/utils/plot-sizes";
 
 export interface PropertyTitleInput {
   name: string;
   location: string;
   city: string;
   propertyType: string;
+  plotSizes: string[];
   seoTitleExact?: string;
 }
 
@@ -21,7 +23,9 @@ export function buildPropertyPageHeading(property: PropertyTitleInput): {
   h1: string;
 } {
   if (property.seoTitleExact) {
-    const fallbackH1 = /plot/i.test(property.propertyType)
+    const fallbackH1 = isBuiltUnits(property.plotSizes)
+      ? `${property.name} Shops & Offices`
+      : /plot/i.test(property.propertyType)
       ? property.name.toLowerCase().includes(property.city.toLowerCase())
         ? `${property.name} Plots`
         : `${property.name} Plots in ${property.city}`

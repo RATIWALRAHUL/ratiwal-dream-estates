@@ -93,7 +93,7 @@ export function BuyerDeliverables() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-[#031C2B] text-xs sm:text-sm font-bold shadow-xs transition-colors"
               >
                 <MessageSquare size={15} />
                 <span>Request on WhatsApp</span>

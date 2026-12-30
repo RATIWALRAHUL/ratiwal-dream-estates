@@ -86,7 +86,7 @@ export function PropertyLightboxModal({
           <button
             type="button"
             onClick={() => onSelectIndex((currentIndex - 1 + total) % total)}
-            className="absolute left-2 sm:left-4 z-20 w-11 h-11 rounded-full bg-[rgba(3,28,43,0.75)] hover:bg-[#0784C8] text-white flex items-center justify-center transition-colors border border-[rgba(255,255,255,0.2)] focus-visible:outline"
+            className="absolute left-2 sm:left-4 z-20 w-11 h-11 rounded-full bg-[rgba(3,28,43,0.75)] hover:bg-[#0773b0] text-white flex items-center justify-center transition-colors border border-[rgba(255,255,255,0.2)] focus-visible:outline"
             aria-label="Previous item"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -124,7 +124,7 @@ export function PropertyLightboxModal({
           <button
             type="button"
             onClick={() => onSelectIndex((currentIndex + 1) % total)}
-            className="absolute right-2 sm:right-4 z-20 w-11 h-11 rounded-full bg-[rgba(3,28,43,0.75)] hover:bg-[#0784C8] text-white flex items-center justify-center transition-colors border border-[rgba(255,255,255,0.2)] focus-visible:outline"
+            className="absolute right-2 sm:right-4 z-20 w-11 h-11 rounded-full bg-[rgba(3,28,43,0.75)] hover:bg-[#0773b0] text-white flex items-center justify-center transition-colors border border-[rgba(255,255,255,0.2)] focus-visible:outline"
             aria-label="Next item"
           >
             <ChevronRight className="w-6 h-6" />

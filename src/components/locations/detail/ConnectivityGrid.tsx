@@ -12,7 +12,7 @@ export function ConnectivityGrid({ connectivity, locationName }: ConnectivityGri
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Distances</span>
           </div>
@@ -36,10 +36,10 @@ export function ConnectivityGrid({ connectivity, locationName }: ConnectivityGri
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-semibold text-[#0784C8] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[#0773b0] uppercase tracking-wider">
                     {item.travelMode}
                   </span>
-                  <Car className="w-4 h-4 text-[#0784C8]" aria-hidden="true" />
+                  <Car className="w-4 h-4 text-[#0773b0]" aria-hidden="true" />
                 </div>
 
                 <h3 className="font-heading text-lg text-[#031C2B] font-semibold mb-2">
@@ -57,7 +57,7 @@ export function ConnectivityGrid({ connectivity, locationName }: ConnectivityGri
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] text-[#667d8f] block uppercase font-semibold">Approx. Time</span>
-                  <span className="inline-flex items-center gap-1 text-sm font-bold text-[#0784C8]">
+                  <span className="inline-flex items-center gap-1 text-sm font-bold text-[#0773b0]">
                     <Clock className="w-3 h-3" />
                     {item.approxTravelTime}
                   </span>

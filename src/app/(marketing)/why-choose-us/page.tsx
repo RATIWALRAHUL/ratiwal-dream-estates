@@ -24,9 +24,6 @@ import {
 } from "@/lib/schema";
 
 export const metadata = getMetadata({
-  title: "Why Choose Us — Verified Advisory",
-  description:
-    "Discover Ratiwal Dream Estates’ verification-first approach to property discovery, documentation support, pricing transparency, and local real-estate guidance.",
   slug: "/why-choose-us",
 });
 

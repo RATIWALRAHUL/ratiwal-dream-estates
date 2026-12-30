@@ -111,7 +111,7 @@ export function TestimonialFilters({
                 onClick={() => handleLocationChange("all")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                   activeLocation === "all"
-                    ? "bg-[#0784C8] text-white shadow-sm"
+                    ? "bg-[#0773b0] text-white shadow-sm"
                     : "bg-[#F5F1E9] text-[#4a6171] hover:bg-[#eae3d5] hover:text-[#031C2B]"
                 }`}
                 aria-pressed={activeLocation === "all"}
@@ -126,7 +126,7 @@ export function TestimonialFilters({
                   onClick={() => handleLocationChange(opt.value)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                     activeLocation.toLowerCase() === opt.value.toLowerCase()
-                      ? "bg-[#0784C8] text-white shadow-sm"
+                      ? "bg-[#0773b0] text-white shadow-sm"
                       : "bg-[#F5F1E9] text-[#4a6171] hover:bg-[#eae3d5] hover:text-[#031C2B]"
                   }`}
                   aria-pressed={activeLocation.toLowerCase() === opt.value.toLowerCase()}
@@ -153,7 +153,7 @@ export function TestimonialFilters({
           )}
 
           {isPending && (
-            <span className="text-xs text-[#0784C8] animate-pulse">Filtering stories...</span>
+            <span className="text-xs text-[#0773b0] animate-pulse">Filtering stories...</span>
           )}
         </div>
       </div>

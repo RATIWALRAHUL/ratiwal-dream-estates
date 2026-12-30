@@ -192,11 +192,11 @@ export function RealInteractiveMap({
         } else {
           // Landmark Icons
           let iconSvg = "";
-          let bgClass = "bg-[#0784C8]";
+          let bgClass = "bg-[#0773b0]";
           let ringColor = "rgba(7,132,200,0.3)";
 
           if (landmark.category === "airport") {
-            bgClass = "bg-[#087fc3]";
+            bgClass = "bg-[#0773b0]";
             ringColor = "rgba(8,127,195,0.4)";
             iconSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`;
           } else if (landmark.category === "hospital") {
@@ -243,7 +243,7 @@ export function RealInteractiveMap({
         const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${landmark.coordinates.latitude},${landmark.coordinates.longitude}`;
         const popupContent = `
           <div style="font-family: var(--font-sans, sans-serif); min-width: 220px; padding: 4px;">
-            <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #0784C8; letter-spacing: 0.05em; margin-bottom: 2px;">
+            <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #0773b0; letter-spacing: 0.05em; margin-bottom: 2px;">
               ${landmark.categoryLabel} • ${landmark.city}
             </div>
             <div style="font-size: 14px; font-weight: 700; color: #071a28; line-height: 1.25; margin-bottom: 6px;">
@@ -258,7 +258,7 @@ export function RealInteractiveMap({
               </div>
             ` : ""}
             <div style="display: flex; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid #eef2f6; padding-top: 8px; margin-top: 6px;">
-              <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; font-weight: 700; color: #0784C8; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+              <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; font-weight: 700; color: #0773b0; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                 Google Maps ↗
               </a>
               ${landmark.propertySlug ? `
@@ -355,7 +355,7 @@ export function RealInteractiveMap({
                   onClick={() => setActiveTile(tileKey)}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-bold capitalize transition-all ${
                     activeTile === tileKey
-                      ? "bg-white text-[#0784C8] shadow-xs"
+                      ? "bg-white text-[#0773b0] shadow-xs"
                       : "text-[#647581] hover:text-[#071a28]"
                   }`}
                 >
@@ -384,8 +384,8 @@ export function RealInteractiveMap({
               onClick={() => setActiveCategory(cat.id)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 activeCategory === cat.id
-                  ? "bg-[#0784C8] text-white shadow-xs"
-                  : "bg-white text-[#4a6171] border border-[rgba(7,26,40,0.1)] hover:border-[#0784C8] hover:text-[#0784C8]"
+                  ? "bg-[#0773b0] text-white shadow-xs"
+                  : "bg-white text-[#4a6171] border border-[rgba(7,26,40,0.1)] hover:border-[#0773b0] hover:text-[#0773b0]"
               }`}
             >
               {cat.icon}
@@ -410,7 +410,7 @@ export function RealInteractiveMap({
 
           {/* Map Overlay Quick Guide Badge */}
           <div className="absolute top-4 left-4 z-20 pointer-events-none hidden sm:flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-[rgba(7,26,40,0.1)] shadow-sm text-xs font-semibold text-[#071a28]">
-            <Navigation2 size={13} className="text-[#0784C8]" />
+            <Navigation2 size={13} className="text-[#0773b0]" />
             <span>Interactive GIS Explorer • Click pins for details &amp; routes</span>
           </div>
         </div>
@@ -421,7 +421,7 @@ export function RealInteractiveMap({
             <div className="space-y-4">
               {/* Category & Region Pill */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[rgba(7,132,200,0.08)] text-[#0784C8]">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[rgba(7,132,200,0.08)] text-[#0773b0]">
                   {selectedLandmark.categoryLabel}
                 </span>
                 <span className="text-xs text-[#667d8f] font-mono">
@@ -465,7 +465,7 @@ export function RealInteractiveMap({
               {/* Highlight Badge */}
               {selectedLandmark.highlight && (
                 <div className="p-3 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)] flex items-start gap-2 text-xs text-[#071a28] font-medium">
-                  <ShieldCheck size={16} className="text-[#0784C8] flex-shrink-0 mt-0.5" />
+                  <ShieldCheck size={16} className="text-[#0773b0] flex-shrink-0 mt-0.5" />
                   <span>{selectedLandmark.highlight}</span>
                 </div>
               )}
@@ -483,7 +483,7 @@ export function RealInteractiveMap({
                 {selectedLandmark.propertySlug ? (
                   <Link
                     href={`/properties/${selectedLandmark.propertySlug}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#071a28] hover:bg-[#0784C8] text-white text-xs font-bold tracking-wide transition-all shadow-sm"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#071a28] hover:bg-[#0773b0] text-white text-xs font-bold tracking-wide transition-all shadow-sm"
                   >
                     <span>View Plot Dossier</span>
                     <ArrowRight size={14} />
@@ -493,7 +493,7 @@ export function RealInteractiveMap({
                     href={`https://www.google.com/maps/search/?api=1&query=${selectedLandmark.coordinates.latitude},${selectedLandmark.coordinates.longitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#071a28] hover:bg-[#0784C8] text-white text-xs font-bold tracking-wide transition-all shadow-sm"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#071a28] hover:bg-[#0773b0] text-white text-xs font-bold tracking-wide transition-all shadow-sm"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink size={13} />
@@ -512,7 +512,7 @@ export function RealInteractiveMap({
             </div>
           ) : (
             <div className="text-center py-12 text-[#647581]">
-              <MapPin size={28} className="mx-auto mb-2 text-[#0784C8] opacity-50" />
+              <MapPin size={28} className="mx-auto mb-2 text-[#0773b0] opacity-50" />
               <p className="text-sm font-semibold">Select any pin on the map to inspect details.</p>
             </div>
           )}
@@ -530,7 +530,7 @@ export function RealInteractiveMap({
                   onClick={() => handleFocusLandmark(lm)}
                   className={`w-full text-left p-2 rounded-lg flex items-center justify-between transition-colors ${
                     selectedLandmark?.id === lm.id
-                      ? "bg-[rgba(7,132,200,0.1)] text-[#0784C8] font-bold"
+                      ? "bg-[rgba(7,132,200,0.1)] text-[#0773b0] font-bold"
                       : "hover:bg-[#F5F1E9] text-[#4a6171]"
                   }`}
                 >

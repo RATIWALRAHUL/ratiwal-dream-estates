@@ -9,12 +9,14 @@ interface PropertyAreaCalculatorProps {
   plotOptions?: PlotOption[];
   selectedOption?: PlotOption | null;
   defaultRatePerSqYd?: number;
+  units?: boolean;
 }
 
 export function PropertyAreaCalculator({
   plotOptions = [],
   selectedOption = null,
   defaultRatePerSqYd = 25000,
+  units = false,
 }: PropertyAreaCalculatorProps) {
   const widthId = useId();
   const lengthId = useId();
@@ -291,7 +293,7 @@ export function PropertyAreaCalculator({
               <div className="space-y-3.5 sm:space-y-4 mb-4 sm:mb-6">
                 <div>
                   <span className="text-[10.5px] sm:text-[11px] font-bold text-[#52BDE9] uppercase tracking-wider block mb-1">
-                    Computed Plot Area
+                    {units ? "Computed Unit Area" : "Computed Plot Area"}
                   </span>
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl sm:text-3xl font-heading font-bold text-white">

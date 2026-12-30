@@ -16,7 +16,7 @@ export function CaseStudyGrid({ caseStudies }: CaseStudyGridProps) {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Section Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Property Journeys</span>
           </div>

@@ -43,7 +43,7 @@ export function MarketMap({ locations, properties, selectedLocationSlug, onSelec
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
               <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Real Geographic GIS Navigator</span>
             </div>
@@ -115,7 +115,7 @@ export function MarketMap({ locations, properties, selectedLocationSlug, onSelec
                   <div key={loc.id} className="py-6 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div className="md:col-span-4">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#0784C8]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#0773b0]">
                           {loc.state}
                         </span>
                       </div>
@@ -127,7 +127,7 @@ export function MarketMap({ locations, properties, selectedLocationSlug, onSelec
                       <p className="text-xs text-[#4a6171] leading-relaxed mb-2">
                         {loc.shortDescription}
                       </p>
-                      <div className="flex items-center gap-3 text-xs text-[#0784C8]">
+                      <div className="flex items-center gap-3 text-xs text-[#0773b0]">
                         <span className="flex items-center gap-1 font-semibold">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#24D17F]" />
                           {stats.propertyCount} Active Listings

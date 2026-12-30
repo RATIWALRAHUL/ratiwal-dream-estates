@@ -13,7 +13,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Before you pay</span>
           </div>
@@ -37,7 +37,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0784C8]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#0773b0]">
                     {item.category}
                   </span>
                   <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-[#031C2B] font-semibold border border-[rgba(7,26,40,0.08)]">
@@ -60,7 +60,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
         {/* Statutory Legal Disclaimer Notice */}
         <div className="p-6 sm:p-7 rounded-2xl bg-[#FFFDF8] border-2 border-[rgba(7,132,200,0.25)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 lg:gap-6">
           <div className="flex items-start gap-3 max-w-[850px]">
-            <AlertCircle className="w-5 h-5 text-[#0784C8] flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertCircle className="w-5 h-5 text-[#0773b0] flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs text-[#4a6171] leading-relaxed">
               <strong className="text-[#031C2B] block text-sm mb-0.5">Statutory Legal Disclosure:</strong>
               Property details, regulatory approvals, pricing benchmarks, and infrastructure completion timelines should be independently verified before entering into binding agreements or financial commitments.
@@ -70,7 +70,7 @@ export function BuyerConsiderations({ considerations, locationName }: BuyerConsi
           <div className="flex items-center gap-4 flex-shrink-0">
             <Link
               href="/why-choose-us"
-              className="text-xs font-bold text-[#0784C8] hover:underline"
+              className="text-xs font-bold text-[#0773b0] hover:underline"
             >
               Our Verification Process
             </Link>

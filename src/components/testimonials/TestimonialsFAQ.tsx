@@ -48,8 +48,8 @@ export function TestimonialsFAQ() {
       <div className="w-[calc(100%-32px)] sm:w-[calc(100%-48px)] max-w-[1100px] mx-auto">
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0784C8]" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0784C8]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0773b0]" aria-hidden="true" />
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0773b0]">
               Frequently Asked Questions
             </span>
           </div>
@@ -78,8 +78,8 @@ export function TestimonialsFAQ() {
                 key={index}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isOpen
-                    ? "bg-[#F0F7FD]/70 border-[#0784C8]/40 shadow-xs"
-                    : "bg-white border-[#0B2239]/8 hover:border-[#0784C8]/30 hover:bg-slate-50/50 shadow-2xs"
+                    ? "bg-[#F0F7FD]/70 border-[#0773b0]/40 shadow-xs"
+                    : "bg-white border-[#0B2239]/8 hover:border-[#0773b0]/30 hover:bg-slate-50/50 shadow-2xs"
                 }`}
               >
                 <button
@@ -88,7 +88,7 @@ export function TestimonialsFAQ() {
                   aria-expanded={isOpen}
                   aria-controls={faqId}
                   onClick={() => toggleFAQ(index)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-semibold text-base sm:text-lg text-[#0B2239] hover:text-[#0784C8] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0784C8] cursor-pointer"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-semibold text-base sm:text-lg text-[#0B2239] hover:text-[#0773b0] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0773b0] cursor-pointer"
                 >
                   <span className="font-medium text-sm sm:text-base text-[#0B2239] leading-snug">
                     {faq.question}
@@ -96,8 +96,8 @@ export function TestimonialsFAQ() {
                   <div
                     className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                       isOpen
-                        ? "bg-[#0784C8] text-white"
-                        : "bg-slate-100 text-[#0784C8]"
+                        ? "bg-[#0773b0] text-white"
+                        : "bg-slate-100 text-[#0773b0]"
                     }`}
                   >
                     <ChevronDown
@@ -125,11 +125,11 @@ export function TestimonialsFAQ() {
 
         {/* Links to Privacy & Disclaimer */}
         <div className="mt-10 pt-6 border-t border-[rgba(7,26,40,0.08)] flex flex-wrap items-center justify-center gap-6 text-xs text-[#52657A]">
-          <Link href="/privacy-policy" className="hover:text-[#0784C8] underline">
+          <Link href="/privacy-policy" className="hover:text-[#0773b0] underline">
             Read our complete Privacy Policy
           </Link>
           <span>•</span>
-          <Link href="/disclaimer" className="hover:text-[#0784C8] underline">
+          <Link href="/disclaimer" className="hover:text-[#0773b0] underline">
             Read Statutory Advisory Disclaimer
           </Link>
         </div>

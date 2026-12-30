@@ -81,7 +81,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
               </p>
               <Link
                 href="/faq"
-                className="mt-4 inline-flex items-center gap-1.5 text-(length:--fs-small) font-bold text-[#087fc3] hover:underline self-start"
+                className="mt-4 inline-flex items-center gap-1.5 text-(length:--fs-small) font-bold text-[#0773b0] hover:underline self-start"
               >
                 <span>View all FAQs</span>
                 <ArrowRight size={15} aria-hidden="true" />
@@ -141,8 +141,8 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                       key={index}
                       className={`rounded-(--corner-sm) border transition-colors duration-300 overflow-hidden flex flex-col ${
                         isOpen
-                          ? "border-[#087fc3]/40 bg-[#f5f9fc]"
-                          : "flex-1 justify-center border-[rgba(7,29,45,0.08)] bg-white hover:border-[#087fc3]/30"
+                          ? "border-[#0773b0]/40 bg-[#f5f9fc]"
+                          : "flex-1 justify-center border-[rgba(7,29,45,0.08)] bg-white hover:border-[#0773b0]/30"
                       }`}
                     >
                       <button
@@ -151,7 +151,7 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                         aria-expanded={isOpen}
                         aria-controls={regionId}
                         onClick={() => toggleItem(index)}
-                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#087fc3]"
+                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0773b0]"
                       >
                         <span className="text-(length:--fs-copy) font-semibold leading-snug text-[#071a28]">
                           {faq.question}
@@ -159,8 +159,8 @@ export function HomeFAQ({ faqs = HOME_FAQS }: { faqs?: HomeFaqItem[] }) {
                         <span
                           className={`grid place-items-center w-8 h-8 rounded-full flex-shrink-0 transition-colors duration-300 ${
                             isOpen
-                              ? "bg-[#087fc3] text-white"
-                              : "bg-[#eaf5fa] text-[#087fc3]"
+                              ? "bg-[#0773b0] text-white"
+                              : "bg-[#eaf5fa] text-[#0773b0]"
                           }`}
                         >
                           <ChevronDown

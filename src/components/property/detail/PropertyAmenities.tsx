@@ -30,7 +30,7 @@ export function PropertyAmenities({ amenities, propertyName }: PropertyAmenities
     <section aria-labelledby="amenities-heading" className="mb-8 sm:mb-12">
       <div className="p-4 sm:p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
         <div className="max-w-[720px] mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
             <Layers className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Infrastructure &amp; Amenities</span>
           </div>
@@ -56,7 +56,7 @@ export function PropertyAmenities({ amenities, propertyName }: PropertyAmenities
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-8 h-8 rounded-lg bg-white text-[#0784C8] flex items-center justify-center shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] flex items-center justify-center shadow-2xs">
                       <Icon className="w-4 h-4" />
                     </div>
                     <span
@@ -65,7 +65,7 @@ export function PropertyAmenities({ amenities, propertyName }: PropertyAmenities
                           ? "bg-[rgba(36,209,127,0.12)] text-[#10854d]"
                           : item.status === "Under Development"
                           ? "bg-[rgba(243,156,18,0.12)] text-[#b85e13]"
-                          : "bg-[#edf5f9] text-[#0784C8]"
+                          : "bg-[#edf5f9] text-[#0773b0]"
                       }`}
                     >
                       {item.status}

@@ -86,7 +86,7 @@ export function PropertyLeafletMap({ property }: PropertyLeafletMapProps) {
           <div style="font-size: 11px; color: #4a6171; margin-bottom: 6px;">
             ${property.location}
           </div>
-          <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; font-weight: 700; color: #0784C8; text-decoration: none;">
+          <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; font-weight: 700; color: #0773b0; text-decoration: none;">
             Open in Google Maps ↗
           </a>
         </div>
@@ -94,11 +94,11 @@ export function PropertyLeafletMap({ property }: PropertyLeafletMapProps) {
 
       // Surrounding Landmarks (Airports, Hospitals, Stations, Expressways)
       nearbyLandmarks.forEach((lm) => {
-        let bgClass = "bg-[#0784C8]";
+        let bgClass = "bg-[#0773b0]";
         let iconSvg = "";
 
         if (lm.category === "airport") {
-          bgClass = "bg-[#087fc3]";
+          bgClass = "bg-[#0773b0]";
           iconSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`;
         } else if (lm.category === "hospital") {
           bgClass = "bg-[#e11d48]";
@@ -134,7 +134,7 @@ export function PropertyLeafletMap({ property }: PropertyLeafletMapProps) {
 
         lmMarker.bindPopup(`
           <div style="font-family: var(--font-sans, sans-serif); min-width: 200px; padding: 4px;">
-            <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #0784C8; margin-bottom: 2px;">
+            <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #0773b0; margin-bottom: 2px;">
               ${lm.categoryLabel}
             </div>
             <div style="font-size: 13px; font-weight: 700; color: #071a28; margin-bottom: 4px;">

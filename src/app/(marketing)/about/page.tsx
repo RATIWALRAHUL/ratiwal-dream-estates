@@ -13,9 +13,6 @@ import { buildBreadcrumbSchema, buildWebPageSchema, sanitizeJsonLd } from "@/lib
 import { siteConfig } from "@/config/site";
 
 export const metadata = getMetadata({
-  title: "Property Advisor in Jaipur: About Us",
-  description:
-    "Meet Ratiwal Dream Estates, a Jaipur-based property consultancy. Learn our land verification process and how we guide plot buyers and investors.",
   slug: "/about",
 });
 

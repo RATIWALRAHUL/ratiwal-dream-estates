@@ -17,7 +17,7 @@ export function FeaturedClientStory({ caseStudy }: FeaturedClientStoryProps) {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         <div className="rounded-3xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.1)] p-7 sm:p-10 lg:p-12 overflow-hidden shadow-sm">
           {/* Section Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-6">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Featured Experience</span>
           </div>
@@ -25,7 +25,7 @@ export function FeaturedClientStory({ caseStudy }: FeaturedClientStoryProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Story Editorial Details */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 text-xs text-[#0784C8] font-semibold mb-2">
+              <div className="flex items-center gap-2 text-xs text-[#0773b0] font-semibold mb-2">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{caseStudy.location} • {caseStudy.propertyType}</span>
               </div>
@@ -53,7 +53,7 @@ export function FeaturedClientStory({ caseStudy }: FeaturedClientStoryProps) {
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-[rgba(7,26,40,0.07)]">
-                  <span className="text-xs font-bold text-[#0784C8] uppercase block mb-1">
+                  <span className="text-xs font-bold text-[#0773b0] uppercase block mb-1">
                     Ratiwal Advisory Approach
                   </span>
                   <p className="text-xs text-[#536574] leading-relaxed">
@@ -64,7 +64,7 @@ export function FeaturedClientStory({ caseStudy }: FeaturedClientStoryProps) {
 
               {/* Client Quote Strip */}
               {caseStudy.clientQuote && (
-                <div className="p-4 rounded-xl bg-white border-l-4 border-[#0784C8] mb-8">
+                <div className="p-4 rounded-xl bg-white border-l-4 border-[#0773b0] mb-8">
                   <p className="text-xs sm:text-sm text-[#031C2B] italic leading-relaxed mb-1.5">
                     “{caseStudy.clientQuote}”
                   </p>

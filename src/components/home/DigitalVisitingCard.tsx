@@ -105,10 +105,10 @@ function CardFront() {
           onClick={(e) => e.stopPropagation()}
           tabIndex={-1}
         >
-          <span className="w-4 h-4 rounded-full bg-[#087FC3] flex items-center justify-center flex-shrink-0">
+          <span className="w-4 h-4 rounded-full bg-[#0773b0] flex items-center justify-center flex-shrink-0">
             <Phone size={8} className="text-white" />
           </span>
-          <span className="text-[#2c3e50] text-[8px] sm:text-[9.5px] font-medium group-hover:text-[#087FC3] transition-colors">
+          <span className="text-[#2c3e50] text-[8px] sm:text-[9.5px] font-medium group-hover:text-[#0773b0] transition-colors">
             +91 99295 33436
           </span>
         </a>
@@ -118,15 +118,15 @@ function CardFront() {
           onClick={(e) => e.stopPropagation()}
           tabIndex={-1}
         >
-          <span className="w-4 h-4 rounded-full bg-[#087FC3] flex items-center justify-center flex-shrink-0">
+          <span className="w-4 h-4 rounded-full bg-[#0773b0] flex items-center justify-center flex-shrink-0">
             <Mail size={8} className="text-white" />
           </span>
-          <span className="text-[#2c3e50] text-[8px] sm:text-[9.5px] font-medium truncate group-hover:text-[#087FC3] transition-colors">
+          <span className="text-[#2c3e50] text-[8px] sm:text-[9.5px] font-medium truncate group-hover:text-[#0773b0] transition-colors">
             ratiwaldreamrealty@gmail.com
           </span>
         </a>
         <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded-full bg-[#087FC3] flex items-center justify-center flex-shrink-0">
+          <span className="w-4 h-4 rounded-full bg-[#0773b0] flex items-center justify-center flex-shrink-0">
             <ShieldCheck size={8} className="text-white" />
           </span>
           <span className="text-[#2c3e50] text-[8px] sm:text-[9.5px] font-medium leading-tight">
@@ -163,7 +163,7 @@ function CardBack() {
         </div>
         <div>
           <div className="w-5 h-[1.5px] bg-[#D7A63C] mb-1.5" />
-          <span className="text-[#087FC3] text-[8px] sm:text-[10px] font-semibold italic">
+          <span className="text-[#0773b0] text-[8px] sm:text-[10px] font-semibold italic">
             Property Consultant
           </span>
         </div>
@@ -296,13 +296,13 @@ function ShareModal({ onClose, pageUrl }: { onClose: () => void; pageUrl: string
           {/* Copy link */}
           <button
             onClick={handleCopy}
-            className="w-full flex items-center gap-3 p-3.5 rounded-xl border border-[rgba(6,30,46,0.1)] hover:border-[#087FC3] hover:bg-[#f0f7ff] transition-all text-left group"
+            className="w-full flex items-center gap-3 p-3.5 rounded-xl border border-[rgba(6,30,46,0.1)] hover:border-[#0773b0] hover:bg-[#f0f7ff] transition-all text-left group"
           >
-            <div className="w-10 h-10 rounded-full bg-[#f0f7ff] group-hover:bg-[#087FC3]/10 flex items-center justify-center flex-shrink-0 transition-colors">
+            <div className="w-10 h-10 rounded-full bg-[#f0f7ff] group-hover:bg-[#0773b0]/10 flex items-center justify-center flex-shrink-0 transition-colors">
               {copied ? (
                 <Check size={18} className="text-emerald-600" />
               ) : (
-                <Copy size={18} className="text-[#087FC3]" />
+                <Copy size={18} className="text-[#0773b0]" />
               )}
             </div>
             <div>
@@ -334,9 +334,9 @@ function ShareModal({ onClose, pageUrl }: { onClose: () => void; pageUrl: string
           {/* Email */}
           <a
             href={mailUrl}
-            className="w-full flex items-center gap-3 p-3.5 rounded-xl border border-[rgba(6,30,46,0.1)] hover:border-[#087FC3] hover:bg-[#f0f7ff] transition-all"
+            className="w-full flex items-center gap-3 p-3.5 rounded-xl border border-[rgba(6,30,46,0.1)] hover:border-[#0773b0] hover:bg-[#f0f7ff] transition-all"
           >
-            <div className="w-10 h-10 rounded-full bg-[#087FC3] flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#0773b0] flex items-center justify-center flex-shrink-0">
               <Mail size={18} className="text-white" />
             </div>
             <div>
@@ -558,7 +558,7 @@ export default function DigitalVisitingCard() {
           onClick={handleFlip}
           aria-pressed={isFlipped}
           aria-label={isFlipped ? "Flip to front" : "Flip to back"}
-          className="flex-1 group inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-[rgba(6,30,46,0.15)] bg-white hover:bg-[#061e2e] hover:text-white hover:border-[#061e2e] text-[#061e2e] text-[11px] sm:text-[12px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#087FC3] select-none shadow-[0_1px_6px_rgba(6,30,46,0.08)]"
+          className="flex-1 group inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-[rgba(6,30,46,0.15)] bg-white hover:bg-[#061e2e] hover:text-white hover:border-[#061e2e] text-[#061e2e] text-[11px] sm:text-[12px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#0773b0] select-none shadow-[0_1px_6px_rgba(6,30,46,0.08)]"
         >
           <RotateCcw size={12} className="flex-shrink-0 group-hover:rotate-[-180deg] transition-transform duration-500" aria-hidden="true" />
           <span>Flip Card</span>
@@ -569,7 +569,7 @@ export default function DigitalVisitingCard() {
           id="share-card-btn"
           onClick={handleShare}
           aria-label="Share contact details"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-[rgba(6,30,46,0.15)] bg-white hover:bg-[#061e2e] hover:text-white hover:border-[#061e2e] text-[#061e2e] text-[11px] sm:text-[12px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#087FC3] select-none shadow-[0_1px_6px_rgba(6,30,46,0.08)]"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-[rgba(6,30,46,0.15)] bg-white hover:bg-[#061e2e] hover:text-white hover:border-[#061e2e] text-[#061e2e] text-[11px] sm:text-[12px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#0773b0] select-none shadow-[0_1px_6px_rgba(6,30,46,0.08)]"
         >
           <Share2 size={12} className="flex-shrink-0" aria-hidden="true" />
           <span>Share</span>
@@ -580,7 +580,7 @@ export default function DigitalVisitingCard() {
           id="save-contact-btn"
           onClick={handleDownload}
           aria-label="Download vCard contact file"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-[rgba(6,30,46,0.15)] bg-white hover:bg-[#061e2e] hover:text-white hover:border-[#061e2e] text-[#061e2e] text-[11px] sm:text-[12px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#087FC3] select-none shadow-[0_1px_6px_rgba(6,30,46,0.08)]"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-[rgba(6,30,46,0.15)] bg-white hover:bg-[#061e2e] hover:text-white hover:border-[#061e2e] text-[#061e2e] text-[11px] sm:text-[12px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#0773b0] select-none shadow-[0_1px_6px_rgba(6,30,46,0.08)]"
         >
           {dlStatus === "done" ? (
             <>

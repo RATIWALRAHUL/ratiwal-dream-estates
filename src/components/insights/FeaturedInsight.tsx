@@ -13,7 +13,7 @@ export function FeaturedInsight({ article }: FeaturedInsightProps) {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         <div className="rounded-3xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.1)] p-7 sm:p-10 lg:p-12 overflow-hidden shadow-sm">
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-6">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Featured Guide</span>
           </div>
@@ -21,7 +21,7 @@ export function FeaturedInsight({ article }: FeaturedInsightProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Editorial Summary & Takeaways */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3 text-xs text-[#0784C8] font-semibold mb-2">
+              <div className="flex items-center gap-3 text-xs text-[#0773b0] font-semibold mb-2">
                 <span>{article.category}</span>
                 <span>•</span>
                 <span className="flex items-center gap-1 text-[#667d8f]">
@@ -67,7 +67,7 @@ export function FeaturedInsight({ article }: FeaturedInsightProps) {
                 </Link>
 
                 <div className="flex items-center gap-2 text-xs text-[#667d8f]">
-                  <User className="w-3.5 h-3.5 text-[#0784C8]" />
+                  <User className="w-3.5 h-3.5 text-[#0773b0]" />
                   <span>By {article.author.name}</span>
                 </div>
               </div>

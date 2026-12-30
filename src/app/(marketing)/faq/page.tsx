@@ -7,10 +7,6 @@ import { siteConfig } from "@/config/site";
 export const revalidate = 120;
 
 export const metadata = getMetadata({
-  title: "Plot Buying FAQs: JDA, RERA, 90-A | Ratiwal Dream Estates",
-  absoluteTitle: true,
-  description:
-    "Answers on buying plots in Jaipur, Ajmer and Dholera: JDA approval, RERA, 90-A conversion, charges, site visits and documents.",
   keywords: [
     "plots in Jaipur",
     "JDA approved plots in Jaipur",

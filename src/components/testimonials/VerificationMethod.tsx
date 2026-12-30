@@ -74,7 +74,7 @@ export function VerificationMethod() {
                   key={i}
                   className="p-5 rounded-2xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.07)] flex flex-col justify-between"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center text-[#0784C8] mb-3 shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center text-[#0773b0] mb-3 shadow-xs">
                     <Icon className="w-4 h-4" />
                   </div>
                   <h3 className="font-heading text-sm font-bold text-[#031C2B] mb-1.5">

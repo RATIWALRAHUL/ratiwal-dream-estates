@@ -16,6 +16,7 @@ export function CookieConsentBar() {
   const [reopened, setReopened] = useState(false);
   const open = reopened || stored === "none";
   const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
 
   useEffect(() => {
     const reopen = () => setReopened(true);
@@ -23,22 +24,12 @@ export function CookieConsentBar() {
     return () => window.removeEventListener(CONSENT_REOPEN_EVENT, reopen);
   }, []);
 
-  // The modal, the WhatsApp button and the page's bottom padding read this to stay clear of the bar.
   useEffect(() => {
-    const root = document.documentElement;
     const node = ref.current;
-    if (!open || !node) {
-      root.style.removeProperty("--consent-h");
-      return;
-    }
-    const set = () => root.style.setProperty("--consent-h", `${node.offsetHeight + 16}px`);
-    set();
-    const ro = new ResizeObserver(set);
+    if (!open || !node) return;
+    const ro = new ResizeObserver(() => setHeight(node.offsetHeight));
     ro.observe(node);
-    return () => {
-      ro.disconnect();
-      root.style.removeProperty("--consent-h");
-    };
+    return () => ro.disconnect();
   }, [open]);
 
   if (!open) return null;
@@ -56,6 +47,9 @@ export function CookieConsentBar() {
       data-consent-banner
       className="site-ui fixed bottom-3 left-3 right-3 z-[var(--z-consent)] rounded-(--corner-lg) border border-[var(--line)] bg-white p-4 shadow-[var(--shadow-md)] sm:bottom-6 sm:left-6 sm:right-auto sm:w-[380px] sm:p-5"
     >
+      {/* The page's bottom padding, the WhatsApp button and the modal stay clear of the bar. Only they get the
+          value: set on <html> it made the browser restyle the whole page on every first visit. */}
+      {height > 0 && <style>{`body,[data-clear-consent]{--consent-h:${height + 16}px}`}</style>}
       <div className="flex flex-col gap-3">
         <p className="text-sm leading-snug text-[var(--text-secondary)]">
           We use essential cookies and, if you allow it, analytics cookies to see which pages are useful.{" "}

@@ -22,7 +22,7 @@ export function MicroMarketPreview({ locations }: MicroMarketPreviewProps) {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Section Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Local Context</span>
           </div>
@@ -48,7 +48,7 @@ export function MicroMarketPreview({ locations }: MicroMarketPreviewProps) {
               <div>
                 {/* Parent Location Badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0784C8] flex items-center gap-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0773b0] flex items-center gap-1">
                     <MapPin className="w-3 h-3" />
                     {mm.parentLocationName}, {mm.parentState.split("/")[0]}
                   </span>
@@ -57,7 +57,7 @@ export function MicroMarketPreview({ locations }: MicroMarketPreviewProps) {
                   </span>
                 </div>
 
-                <h3 className="font-heading text-xl text-[#031C2B] font-normal mb-1.5 group-hover:text-[#0784C8] transition-colors">
+                <h3 className="font-heading text-xl text-[#031C2B] font-normal mb-1.5 group-hover:text-[#0773b0] transition-colors">
                   {mm.name}
                 </h3>
                 <p className="text-xs text-[#667d8f] font-medium mb-4 italic">
@@ -91,7 +91,7 @@ export function MicroMarketPreview({ locations }: MicroMarketPreviewProps) {
 
                 <Link
                   href={`/locations/${mm.parentLocationSlug}#micro-markets`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0784C8] group-hover:text-[#031C2B] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0773b0] group-hover:text-[#031C2B] transition-colors"
                   aria-label={`Learn more about ${mm.name} in ${mm.parentLocationName}`}
                 >
                   <span>Explore Belt</span>

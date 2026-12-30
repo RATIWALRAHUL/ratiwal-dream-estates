@@ -18,9 +18,11 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [pageLoaded, setPageLoaded] = useState(false);
+  const nextIndex = (currentIndex + 1) % heroPhotos.length;
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // The other slides overlap the first, so loading="lazy" would still fetch them all up front.
+  // Instead, once the page has loaded, only the next slide is fetched ahead of its turn.
   useEffect(() => {
     const markLoaded = () => setPageLoaded(true);
     if (document.readyState === "complete") {
@@ -121,7 +123,7 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
               }`}
             >
               <div className="hero-drone-zoom-layer">
-                {(index === INITIAL_SLIDE_INDEX || isActive || pageLoaded) && (
+                {(index === INITIAL_SLIDE_INDEX || isActive || isExiting || (pageLoaded && index === nextIndex)) && (
                   <Image
                     src={slide.image}
                     alt={slide.alt}
@@ -130,6 +132,8 @@ export function HeroSlider({ locations = ["Jaipur"] }: { locations?: string[] })
                     fetchPriority={index === INITIAL_SLIDE_INDEX ? "high" : undefined}
                     // Phones crop this wide photo to a tall frame, so it needs more than the screen width.
                     sizes="(max-width: 767px) 140vw, 100vw"
+                    // Sits under a dark overlay, so the lower quality is not visible.
+                    quality={60}
                     className="hero-slide-image"
                   />
                 )}

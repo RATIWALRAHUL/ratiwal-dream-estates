@@ -7,7 +7,7 @@ export function TrustSummary() {
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[rgba(7,26,40,0.1)]">
           {/* Principle 1 */}
           <div className="py-4 md:py-0 md:px-6 first:pl-0 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center flex-shrink-0 text-[#0784C8] shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center flex-shrink-0 text-[#0773b0] shadow-sm">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -22,7 +22,7 @@ export function TrustSummary() {
 
           {/* Principle 2 */}
           <div className="py-4 md:py-0 md:px-6 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center flex-shrink-0 text-[#0784C8] shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center flex-shrink-0 text-[#0773b0] shadow-sm">
               <FileCheck2 className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -37,7 +37,7 @@ export function TrustSummary() {
 
           {/* Principle 3 */}
           <div className="py-4 md:py-0 md:px-6 last:pr-0 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center flex-shrink-0 text-[#0784C8] shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex items-center justify-center flex-shrink-0 text-[#0773b0] shadow-sm">
               <Lock className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>

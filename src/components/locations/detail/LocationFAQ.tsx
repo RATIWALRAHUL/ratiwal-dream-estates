@@ -36,8 +36,8 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
           <div className="inline-flex items-center justify-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0784C8]" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0784C8]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0773b0]" aria-hidden="true" />
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0773b0]">
               Frequently Asked Questions
             </span>
           </div>
@@ -66,8 +66,8 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
                 key={index}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isOpen
-                    ? "bg-[#F0F7FD]/70 border-[#0784C8]/40 shadow-xs"
-                    : "bg-white border-[#0B2239]/8 hover:border-[#0784C8]/30 hover:bg-slate-50/50 shadow-2xs"
+                    ? "bg-[#F0F7FD]/70 border-[#0773b0]/40 shadow-xs"
+                    : "bg-white border-[#0B2239]/8 hover:border-[#0773b0]/30 hover:bg-slate-50/50 shadow-2xs"
                 }`}
               >
                 <button
@@ -76,7 +76,7 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
                   aria-expanded={isOpen}
                   aria-controls={regionId}
                   onClick={() => toggleItem(index)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-semibold text-base sm:text-lg text-[#0B2239] hover:text-[#0784C8] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0784C8] cursor-pointer"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-semibold text-base sm:text-lg text-[#0B2239] hover:text-[#0773b0] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0773b0] cursor-pointer"
                 >
                   <span className="font-medium text-sm sm:text-base text-[#0B2239] leading-snug">
                     {item.question}
@@ -84,8 +84,8 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
                   <div
                     className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                       isOpen
-                        ? "bg-[#0784C8] text-white"
-                        : "bg-slate-100 text-[#0784C8]"
+                        ? "bg-[#0773b0] text-white"
+                        : "bg-slate-100 text-[#0773b0]"
                     }`}
                   >
                     <ChevronDown
@@ -123,7 +123,7 @@ export function LocationFAQ({ faq, locationName }: LocationFAQProps) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2239] hover:bg-[#0784C8] text-white text-xs font-semibold transition-all shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2239] hover:bg-[#0773b0] text-white text-xs font-semibold transition-all shadow-xs"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>Consult {locationName} Advisor</span>

@@ -44,9 +44,9 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
       <div className="p-4 sm:p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-5 sm:mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
               <Map className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Sanctioned Layout Map</span>
+              <span>Layout Map</span>
             </div>
             <h2
               id="masterplan-heading"
@@ -86,14 +86,14 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-white/70">
-                The layout image is not available online right now. Ask us for the sanctioned layout plan.
+                The layout image is not available online right now. Ask us for the layout plan.
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#031C2B]/30 via-transparent to-transparent opacity-60" />
 
             {/* Top-right quick enlarge pill */}
             {hasImage && (
-            <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(3,28,43,0.85)] hover:bg-[#0784C8] text-white text-[11px] sm:text-xs font-semibold backdrop-blur-md border border-[rgba(255,255,255,0.2)] shadow-sm transition-colors">
+            <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(3,28,43,0.85)] hover:bg-[#0773b0] text-white text-[11px] sm:text-xs font-semibold backdrop-blur-md border border-[rgba(255,255,255,0.2)] shadow-sm transition-colors">
               <Maximize2 className="w-3.5 h-3.5 text-[#52BDE9]" />
               <span>Tap to Enlarge</span>
             </div>
@@ -117,7 +117,7 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
               <button
                 type="button"
                 onClick={() => setIsZoomed(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#edf5f9] hover:bg-[#d9ecf6] text-[#0784C8] text-xs font-bold transition-colors min-h-[40px] text-center"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#edf5f9] hover:bg-[#d9ecf6] text-[#0773b0] text-xs font-bold transition-colors min-h-[40px] text-center"
                 aria-label="Enlarge masterplan view"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -131,7 +131,7 @@ export function PropertyMasterplan({ masterplan, propertyName }: PropertyMasterp
                   {...(isSameOrigin(masterplan.fileUrl)
                     ? { download: true }
                     : { target: "_blank", rel: "noopener noreferrer" })}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0784C8] hover:bg-[#129be0] text-white text-xs font-bold transition-colors shadow-xs whitespace-nowrap min-h-[40px] text-center"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0773b0] hover:bg-[#129be0] text-white text-xs font-bold transition-colors shadow-xs whitespace-nowrap min-h-[40px] text-center"
                   aria-label={`${downloadLabel}: ${masterplan.title}`}
                 >
                   <Download className="w-3.5 h-3.5" />

@@ -198,7 +198,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
               error
                 ? "border-red-500 focus:border-red-500"
                 : isOpen
-                ? "border-[#087fc3] focus:border-[#087fc3]"
+                ? "border-[#0773b0] focus:border-[#0773b0]"
                 : "border-slate-300 hover:border-slate-400",
               disabled && "opacity-60 cursor-not-allowed bg-gray-50 border-[rgba(7,26,40,0.14)]",
               className

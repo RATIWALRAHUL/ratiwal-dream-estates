@@ -79,7 +79,7 @@ export function InsightFilters({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by keyword, JDA, 90A, RERA..."
-              className="w-full pl-10 pr-10 py-2.5 rounded-full bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)] text-xs sm:text-sm text-[#031C2B] placeholder:text-[#7a93a5] focus:outline-none focus:ring-2 focus:ring-[#0784C8] focus:bg-white transition-colors"
+              className="w-full pl-10 pr-10 py-2.5 rounded-full bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)] text-xs sm:text-sm text-[#031C2B] placeholder:text-[#7a93a5] focus:outline-none focus:ring-2 focus:ring-[#0773b0] focus:bg-white transition-colors"
             />
             {searchTerm && (
               <button
@@ -112,7 +112,7 @@ export function InsightFilters({
           )}
 
           {isPending && (
-            <span className="text-xs text-[#0784C8] animate-pulse">Filtering...</span>
+            <span className="text-xs text-[#0773b0] animate-pulse">Filtering...</span>
           )}
         </div>
       </div>

@@ -140,7 +140,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
                         e.stopPropagation();
                         setIsLocationsExpanded((prev) => !prev);
                       }}
-                      className="p-1 -mr-1 rounded-lg text-slate-400 hover:text-[#087fc3] hover:bg-slate-200/50 transition-colors"
+                      className="p-1 -mr-1 rounded-lg text-slate-400 hover:text-[#0773b0] hover:bg-slate-200/50 transition-colors"
                       aria-label="Toggle locations sub-menu"
                     >
                       <ChevronDown
@@ -155,11 +155,11 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
 
                   {/* Expandable sub-items */}
                   {isLocationsExpanded && (
-                    <div className="pl-4 pr-1 py-1 mt-1 space-y-1 border-l-2 border-[#087fc3]/20 ml-4 animate-in fade-in-0 duration-150">
+                    <div className="pl-4 pr-1 py-1 mt-1 space-y-1 border-l-2 border-[#0773b0]/20 ml-4 animate-in fade-in-0 duration-150">
                       <Link
                         href="/locations"
                         onClick={onClose}
-                        className="flex items-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-[#087fc3] hover:bg-sky-50 transition-colors"
+                        className="flex items-center gap-2 py-2 px-3 rounded-lg text-xs font-bold text-[#0773b0] hover:bg-sky-50 transition-colors"
                       >
                         <MapPin size={12} />
                         <span>All Locations & Corridors</span>
@@ -169,7 +169,7 @@ export default function MobileNavigation({ isOpen, onClose, initialLocations }: 
                           key={loc.id || loc.slug}
                           href={`/locations/${loc.slug}`}
                           onClick={onClose}
-                          className="flex flex-col py-1.5 px-3 rounded-lg text-xs text-slate-700 hover:bg-slate-50 hover:text-[#087fc3] transition-colors"
+                          className="flex flex-col py-1.5 px-3 rounded-lg text-xs text-slate-700 hover:bg-slate-50 hover:text-[#0773b0] transition-colors"
                         >
                           <span className="font-semibold text-slate-900">{loc.name}</span>
                           <span className="text-(length:--fs-label) text-slate-400">

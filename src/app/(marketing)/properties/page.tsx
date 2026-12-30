@@ -14,12 +14,7 @@ import { siteConfig } from "@/config/site";
 
 export const revalidate = 60;
 
-// Title/description are built from the saved Location records (MongoDB), main market
-// first, so every location saved in the dashboard is reflected automatically.
-export async function generateMetadata() {
-  const [locations, properties] = await Promise.all([getAllLocations(), getAllProperties()]);
-  return getMetadata({ ...catalogCopy(summarizeLocations(locations, properties)), slug: "/properties" });
-}
+export const metadata = getMetadata({ slug: "/properties" });
 
 export default async function PropertiesPage() {
   const [properties, locations] = await Promise.all([getAllProperties(), getAllLocations()]);

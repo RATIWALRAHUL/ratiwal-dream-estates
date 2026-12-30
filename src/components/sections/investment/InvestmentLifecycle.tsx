@@ -88,26 +88,26 @@ export function InvestmentLifecycle() {
             <Reveal key={idx} delay={idx * 60}>
               <div className="p-5 sm:p-5.5 rounded-[22px] bg-white/95 backdrop-blur-md border border-[rgba(11,34,57,0.08)] shadow-[0_4px_20px_rgba(11,34,57,0.04)] hover:border-[rgba(8,127,195,0.35)] hover:shadow-[0_16px_36px_rgba(8,127,195,0.12)] hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col justify-between relative group overflow-hidden">
                 {/* Top Subtle Hover Accent Line */}
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#087fc3] via-[#0284c7] to-[#38bdf8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0773b0] via-[#0284c7] to-[#38bdf8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div>
                   {/* Card Header: Step Number Badge + Icon */}
                   <div className="flex items-center justify-between mb-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#087fc3] to-[#0284c7] text-white flex items-center justify-center font-extrabold text-[12px] shadow-[0_4px_12px_rgba(8,127,195,0.3)]">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0773b0] to-[#0284c7] text-white flex items-center justify-center font-extrabold text-[12px] shadow-[0_4px_12px_rgba(8,127,195,0.3)]">
                       {phase.num}
                     </div>
-                    <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#087fc3] flex items-center justify-center group-hover:bg-[#087fc3] group-hover:text-white transition-colors duration-300">
+                    <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0773b0] flex items-center justify-center group-hover:bg-[#0773b0] group-hover:text-white transition-colors duration-300">
                       <phase.icon size={17} strokeWidth={2.2} />
                     </div>
                   </div>
 
                   {/* Stage Category Pill */}
-                  <span className="inline-block text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] uppercase text-[#087fc3] mb-1.5">
+                  <span className="inline-block text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] uppercase text-[#0773b0] mb-1.5">
                     {phase.badge}
                   </span>
 
                   {/* Title */}
-                  <h3 className="text-[15px] sm:text-[16px] text-[#0B2239] font-bold mb-2 leading-snug tracking-tight group-hover:text-[#087fc3] transition-colors">
+                  <h3 className="text-[15px] sm:text-[16px] text-[#0B2239] font-bold mb-2 leading-snug tracking-tight group-hover:text-[#0773b0] transition-colors">
                     {phase.title}
                   </h3>
 
@@ -118,7 +118,7 @@ export function InvestmentLifecycle() {
                 </div>
 
                 {/* Card Footer: Step Progression Indicator */}
-                <div className="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400 group-hover:text-[#087fc3] transition-colors">
+                <div className="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400 group-hover:text-[#0773b0] transition-colors">
                   <span>Phase {phase.num} / 05</span>
                   <ArrowRight size={13} className="transform group-hover:translate-x-1 transition-transform" />
                 </div>

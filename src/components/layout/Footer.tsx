@@ -143,9 +143,9 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
               return (
                 <div
                   key={index}
-                  className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white border border-slate-200/70 shadow-xs hover:border-[#087fc3]/40 hover:shadow-sm transition-all duration-300 group"
+                  className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white border border-slate-200/70 shadow-xs hover:border-[#0773b0]/40 hover:shadow-sm transition-all duration-300 group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-sky-50 text-[#087fc3] flex items-center justify-center flex-shrink-0 group-hover:bg-[#087fc3] group-hover:text-white transition-colors duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-sky-50 text-[#0773b0] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0773b0] group-hover:text-white transition-colors duration-300">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -186,7 +186,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
 
               {/* RERA / Transparency pill badge */}
               <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-xs font-semibold text-[#0a6ba3]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#087fc3]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0773b0]" />
                 <span>Verified Land Consultancy • Jaipur & Mumbai</span>
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Follow Ratiwal Dream Estates on Instagram"
-                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#087fc3] hover:text-white hover:border-[#087fc3] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#0773b0] hover:text-white hover:border-[#0773b0] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
                   >
                     <InstagramIcon className="w-4 h-4" />
                   </a>
@@ -214,7 +214,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Follow Ratiwal Dream Estates on Facebook"
-                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#087fc3] hover:text-white hover:border-[#087fc3] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#0773b0] hover:text-white hover:border-[#0773b0] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
                   >
                     <FacebookIcon className="w-4 h-4" />
                   </a>
@@ -225,7 +225,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Watch Ratiwal Dream Estates on YouTube"
-                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#087fc3] hover:text-white hover:border-[#087fc3] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#0773b0] hover:text-white hover:border-[#0773b0] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
                   >
                     <YoutubeIcon className="w-4 h-4" />
                   </a>
@@ -236,7 +236,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Connect with Ratiwal Dream Estates on LinkedIn"
-                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#087fc3] hover:text-white hover:border-[#087fc3] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
+                    className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#0773b0] hover:text-white hover:border-[#0773b0] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
                   >
                     <LinkedinIcon className="w-4 h-4" />
                   </a>
@@ -255,7 +255,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Official Website"
-                  className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#087fc3] hover:text-white hover:border-[#087fc3] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
+                  className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-[#0773b0] hover:text-white hover:border-[#0773b0] transition-all duration-300 shadow-xs hover:-translate-y-0.5"
                 >
                   <Globe className="w-4 h-4" />
                 </a>
@@ -266,7 +266,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
           {/* Col 2: Company Navigation (2 cols on lg) */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#087fc3]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0773b0]"></span>
               Company
             </h3>
             <ul className="space-y-1 text-sm">
@@ -274,7 +274,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200"
+                    className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200"
                   >
                     <span className="text-slate-300">›</span>
                     {link.label}
@@ -284,7 +284,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
               <li>
                 <Link
                   href="/investment"
-                  className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200"
+                  className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200"
                 >
                   <span className="text-slate-300">›</span>
                   Investment Advisory
@@ -293,7 +293,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
               <li>
                 <Link
                   href="/contact"
-                  className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200"
+                  className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200"
                 >
                   <span className="text-slate-300">›</span>
                   Book Consultation
@@ -305,16 +305,16 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
           {/* Col 3: Properties & Locations (3 cols on lg) */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#087fc3]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0773b0]"></span>
               Locations & Plots
             </h3>
             <ul className="space-y-1 text-sm">
               <li>
                 <Link
                   href="/properties"
-                  className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
+                  className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
                 >
-                  <span className="text-slate-300 group-hover:text-[#087fc3]">›</span>
+                  <span className="text-slate-300 group-hover:text-[#0773b0]">›</span>
                   <span>All Properties</span>
                 </Link>
               </li>
@@ -323,9 +323,9 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                   <li key={loc.id || loc.slug}>
                     <Link
                       href={`/locations/${loc.slug}`}
-                      className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
+                      className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
                     >
-                      <span className="text-slate-300 group-hover:text-[#087fc3]">›</span>
+                      <span className="text-slate-300 group-hover:text-[#0773b0]">›</span>
                       <span>{loc.name}</span>
                     </Link>
                   </li>
@@ -335,18 +335,18 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                   <li>
                     <Link
                       href="/locations/jaipur"
-                      className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
+                      className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
                     >
-                      <span className="text-slate-300 group-hover:text-[#087fc3]">›</span>
+                      <span className="text-slate-300 group-hover:text-[#0773b0]">›</span>
                       <span>Jaipur Growth Corridors</span>
                     </Link>
                   </li>
                   <li>
                     <Link
                       href="/locations/navi-mumbai"
-                      className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
+                      className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 group"
                     >
-                      <span className="text-slate-300 group-hover:text-[#087fc3]">›</span>
+                      <span className="text-slate-300 group-hover:text-[#0773b0]">›</span>
                       <span>Navi Mumbai & Panvel</span>
                     </Link>
                   </li>
@@ -355,9 +355,9 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
               <li>
                 <Link
                   href="/locations"
-                  className="text-slate-600 hover:text-[#087fc3] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 font-medium text-[#087fc3]"
+                  className="text-slate-600 hover:text-[#0773b0] hover:translate-x-1 inline-flex min-h-7 items-center gap-1.5 transition-all duration-200 font-medium text-[#0773b0]"
                 >
-                  <span className="text-[#087fc3]">→</span>
+                  <span className="text-[#0773b0]">→</span>
                   View All Verified Listings
                 </Link>
               </li>
@@ -367,7 +367,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
           {/* Col 4: Contact & Office (3 cols on lg) */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#087fc3]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0773b0]"></span>
               Direct Reach
             </h3>
             
@@ -377,14 +377,14 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 href={`tel:${siteConfig.contact.phone}`}
                 className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-sky-50/70 hover:border-sky-200 transition-all duration-200 group"
               >
-                <div className="w-8 h-8 rounded-lg bg-white text-[#087fc3] shadow-2xs flex items-center justify-center flex-shrink-0 group-hover:bg-[#087fc3] group-hover:text-white transition-colors duration-200">
+                <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] shadow-2xs flex items-center justify-center flex-shrink-0 group-hover:bg-[#0773b0] group-hover:text-white transition-colors duration-200">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
                   <span className="text-xs font-medium text-slate-500 block">
                     Direct Advisory Line
                   </span>
-                  <span className="font-semibold text-slate-900 text-sm group-hover:text-[#087fc3] transition-colors">
+                  <span className="font-semibold text-slate-900 text-sm group-hover:text-[#0773b0] transition-colors">
                     {siteConfig.contact.phone}
                   </span>
                 </div>
@@ -395,14 +395,14 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-sky-50/70 hover:border-sky-200 transition-all duration-200 group"
               >
-                <div className="w-8 h-8 rounded-lg bg-white text-[#087fc3] shadow-2xs flex items-center justify-center flex-shrink-0 group-hover:bg-[#087fc3] group-hover:text-white transition-colors duration-200">
+                <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] shadow-2xs flex items-center justify-center flex-shrink-0 group-hover:bg-[#0773b0] group-hover:text-white transition-colors duration-200">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="overflow-hidden min-w-0">
                   <span className="text-xs font-medium text-slate-500 block">
                     Inquiries & Proposals
                   </span>
-                  <span className="font-semibold text-slate-900 text-xs break-all block group-hover:text-[#087fc3] transition-colors">
+                  <span className="font-semibold text-slate-900 text-xs break-all block group-hover:text-[#0773b0] transition-colors">
                     {siteConfig.contact.email}
                   </span>
                 </div>
@@ -411,7 +411,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
               {/* Location & Hours */}
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="flex items-start gap-2.5 text-xs text-slate-600">
-                  <MapPin className="w-4 h-4 text-[#087fc3] flex-shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#0773b0] flex-shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.address}</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs text-slate-500 pt-1.5 border-t border-slate-200/60">
@@ -425,7 +425,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-xl bg-[#25d366] hover:bg-[#20ba59] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-all duration-200 hover:shadow-md"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#25d366] hover:bg-[#20ba59] text-[#031C2B] text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-all duration-200 hover:shadow-md"
               >
                 <MessageCircle className="w-4 h-4" />
                 Chat with Advisor on WhatsApp
@@ -437,7 +437,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
         {/* Newsletter / Property Alerts Inline Strip */}
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-6">
           <div className="lg:max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087fc3] mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0773b0] mb-1">
               <Mail className="w-3.5 h-3.5" />
               <span>Property Opportunities Newsletter</span>
             </div>
@@ -467,14 +467,14 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                     placeholder="Enter your email address"
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
-                    className="px-4 py-2.5 text-xs bg-white border border-[#087fc3] rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#087fc3] shadow-none transition-all min-w-[240px] sm:flex-1"
+                    className="px-4 py-2.5 text-xs bg-white border border-[#0773b0] rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0773b0] shadow-none transition-all min-w-[240px] sm:flex-1"
                   />
                   {/* Honeypot: hidden from people, filled in by bots */}
                   <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <button
                     type="submit"
                     disabled={newsletterStatus === "submitting"}
-                    className="px-5 py-2.5 bg-[#087fc3] hover:bg-[#0a6ba3] disabled:opacity-60 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow-md cursor-pointer flex-shrink-0"
+                    className="px-5 py-2.5 bg-[#0773b0] hover:bg-[#0a6ba3] disabled:opacity-60 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs hover:shadow-md cursor-pointer flex-shrink-0"
                   >
                     <span>{newsletterStatus === "submitting" ? "Subscribing…" : "Subscribe"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -485,7 +485,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 )}
                 <p className="text-(length:--fs-label) leading-snug text-slate-500">
                   {NEWSLETTER_CONSENT_TEXT}{" "}
-                  <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-[#087fc3]">
+                  <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-[#0773b0]">
                     Privacy Policy
                   </Link>
                 </p>
@@ -511,7 +511,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-slate-500 inline-flex min-h-8 items-center hover:text-[#087fc3] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#087fc3] rounded px-1"
+                className="text-slate-500 inline-flex min-h-8 items-center hover:text-[#0773b0] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#0773b0] rounded px-1"
               >
                 {link.label}
               </Link>
@@ -520,14 +520,14 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
                 (/sitemap.xml?_rsc=...), which returns 404 and logs a console error on every page view. */}
             <a
               href="/sitemap.xml"
-              className="text-slate-500 inline-flex min-h-8 items-center hover:text-[#087fc3] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#087fc3] rounded px-1"
+              className="text-slate-500 inline-flex min-h-8 items-center hover:text-[#0773b0] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#0773b0] rounded px-1"
             >
               Sitemap
             </a>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(CONSENT_REOPEN_EVENT))}
-              className="text-slate-500 inline-flex min-h-8 items-center hover:text-[#087fc3] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#087fc3] rounded px-1 cursor-pointer"
+              className="text-slate-500 inline-flex min-h-8 items-center hover:text-[#0773b0] transition-colors focus-visible:outline focus-visible:ring-1 focus-visible:ring-[#0773b0] rounded px-1 cursor-pointer"
             >
               Cookie settings
             </button>
@@ -536,7 +536,7 @@ export default function Footer({ initialLocations }: { initialLocations?: Public
             <button
               onClick={scrollToTop}
               type="button"
-              className="ml-2 inline-flex items-center gap-1 text-slate-600 hover:text-[#087fc3] transition-colors font-medium cursor-pointer"
+              className="ml-2 inline-flex items-center gap-1 text-slate-600 hover:text-[#0773b0] transition-colors font-medium cursor-pointer"
               aria-label="Scroll back to top of page"
             >
               <span>Back to top</span>

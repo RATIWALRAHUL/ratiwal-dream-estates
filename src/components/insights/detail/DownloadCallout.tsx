@@ -30,7 +30,7 @@ export function DownloadCallout({ resources }: DownloadCalloutProps) {
         <a
           href={primary.fileUrl}
           download
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0784C8] hover:bg-[#129be0] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0773b0] hover:bg-[#129be0] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           aria-label={`Download ${primary.title} (${primary.fileType}, ${primary.fileSize})`}
         >
           <Download className="w-4 h-4" />

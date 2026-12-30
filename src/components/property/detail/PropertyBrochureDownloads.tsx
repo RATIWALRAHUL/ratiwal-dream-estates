@@ -37,7 +37,7 @@ export function PropertyBrochureDownloads({
     <section aria-labelledby="downloads-heading" className="mb-8 sm:mb-12">
       <div className="p-4 sm:p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
         <div className="max-w-[720px] mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Verified Documentation</span>
           </div>
@@ -61,10 +61,10 @@ export function PropertyBrochureDownloads({
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-white text-[#0784C8] flex items-center justify-center shadow-2xs">
+                  <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] flex items-center justify-center shadow-2xs">
                     <FileText className="w-4 h-4" />
                   </div>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white text-[#0784C8] font-bold border border-[rgba(7,26,40,0.06)]">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white text-[#0773b0] font-bold border border-[rgba(7,26,40,0.06)]">
                     {item.fileType} • {item.fileSize}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export function PropertyBrochureDownloads({
                 <a
                   href={item.fileUrl}
                   download
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#031C2B] hover:bg-[#0784C8] text-white text-xs font-bold transition-colors focus-visible:outline"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#031C2B] hover:bg-[#0773b0] text-white text-xs font-bold transition-colors focus-visible:outline"
                   aria-label={`Download ${item.title}`}
                 >
                   <Download className="w-3.5 h-3.5" />

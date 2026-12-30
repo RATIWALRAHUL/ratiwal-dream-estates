@@ -15,7 +15,7 @@ export function MarketGuideSpotlight({ locations }: MarketGuideSpotlightProps) {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Regional Intelligence</span>
           </div>
@@ -73,7 +73,7 @@ export function MarketGuideSpotlight({ locations }: MarketGuideSpotlightProps) {
                       <span>Planning Authority: {loc.microMarkets[0]?.regulatoryAuthority || loc.region}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Building2 className="w-3.5 h-3.5 text-[#0784C8]" />
+                      <Building2 className="w-3.5 h-3.5 text-[#0773b0]" />
                       <span>Micro-Markets: {loc.microMarkets.length} Key Belts</span>
                     </div>
                   </div>
@@ -82,7 +82,7 @@ export function MarketGuideSpotlight({ locations }: MarketGuideSpotlightProps) {
                 <div className="pt-4 border-t border-[rgba(7,26,40,0.08)] flex items-center justify-between">
                   <Link
                     href={`/locations/${loc.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0784C8] hover:text-[#031C2B] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0773b0] hover:text-[#031C2B] transition-colors"
                   >
                     <span>View Market Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />

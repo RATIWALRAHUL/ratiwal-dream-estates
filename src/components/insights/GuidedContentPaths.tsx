@@ -52,7 +52,7 @@ export function GuidedContentPaths() {
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Curated Knowledge Tracks</span>
           </div>
@@ -79,15 +79,15 @@ export function GuidedContentPaths() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-bold text-[#0784C8] uppercase tracking-wider bg-white px-2.5 py-1 rounded-md border border-[rgba(7,26,40,0.06)] shadow-2xs">
+                    <span className="text-[11px] font-bold text-[#0773b0] uppercase tracking-wider bg-white px-2.5 py-1 rounded-md border border-[rgba(7,26,40,0.06)] shadow-2xs">
                       {path.tag}
                     </span>
-                    <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#031C2B] group-hover:text-[#0784C8] transition-colors shadow-2xs">
+                    <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#031C2B] group-hover:text-[#0773b0] transition-colors shadow-2xs">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
-                  <h3 className="font-heading text-lg text-[#031C2B] font-bold leading-snug mb-2 group-hover:text-[#0784C8] transition-colors">
+                  <h3 className="font-heading text-lg text-[#031C2B] font-bold leading-snug mb-2 group-hover:text-[#0773b0] transition-colors">
                     {path.title}
                   </h3>
 
@@ -96,7 +96,7 @@ export function GuidedContentPaths() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[rgba(7,26,40,0.06)] flex items-center justify-between text-xs font-bold text-[#0784C8] mt-auto">
+                <div className="pt-4 border-t border-[rgba(7,26,40,0.06)] flex items-center justify-between text-xs font-bold text-[#0773b0] mt-auto">
                   <span>Start Reading Track</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>

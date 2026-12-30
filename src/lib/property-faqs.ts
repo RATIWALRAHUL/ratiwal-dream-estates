@@ -1,5 +1,5 @@
 import type { Property } from "@/types/property";
-import { summarizePlotSizes } from "@/lib/utils/plot-sizes";
+import { isBuiltUnits, summarizePlotSizes } from "@/lib/utils/plot-sizes";
 import { reraStatusText } from "@/lib/utils/rera";
 
 /**
@@ -7,10 +7,11 @@ import { reraStatusText } from "@/lib/utils/rera";
  * FAQPage JSON-LD, so the markup always matches the on-page text exactly.
  */
 export function buildPropertyFaqs(property: Property): { q: string; a: string }[] {
+  const units = isBuiltUnits(property.plotSizes);
   return [
     {
-      q: `What plot dimensions and configurations are available at ${property.name}?`,
-      a: `This development features plot dimensions ranging across ${summarizePlotSizes(property.plotSizes)}.`,
+      q: `What ${units ? "shop and office sizes" : "plot dimensions and configurations"} are available at ${property.name}?`,
+      a: `This development features ${units ? "shop and office sizes" : "plot dimensions"} ranging across ${summarizePlotSizes(property.plotSizes)}.`,
     },
     {
       q: `Is ${property.name} RERA registered?`,
@@ -27,8 +28,8 @@ export function buildPropertyFaqs(property: Property): { q: string; a: string }[
           a: `The prices and rates displayed (${property.priceLabel}) represent indicative base rates for available inventory. Final registration charges, stamp duty, Preferential Location Charges (PLC), and municipal fees are finalized at the time of legal agreement execution.`,
         }
       : {
-          q: `What is the price of plots in ${property.name}?`,
-          a: `Prices are available on request. Ask our team for current rates for your preferred plot size. Registration charges, stamp duty, Preferential Location Charges (PLC) and municipal fees are finalised at the time of legal agreement execution.`,
+          q: `What is the price of ${units ? "shops and offices" : "plots"} in ${property.name}?`,
+          a: `Prices are available on request. Ask our team for current rates for your preferred ${units ? "unit" : "plot"} size. Registration charges, stamp duty, Preferential Location Charges (PLC) and municipal fees are finalised at the time of legal agreement execution.`,
         },
     {
       q: `Can I schedule a physical site visit or virtual due diligence for ${property.name}?`,

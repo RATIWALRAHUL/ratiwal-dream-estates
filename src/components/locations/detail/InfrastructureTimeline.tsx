@@ -25,7 +25,7 @@ function getStatusBadge(status: InfrastructureStatus) {
       return {
         label: "Under Construction",
         bg: "bg-[rgba(7,132,200,0.12)]",
-        text: "text-[#0784C8]",
+        text: "text-[#0773b0]",
         border: "border-[rgba(7,132,200,0.25)]",
         icon: Clock,
       };
@@ -33,7 +33,7 @@ function getStatusBadge(status: InfrastructureStatus) {
       return {
         label: "Open for Testing",
         bg: "bg-[rgba(7,132,200,0.12)]",
-        text: "text-[#0784C8]",
+        text: "text-[#0773b0]",
         border: "border-[rgba(7,132,200,0.25)]",
         icon: Clock,
       };
@@ -71,7 +71,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Infrastructure</span>
           </div>
@@ -100,7 +100,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
                 <div>
                   {/* Category & Status Badge */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-semibold text-[#0784C8] uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-[#0773b0] uppercase tracking-wider">
                       {item.category}
                     </span>
                     <span
@@ -131,7 +131,7 @@ export function InfrastructureTimeline({ infrastructure, locationName, showVerif
                         href={item.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0784C8] font-semibold hover:underline inline-flex items-center gap-1"
+                        className="text-[#0773b0] font-semibold hover:underline inline-flex items-center gap-1"
                       >
                         <span>{item.source}</span>
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />

@@ -22,6 +22,9 @@ import { MobilePropertyActionBar } from "./MobilePropertyActionBar";
 import { PropertyFAQ } from "./PropertyFAQ";
 import { RelatedGuides } from "@/components/shared/RelatedGuides";
 import type { GuideLink } from "@/lib/related-guides";
+import { LinkGroups } from "@/components/shared/LinkGroups";
+import type { LinkGroup } from "@/lib/link-groups";
+import { isBuiltUnits } from "@/lib/utils/plot-sizes";
 import { RelatedPropertiesGrid } from "./RelatedPropertiesGrid";
 import { PropertyFinalCTA } from "./PropertyFinalCTA";
 
@@ -43,16 +46,20 @@ interface PropertyDetailPageClientProps {
   property: Property;
   relatedProperties: Property[];
   guides?: GuideLink[];
+  otherProjects?: LinkGroup[];
 }
 
 export function PropertyDetailPageClient({
   property,
   relatedProperties,
   guides = [],
+  otherProjects = [],
 }: PropertyDetailPageClientProps) {
   const [selectedOption, setSelectedOption] = useState<PlotOption | null>(
     property.plotOptions && property.plotOptions.length > 0 ? property.plotOptions[0] : null
   );
+
+  const units = isBuiltUnits(property.plotSizes);
 
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [isVisitOpen, setIsVisitOpen] = useState(false);
@@ -99,6 +106,7 @@ export function PropertyDetailPageClient({
             {/* Plot Options & Pricing Table */}
             <PlotOptionsTable
               propertyName={property.name}
+              units={units}
               plotOptions={property.plotOptions}
               selectedOptionId={selectedOption?.id}
               onSelectOption={handleSelectOption}
@@ -106,6 +114,7 @@ export function PropertyDetailPageClient({
 
             {/* Square-Yards / Area & Price Calculator */}
             <PropertyAreaCalculator
+              units={units}
               plotOptions={property.plotOptions}
               selectedOption={selectedOption}
             />
@@ -129,6 +138,7 @@ export function PropertyDetailPageClient({
             {/* Documentation & Verification Status */}
             <Reveal>
               <PropertyDocumentStatus
+                units={units}
                 documents={property.documentsList}
                 propertyName={property.name}
               />
@@ -166,7 +176,7 @@ export function PropertyDetailPageClient({
             <Reveal>
               <RelatedGuides
                 id="property-guides-heading"
-                heading={`Buying guides for ${property.name} plot buyers.`}
+                heading={`Buying guides for ${property.name} ${units ? "buyers" : "plot buyers"}.`}
                 guides={guides}
               />
             </Reveal>
@@ -190,6 +200,15 @@ export function PropertyDetailPageClient({
             currentPropertyName={property.name}
           />
         </Reveal>
+
+        {otherProjects.length > 0 && (
+          <section aria-labelledby="other-projects-heading" className="mt-10 sm:mt-14">
+            <h2 id="other-projects-heading" className="font-heading text-2xl text-[#031C2B] font-normal mb-5">
+              Other projects by city
+            </h2>
+            <LinkGroups groups={otherProjects} />
+          </section>
+        )}
       </div>
 
       {/* Final Conversion Section */}

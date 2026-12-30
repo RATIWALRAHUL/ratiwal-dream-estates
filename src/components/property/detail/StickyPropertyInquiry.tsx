@@ -29,7 +29,7 @@ export function StickyPropertyInquiry({
       <div className="p-6 rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_12px_36px_rgba(7,26,40,0.06)]">
         {/* Header Badge */}
         <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[rgba(7,26,40,0.06)]">
-          <span className="text-[11px] font-bold text-[#0784C8] uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-[#0773b0] uppercase tracking-wider">
             Advisory Desk
           </span>
           {property.verified && (
@@ -49,7 +49,7 @@ export function StickyPropertyInquiry({
             {selectedOption ? selectedOption.basePriceLabel : property.priceLabel}
           </div>
           {selectedOption ? (
-            <span className="text-xs text-[#0784C8] font-mono block mt-1 font-medium">
+            <span className="text-xs text-[#0773b0] font-mono block mt-1 font-medium">
               {selectedOption.areaSqYd} Sq. Yds{selectedOption.widthFt > 0 && selectedOption.lengthFt > 0 ? ` (${selectedOption.widthFt} x ${selectedOption.lengthFt} ft)` : " - Dimensions on request"}
             </span>
           ) : property.verified ? (
@@ -66,10 +66,10 @@ export function StickyPropertyInquiry({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all focus-visible:outline min-h-[44px]"
+            className="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1fb355] text-[#031C2B] font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all focus-visible:outline min-h-[44px]"
             aria-label={`Chat with advisor on WhatsApp about ${property.name}`}
           >
-            <MessageCircle className="w-4 h-4 text-white" />
+            <MessageCircle className="w-4 h-4" />
             <span>Chat on WhatsApp</span>
           </a>
 
@@ -77,7 +77,7 @@ export function StickyPropertyInquiry({
           <button
             type="button"
             onClick={onOpenSiteVisitModal}
-            className="w-full py-3 px-4 rounded-full bg-[#031C2B] hover:bg-[#0784C8] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-xs focus-visible:outline min-h-[44px]"
+            className="w-full py-3 px-4 rounded-full bg-[#031C2B] hover:bg-[#0773b0] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-xs focus-visible:outline min-h-[44px]"
           >
             <Calendar className="w-4 h-4" />
             <span>Schedule Site Visit</span>
@@ -89,7 +89,7 @@ export function StickyPropertyInquiry({
             onClick={onOpenEnquiryModal}
             className="w-full py-3 px-4 rounded-full bg-[#F5F1E9] hover:bg-[#eae4d7] text-[#071A28] font-semibold text-xs border border-[rgba(7,26,40,0.08)] flex items-center justify-center gap-2 transition-all focus-visible:outline min-h-[44px]"
           >
-            <Send className="w-4 h-4 text-[#0784C8]" />
+            <Send className="w-4 h-4 text-[#0773b0]" />
             <span>Send Enquiry Email</span>
           </button>
         </div>
@@ -101,7 +101,7 @@ export function StickyPropertyInquiry({
             <span>Help with the 30-year title search</span>
           </div>
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#0784C8] flex-shrink-0" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0773b0] flex-shrink-0" />
             <span>Direct Landowner &amp; Developer Rates</span>
           </div>
           <div className="flex items-center gap-2">
@@ -113,7 +113,7 @@ export function StickyPropertyInquiry({
 
       {/* 2. Secondary Advisory Assistance Badge */}
       <div className="p-4 rounded-2xl bg-[#F8F6F0] border border-[rgba(7,26,40,0.06)] flex items-start gap-3 text-[#071A28]">
-        <div className="w-8 h-8 rounded-lg bg-white text-[#0784C8] flex items-center justify-center flex-shrink-0 shadow-2xs mt-0.5">
+        <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] flex items-center justify-center flex-shrink-0 shadow-2xs mt-0.5">
           <PhoneCall className="w-4 h-4" />
         </div>
         <div>

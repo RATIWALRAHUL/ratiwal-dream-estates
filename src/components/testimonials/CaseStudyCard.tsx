@@ -46,13 +46,13 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
       {/* Body */}
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
-          <span className="text-xs font-semibold text-[#0784C8] uppercase tracking-wider block mb-1">
+          <span className="text-xs font-semibold text-[#0773b0] uppercase tracking-wider block mb-1">
             {caseStudy.clientProfile}
           </span>
 
           <h3
             id={`cs-card-title-${caseStudy.slug}`}
-            className="font-heading text-xl text-[#031C2B] font-normal leading-snug mb-2 group-hover:text-[#0784C8] transition-colors"
+            className="font-heading text-xl text-[#031C2B] font-normal leading-snug mb-2 group-hover:text-[#0773b0] transition-colors"
           >
             {caseStudy.title}
           </h3>
@@ -76,7 +76,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 
           <Link
             href={`/testimonials/${caseStudy.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0784C8] group-hover:text-[#031C2B] transition-colors focus-visible:outline"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0773b0] group-hover:text-[#031C2B] transition-colors focus-visible:outline"
             aria-label={`Read case study: ${caseStudy.title}`}
           >
             <span>Read Case Study</span>

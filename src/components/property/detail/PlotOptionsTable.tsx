@@ -4,6 +4,8 @@ import { PlotOption } from "@/types/property";
 interface PlotOptionsTableProps {
   plotOptions?: PlotOption[];
   propertyName?: string;
+  /** Shops and offices in a building, not plots. */
+  units?: boolean;
   selectedOptionId?: string;
   onSelectOption: (option: PlotOption) => void;
 }
@@ -23,7 +25,7 @@ interface PlotRow {
   count: number;
 }
 
-const plotNo = (s: string) => parseInt(s.replace(/D/g, ""), 10) || 0;
+const plotNo = (s: string) => parseInt(s.replace(/\D/g, ""), 10) || 0;
 
 export function toRows(plotOptions: PlotOption[]): PlotRow[] {
   if (plotOptions.length <= GROUP_ABOVE) {
@@ -59,6 +61,7 @@ function PlotGroupNote({ row }: { row: PlotRow }) {
 
 export function PlotOptionsTable({
   propertyName,
+  units = false,
   plotOptions,
   selectedOptionId,
   onSelectOption,
@@ -73,7 +76,7 @@ export function PlotOptionsTable({
       <div className="p-4 sm:p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-5 sm:mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
               <Grid className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Inventory &amp; Layout Options</span>
             </div>
@@ -81,7 +84,7 @@ export function PlotOptionsTable({
               id="plot-pricing-heading"
               className="font-instrument text-xl sm:text-2xl sm:text-3xl text-[#031C2B] font-normal leading-tight tracking-tight"
             >
-              {propertyName ? `${propertyName} plot sizes & pricing.` : "Plot dimensions and pricing."}
+              {units ? `${propertyName} shop and office sizes & pricing.` : propertyName ? `${propertyName} plot sizes & pricing.` : "Plot dimensions and pricing."}
             </h2>
           </div>
           <span className="text-[11px] sm:text-xs text-[#536574] font-mono">
@@ -90,29 +93,29 @@ export function PlotOptionsTable({
         </div>
 
         {/* Desktop Table */}
-        <div className="hidden md:block overflow-hidden rounded-2xl border border-[rgba(7,26,40,0.1)] shadow-2xs">
+        <div className="hidden md:block overflow-x-auto rounded-2xl border border-[rgba(7,26,40,0.1)] shadow-2xs">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="bg-[#071A28] text-white border-b border-[rgba(255,255,255,0.08)]">
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
-                  Plot Option
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
+                  {units ? "Unit" : "Plot Option"}
                 </th>
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4] whitespace-nowrap">
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
                   Dimensions (W × L)
                 </th>
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4] whitespace-nowrap">
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
                   Area (Sq. Yd / Sq. Ft)
                 </th>
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
                   Facing / Type
                 </th>
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4] whitespace-nowrap">
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
                   Indicative Base Price
                 </th>
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4]">
                   Status
                 </th>
-                <th className="py-3.5 px-4 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4] text-right">
+                <th className="py-3.5 px-2.5 text-[11px] font-semibold tracking-wider uppercase text-[#c5d8e4] text-right">
                   Action
                 </th>
               </tr>
@@ -128,7 +131,7 @@ export function PlotOptionsTable({
                       isSelected ? "bg-[#edf5f9]" : "hover:bg-[#FAF8F5]"
                     }`}
                   >
-                    <td className="py-3.5 px-4 align-middle">
+                    <td className="py-3.5 px-2.5 align-middle">
                       <span className="font-semibold text-xs sm:text-[13px] text-[#071A28] block leading-snug">
                         {opt.label}
                       </span>
@@ -139,54 +142,54 @@ export function PlotOptionsTable({
                       )}
                       <PlotGroupNote row={row} />
                     </td>
-                    <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs text-[#4a6171] font-mono">
+                    <td className="py-3.5 px-2.5 align-middle text-xs text-[#4a6171] font-mono">
                       {formatDimensions(opt)}
                     </td>
-                    <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs">
+                    <td className="py-3.5 px-2.5 align-middle whitespace-nowrap text-xs">
                       <span className="font-semibold text-[#071A28]">{opt.areaSqYd} Sq. Yds</span>
                       <span className="text-[11px] text-[#536574] block font-mono">
                         ({opt.areaSqFt.toLocaleString("en-IN")} Sq. Ft)
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs text-[#4a6171]">
+                    <td className="py-3.5 px-2.5 align-middle text-xs text-[#4a6171]">
                       {opt.facing ? (
                         <div className="flex items-center gap-1.5 font-medium">
-                          <Compass className="w-3.5 h-3.5 text-[#0784C8] flex-shrink-0" />
+                          <Compass className="w-3.5 h-3.5 text-[#0773b0] flex-shrink-0" />
                           <span>{opt.facing}</span>
                         </div>
                       ) : (
                         <span className="text-[#536574]">Not specified</span>
                       )}
                       {opt.isCorner && (
-                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-[#edf5f9] text-[9.5px] font-semibold text-[#0784C8] uppercase tracking-wider">
-                          ★ Corner Plot
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-[#edf5f9] text-[9.5px] font-semibold text-[#0773b0] uppercase tracking-wider">
+                          ★ {units ? "Corner Unit" : "Corner Plot"}
                         </span>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 align-middle whitespace-nowrap text-xs sm:text-[13px] font-bold text-[#071A28]">
+                    <td className="py-3.5 px-2.5 align-middle text-xs sm:text-[13px] font-bold text-[#071A28]">
                       {opt.basePriceLabel}
                     </td>
-                    <td className="py-3.5 px-4 align-middle whitespace-nowrap">
+                    <td className="py-3.5 px-2.5 align-middle whitespace-nowrap">
                       <span
                         className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold inline-block ${
                           opt.status === "Available"
                             ? "bg-[rgba(36,209,127,0.12)] text-[#10854d]"
                             : opt.status === "Limited"
                             ? "bg-[rgba(243,156,18,0.12)] text-[#b85e13]"
-                            : "bg-[#edf5f9] text-[#0784C8]"
+                            : "bg-[#edf5f9] text-[#0773b0]"
                         }`}
                       >
                         {opt.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 align-middle text-right whitespace-nowrap">
+                    <td className="py-3.5 px-2.5 align-middle text-right whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => onSelectOption(opt)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                           isSelected
-                            ? "bg-[#0784C8] text-white shadow-xs"
-                            : "bg-[#031C2B] hover:bg-[#0784C8] text-white"
+                            ? "bg-[#0773b0] text-white shadow-xs"
+                            : "bg-[#031C2B] hover:bg-[#0773b0] text-white"
                         }`}
                         aria-label={`Select ${opt.label} for calculation`}
                       >
@@ -210,7 +213,7 @@ export function PlotOptionsTable({
                 key={opt.id}
                 className={`p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all ${
                   isSelected
-                    ? "bg-[#edf5f9] border-[#0784C8] shadow-sm"
+                    ? "bg-[#edf5f9] border-[#0773b0] shadow-sm"
                     : "bg-[#F5F1E9] border-[rgba(7,26,40,0.08)]"
                 }`}
               >
@@ -230,7 +233,7 @@ export function PlotOptionsTable({
                         ? "bg-[rgba(36,209,127,0.12)] text-[#10854d]"
                         : opt.status === "Limited"
                         ? "bg-[rgba(243,156,18,0.12)] text-[#b85e13]"
-                        : "bg-[#edf5f9] text-[#0784C8]"
+                        : "bg-[#edf5f9] text-[#0773b0]"
                     }`}
                   >
                     {opt.status}
@@ -265,8 +268,8 @@ export function PlotOptionsTable({
                   onClick={() => onSelectOption(opt)}
                   className={`w-full py-2.5 rounded-xl text-xs font-semibold transition-all text-center min-h-[40px] ${
                     isSelected
-                      ? "bg-[#0784C8] text-white shadow-xs"
-                      : "bg-[#031C2B] text-white hover:bg-[#0784C8]"
+                      ? "bg-[#0773b0] text-white shadow-xs"
+                      : "bg-[#031C2B] text-white hover:bg-[#0773b0]"
                   }`}
                 >
                   {isSelected ? "Selected for Calculator" : "Estimate in Calculator"}

@@ -15,7 +15,7 @@ export function MarketSnapshot({ marketData, locationName }: MarketSnapshotProps
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         {/* Header */}
         <div className="max-w-[720px] mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Market Snapshot</span>
           </div>
@@ -91,7 +91,7 @@ export function MarketSnapshot({ marketData, locationName }: MarketSnapshotProps
               <span className="text-[11px] font-bold text-[#667d8f] uppercase tracking-wider block mb-2">
                 Statutory Revenue Protocol
               </span>
-              <span className="text-sm font-bold text-[#0784C8] block leading-snug">
+              <span className="text-sm font-bold text-[#0773b0] block leading-snug">
                 {marketData.documentationStandard}
               </span>
             </div>
@@ -105,7 +105,7 @@ export function MarketSnapshot({ marketData, locationName }: MarketSnapshotProps
         {/* Source and Verification Citation */}
         <div className="p-4 rounded-xl bg-white border border-[rgba(7,26,40,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#667d8f]">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#0784C8] flex-shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#0773b0] flex-shrink-0" />
             <span>{marketData.sourceNote}</span>
           </span>
           <span className="font-mono text-[#7a93a5] text-[11px]">

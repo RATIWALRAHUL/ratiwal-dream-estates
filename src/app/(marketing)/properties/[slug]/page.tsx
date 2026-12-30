@@ -9,6 +9,7 @@ import { PropertyDetailPageClient } from "@/components/property/detail/PropertyD
 import { siteConfig } from "@/config/site";
 import { buildPropertyFaqs } from "@/lib/property-faqs";
 import { getRelatedGuides } from "@/lib/related-guides";
+import { projectLinkGroups } from "@/lib/link-groups";
 import { buildPropertyPageHeading } from "@/lib/property-title";
 import { sanitizeJsonLd } from "@/lib/schema";
 
@@ -107,9 +108,10 @@ export async function generateStaticParams() {
 
 export default async function PropertyDetailPage({ params }: PropertyDetailPageProps) {
   const { slug } = await params;
-  const [property, relatedProperties] = await Promise.all([
+  const [property, relatedProperties, allProperties] = await Promise.all([
     getPropertyBySlug(slug),
     getRelatedProperties(slug, 3),
+    getAllProperties(),
   ]);
 
   if (!property) {
@@ -210,6 +212,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
         property={property}
         relatedProperties={relatedProperties}
         guides={getRelatedGuides(property.city)}
+        otherProjects={projectLinkGroups(allProperties, [property.slug, ...relatedProperties.map((p) => p.slug)])}
       />
     </>
   );

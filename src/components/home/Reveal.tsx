@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
-/** Hides the element (data-reveal-pending) until it scrolls into view, once. Without JavaScript nothing is ever hidden. */
+/** Hides the element (data-reveal-pending / data-parts-pending) until it scrolls into view, once. Without JavaScript nothing is ever hidden. */
 function useReveal(ref: React.RefObject<HTMLElement | null>) {
   const reduceMotion = useReducedMotion();
 
@@ -11,27 +11,34 @@ function useReveal(ref: React.RefObject<HTMLElement | null>) {
     const node = ref.current;
     if (!node || reduceMotion || typeof IntersectionObserver === "undefined") return;
     if (node.classList.contains("is-visible")) return;
-    if (node.getBoundingClientRect().top < window.innerHeight) {
-      node.classList.add("is-visible");
-      return;
-    }
 
-    if (node.classList.contains("reveal-stagger")) {
-      Array.from(node.children).forEach((child, index) => {
-        if (child instanceof HTMLElement) child.style.setProperty("--i", String(index));
-      });
-    }
-    node.dataset.revealPending = "";
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      node.classList.add("is-visible");
-      observer.disconnect();
+    // Separate attributes, so hiding a plain block does not make the browser restyle everything inside it.
+    const pending = node.matches(".reveal-stagger, .word-heading") ? "partsPending" : "revealPending";
+    let hidden = false;
+    // The observer supplies the position: reading it here would force a page layout for every block.
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      // rootBounds is 90% of the screen height (rootMargin below).
+      const onScreen = entry.boundingClientRect.top < (entry.rootBounds?.height ?? Infinity) / 0.9;
+      if (hidden ? entry.isIntersecting : onScreen) {
+        node.classList.add("is-visible");
+        observer.disconnect();
+        return;
+      }
+      if (hidden) return;
+      hidden = true;
+      if (node.classList.contains("reveal-stagger")) {
+        Array.from(node.children).forEach((child, index) => {
+          if (child instanceof HTMLElement) child.style.setProperty("--i", String(index));
+        });
+      }
+      node.dataset[pending] = "";
     }, { rootMargin: "0px 0px -10% 0px" });
 
     observer.observe(node);
     return () => {
       observer.disconnect();
-      delete node.dataset.revealPending;
+      delete node.dataset[pending];
     };
   }, [ref, reduceMotion]);
 }

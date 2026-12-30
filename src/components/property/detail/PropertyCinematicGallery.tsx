@@ -55,6 +55,7 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
                 preload
                 fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 65vw"
+                quality={70}
                 className="object-cover motion-gallery-image"
               />
             </div>
@@ -63,7 +64,7 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
 
           <button
             type="button"
-            className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(3,28,43,0.85)] hover:bg-[#0784C8] text-white text-xs font-semibold backdrop-blur-md border border-[rgba(255,255,255,0.2)] transition-colors shadow-sm focus-visible:outline"
+            className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(3,28,43,0.85)] hover:bg-[#0773b0] text-white text-xs font-semibold backdrop-blur-md border border-[rgba(255,255,255,0.2)] transition-colors shadow-sm focus-visible:outline"
             aria-label="Enlarge lead photo"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -96,7 +97,7 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
                       e.stopPropagation();
                       openLightbox(0);
                     }}
-                    className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(3,28,43,0.9)] hover:bg-[#0784C8] text-white text-[11px] font-bold backdrop-blur-md border border-[rgba(255,255,255,0.2)] transition-colors shadow-sm"
+                    className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(3,28,43,0.9)] hover:bg-[#0773b0] text-white text-[11px] font-bold backdrop-blur-md border border-[rgba(255,255,255,0.2)] transition-colors shadow-sm"
                     aria-label={`View all ${validImages.length} photos`}
                   >
                     <Images className="w-3.5 h-3.5 text-[#52BDE9]" />
@@ -131,7 +132,7 @@ export function PropertyCinematicGallery({ images, imageAlts, videos, propertyNa
               )}
               <span className="absolute inset-0 bg-gradient-to-t from-[#031C2B]/80 via-transparent to-transparent" />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="w-12 h-12 rounded-full bg-[rgba(3,28,43,0.85)] group-hover:bg-[#0784C8] flex items-center justify-center border border-[rgba(255,255,255,0.25)] transition-colors">
+                <span className="w-12 h-12 rounded-full bg-[rgba(3,28,43,0.85)] group-hover:bg-[#0773b0] flex items-center justify-center border border-[rgba(255,255,255,0.25)] transition-colors">
                   <Play className="w-5 h-5 text-white" fill="currentColor" />
                 </span>
               </span>

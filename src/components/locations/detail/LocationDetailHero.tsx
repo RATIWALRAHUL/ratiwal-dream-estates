@@ -50,8 +50,8 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
           <div className="lg:col-span-7 flex flex-col items-start">
             {/* Location Tag */}
             <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-[#087fc3] text-xs font-semibold border border-sky-100/80 shadow-2xs">
-                <MapPin size={13} className="text-[#087fc3]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-[#0773b0] text-xs font-semibold border border-sky-100/80 shadow-2xs">
+                <MapPin size={13} className="text-[#0773b0]" />
                 <span>{location.name}, {location.state}</span>
               </span>
               {location.region && (
@@ -67,7 +67,7 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
               className="font-instrument text-[2.5rem] sm:text-[3.25rem] md:text-[3.75rem] text-[var(--midnight)] font-normal leading-[1.08] tracking-tight mb-4"
             >
               {headlinePrefix}{" "}
-              <span className="italic text-[#087fc3]">{location.name}.</span>
+              <span className="italic text-[#0773b0]">{location.name}.</span>
             </h1>
 
             {/* Short Tagline & Editorial Description */}
@@ -141,7 +141,7 @@ export function LocationDetailHero({ location, propertyCount }: LocationDetailHe
                 />
               ) : (
                 <div
-                  className="absolute inset-0 bg-gradient-to-br from-[#071a28] via-[#0c314a] to-[#087fc3]/60 flex items-center justify-center p-6 text-center"
+                  className="absolute inset-0 bg-gradient-to-br from-[#071a28] via-[#0c314a] to-[#0773b0]/60 flex items-center justify-center p-6 text-center"
                   aria-label={`${location.name}, ${location.state} investment corridor`}
                 >
                   <div className="space-y-1.5">

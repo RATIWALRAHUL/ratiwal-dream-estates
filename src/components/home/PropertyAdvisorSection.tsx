@@ -30,7 +30,7 @@ const card =
   "rounded-(--corner-lg) border border-[rgba(7,29,45,0.08)] bg-white shadow-[0_14px_35px_rgba(7,29,45,0.06)]";
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087fc3]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0773b0]";
 
 export function PropertyAdvisorSection() {
   const whatsappUrl = `https://wa.me/919929533436?text=${encodeURIComponent(

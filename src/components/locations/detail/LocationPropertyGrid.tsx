@@ -21,7 +21,7 @@ export function LocationPropertyGrid({ properties, locationName }: LocationPrope
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-[700px]">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
               <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Available Opportunities</span>
             </div>
@@ -41,7 +41,7 @@ export function LocationPropertyGrid({ properties, locationName }: LocationPrope
           {properties.length > 0 && (
             <Link
               href="/properties"
-              className="inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0784C8] hover:text-[#031C2B] transition-colors self-start"
+              className="inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0773b0] hover:text-[#031C2B] transition-colors self-start"
             >
               <span>See all listed properties</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function LocationPropertyGrid({ properties, locationName }: LocationPrope
         ) : (
           /* Empty State */
           <div className="bg-white rounded-3xl p-8 sm:p-12 text-center max-w-[700px] mx-auto border border-[rgba(7,26,40,0.1)] shadow-sm">
-            <Compass className="w-12 h-12 text-[#0784C8] mx-auto mb-4" aria-hidden="true" />
+            <Compass className="w-12 h-12 text-[#0773b0] mx-auto mb-4" aria-hidden="true" />
             <h3 className="font-heading text-2xl sm:text-3xl text-[#031C2B] font-normal mb-3">
               New opportunities are being evaluated.
             </h3>

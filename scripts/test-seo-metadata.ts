@@ -8,7 +8,11 @@
  * ("re idential", "Riya at Paradi e II", "Ki hangarh").
  */
 import { fitMetaText, pickFittingText, getMetadata } from "../src/lib/seo";
-import { homeCopy, catalogCopy, locationsCopy } from "../src/lib/seo-copy";
+import { catalogCopy } from "../src/lib/seo-copy";
+import { PAGE_META } from "../src/data/page-meta";
+import { getAllApprovedArticles } from "../src/data/insights";
+import { getAllPublishedCaseStudies } from "../src/data/testimonials";
+import { isBuiltUnits, propertyTypeLabel } from "../src/lib/utils/plot-sizes";
 import { summarizeLocations } from "../src/lib/utils/listing-summary";
 
 let failures = 0;
@@ -47,8 +51,8 @@ const locs = [
 ];
 const props = [...Array(4).fill({ city: "Jaipur" }), ...Array(3).fill({ city: "Ajmer" }), ...Array(2).fill({ city: "Kishangarh" })];
 const summary = summarizeLocations(locs, props);
-for (const [name, copy] of [["home", homeCopy(summary)], ["catalog", catalogCopy(summary)], ["locations", locationsCopy(summary)]] as const) {
-  const full = copy.absoluteTitle ? copy.title : `${copy.title} | Ratiwal Dream Estates`;
+for (const [name, copy] of [["catalog", catalogCopy(summary)]] as const) {
+  const full = `${copy.title} | Ratiwal Dream Estates`;
   check(`${name}: title <= 60`, full.length <= 60, `(${full.length})`);
   check(`${name}: description <= 160`, copy.description.length <= 160, `(${copy.description.length})`);
   check(`${name}: no double spaces / stray single letters`, !/ {2}/.test(copy.description) && !/\b[a-z] [a-z]{2,}\b/.test(copy.title + " " + copy.description.replace(/\ba\b/g, "A")));
@@ -62,6 +66,27 @@ const priv = getMetadata({ title: "Private", noIndex: true });
 check("noindex page without slug has no canonical", !priv.alternates);
 const root = getMetadata({ omitCanonical: true, omitRobots: true });
 check("root metadata omits canonical and robots", !root.alternates && !root.robots);
+
+// 5. Fixed titles and descriptions (src/data/page-meta.ts): used exactly, in every tag, with the brand at most once.
+const fixed = Object.entries(PAGE_META);
+for (const [path, want] of fixed) {
+  const got = getMetadata({ title: "Old title", description: "Old description.", slug: path === "/" ? "" : path });
+  const tags = [got, got.openGraph!, got.twitter!];
+  check(
+    `fixed meta: ${path}`,
+    tags.every((t) => t.title === want.title && t.description === want.description) &&
+      want.title.length <= 60 && want.description.length <= 160 &&
+      want.title.split("Ratiwal Dream Estates").length <= 2
+  );
+}
+check("fixed titles and descriptions are unique", new Set(fixed.map(([, m]) => m.title)).size === fixed.length && new Set(fixed.map(([, m]) => m.description)).size === fixed.length);
+const contentPaths = [...getAllApprovedArticles().map((a) => `/insights/${a.slug}`), ...getAllPublishedCaseStudies().map((c) => `/testimonials/${c.slug}`)];
+check("every guide and client story has fixed meta", contentPaths.every((p) => p in PAGE_META), contentPaths.filter((p) => !(p in PAGE_META)).join(" "));
+check("a path that is not listed keeps its own title", getMetadata({ title: "Test", slug: "/x" }).title === "Test | Ratiwal Dream Estates");
+
+// 6. Shops and offices are not called plots.
+check("sq ft sizes mean shops and offices", propertyTypeLabel({ propertyType: "Commercial Plot", plotSizes: ["150 Sq. Ft"] }) === "Shops & Offices");
+check("sq yd sizes stay plots", propertyTypeLabel({ propertyType: "Commercial Plot", plotSizes: ["106 Sq. Yds"] }) === "Commercial Plot" && !isBuiltUnits([]));
 
 console.log(failures === 0 ? "\nALL PASSED" : `\n${failures} FAILED`);
 process.exit(failures === 0 ? 0 : 1);

@@ -52,7 +52,7 @@ export function TestimonialsHero() {
             <div className="flex flex-wrap items-center gap-4 mb-8 w-full sm:w-auto">
               <a
                 href="#stories-directory"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0784C8] to-[#129be0] text-white font-medium text-sm shadow-[0_10px_25px_rgba(7,132,200,0.35)] hover:translate-y-[-2px] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0773b0] to-[#129be0] text-white font-medium text-sm shadow-[0_10px_25px_rgba(7,132,200,0.35)] hover:translate-y-[-2px] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
               >
                 <span>Explore client stories</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

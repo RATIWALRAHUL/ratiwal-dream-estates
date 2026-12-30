@@ -10,7 +10,7 @@ export function PropertyConnectivityTimeline({ property }: PropertyConnectivityT
     <section aria-labelledby="connectivity-heading" className="mb-8 sm:mb-12">
       <div className="p-4 sm:p-7 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[rgba(7,26,40,0.08)] shadow-[0_4px_24px_rgba(7,26,40,0.04)]">
         <div className="max-w-[720px] mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-[10.5px] sm:text-xs font-semibold uppercase tracking-wider mb-2">
             <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Regional Access &amp; Milestones</span>
           </div>
@@ -32,7 +32,7 @@ export function PropertyConnectivityTimeline({ property }: PropertyConnectivityT
               key={idx}
               className="p-3.5 sm:p-4 rounded-xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.06)] flex items-start gap-2.5 sm:gap-3"
             >
-              <div className="w-8 h-8 rounded-lg bg-white text-[#0784C8] flex items-center justify-center flex-shrink-0 shadow-2xs mt-0.5">
+              <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] flex items-center justify-center flex-shrink-0 shadow-2xs mt-0.5">
                 <Clock className="w-4 h-4" />
               </div>
               <div>
@@ -50,13 +50,13 @@ export function PropertyConnectivityTimeline({ property }: PropertyConnectivityT
           {/* Landmarks */}
           <div>
             <h3 className="text-xs font-bold text-[#031C2B] uppercase tracking-wider mb-3 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#0784C8]" />
+              <MapPin className="w-3.5 h-3.5 text-[#0773b0]" />
               <span>Key Surrounding Landmarks</span>
             </h3>
             <ul className="space-y-2 text-xs text-[#536574]">
               {property.nearbyLandmarks.map((lm, idx) => (
                 <li key={idx} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0784C8]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0773b0]" />
                   <span>{lm}</span>
                 </li>
               ))}

@@ -39,7 +39,7 @@ export function ContactDirectBar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-white font-bold text-sm shadow-md transition-all hover:scale-105"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-[#031C2B] font-bold text-sm shadow-md transition-all hover:scale-105"
               >
                 <MessageSquare size={18} />
                 <span>WhatsApp Priority Desk</span>

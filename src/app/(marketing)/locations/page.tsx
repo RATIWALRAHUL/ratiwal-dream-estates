@@ -1,8 +1,6 @@
 import { getMetadata } from "@/lib/seo";
 import { getAllLocations } from "@/lib/data/locations";
 import { getAllProperties } from "@/lib/data/properties";
-import { summarizeLocations } from "@/lib/utils/listing-summary";
-import { locationsCopy } from "@/lib/seo-copy";
 import { LocationsHero } from "@/components/locations/LocationsHero";
 import { MarketMap } from "@/components/locations/MarketMap";
 import { LocationDirectory } from "@/components/locations/LocationDirectory";
@@ -11,15 +9,11 @@ import { LocationComparison } from "@/components/locations/LocationComparison";
 import { LocationAdvisoryCTA } from "@/components/locations/LocationAdvisoryCTA";
 import { siteConfig } from "@/config/site";
 
-export async function generateMetadata() {
-  const [locations, properties] = await Promise.all([getAllLocations(), getAllProperties()]);
-  return getMetadata({
-    ...locationsCopy(summarizeLocations(locations, properties)),
-    slug: "/locations",
-    image: `${siteConfig.url}/images/locations/jaipur.jpg`,
-    imageAlt: "Jaipur, Rajasthan",
-  });
-}
+export const metadata = getMetadata({
+  slug: "/locations",
+  image: `${siteConfig.url}/images/locations/jaipur.jpg`,
+  imageAlt: "Jaipur, Rajasthan",
+});
 
 export const revalidate = 120;
 

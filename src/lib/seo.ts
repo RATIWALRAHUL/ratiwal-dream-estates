@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { PAGE_META } from "@/data/page-meta";
 
 /** Official brand social preview image (1200×630). */
 export const DEFAULT_OG_IMAGE_PATH = "/images/brand/og-image.jpg";
@@ -70,13 +71,16 @@ export function getMetadata({
   modifiedTime,
   keywords,
 }: MetadataInput = {}): Metadata {
-  const pageTitle = title
+  const fixed = slug === undefined ? undefined : PAGE_META[`/${slug.replace(/^\//, "")}`];
+  const pageTitle = fixed
+    ? fixed.title
+    : title
     ? absoluteTitle
       ? title
       : `${title} | ${siteConfig.name}`
     : `${siteConfig.name} | ${siteConfig.tagline}`;
 
-  const pageDescription = description || siteConfig.tagline;
+  const pageDescription = fixed?.description || description || siteConfig.tagline;
 
   // `slug` is deliberately NOT defaulted: "" means the homepage, undefined means
   // "no page URL supplied". A noindex page with no slug gets no canonical rather
@@ -123,7 +127,7 @@ export function getMetadata({
           url: ogImageUrl,
           // Declare dimensions for the bundled default image or when explicitly provided.
           ...(usingDefaultImage ? DEFAULT_OG_IMAGE_SIZE : imageSize || {}),
-          alt: imageAlt || title || siteConfig.name,
+          alt: imageAlt || fixed?.title || title || siteConfig.name,
         },
       ],
     },

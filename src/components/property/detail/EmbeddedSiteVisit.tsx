@@ -475,9 +475,7 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               Schedule a site visit or virtual consultation.
             </h2>
             <p className="text-xs sm:text-sm text-[#c5d8e4] max-w-lg mx-auto">
-              {property.state === "Rajasthan"
-                ? "Inspect on-ground boundary demarcation, sector roads, and JDA/RERA revenue dossiers with our land advisors."
-                : "Inspect on-ground boundary demarcation, sector roads, and project documents with our land advisors."}
+              Inspect on-ground boundary demarcation, sector roads, and project documents with our land advisors.
             </p>
           </div>
 
@@ -488,7 +486,7 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               onClick={() => setMeetingMode("IN_PERSON")}
               className={`flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
                 meetingMode === "IN_PERSON"
-                  ? "bg-[#0784C8] text-white shadow-sm"
+                  ? "bg-[#0773b0] text-white shadow-sm"
                   : "text-[#c5d8e4] hover:text-white"
               }`}
             >
@@ -501,7 +499,7 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               onClick={() => setMeetingMode("VIRTUAL_TOUR")}
               className={`flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
                 meetingMode === "VIRTUAL_TOUR"
-                  ? "bg-[#0784C8] text-white shadow-sm"
+                  ? "bg-[#0773b0] text-white shadow-sm"
                   : "text-[#c5d8e4] hover:text-white"
               }`}
             >
@@ -535,7 +533,7 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               <button
                 type="button"
                 onClick={() => setConfirmedRef(null)}
-                className="mt-2 px-6 py-2.5 rounded-full bg-[#0784C8] hover:bg-[#129be0] text-white text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-md"
+                className="mt-2 px-6 py-2.5 rounded-full bg-[#0773b0] hover:bg-[#129be0] text-white text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-md"
               >
                 Schedule Another Tour
               </button>
@@ -697,7 +695,7 @@ export function EmbeddedSiteVisit({ property }: EmbeddedSiteVisitProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-full bg-[#0784C8] hover:bg-[#129be0] text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md focus-visible:outline-none disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3.5 rounded-full bg-[#0773b0] hover:bg-[#129be0] text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md focus-visible:outline-none disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
               >
                 {isSubmitting ? (
                   <>

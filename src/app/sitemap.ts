@@ -56,10 +56,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     Math.max(...getAllApprovedArticles().map((a) => new Date(a.updatedAt || a.publishedAt).getTime()))
   );
 
+  const props = await Property.find(
+    { publicationStatus: "PUBLISHED", archivedAt: null, "seo.noIndex": { $ne: true } },
+    { slug: 1, updatedAt: 1, media: 1 }
+  ).lean();
+  if (props.length === 0) {
+    throw new Error("sitemap: database returned 0 published properties; refusing to emit a degraded sitemap.");
+  }
+  const locs = await Location.find(
+    { publicationStatus: "PUBLISHED", archivedAt: null },
+    { slug: 1, updatedAt: 1, heroImage: 1, faq: 1, microMarkets: 1, infrastructureHighlights: 1 }
+  ).lean();
+  if (locs.length === 0) {
+    throw new Error("sitemap: database returned 0 published locations; refusing to emit a degraded sitemap.");
+  }
+  const newest = (records: { updatedAt?: Date }[]) =>
+    new Date(Math.max(...records.map((r) => new Date(r.updatedAt ?? 0).getTime())));
+  const hubDates: Record<string, Date | null> = {
+    "/faq": latestFaqDate,
+    "/insights": latestInsightDate,
+    "/properties": newest(props),
+    "/locations": newest(locs),
+  };
+
   const staticUrls: Entry[] = staticRoutes.map((r) => {
     const baseStaticDate = staticPageDate(r.path);
     // Hub pages also change when their own content does.
-    const contentDate = r.path === "/faq" ? latestFaqDate : r.path === "/insights" ? latestInsightDate : null;
+    const contentDate = hubDates[r.path];
     const lastModified = contentDate && contentDate > baseStaticDate ? contentDate : baseStaticDate;
 
     return {
@@ -71,13 +94,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(r.path === "" ? { images: [`${baseUrl}/images/brand/ratiwal-logo-square.png`] } : {}),
     };
   });
-  const props = await Property.find(
-    { publicationStatus: "PUBLISHED", archivedAt: null, "seo.noIndex": { $ne: true } },
-    { slug: 1, updatedAt: 1, media: 1 }
-  ).lean();
-  if (props.length === 0) {
-    throw new Error("sitemap: database returned 0 published properties; refusing to emit a degraded sitemap.");
-  }
   const propertyUrls: Entry[] = props.map((p) => {
     const images = [...(p.media ?? [])]
       .filter((m) => m.publicationStatus === "ACTIVE" && m.url && m.type !== "VIDEO")
@@ -94,13 +110,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // 3. Published, indexable locations (thin records are noindex and excluded)
-  const locs = await Location.find(
-    { publicationStatus: "PUBLISHED", archivedAt: null },
-    { slug: 1, updatedAt: 1, heroImage: 1, faq: 1, microMarkets: 1, infrastructureHighlights: 1 }
-  ).lean();
-  if (locs.length === 0) {
-    throw new Error("sitemap: database returned 0 published locations; refusing to emit a degraded sitemap.");
-  }
   const withProperties = await getLocationIdsWithProperties();
   const locationUrls: Entry[] = locs
     .filter((l) => isLocationIndexable(l, withProperties.has(String(l._id))))

@@ -156,7 +156,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
                         </span>
                         <Link
                           href="/locations"
-                          className="text-(length:--fs-label) font-bold text-[#087fc3] hover:underline inline-flex items-center gap-0.5"
+                          className="text-(length:--fs-label) font-bold text-[#0773b0] hover:underline inline-flex items-center gap-0.5"
                           onClick={() => setIsLocationDropdownOpen(false)}
                         >
                           <span>All</span>
@@ -177,12 +177,12 @@ export default function Header({ initialLocations }: { initialLocations?: Public
                                 className={cn(
                                   "flex items-start gap-2.5 px-3 py-2 rounded-xl text-left transition-colors",
                                   isCurrent
-                                    ? "bg-sky-50 text-[#087fc3]"
+                                    ? "bg-sky-50 text-[#0773b0]"
                                     : "hover:bg-slate-50 text-slate-800"
                                 )}
                                 role="menuitem"
                               >
-                                <div className="w-6 h-6 rounded-lg bg-sky-50 text-[#087fc3] flex items-center justify-center shrink-0 mt-0.5">
+                                <div className="w-6 h-6 rounded-lg bg-sky-50 text-[#0773b0] flex items-center justify-center shrink-0 mt-0.5">
                                   <MapPin size={13} />
                                 </div>
                                 <div className="min-w-0 flex-1">
@@ -262,7 +262,7 @@ export default function Header({ initialLocations }: { initialLocations?: Public
               className={cn(
                 "inline-flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-(length:--fs-label) font-bold tracking-tight transition-transform duration-150 active:scale-[0.98]",
                 showDarkTheme
-                  ? "bg-[#087fc3] text-white shadow-sm hover:bg-[#0a6ba3]"
+                  ? "bg-[#0773b0] text-white shadow-sm hover:bg-[#0a6ba3]"
                   : "bg-white/95 hover:bg-white text-[#071a28] shadow-[0_2px_10px_rgba(0,0,0,0.18)]"
               )}
               aria-label="Enquire on WhatsApp (opens in a new tab)"

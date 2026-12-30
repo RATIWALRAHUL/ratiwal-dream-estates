@@ -48,7 +48,7 @@ export function EditorialStandards() {
             <p className="text-sm sm:text-base text-[#4a6171] leading-relaxed mb-6">
               Ratiwal Dream Estates’ Property Intelligence platform is designed as an objective research resource for home-seekers and investors. We prioritize factual accuracy, verifiable documentation, and buyer protection over promotional marketing.
             </p>
-            <div className="flex flex-wrap gap-4 text-xs font-bold text-[#0784C8]">
+            <div className="flex flex-wrap gap-4 text-xs font-bold text-[#0773b0]">
               <Link href="/why-choose-us" className="inline-flex items-center gap-1 hover:underline">
                 <span>Our Advisory Philosophy</span>
                 <ExternalLink className="w-3 h-3" />
@@ -70,7 +70,7 @@ export function EditorialStandards() {
                   key={i}
                   className="p-5 rounded-2xl bg-white border border-[rgba(7,26,40,0.07)] shadow-xs flex flex-col justify-between"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#edf5f9] text-[#0784C8] flex items-center justify-center mb-3 shadow-2xs">
+                  <div className="w-8 h-8 rounded-lg bg-[#edf5f9] text-[#0773b0] flex items-center justify-center mb-3 shadow-2xs">
                     <Icon className="w-4 h-4" />
                   </div>
                   <h3 className="font-heading text-sm font-bold text-[#031C2B] mb-1.5">

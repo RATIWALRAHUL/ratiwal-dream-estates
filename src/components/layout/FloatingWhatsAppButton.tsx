@@ -19,6 +19,7 @@ export default function FloatingWhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-clear-consent
       className={cn(
         "fixed bottom-[calc(1rem+var(--consent-h,0px))] right-4 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center",
         "h-12 w-12 sm:h-14 sm:w-14 rounded-full",

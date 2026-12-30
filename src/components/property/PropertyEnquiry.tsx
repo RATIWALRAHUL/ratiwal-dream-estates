@@ -46,7 +46,7 @@ export function PropertyEnquiry({ property }: PropertyEnquiryProps) {
             aria-label={`Instant WhatsApp inquiry for ${property.name}`}
           >
             <Button
-              className="w-full bg-[#25D366] hover:bg-[#128C7E] border-none text-white flex items-center justify-center space-x-2 focus-visible:outline"
+              className="w-full bg-[#25D366] hover:bg-[#1fb355] border-none text-[#031C2B] flex items-center justify-center space-x-2 focus-visible:outline"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               <span>Instant WhatsApp Inquiry</span>

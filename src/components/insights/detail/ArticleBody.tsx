@@ -287,7 +287,7 @@ export function ArticleBody({ sections, articleFaqs }: ArticleBodyProps) {
             {section.table && (
               <div className="my-6 overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] shadow-[var(--shadow-xs)]">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
+                  <table className={`w-full text-left text-xs border-collapse ${section.table.headers.length > 4 ? "min-w-[620px]" : ""}`}>
                     <thead>
                       <tr className="bg-[var(--midnight)] text-white">
                         {section.table.headers.map((header, hIdx) => (

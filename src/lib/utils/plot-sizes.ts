@@ -26,3 +26,13 @@ export function plotSizeRange(sizes: string[]): string {
     (range, min, max) => `${range} (${ft(min)}${max ? ` – ${ft(max)}` : ""} Sq. Ft)`
   );
 }
+
+/** True for a building with shops or offices: its units are sized in Sq. Ft, while plots are always in Sq. Yds. */
+export function isBuiltUnits(sizes: string[]): boolean {
+  return sizes.length > 0 && sizes.every((s) => /Sq\.?\s*Ft\s*$/i.test(s));
+}
+
+/** Property type as shown to visitors: "Shops & Offices" for a building, otherwise the stored type. */
+export function propertyTypeLabel(property: { propertyType: string; plotSizes: string[] }): string {
+  return isBuiltUnits(property.plotSizes) ? "Shops & Offices" : property.propertyType;
+}

@@ -38,7 +38,7 @@ export default function RootNotFound() {
     >
       <div className="max-w-[840px] w-[calc(100%-48px)] mx-auto text-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-4">
           <Compass className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Error 404 • Page Not Found</span>
         </div>
@@ -67,10 +67,10 @@ export default function RootNotFound() {
                 className="p-5 rounded-2xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)] hover:bg-white hover:border-[rgba(7,132,200,0.3)] hover:shadow-md transition-all flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-8 h-8 rounded-lg bg-white text-[#0784C8] flex items-center justify-center mb-3 shadow-2xs group-hover:bg-[#0784C8] group-hover:text-white transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-white text-[#0773b0] flex items-center justify-center mb-3 shadow-2xs group-hover:bg-[#0773b0] group-hover:text-white transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <h2 className="font-heading text-base font-bold text-[#031C2B] mb-1 group-hover:text-[#0784C8] transition-colors">
+                  <h2 className="font-heading text-base font-bold text-[#031C2B] mb-1 group-hover:text-[#0773b0] transition-colors">
                     {item.title}
                   </h2>
                   <p className="text-xs text-[#536574] leading-relaxed">
@@ -78,7 +78,7 @@ export default function RootNotFound() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[rgba(7,26,40,0.06)] flex items-center justify-between text-xs font-bold text-[#0784C8] mt-3">
+                <div className="pt-3 border-t border-[rgba(7,26,40,0.06)] flex items-center justify-between text-xs font-bold text-[#0773b0] mt-3">
                   <span>Explore</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>

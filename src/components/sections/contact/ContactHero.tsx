@@ -137,7 +137,7 @@ export function ContactHero() {
                     rel={card.isWhatsApp ? "noopener noreferrer" : undefined}
                     className={`inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
                       card.isWhatsApp
-                        ? "bg-[#25d366] text-white hover:bg-[#20ba59] shadow-sm"
+                        ? "bg-[#25d366] text-[#031C2B] hover:bg-[#20ba59] shadow-sm"
                         : card.isPrimary
                         ? "bg-[var(--ratiwal-blue)] text-white hover:bg-[var(--ratiwal-blue-deep)] shadow-sm"
                         : "bg-[var(--surface)] text-[var(--midnight)] hover:bg-[var(--mist-blue)] border border-[rgba(7,26,40,0.08)]"

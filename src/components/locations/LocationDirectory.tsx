@@ -91,7 +91,7 @@ export function LocationDirectory({ locations, properties }: LocationDirectoryPr
 
       <div className="max-w-[1320px] w-[calc(100%-48px)] mx-auto">
         <div className="max-w-[720px] mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0784C8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(7,132,200,0.08)] border border-[rgba(7,132,200,0.2)] text-[#0773b0] text-xs font-bold uppercase tracking-wider mb-3">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Explore By Market</span>
           </div>
@@ -124,7 +124,7 @@ export function LocationDirectory({ locations, properties }: LocationDirectoryPr
           </div>
         ) : (
           <div className="text-center py-16 px-6 rounded-2xl bg-[#F5F1E9] border border-[rgba(7,26,40,0.08)] max-w-[620px] mx-auto">
-            <Compass className="w-10 h-10 text-[#0784C8] mx-auto mb-4" aria-hidden="true" />
+            <Compass className="w-10 h-10 text-[#0773b0] mx-auto mb-4" aria-hidden="true" />
             <h3 className="font-heading text-2xl text-[#031C2B] font-normal mb-2">
               No matching operating markets found
             </h3>
