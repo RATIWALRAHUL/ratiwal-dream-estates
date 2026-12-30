@@ -104,6 +104,7 @@ export function ArticleHero({ article }: ArticleHeroProps) {
             alt={article.heroImageAlt || article.title}
             fill
             priority
+            fetchPriority="high"
             sizes="(max-width: 1100px) 100vw, 1100px"
             className="object-cover"
           />

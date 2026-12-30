@@ -90,7 +90,7 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
   },
   "/properties/happy-greenova-city": {
     title: "Happy Greenova City Dholera | Plots in Pipli, Gujarat",
-    description: "Happy Greenova City by Happy Group at Pipli, Dholera, Gujarat. Residential plots from 100 to 271.92 Sq Yd. Ask for approved layout and price.",
+    description: "Happy Greenova City by Happy Group at Pipli, Dholera, Gujarat. Residential plots from 100 to 271.92 Sq Yd. Ask for layout and price.",
   },
   "/properties": {
     title: "Plots for Sale in Rajasthan & Dholera | Sizes & RERA Details",
